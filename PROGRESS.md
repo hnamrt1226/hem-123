@@ -100,3 +100,4 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - Sân trước: mỗi bậc thêm một chỗ cho thuê, tối đa 5 chỗ.
 - Bảng trên điện thoại chia mục, món chưa nâng nằm trên. Bong bóng thoại co theo mức phóng. Sửa lỗi thừa tay khi cử động.
 - Chưa chạy lại mô phỏng 10 năm sau khi đổi Máy giặt, Sân phơi và chỗ thuê ở sân.
+- Tốc độ: một ngày trong game là 12 giây ở ×1 và 6 giây ở ×2 (`secondsPerDay` trong `src/core/config.ts`), nhanh gấp đôi trước.

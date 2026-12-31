@@ -1,7 +1,7 @@
 /** Mọi thông số nhịp độ và cân bằng để ở đây. Tiền là số giả lập, không phải giá thị trường. */
 export const CFG = {
   saveVersion: 4,
-  secondsPerDay: { 1: 24, 2: 12 } as Record<1 | 2, number>,
+  secondsPerDay: { 1: 12, 2: 6 } as Record<1 | 2, number>,
   ticksPerDay: 144, // 1 nhịp = 10 phút trong game
   start: { y: 2026, m: 1, d: 1, h: 6, min: 30 },
   cash: 38_000_000,
