@@ -36,6 +36,7 @@ export interface Pair { a: string; b: string; fr: number; k: number; l: [number,
 export interface Soc { p: Record<string, Pair>; ym: string; hap: number; big: number; last: number; now?: { t: number; who: [string, string]; tx: [string, string]; em: string }; q: { id: string; a: string; b: string; d: number }[]; /** cặp đôi chờ căn hộ gộp xong */ wait: { h: string; u: string; rent: number; d: number }[] }
 export interface Game {
   /** khách đang chờ phòng hợp để đổi */ cho?: { h: string; why: string; d: number }[];
+  /** thân với chủ tiệm nào: điểm, ngày hỏi thăm, mua, nhờ gần nhất */ ban?: Record<string, { p: number; hoi: number; mua: number; nho: number }>;
   soc?: Soc; /** khu phố của nhà trọ này, trống là hẻm cũ */ khu?: string; /** giờ cuối đã tính khi khu này chạy ngầm */ gioN?: number; /** các khu trọ khác, chạy ngầm; chỉ khu đang mở có danh sách này */ lo?: Game[]; /** ai có mặt trong từng tấm ảnh kỷ niệm */ anh?: Record<string, { d: number; tang: number; who: { id: string; n: string; look: number; job: string; age: string }[] }>; /** ngày mua từng khu */ muaNgay?: Record<string, number>;
   me?: { n: string; nu: boolean }; v: number; id: string; name: string; seed: number; ctx: string; tick: number; nid: number; bn: string;
   cash: number; esc: number; cash0: number; esc0: number; b: Bld; pol: Policy;

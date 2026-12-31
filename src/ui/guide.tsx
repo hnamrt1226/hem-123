@@ -2,38 +2,34 @@ import { natOf } from '../core/fam';
 import { useEffect, useRef } from 'react';
 import type { Game } from '../core/types';
 import { conOf, U, vacant } from '../core/home';
-import { mergeWith } from '../core/estate';
+import { LEAK, mergeWith } from '../core/estate';
 import { TIPS } from '../content/tips';
 import type { Sheet as Sh } from './store';
 import { today } from '../core/money';
+import { floorY, unitX } from '../render/agents';
+import { RH, RW } from '../render/room';
 import { FaceN, Sheet } from './bits';
 import { bump, clock, closeAll, persist, S, setOpt } from './store';
 /** Hướng dẫn chơi từ đầu. Mỗi bài bắt người chơi làm thật, chữ đổi theo bảng đang mở. */
 export const guiding = (g: Game) => S.opt.tips && (g.flags.hd ?? (g.stats.signed > 0 || today(g) > g.flags.start + 3 ? 99 : 0)) < 99;
-interface Say { t: string; u?: string; css?: string; ok?: string }
-const LESSONS: { n: string; say: (g: Game, top: string) => Say; done?: (g: Game) => boolean; pre?: (g: Game) => boolean }[] = [
-  { n: 'Chào mừng', say: (g) => ({ t: (g.me ? `${g.me.n}, chìa` : 'Chìa') + ' khoá con cầm rồi đó. 101 với 102 đang có người, 103 trống, 104 bị dột. Dì chỉ con từng bước nha.', ok: 'Bắt đầu' }) },
-  { n: 'Cách kiếm tiền', say: () => ({ t: 'Cho thuê phòng, mùng 1 đi thu tiền. Có tiền thì nâng cấp để cho thuê giá cao hơn, rồi xây thêm tầng.', ok: 'Hiểu rồi' }) },
-  { n: 'Cho thuê phòng', done: (g) => g.stats.signed > 0, say: (g, top) => { const v = vacant(g).find((u) => g.guests.some((x) => x.unit === u.id && !x.hold && x.neg.st !== 'thoi')) ?? vacant(g)[0], has = v && g.guests.some((x) => x.unit === v.id && !x.hold && x.neg.st !== 'thoi');
-    if (top === 'nego' && !g.guests.some((x) => x.h === S.stack[S.stack.length - 1].id && x.neg.st !== 'thoi')) return { t: 'Khách này không hợp phòng. Đóng bảng lại, mình gặp người khác.' };
-    if (top === 'nego' && g.guests.some((x) => x.h === S.stack[S.stack.length - 1].id && x.neg.st === 'moi')) return { t: 'Bấm Mời khách vô xem để nói tiếp.', css: 'main' };
-    if (top === 'nego') return { t: 'Khách tự ra giá. Bấm Chốt là xong. Muốn cao hơn thì bấm + rồi Đòi, nhưng ép quá họ bỏ đi.', css: 'go' };
-    if (top === 'guest') return { t: 'Xem túi tiền và món khách cần. Dấu ✓ là phòng đã có. Ưng thì bấm Dẫn đi xem.', css: 'ft' };
-    if (top === 'room') return has ? { t: 'Đây là những người đang hỏi thuê. Chạm vào một người để gặp.', css: 'row' } : { t: 'Phòng này chưa có khách hỏi. Đóng bảng lại rồi bấm ×1, sáng mai sẽ có người tới.' };
-    if (top) return { t: 'Đóng bảng này lại, mình đi gặp khách trước nha.' };
-    return !v ? { t: 'Chưa có phòng nào trống.', ok: 'Tiếp' } : has ? { t: `Phòng ${v.id} có khách hỏi. Chạm vào phòng đang nhấp nháy.`, u: v.id } : { t: 'Khách cũ đi hết rồi. Bấm ×1 cho thời gian chạy, sẽ có người mới tới hỏi.', css: 'spd' }; } },
-  { n: 'Nâng cấp phòng', pre: (g) => !!g.flags.mo_slot, say: (g, top) => { const u = g.b.units.find((x) => conOf(g, x.id))?.id ?? '101';
-    if (top === 'slot') return { t: 'Phòng càng xịn thì khách sau trả càng cao, người đang ở càng vui. Mua hay không tuỳ con.', ok: 'Hiểu rồi' };
-    if (top === 'up') return { t: 'Mỗi món có 5 cấp. Số xanh là tiền thuê tăng thêm mỗi tháng. Chạm một món để xem.', css: 'slot' };
-    if (top === 'room') return { t: 'Bấm nút Nâng cấp ở dưới bảng.', css: 'ft' }; if (top) return { t: 'Đóng bảng này rồi chạm vào một phòng.' };
-    return { t: `Giờ xem cách nâng cấp. Chạm phòng ${u}.`, u }; } },
-  { n: 'Phòng bị dột', done: (g) => !g.b.units.some((u) => u.st === 'leak') || g.jobs.some((j) => j.units.includes('104')), say: (_g, top) => (top === 'room' ? { t: 'Sửa phòng 104 là có thêm một phòng cho thuê. Đủ tiền thì sửa luôn, chưa thì để sau.', ok: 'Để sau', css: 'ft' } : top ? { t: 'Đóng bảng này rồi chạm phòng 104.' } : { t: 'Phòng 104 đang dột nên chưa cho thuê được. Chạm vào xem.', u: '104' }) },
-  { n: 'Xây dựng', pre: (g) => !!g.flags.mo_build, say: (_g, top) => (top === 'build' ? { t: 'Xây tầng mới tăng thu nhiều nhất. Bên dưới là đồ dùng chung, món nào cũng ghi rõ lợi mỗi tháng.', ok: 'Hiểu rồi' } : { t: 'Bấm mục Xây dựng ở thanh dưới cùng.', css: 'xay' }) },
-  { n: 'Cho thời gian chạy', done: () => clock.speed > 0 && !S.stack.length, say: (_g, top) => (top ? { t: 'Đóng bảng lại. Mở bảng thì thời gian tự dừng.' } : { t: 'Bấm ×1 để chạy, ×2 chạy nhanh. Nút hai gạch là dừng.', css: 'spd' }) },
-  { n: 'Xong rồi!', say: () => ({ t: 'Khách nói gì trên đầu thì để ý: họ than nóng, ồn là phòng đang thiếu món đó. Mùng 1 nhớ đi gõ cửa thu tiền. Quên cách chơi thì vào Cài đặt.', ok: 'Vào chơi' }) },
+/** t: một câu ngắn. u: phòng cần chạm. css: nút duy nhất cần bấm lúc này, được khoét sáng còn chỗ khác tối đi. */
+interface Say { t: string; u?: string; css?: string }
+const DONG = '.sheet .hd button[aria-label="Đóng"]', X1 = '.spd button:nth-child(2)';
+const cho = (): Say => (clock.speed ? { t: 'Đợi chút, sẽ có người tới hỏi thuê.' } : { t: 'Chưa có khách. Bấm ×1 cho thời gian chạy.', css: X1 });
+/** Chỉ ba việc bắt buộc. Nâng cấp, xây dựng và các mục khác có mẹo riêng ở lần đầu mở. */
+const LESSONS: { n: string; say: (g: Game, top: string) => Say; done: (g: Game) => boolean }[] = [
+  { n: 'Cho thuê phòng', done: (g) => g.stats.signed > 0, say: (g, top) => { const hoi = (id: string) => g.guests.some((x) => x.unit === id && !x.hold && x.neg.st !== 'thoi'), v = vacant(g).find((u) => hoi(u.id)), id = S.stack[S.stack.length - 1]?.id ?? '', k = g.guests.find((x) => x.h === id);
+    if (top === 'nego') return !k || k.neg.st === 'thoi' ? { t: 'Khách này không hợp. Đóng lại, gặp người khác.', css: DONG } : k.neg.st === 'moi' ? { t: 'Mời khách vô xem phòng.', css: '.sheet .btn.main' } : { t: 'Khách ra giá rồi. Bấm Chốt để ký.', css: '.sheet .btn.go' };
+    if (top === 'guest') return { t: 'Dẫn khách đi xem phòng.', css: '.sheet .ft .btn' };
+    if (top === 'room' && hoi(id)) return { t: 'Chọn một khách để gặp.', css: '.sheet button.row' };
+    if (top) return { t: 'Đóng bảng này lại đã.', css: DONG };
+    return v ? { t: `Phòng ${v.id} có khách hỏi. Chạm vào phòng.`, u: v.id } : cho(); } },
+  { n: 'Sửa phòng dột', done: (g) => { const u = g.b.units.find((x) => x.st === 'leak'); return !u || g.jobs.some((j) => j.units.includes(u.id)) || g.cash < LEAK.cost; }, say: (g, top) => { const u = g.b.units.find((x) => x.st === 'leak')?.id ?? '104';
+    return top === 'room' && S.stack[S.stack.length - 1].id === u ? { t: `Sửa xong là có thêm phòng cho thuê.`, css: '.sheet .sec .btn.main' } : top ? { t: 'Đóng bảng này lại đã.', css: DONG } : { t: `Phòng ${u} đang dột. Chạm vào phòng.`, u }; } },
+  { n: 'Cho thời gian chạy', done: () => clock.speed > 0 && !S.stack.length, say: (_g, top) => (top ? { t: 'Đóng bảng này lại đã.', css: DONG } : { t: 'Bấm ×1. Mùng 1 nhớ đi gõ cửa thu tiền.', css: X1 }) },
 ];
 /** Bài kế tiếp. Việc nào người chơi đã tự làm trước thì coi như xong, bỏ qua luôn. */
-export const baiKe = (g: Game, i: number) => { let j = i + 1; while (j < LESSONS.length - 1 && (LESSONS[j].pre?.(g) || LESSONS[j].done?.(g))) j++; return j; };
+export const baiKe = (g: Game, i: number) => { let j = i + 1; while (j < LESSONS.length - 1 && LESSONS[j].done(g)) j++; return j; };
 /** Tính năng nào ứng với bảng đang mở. Bảng nhiều tính năng thì trả nhiều mã, hiện lần lượt từng mẹo chưa xem. */
 export function tipKeys(g: Game, s: Sh | undefined): string[] {
   if (!s) return []; const id = s.id ?? '', u = U(g, id);
@@ -41,7 +37,7 @@ export function tipKeys(g: Game, s: Sh | undefined): string[] {
     case 'room': return u && u.st === 'home' ? ['phong', ...(u.k === 'tro' && !conOf(g, id) && mergeWith(g, u).length ? ['gop'] : [])] : [];
     case 'up': return u?.k === 'canho' ? ['canho'] : []; case 'slot': return s.s === 'cool' ? ['mat'] : []; case 'use': return ['congdung']; case 'nego': return ['nego']; case 'guest': return ['khach', ...(g.hhs[id] && natOf(g, g.hhs[id]) ? ['nuocngoai'] : [])];
     case 'build': return ['xay', ...(g.b.floors >= 4 ? ['tro'] : [])]; case 'offer': { const o = g.offers.find((x) => x.id === id); return o ? [o.kind === 'stall' ? 'hang' : 'bien'] : []; } case 'stall': return ['quan'];
-    case 'khu': return ['khutro']; case 'people': return ['nguoi']; case 'hh': return ['ho', 'quanhe']; case 'rel': return ['quanhe']; case 'story': return []; case 'loan': return ['vay']; case 'me': return ['minh']; case 'save': return ['saoluu']; case 'money': return ['tien']; case 'inbox': return ['tin'];
+    case 'khu': return ['khutro']; case 'tiem': return ['tiem']; case 'people': return ['nguoi']; case 'hh': return ['ho', 'quanhe']; case 'rel': return ['quanhe']; case 'story': return []; case 'loan': return ['vay']; case 'me': return ['minh']; case 'save': return ['saoluu']; case 'money': return ['tien']; case 'inbox': return ['tin'];
     case 'msg': { const m = g.msgs.find((x) => x.id === id); return !m ? [] : m.kind === 'defer' ? ['khat'] : m.kind === 'late' ? ['tre'] : m.kind === 'renew' ? ['giahan'] : m.kind === 'doi' ? ['doiphong'] : m.kind === 'arc' ? ['chuyen'] : m.kind === 'event' ? ['sukien'] : ['chung', 'ghep', 'tach'].includes(m.kind) ? ['vechung'] : []; }
   } return [];
 }
@@ -51,14 +47,26 @@ const Box = ({ k, inline }: { k: string; inline?: boolean }) => { const g = S.g!
 export function Tip() { const g = S.g!, k = !S.opt.tips ? undefined : tipKeys(g, S.stack[S.stack.length - 1]).find((x) => !seen(g, x)); return k ? <Box key={k} k={k} /> : null; }
 /** Mẹo nằm trong cửa sổ, dùng cho gõ cửa và tổng kết */
 export const TipIn = ({ k }: { k: string }) => (!S.opt.tips || seen(S.g!, k) ? null : <Box k={k} inline />);
+/** Khoét sáng đúng một chỗ cần bấm, phần còn lại tối đi. Không chặn chạm. */
+function Den({ s }: { s: Say }) {
+  const r = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let id = 0, cuon = false; const f = () => {
+      id = requestAnimationFrame(f); const o = r.current, c = S.scene; if (!o) return; let b: { x: number; y: number; w: number; h: number } | null = null;
+      if (s.u && c) { const u = U(S.g!, s.u); if (u) { const q = c.cv.getBoundingClientRect(), [x, y] = c.screen(unitX(u), floorY(u.f) - RH), [x2, y2] = c.screen(unitX(u) + u.w * RW, floorY(u.f)); b = { x: q.left + x, y: q.top + y, w: x2 - x, h: y2 - y }; } }
+      else if (s.css) { const e = document.querySelector<HTMLElement>(s.css); if (e) { if (!cuon) { cuon = true; const bd = e.closest('.bd')?.getBoundingClientRect(), q = e.getBoundingClientRect(); if (bd && (q.bottom > bd.bottom || q.top < bd.top)) e.scrollIntoView({ block: 'center' }); } const q = e.getBoundingClientRect(); b = { x: q.left - 4, y: q.top - 4, w: q.width + 8, h: q.height + 8 }; } }
+      o.style.display = b ? '' : 'none'; if (b) { const x = Math.max(3, b.x), y = Math.max(3, b.y); o.style.transform = `translate(${x}px,${y}px)`; o.style.width = `${Math.min(innerWidth - 3, b.x + b.w) - x}px`; o.style.height = `${Math.min(innerHeight - 3, b.y + b.h) - y}px`; }
+    }; f(); return () => cancelAnimationFrame(id);
+  }, [s.u, s.css]);
+  return <div ref={r} className="den" aria-hidden="true" />;
+}
 export function Guide() {
-  const g = S.g!, i = Math.min(g.flags.hd ?? 0, LESSONS.length - 1), L = LESSONS[i], top = S.stack[S.stack.length - 1]?.t ?? '', s = L.say(g, top), end = L.done?.(g) ?? false;
-  const next = () => { if (i >= LESSONS.length - 1) { g.flags.hd = 99; for (const k of ['phong', 'xay']) g.flags['tip_' + k] = 1; clock.set(1); } else g.flags.hd = baiKe(g, i); if (S.stack.length) closeAll(); if (g.flags.hd === 99) S.scene?.fitWidth(); void persist(); bump(); };
-  useEffect(() => { if (end) { g.flags.hd = baiKe(g, i); void persist(); bump(); } }, [end, i]);
-  useEffect(() => { if (S.scene) S.scene.hint = s.u ?? ''; document.documentElement.dataset.hd = s.css ?? ''; return () => { if (S.scene) S.scene.hint = ''; document.documentElement.dataset.hd = ''; }; }, [s.u, s.css]);
-  const box = useRef<HTMLDivElement>(null); useEffect(() => { const e = box.current!, f = () => { if (S.scene) S.scene.padT = !top && innerHeight > 480 && innerWidth < 900 ? e.offsetTop + e.offsetHeight + 24 : 54; }; f(); const o = new ResizeObserver(f); o.observe(e); return () => { o.disconnect(); if (S.scene) S.scene.padT = 54; }; }, [top]);
+  const g = S.g!, i = Math.min(g.flags.hd ?? 0, LESSONS.length - 1), L = LESSONS[i], top = S.stack[S.stack.length - 1]?.t ?? '', s = L.say(g, top), end = L.done(g);
+  useEffect(() => { g.flags.hd ??= 0; }, []);
+  useEffect(() => { if (!end) return; const cuoi = i >= LESSONS.length - 1; S.bill = null; g.flags.hd = cuoi ? 99 : baiKe(g, i); if (cuoi) { S.note = 'Xong phần hướng dẫn. Cách chơi nằm trong Cài đặt.'; S.scene?.fitWidth(); } else if (S.stack.length) closeAll(); void persist(); bump(); }, [end, i]);
+  const box = useRef<HTMLDivElement>(null); useEffect(() => { const e = box.current!, f = () => { if (S.scene) S.scene.padT = !top && innerHeight > 480 ? e.offsetTop + e.offsetHeight + 24 : 54; }; f(); const o = new ResizeObserver(f); o.observe(e); return () => { o.disconnect(); if (S.scene) S.scene.padT = 54; }; }, [top]);
   useEffect(() => { if (s.u && !top) S.scene?.room(s.u); }, [s.u, top]);
-  return <div ref={box} className={top ? 'coach up' : 'coach'} role="status"><FaceN n="Dì May" look={87} /><div><div className="ct"><b>{L.n} <small>{i + 1}/{LESSONS.length}</small></b><button className="sk" aria-label="Bỏ qua hướng dẫn" onClick={() => { g.flags.hd = 99; void persist(); bump(); }}>Bỏ qua</button></div><p>{s.t}</p>{s.ok && <div className="cb"><button className="btn main" onClick={next}>{s.ok}</button></div>}</div></div>;
+  return <><Den key={(s.u ?? '') + (s.css ?? '') + top} s={s} /><div ref={box} className={top ? 'coach hd3 up' : 'coach hd3'} role="status"><FaceN n="Dì May" look={87} /><div><div className="ct"><b><small className="bb">Cần làm {i + 1}/{LESSONS.length}</small> {L.n}</b><button className="sk" aria-label="Bỏ qua hướng dẫn" onClick={() => { g.flags.hd = 99; void persist(); bump(); }}>Bỏ qua</button></div><p>{s.t}</p></div></div></>;
 }
 const HELP: [string, string][] = [
   ['Cho thuê phòng', 'Phòng có chữ “Có khách” là đang có người hỏi. Chạm vào phòng, chọn khách rồi dẫn đi xem. Khách tự ra giá, con chốt hoặc đòi thêm. Con chọn lấy cọc hay không, ký 6 tháng, 12 tháng hoặc không hợp đồng.'],
@@ -71,6 +79,7 @@ const HELP: [string, string][] = [
   ['Về chung, ở ghép, tách phòng', 'Người yêu lâu ngày có thể xin về chung một nhà, bạn thân có thể xin ở ghép. Con chọn phòng cho họ, giá thuê và tiền cọc được tính lại. Không hợp nữa thì họ xin tách ra.'],
   ['Khách xin đổi phòng', 'Khi lương, việc làm hay gia đình thay đổi, khách có thể xin đổi phòng. Con chọn tối đa ba phòng hợp nhất rồi báo giá, khách có thể trả giá lại. Chưa có phòng thì bấm ghi nhận, lúc nào có game sẽ nhắc. Tiền tháng này, cọc, hợp đồng và đồ đạc đều tự tính.'],
   ['Âm thanh', 'Nút hình loa ở góc phải để tắt hoặc bật tiếng. Muốn nhỏ to thì vào Cài đặt, có hai thanh riêng cho nhạc nền và tiếng động. Game nhớ mức con chọn.'],
+  ['Tiệm trong hẻm', 'Kéo màn hình qua hai bên nhà để thấy các tiệm. Tiệm mở cửa theo giờ, mỗi tuần nghỉ một ngày. Chủ tiệm có dấu ba chấm trên đầu là đang rảnh nói chuyện. Hỏi thăm hoặc mua ủng hộ thì thân dần: quen mặt là nhờ được việc, thân thiết thì nhờ được thường hơn.'],
   ['Mua thêm khu trọ', 'Xây đủ 10 tầng thì nút bản đồ hiện ở góc phải. Có năm nơi để mua, mỗi nơi có giá, kiểu khách, hàng quán và chuyện riêng. Tiền dùng chung một ví. Khu con không mở vẫn chạy, có người trông coi lo thu tiền và cho thuê. Không mua cũng không sao.'],
   ['Album kỷ niệm', 'Vào Tin nhắn, mục Kỷ niệm. Cột mốc, đám cưới, chuyện lớn và mỗi năm đều có một tấm ảnh, chụp những người đang ở lúc đó.'],
   ['Đồ đạc của khách', 'Khách mới tới có vali, vài ngày sau dọn đồ, một tháng thì bày đồ theo nghề, ở lâu thì tự mua thêm. Đồ này của họ, dọn đi thì mang theo, không tính vào tiền của con.'],

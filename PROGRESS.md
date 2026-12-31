@@ -2,7 +2,7 @@
 
 ## Đã có
 - Lõi: giờ thật, hoá đơn theo tháng, cọc giữ riêng, hợp đồng 0, 6, 12 tháng, xin khất, bỏ cọc, sổ khớp từng đồng.
-- Hướng dẫn 8 bài ngay khi vào game, có thể bỏ qua, xem lại trong Cài đặt, Cách chơi.
+- Hướng dẫn 3 việc bắt buộc khi vào game (cho thuê phòng, sửa phòng dột, cho thời gian chạy), chỉ chỗ cần chạm sáng lên (`Den` trong `src/ui/guide.tsx`). Có thể bỏ qua, xem lại trong Cài đặt, Cách chơi.
 - Mỗi tính năng có mẹo riêng hiện lần đầu gặp (`src/content/tips.ts`). Thêm tính năng thì phải thêm mẹo.
 - Mùng 1: đi gõ cửa từng phòng thu tiền, rồi tổng kết tháng.
 - Bong bóng thoại trên đầu khách, nội dung theo phòng, gu, giờ, thời tiết, kỳ lương.
@@ -61,3 +61,12 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - Món trong phòng đặt giá theo thời gian lấy lại vốn: cấp 1 khoảng 5 tới 9 tháng, cấp 5 khoảng 26 tới 28 tháng (căn hộ tới 42 tháng với món làm theo diện tích, tiền thuê cũng cộng gấp rưỡi). Tiện ích chung bậc cao rẻ hơn. Mái và thang máy có giá cố định, không nhân theo số phòng.
 - Bảng nâng cấp ghi số tháng lấy lại vốn. Phần tăng tính trước khi làm tròn nên không còn hiện +0 đ.
 - Truyện mở đầu có bố cục riêng cho máy tính và máy tính bảng.
+
+## Hướng dẫn gọn, điểm hài lòng, tiệm trong hẻm
+
+- Điểm hài lòng: một lý do về chỗ ở không còn trừ hay cộng quá 12 điểm (`mood()` trong `src/core/home.ts`). Tiếng ồn nặng nhất trước đây trừ 25, nay 11.
+- Dãy phố (`dayPho` trong `src/render/canh.ts`): mỗi tiệm chỉ có một chỗ trong cả khu, các nhà còn lại là nhà ở với 4 kiểu cửa, 5 kiểu mái. Cây chỉ trồng ở khoảng trống.
+- 34 tiệm ở 6 khu (`src/content/tiem.ts`), mở cửa theo giờ, mỗi tuần nghỉ một ngày, có chủ tiệm đứng trước cửa.
+- Làm quen (`src/core/tiem.ts`): hỏi thăm 3 ngày một lần thêm 8 điểm, mua ủng hộ 7 ngày một lần thêm 15 điểm. 30 điểm là quen mặt, 70 là thân thiết.
+- Lợi ích: nấu bữa chung, giới thiệu khách, bớt tiền sửa đồ, giặt chăn mền, khen giùm, cho cây. Quen mặt nhờ được 60 ngày một lần, thân thiết 30 ngày.
+- Chưa chạy lại mô phỏng 10 năm sau các thay đổi này.

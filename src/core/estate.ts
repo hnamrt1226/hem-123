@@ -5,6 +5,7 @@ import { SEASON } from '../content/biz';
 import { clamp, pick, rint, rnd, weighted } from './rng';
 import { addMonths, dim, fmtDay, season, ym, ymd } from './cal';
 import { issue, nid, post, prorate, receive, short, today } from './money';
+import { botSua } from './tiem';
 import { bikeCap, bikesNow, bust, cellUnit, conOf, hasSys, homes, incOf, jobOn, owns, rank, kwCap, kwUse, lift, living, market, marketRaw, residents, U, uid, vacant, withFin } from './home';
 
 /* ---------- PHÒNG ---------- */
@@ -72,7 +73,7 @@ const thank = (g: Game, h: string) => { if (!g.hhs[h].mods.some((m) => m.why ===
 export const LEAK = { cost: 6_000_000, days: 10 };
 export const fixLeak = (g: Game, u: Unit, crew: Crew = 'thuong') => u.st === 'leak' && !jobOn(g, u.id) && enqueue(g, { kind: 'leak', units: [u.id], k: 'leak', n: `Sửa dột phòng ${u.id}`, cost: LEAK.cost, days: LEAK.days, crew }, crew);
 export const broken = (g: Game, u: Unit) => Object.entries(u.fin).filter(([, f]) => f.b).map(([k]) => k);
-export const fixCost = (u: Unit, ks: string[], g: Game) => Math.round(ks.reduce((s, k) => s + SLOT[k].t[u.fin[k].t - 1].cost * .28 + 60_000, 0) * (hasSys(g, 'dungcu') ? .75 : 1));
+export const fixCost = (u: Unit, ks: string[], g: Game) => Math.round(ks.reduce((s, k) => s + SLOT[k].t[u.fin[k].t - 1].cost * .28 + 60_000, 0) * (hasSys(g, 'dungcu') ? .75 : 1) * botSua(g));
 export function fixAll(g: Game, u: Unit): boolean { const ks = broken(g, u); if (!ks.length) return false; const c = fixCost(u, ks, g); if (!spend(g, c)) return false; post(g, 'sua', -c, `Sửa ${ks.map((k) => SLOT[k].n.toLowerCase()).join(', ')} · ${u.id}`, { at: u.id }); for (const k of ks) u.fin[k] = { t: u.fin[k].t, w: 25 }; bust(); return true; }
 /** Mở lịch cho các đội thợ. Việc lớn phá phòng chỉ bắt đầu khi phòng trống. */
 export function startJobs(g: Game) { let on = g.jobs.filter((j) => j.began !== null).length; for (const j of g.jobs) { if (on >= crews(g)) break; if (j.began !== null) continue; if (j.units.some((i) => conOf(g, i)) && !(j.kind === 'slot' && !SLOT[j.k].big)) continue; j.began = today(g); on++; for (const i of j.units) { const u = U(g, i); if (u && u.st !== 'leak' && j.kind !== 'slot') u.st = 'build'; } } bust(); }

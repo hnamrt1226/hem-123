@@ -109,13 +109,16 @@ export function withFin<T>(u: Unit, fin: Unit['fin'], fn: () => T): T { const ol
 /** mức hút khách theo giá: 1 là đúng giá */
 export function interest(g: Game, u: Unit, price = market(g, u)) { const m = market(g, u) || 1, seg = g.mk[segment(u)] / 100; return clamp(Math.exp(-(price / m - 1) * 4.2) * seg * CTX[g.ctx].dem * (.75 + g.rep / 200) * (110 / (60 + g.mk.riv * .5)), .02, 2.4); }
 export const interestName = (x: number) => (x > 1.5 ? 'Rất cao' : x > 1.05 ? 'Cao' : x > .65 ? 'Trung bình' : x > .35 ? 'Thấp' : 'Rất thấp');
+/** Ghìm từng lý do: lệch ít thì tính gần đủ, lệch nhiều thì chậm dần, không lý do nào một mình cộng hay trừ quá 12 điểm */
+const ghim = (x: number) => (x < 0 ? -12 * (1 - Math.exp(x / 12)) : 12 * (1 - Math.exp(-x / 12)));
 /** Độ hài lòng đích và ba lý do nổi bật */
 export function mood(g: Game, h: HH, c: RoomCon) {
-  const u = U(g, c.u)!, a = attrs(g, u), f = fit(a, h.taste), d = today(g), rent = rentNow(g, c), m = market(g, u); const why: [number, string][] = [], parts: [string, number][] = [];
-  let s = 11 + f * .82 - Math.min(7, (d - h.since) / 110); const w = TASTE[h.taste].w; let wn = 0; for (const k in w) wn += w[k as Attr]!; parts.push(['quen', -Math.min(7, (d - h.since) / 110)]);
-  for (const k in w) { const v = a[k as Attr]; parts.push([(v < 60 ? '' : '+') + k, .82 * w[k as Attr]! * (v - 60) / wn]); if (v < 34) why.push([(v - 40) * w[k as Attr]!, k]); else if (v > 64) why.push([(v - 60) * w[k as Attr]! * .6, '+' + k]); }
-  const pr = clamp(((m - rent) / m) * 60, -22, 14); s += pr; parts.push([pr < 0 ? 'gia' : '+gia', pr]); if (pr < -8) why.push([pr * 4, 'gia']); if (pr > 8) why.push([pr * 3, '+gia']);
-  for (const x of h.mods) if (x.until > d) { s += x.a; const n = (x.a > 0 ? '+' : '') + '~' + x.why, o = parts.find((q) => q[0] === n); if (o) o[1] += x.a; else parts.push([n, x.a]); if (Math.abs(x.a) >= 5) why.push([x.a * 5, (x.a > 0 ? '+' : '') + '~' + x.why]); }
+  const u = U(g, c.u)!, a = attrs(g, u), d = today(g), rent = rentNow(g, c), m = market(g, u); const why: [number, string][] = [], parts: [string, number][] = [];
+  let s = 60.2 - Math.min(7, (d - h.since) / 110); const w = TASTE[h.taste].w; let wn = 0; for (const k in w) wn += w[k as Attr]!; parts.push(['quen', -Math.min(7, (d - h.since) / 110)]);
+  for (const k in w) { const v = a[k as Attr]; const q = ghim((.82 * w[k as Attr]! * (v - 60)) / wn); s += q; parts.push([(v < 60 ? '' : '+') + k, q]); if (v < 34) why.push([(v - 40) * w[k as Attr]!, k]); else if (v > 64) why.push([(v - 60) * w[k as Attr]! * .6, '+' + k]); }
+  const pr = clamp(((m - rent) / m) * 60, -15, 14); s += pr; parts.push([pr < 0 ? 'gia' : '+gia', pr]); if (pr < -8) why.push([pr * 4, 'gia']); if (pr > 8) why.push([pr * 3, '+gia']);
+  for (const x of h.mods) if (x.until > d) { const n = (x.a > 0 ? '+' : '') + '~' + x.why, o = parts.find((q) => q[0] === n); if (o) o[1] += x.a; else parts.push([n, x.a]); if (Math.abs(x.a) >= 5) why.push([x.a * 5, (x.a > 0 ? '+' : '') + '~' + x.why]); }
+  for (const p of parts) if (p[0].includes('~')) { p[1] = clamp(p[1], -14, 18); s += p[1]; }
   const fr = Object.values(h.rel).reduce((q, v) => q + (v > 40 ? 2 : v < -20 ? -2 : 0), 0); s += clamp(fr, -8, 9); parts.push([fr < 0 ? 'ghet' : '+than', clamp(fr, -8, 9)]);
   const t = TPL[u.k]; if (t && h.mem.length > t.cap) { s -= 9; parts.push(['chat', -9]); why.push([-60, 'chat']); } if (h.pet && !g.pol.pet) { s -= 7; parts.push(['thu', -7]); why.push([-50, 'thu']); }
   return { s: clamp(s), parts, why: why.sort((x, y) => Math.abs(y[0]) - Math.abs(x[0])).slice(0, 3).map((x) => x[1]) };
