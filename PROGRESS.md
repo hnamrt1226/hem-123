@@ -55,3 +55,9 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 ## Âm thanh
 
 - `src/ui/am.ts` tự tạo nhạc nền ngày và đêm, 9 tiếng động, mưa, chim, dế, xe bằng Web Audio, không có tệp nhạc. Nút loa ở góc phải và màn đầu, hai thanh âm lượng trong Cài đặt.
+
+## Giá nâng cấp
+
+- Món trong phòng đặt giá theo thời gian lấy lại vốn: cấp 1 khoảng 5 tới 9 tháng, cấp 5 khoảng 26 tới 28 tháng (căn hộ tới 42 tháng với món làm theo diện tích, tiền thuê cũng cộng gấp rưỡi). Tiện ích chung bậc cao rẻ hơn. Mái và thang máy có giá cố định, không nhân theo số phòng.
+- Bảng nâng cấp ghi số tháng lấy lại vốn. Phần tăng tính trước khi làm tròn nên không còn hiện +0 đ.
+- Truyện mở đầu có bố cục riêng cho máy tính và máy tính bảng.

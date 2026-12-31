@@ -45,18 +45,21 @@ export const FAC = Object.fromEntries(FACS.map((f) => [f.id, f]));
 /* ---------- 7 HẠNG MỤC PHÒNG THƯỜNG, THÊM 2 CỦA CĂN HỘ ---------- */
 export interface Tier { n: string; cost: number; fx: Fx; kw: number; run: number; v: number; d: string }
 export interface Slot { id: string; n: string; days: number; big: boolean; apt: boolean; min: number; t: Tier[] }
-/** id|tên|ngày|cần phòng trống|chỉ căn hộ|cấp thấp nhất|… mỗi cấp: tên~giá k~tăng giá thuê k (cộng dồn)~tác dụng~kW~mô tả */
-const SL = `reno|Cải tạo phòng|4|1|0|1|Tường cũ, nền xi măng~0~0~~0~Cửa sắt, bóng đèn đơn|Sơn mới, nền gạch~4500~250~light+6 clean+7 dry+9 safe+4~0~Cửa được sửa lại, hết bong tróc|Gạch đẹp, cửa kính~11000~600~light+14 clean+11 dry+12 cool+4 safe+7 quiet+4~0~Trần hoàn thiện, đèn LED|Sàn gỗ, ánh sáng ấm~21000~1000~light+17 clean+15 dry+14 quiet+15 cool+5 safe+10~0~Cửa hiện đại, cách âm tốt hơn|Hoàn thiện cao cấp~38000~1500~light+27 clean+19 dry+16 quiet+21 cool+7 safe+15~0~Cửa kính lớn, đèn âm trần, vật liệu bền
-bed|Giường ngủ|0|0|0|0|Nệm mỏng trải sàn~600~50~clean+2~0~Đủ để đặt lưng|Giường sắt~2200~150~clean+4 quiet+1 store+2~0~Nệm cơ bản, khỏi nằm đất|Giường gỗ~4800~330~clean+7 quiet+4 store+4~0~Chăn gối đầy đủ|Giường bọc nệm~9000~550~clean+9 quiet+7 wc+3 store+4~0~Đầu giường đẹp, ga tốt|Giường cao cấp~16500~800~clean+11 quiet+10 wc+5 store+6~0~Đèn ngủ, tủ đầu giường đồng bộ
-desk|Bàn ghế|0|0|0|0|Bàn ghế nhựa~350~30~desk+8 social+1~0~Ăn cơm, học bài đều được|Bàn ghế gỗ~1300~100~desk+16~0~Chắc chân, không cập kênh|Bàn học có kệ sách~3200~230~desk+25 store+3~0~Đèn bàn, ghế tựa|Bàn làm việc rộng~6800~400~desk+33 store+5~0~Ghế xoay, có ngăn kéo|Bàn cao cấp~13000~600~desk+42 store+7~0~Ghế công thái học, kệ và đèn hiện đại
-ward|Tủ đồ|0|0|0|0|Giá treo quần áo~250~20~store+7~0~Treo được mười bộ|Tủ vải~700~70~store+14~0~Kéo khoá là gọn|Tủ gỗ hai cánh~2800~200~store+23~0~Có ngăn riêng, có khoá|Tủ lớn có gương~6200~370~store+32 wc+3 light+2~0~Ngăn kéo và gương soi|Tủ âm tường~12500~580~store+42 wc+5 clean+3~0~Kịch trần, nhiều ngăn
-cool|Làm mát|1|0|0|0|Quạt treo tường~450~40~cool+10~.05~Gió một góc|Quạt trần~1100~90~cool+16~.08~Mát đều cả phòng|Máy lạnh cũ~5200~420~cool+27~1.2~Mát thiệt, hơi tốn điện|Máy lạnh Inverter~10500~680~cool+33 quiet+2~.75~Tiết kiệm điện, chạy êm|Điều hoà lọc không khí~17500~900~cool+40 quiet+4 clean+6~.8~Mát, sạch, gần như không tiếng
-decor|Cây xanh & trang trí|0|0|0|0|Một chậu cây nhỏ~150~15~green+6~0~Có chút màu xanh|Cây và tranh treo~700~60~green+12 social+2 light+1~0~Bức tường bớt trống|Rèm, thảm, cây xanh~2200~170~green+17 wc+5 social+3 light+3~0~Kín đáo và ấm chân|Kệ trang trí, đèn ấm~5200~330~green+25 wc+6 light+7 social+4~0~Nhiều cây, tối lên đẹp|Góc nhà hoàn chỉnh~11000~520~green+32 wc+8 light+11 social+6~0~Mọi thứ ăn khớp với nhau
-wc|Nhà vệ sinh|2|0|0|1|Cơ bản~0~0~wc+8~0~Bồn cầu, vòi nước, xô và gáo|Sạch sẽ~4200~250~wc+17 clean+5~0~Gạch mới, vòi sen, kệ để đồ|Tiện nghi~9000~550~wc+27 clean+9~0~Lavabo, gương, đèn sáng|Hiện đại~17000~900~wc+37 clean+12~.5~Máy nước nóng, vách kính, tách khô ướt|Cao cấp~32000~1350~wc+48 clean+15 green+3~.6~Gương đèn, khăn, cây xanh; căn hộ có bồn tắm
-living|Phòng khách|0|0|1|1|Bàn nhỏ, ghế nhựa~1500~100~social+6~0~Đủ chỗ tiếp một người bạn|Sofa đơn, bàn trà~5500~400~social+12 clean+2~0~Ngồi là không muốn đứng|Sofa dài, tivi~13000~850~social+19 clean+3 quiet+2~.1~Có kệ tivi, có chỗ nằm|Sofa góc, tivi lớn~26000~1450~social+26 clean+5 light+4 quiet+3~.2~Thảm và đèn phòng khách|Phòng khách cao cấp~48000~2200~social+34 clean+7 light+7 quiet+5~.3~Dàn giải trí, sofa lớn, tranh đẹp
-kit|Nhà bếp|1|0|1|1|Bếp đơn~2800~200~kitchen+14~.3~Bồn rửa và kệ cơ bản|Bếp điện~6500~450~kitchen+24 clean+2 store+2~.5~Tủ nhỏ, kệ gia vị|Tủ bếp, tủ lạnh mini~13500~850~kitchen+34 clean+4 store+5~.7~Có bàn sơ chế|Bếp đôi, tủ lạnh lớn~27000~1450~kitchen+44 clean+7 store+7 social+3~1~Máy hút mùi và bàn ăn|Bếp cao cấp~52000~2200~kitchen+54 clean+10 store+10 social+5~1.3~Lò nướng, đảo bếp, bàn ăn đẹp`;
+/** Giá đặt theo thời gian hoàn vốn mỗi bậc: khoảng 9, 13, 18, 22, 27 tháng tiền thuê tăng thêm, đã trừ 30% món cũ thu lại.
+ * id|tên|ngày|cần phòng trống|chỉ căn hộ|cấp thấp nhất|… mỗi cấp: tên~giá k~tăng giá thuê k (cộng dồn)~tác dụng~kW~mô tả */
+const SL = `reno|Cải tạo phòng|4|1|0|1|Tường cũ, nền xi măng~0~0~~0~Cửa sắt, bóng đèn đơn|Sơn mới, nền gạch~3500~250~light+6 clean+7 dry+9 safe+4~0~Cửa được sửa lại, hết bong tróc|Gạch đẹp, cửa kính~7400~600~light+14 clean+11 dry+12 cool+4 safe+7 quiet+4~0~Trần hoàn thiện, đèn LED|Sàn gỗ, ánh sáng ấm~11500~1000~light+17 clean+15 dry+14 quiet+15 cool+5 safe+10~0~Cửa hiện đại, cách âm tốt hơn|Hoàn thiện cao cấp~17500~1500~light+27 clean+19 dry+16 quiet+21 cool+7 safe+15~0~Cửa kính lớn, đèn âm trần, vật liệu bền
+bed|Giường ngủ|0|0|0|0|Nệm mỏng trải sàn~450~50~clean+2~0~Đủ để đặt lưng|Giường sắt~1450~150~clean+4 quiet+1 store+2~0~Nệm cơ bản, khỏi nằm đất|Giường gỗ~3800~350~clean+7 quiet+4 store+4~0~Chăn gối đầy đủ|Giường bọc nệm~6400~600~clean+9 quiet+7 wc+3 store+4~0~Đầu giường đẹp, ga tốt|Giường cao cấp~9700~900~clean+11 quiet+10 wc+5 store+6~0~Đèn ngủ, tủ đầu giường đồng bộ
+desk|Bàn ghế|0|0|0|0|Bàn ghế nhựa~350~50~desk+8 social+1~0~Ăn cơm, học bài đều được|Bàn ghế gỗ~1400~150~desk+16~0~Chắc chân, không cập kênh|Bàn học có kệ sách~3000~300~desk+25 store+3~0~Đèn bàn, ghế tựa|Bàn làm việc rộng~5100~500~desk+33 store+5~0~Ghế xoay, có ngăn kéo|Bàn cao cấp~8000~750~desk+42 store+7~0~Ghế công thái học, kệ và đèn hiện đại
+ward|Tủ đồ|0|0|0|0|Giá treo quần áo~300~50~store+7~0~Treo được mười bộ|Tủ vải~750~100~store+14~0~Kéo khoá là gọn|Tủ gỗ hai cánh~2800~250~store+23~0~Có ngăn riêng, có khoá|Tủ lớn có gương~5000~450~store+32 wc+3 light+2~0~Ngăn kéo và gương soi|Tủ âm tường~8000~700~store+42 wc+5 clean+3~0~Kịch trần, nhiều ngăn
+cool|Làm mát|1|0|0|0|Quạt treo tường~400~50~cool+10~.05~Gió một góc|Quạt trần~800~100~cool+16~.08~Mát đều cả phòng|Máy lạnh cũ~5300~400~cool+27~1.2~Mát thiệt, hơi tốn điện|Máy lạnh Inverter~7900~700~cool+33 quiet+2~.75~Tiết kiệm điện, chạy êm|Điều hoà lọc không khí~10200~1000~cool+40 quiet+4 clean+6~.8~Mát, sạch, gần như không tiếng
+decor|Cây xanh & trang trí|0|0|0|0|Một chậu cây nhỏ~250~50~green+6~0~Có chút màu xanh|Cây và tranh treo~700~100~green+12 social+2 light+1~0~Bức tường bớt trống|Rèm, thảm, cây xanh~1900~200~green+17 wc+5 social+3 light+3~0~Kín đáo và ấm chân|Kệ trang trí, đèn ấm~3700~350~green+25 wc+6 light+7 social+4~0~Nhiều cây, tối lên đẹp|Góc nhà hoàn chỉnh~6300~550~green+32 wc+8 light+11 social+6~0~Mọi thứ ăn khớp với nhau
+wc|Nhà vệ sinh|2|0|0|1|Cơ bản~0~0~wc+8~0~Bồn cầu, vòi nước, xô và gáo|Sạch sẽ~3500~250~wc+17 clean+5~0~Gạch mới, vòi sen, kệ để đồ|Tiện nghi~6500~550~wc+27 clean+9~0~Lavabo, gương, đèn sáng|Hiện đại~10000~900~wc+37 clean+12~.5~Máy nước nóng, vách kính, tách khô ướt|Cao cấp~15600~1350~wc+48 clean+15 green+3~.6~Gương đèn, khăn, cây xanh; căn hộ có bồn tắm
+living|Phòng khách|0|0|1|1|Bàn nhỏ, ghế nhựa~1000~100~social+6~0~Đủ chỗ tiếp một người bạn|Sofa đơn, bàn trà~4200~400~social+12 clean+2~0~Ngồi là không muốn đứng|Sofa dài, tivi~8900~850~social+19 clean+3 quiet+2~.1~Có kệ tivi, có chỗ nằm|Sofa góc, tivi lớn~15300~1450~social+26 clean+5 light+4 quiet+3~.2~Thảm và đèn phòng khách|Phòng khách cao cấp~24000~2200~social+34 clean+7 light+7 quiet+5~.3~Dàn giải trí, sofa lớn, tranh đẹp
+kit|Nhà bếp|1|0|1|1|Bếp đơn~2000~200~kitchen+14~.3~Bồn rửa và kệ cơ bản|Bếp điện~3900~450~kitchen+24 clean+2 store+2~.5~Tủ nhỏ, kệ gia vị|Tủ bếp, tủ lạnh mini~8000~850~kitchen+34 clean+4 store+5~.7~Có bàn sơ chế|Bếp đôi, tủ lạnh lớn~15000~1450~kitchen+44 clean+7 store+7 social+3~1~Máy hút mùi và bàn ăn|Bếp cao cấp~24000~2200~kitchen+54 clean+10 store+10 social+5~1.3~Lò nướng, đảo bếp, bàn ăn đẹp`;
 export const SLOTS: Slot[] = rows(SL).map(([id, n, days, big, apt, min, ...t]) => ({ id, n, days: +days, big: big === '1', apt: apt === '1', min: +min, t: t.map((x) => { const [nn, c, v, f, kw, d] = x.split('~'); return { n: nn, cost: +c * 1000, v: +v * 1000, fx: fx(f), kw: +kw, run: 0, d }; }) }));
-export const SLOT = Object.fromEntries(SLOTS.map((x) => [x.id, x])); export const slotsOf = (k: string) => SLOTS.filter((s) => !s.apt || k === 'canho');
+export const SLOT = Object.fromEntries(SLOTS.map((x) => [x.id, x])); /** Căn hộ rộng gấp đôi nên mấy món làm theo diện tích tốn gấp rưỡi, tiền thuê tăng cũng gấp rưỡi */
+export const RONG = 1.5, theoRong = (s: string, w: number) => (w > 1 && ['reno', 'cool', 'decor'].includes(s) ? RONG : 1);
+export const slotsOf = (k: string) => SLOTS.filter((s) => !s.apt || k === 'canho');
 /** 12 mức hoàn thiện của một căn */
 export const FINISH = ['Xuống cấp', 'Ở tạm', 'Tạm ổn', 'Gọn gàng', 'Tươm tất', 'Dễ chịu', 'Ấm cúng', 'Chỉn chu', 'Đẹp', 'Rất đẹp', 'Cao cấp', 'Như trong tạp chí'];
 export interface Item { id: string; n: string; g: string; cost: number; days: number; fx: Fx; run: number; life: number; kw: number; slot: string; spr: string; d: string }
@@ -66,25 +69,25 @@ const item = (r: string[]): Item => ({ id: r[0], n: r[1], g: r[2], cost: +r[3] *
 export interface Sys extends Item { req?: string; minFl: number }
 /** ... |chỗ|sprite|mô tả|yêu cầu|số tầng tối thiểu */
 const S = `maiton|Mái tôn mới|Mái|6000|5|dry+8|0|60|0|maiche|r1|Rẻ, mưa nghe vui tai.||1
-maicach|Mái cách nhiệt|Mái|16000|8|dry+12|0|120|0|maiche|r2|Tầng trên cùng hết hầm hập.||1
+maicach|Mái cách nhiệt|Mái|10000|8|dry+12|0|120|0|maiche|r2|Tầng trên cùng hết hầm hập.||1
 maixanh|Mái phủ cây|Mái|30000|12|dry+10 green+7|60|120|0|maiche|r3|Vừa mát vừa có chỗ cho ong.|maicach|3
 dien2|Nâng tải điện 30 kW|Điện nước|9000|3||0|180|-18|dien|x|Đủ cho chừng chục máy lạnh.||1
 dien3|Trạm điện 90 kW|Điện nước|42000|8||150|240|-78|dien|x|Cho toà nhà cao tầng.|dien2|4
-bonnuoc|Bồn nước lớn|Điện nước|5500|2|clean+6|0|120|0|nuoc|tank1|Cúp nước nửa ngày vẫn tắm.||1
-bomtang|Bơm tăng áp|Điện nước|7800|2|clean+9 wc+4|70|60|.8|nuoc|tank2|Tầng cao vòi vẫn mạnh.|bonnuoc|3
-thoatnuoc|Cống thoát nước sân|Điện nước|7500|5|dry+6 safe+3|0|180|0|cong|x|Mưa lớn sân không thành hồ.||1
+bonnuoc|Bồn nước lớn|Điện nước|3200|2|clean+6|0|120|0|nuoc|tank1|Cúp nước nửa ngày vẫn tắm.||1
+bomtang|Bơm tăng áp|Điện nước|5200|2|clean+9 wc+4|70|60|.8|nuoc|tank2|Tầng cao vòi vẫn mạnh.|bonnuoc|3
+thoatnuoc|Cống thoát nước sân|Điện nước|4000|5|dry+6 safe+3|0|180|0|cong|x|Mưa lớn sân không thành hồ.||1
 hungmua|Bể hứng nước mưa|Điện nước|4800|2|green+4|-60|120|0|mua|barrel|Tưới cây khỏi tốn nước máy.||1
 router|Mạng chung|Internet|1200|0|net+12|220|48|0|net|x|Một cục phát, cả xóm chia.||1
-mangtang|Bộ phát từng tầng|Internet|4800|1|net+22|320|60|0|net|x|Tầng nào cũng đầy vạch.|router|2
-mangdoi|Hai đường truyền|Internet|7200|1|net+32|620|72|0|net|x|Đứt cáp biển thì còn cáp kia.|mangtang|2
+mangtang|Bộ phát từng tầng|Internet|4600|1|net+22|320|60|0|net|x|Tầng nào cũng đầy vạch.|router|2
+mangdoi|Hai đường truyền|Internet|6000|1|net+32|340|72|0|net|x|Đứt cáp biển thì còn cáp kia.|mangtang|2
 thangbo|Cầu thang rộng có tay vịn|Lối đi|9000|6|safe+8|0|240|0|bo|x|Hai người tránh nhau không cần nghiêng.||2
-thangmay1|Thang máy|Lối đi|95000|20|safe+3|650|120|3|lift|x|Từ tầng 3 trở lên bắt đầu thấy đáng tiền.||3
-thangmay2|Thang máy nhanh, có gương|Lối đi|70000|12|safe+4 social+2|800|144|4|lift|x|Chạy gấp đôi, soi gương gấp ba.|thangmay1|5
-hanhlang|Hành lang lát gạch, có đèn|Lối đi|8500|5|clean+6 safe+6 light+3|60|120|.2|hall|x|Khuya về không phải rọi điện thoại.||1
+thangmay1|Thang máy|Lối đi|80000|20|safe+3|650|120|3|lift|x|Từ tầng 3 trở lên bắt đầu thấy đáng tiền.||3
+thangmay2|Thang máy nhanh, có gương|Lối đi|60000|12|safe+4 social+2|800|144|4|lift|x|Chạy gấp đôi, soi gương gấp ba.|thangmay1|5
+hanhlang|Hành lang lát gạch, có đèn|Lối đi|4500|5|clean+6 safe+6 light+3|60|120|.2|hall|x|Khuya về không phải rọi điện thoại.||1
 hanhcay|Hành lang chậu cây|Lối đi|12500|5|green+12 clean+4 safe+4|80|96|.2|hall|x|Mỗi cửa một chậu.||2
-cong1|Cổng khoá cá nhân|An ninh|5200|2|safe+13|20|96|.1|cong2|x|Mỗi người một thẻ.||1
+cong1|Cổng khoá cá nhân|An ninh|3800|2|safe+13|20|96|.1|cong2|x|Mỗi người một thẻ.||1
 camera|Camera hành lang|An ninh|6400|1|safe+12 wc-2|50|60|.1|cam|x|Tìm thấy cả dép lạc.||1
-pccc|Vòi chữa cháy, lối thoát|An ninh|14000|6|safe+17|40|180|0|pccc|x|Mong không bao giờ xài.||2
+pccc|Vòi chữa cháy, lối thoát|An ninh|4000|6|safe+17|40|180|0|pccc|x|Mong không bao giờ xài.||2
 baixe1|Kẻ vạch chỗ xe|Xe|900|1|park+9|0|24|0|xe|x|Ai cũng có ô của mình.||1
 baixe2|Mái che và rãnh xe|Xe|8800|5|park+24|0|96|0|xe|x|Thêm bốn chỗ, xe khô.|baixe1|1
 baixe3|Bãi xe hai tầng|Xe|46000|14|park+38 safe+6|180|180|.6|xe|x|Thêm mười sáu chỗ.|baixe2|3
@@ -105,24 +108,24 @@ hengio|Hẹn giờ đèn biển|Quảng cáo|900|1||0|72|0|bien2|x|Đúng 22 gi�
 chansang|Tấm chắn sáng|Quảng cáo|1500|1||0|72|0|bien3|x|Sáng ra đường, không vô phòng.||1
 dungcu|Trạm dụng cụ bảo trì|Vận hành|3800|1||20|120|0|bt|x|Đồ hỏng chậm hơn, sửa rẻ hơn.||1
 sotudong|Sổ tự đối soát|Vận hành|2500|0||60|96|0|so|x|Tiền đã xác nhận tự vào sổ.||1
-mang4|Cáp quang, phát sóng đời mới|Internet|14000|2|net+14|180|96|0|net|x|Cả xóm coi phim cùng lúc.|mangdoi|1
-nuoc3|Lọc nước cả nhà|Điện nước|15000|3|clean+7|120|96|0|nuoc|x|Uống thẳng từ vòi.|bomtang|1
-nuoc4|Nước nóng năng lượng mặt trời|Điện nước|34000|5|wc+10|150|120|0|nuoc|x|Khỏi canh giờ tắm.|nuoc3|1
-thoat2|Cống ngầm có hố ga|Điện nước|14000|5|dry+4 clean+3|0|180|0|cong|x|Hết mùi, hết muỗi.|thoatnuoc|1
-thoat3|Bể chứa và bơm chống ngập|Điện nước|28000|7|dry+7|120|180|0|cong|x|Cả hẻm ngập, sân mình khô.|thoat2|1
-cong2|Khoá vân tay và camera|An ninh|12000|2|safe+8|60|96|0|cong2|x|Quên chìa vẫn vô được.|cong1|1
-cong3|Cổng tự động nhận mặt|An ninh|26000|3|safe+8|120|96|0|cong2|x|Mèo Cam cũng được ghi tên.|cong2|1
-hall2|Hành lang ốp gỗ, chậu cây|Lối đi|16000|5|green+5 clean+4|60|120|0|hall|x|Mỗi cửa một chậu.|hanhlang|1
-hall3|Hành lang kiểu khách sạn|Lối đi|34000|7|light+4 clean+5|120|120|0|hall|x|Có thảm, có đèn vàng.|hall2|1
-mai2|Mái hai lớp, có quạt hút|Mái|24000|6|cool+3|60|120|0|maiche|x|Hơi nóng thoát hết lên trời.|maicach|1
-mai3|Mái phủ cây|Mái|38000|9|green+6 cool+3|90|120|0|maiche|x|Vừa mát vừa có chỗ cho ong.|mai2|1
-pccc2|Báo khói từng phòng|An ninh|18000|4|safe+8|60|120|0|pccc|x|Chiên cá hơi khói là nó la.|pccc|2
-pccc3|Vòi phun nước tự động|An ninh|38000|7|safe+9|120|180|0|pccc|x|Mong không bao giờ ướt.|pccc2|2
-thangmay3|Thang kính ngắm phố|Lối đi|120000|14|social+4 light+3|600|144|3|lift|x|Khách đi lên rồi đi xuống chỉ để ngắm.|thangmay2|3
+mang4|Cáp quang, phát sóng đời mới|Internet|11000|2|net+14|180|96|0|net|x|Cả xóm coi phim cùng lúc.|mangdoi|1
+nuoc3|Lọc nước cả nhà|Điện nước|8000|3|clean+7|120|96|0|nuoc|x|Uống thẳng từ vòi.|bomtang|1
+nuoc4|Nước nóng năng lượng mặt trời|Điện nước|17000|5|wc+10|150|120|0|nuoc|x|Khỏi canh giờ tắm.|nuoc3|1
+thoat2|Cống ngầm có hố ga|Điện nước|6000|5|dry+4 clean+3|0|180|0|cong|x|Hết mùi, hết muỗi.|thoatnuoc|1
+thoat3|Bể chứa và bơm chống ngập|Điện nước|9500|7|dry+7|120|180|0|cong|x|Cả hẻm ngập, sân mình khô.|thoat2|1
+cong2|Khoá vân tay và camera|An ninh|6000|2|safe+8|60|96|0|cong2|x|Quên chìa vẫn vô được.|cong1|1
+cong3|Cổng tự động nhận mặt|An ninh|11000|3|safe+8|120|96|0|cong2|x|Mèo Cam cũng được ghi tên.|cong2|1
+hall2|Hành lang ốp gỗ, chậu cây|Lối đi|6500|5|green+5 clean+4|60|120|0|hall|x|Mỗi cửa một chậu.|hanhlang|1
+hall3|Hành lang kiểu khách sạn|Lối đi|14000|7|light+4 clean+5|120|120|0|hall|x|Có thảm, có đèn vàng.|hall2|1
+mai2|Mái hai lớp, có quạt hút|Mái|11000|6|cool+3|60|120|0|maiche|x|Hơi nóng thoát hết lên trời.|maicach|1
+mai3|Mái phủ cây|Mái|20000|9|green+6 cool+3|90|120|0|maiche|x|Vừa mát vừa có chỗ cho ong.|mai2|1
+pccc2|Báo khói từng phòng|An ninh|6500|4|safe+8|60|120|0|pccc|x|Chiên cá hơi khói là nó la.|pccc|2
+pccc3|Vòi phun nước tự động|An ninh|13000|7|safe+9|120|180|0|pccc|x|Mong không bao giờ ướt.|pccc2|2
+thangmay3|Thang kính ngắm phố|Lối đi|100000|14|social+4 light+3|600|144|3|lift|x|Khách đi lên rồi đi xuống chỉ để ngắm.|thangmay2|3
 dien4|Trạm điện có máy phát|Điện nước|78000|10|safe+4|200|240|-100|dien|x|Cả phường cúp, mình vẫn sáng.|dien3|4
 baixe4|Bãi xe tự động, có sạc điện|Xe|88000|14|park+20|300|180|0|xe|x|Bấm nút là xe chạy ra.|baixe3|3
-sanrong2|Sân lát gạch, có bàn ghế|Sân|14000|4|social+4|0|180|0|san|x|Khách ngồi lại lâu hơn.|sanrong|1
-sanrong3|Sân chợ đêm|Sân|32000|6|social+5|0|180|0|san|x|Tối thứ Bảy đông như hội.|sanrong2|1
+sanrong2|Sân lát gạch, có bàn ghế|Sân|12000|4|social+4|0|180|0|san|x|Khách ngồi lại lâu hơn.|sanrong|1
+sanrong3|Sân chợ đêm|Sân|26000|6|social+5|0|180|0|san|x|Tối thứ Bảy đông như hội.|sanrong2|1
 so2|Mã QR trước từng phòng|Vận hành|4500|1||0|96|0|so|x|Quét một cái là xong.|sotudong|1
 so3|Ứng dụng thu tiền|Vận hành|12000|2||0|96|0|so|x|Đỡ giấy, đỡ mực, đỡ cãi.|so2|1
 ngang7|Mở rộng nhà lên 7 ô mỗi tầng|Khung nhà|220000|24||0|999|0|ngang|x|Hết đất để mua thêm rồi.|ngang6|3
@@ -136,10 +139,10 @@ dienmt2|Hai hàng pin mặt trời|Mái|40000|6||0|240|0|mai|x|Mái nhà thành 
 dienmt3|Pin mặt trời có bộ trữ|Mái|58000|6|safe+2|0|240|0|mai|x|Tối vẫn xài nắng ban ngày.|dienmt2|1
 cafe2|Cà phê có đèn dây, thêm bàn|Mái|52000|6|social+3|0|120|0|mai|x|Tối cuối tuần phải đặt chỗ.|cafe|3
 cafe3|Nhà kính cà phê|Mái|90000|9|social+4|0|120|0|mai|x|Mưa cũng ngồi được.|cafe2|3
-rap2|Màn hình lớn, ghế nệm|Mái|30000|5|social+3|0|120|0|mai|x|Hết đau lưng khi coi phim dài.|rap|3
-rap3|Rạp có máy chiếu rạp|Mái|55000|7|social+4|0|120|0|mai|x|Nghe tiếng mà tưởng có thật.|rap2|3
-hoboi2|Hồ rộng, ghế nằm và dù|Mái|90000|9|social+3 cool+2|0|180|0|mai|x|Có phao hình vịt.|hoboi|5
-hoboi3|Hồ có cầu trượt|Mái|140000|12|social+5|0|180|0|mai|x|Ông Ba trượt trước tiên.|hoboi2|5
+rap2|Màn hình lớn, ghế nệm|Mái|18000|5|social+3|0|120|0|mai|x|Hết đau lưng khi coi phim dài.|rap|3
+rap3|Rạp có máy chiếu rạp|Mái|34000|7|social+4|0|120|0|mai|x|Nghe tiếng mà tưởng có thật.|rap2|3
+hoboi2|Hồ rộng, ghế nằm và dù|Mái|65000|9|social+3 cool+2|0|180|0|mai|x|Có phao hình vịt.|hoboi|5
+hoboi3|Hồ có cầu trượt|Mái|100000|12|social+5|0|180|0|mai|x|Ông Ba trượt trước tiên.|hoboi2|5
 bienlon2|Biển có đèn rọi|Mái|18000|4||0|120|0|mai|x|Tối nhìn từ cầu cũng thấy.|bienlon|3
 bienlon3|Màn hình quảng cáo|Mái|45000|6||0|120|0|mai|x|Chạy chữ, đổi hình, sáng cả góc phố.|bienlon2|3`;
 export const SYS: Sys[] = rows(S).map((r) => ({ ...item(r), req: r[12] || undefined, minFl: +r[13] })); export const SYSM = Object.fromEntries(SYS.map((i) => [i.id, i]));
@@ -194,9 +197,9 @@ bbq|Khu BBQ|1|9500|nuong|social+10 kitchen+3|120|1|grill@8 table@36 chairp@72|Kh
 cafe|Quán cà phê sân thượng|2|38000|uongcafe|social+8|3200|3|bar@6 table@56 table@96 parasol@136 plant@180|Khách ngoài cũng lên, thang máy bận hơn.
 thethao|Khu tập thể dục|1|8200|tapta|social+5|0|1|benchw@8 bars@46|Xà đơn và lời hứa ngày mai.
 caulong|Sân cầu lông|2|14000|caulong|social+10|180|2|net@100|Cầu bay xuống đường là mất.
-hoboi|Hồ bơi mini|2|165000|boi|social+12 cool+8 light+4|2600|5|pooln@8 parasol@150|Bể nhỏ, tiếng la lớn.
+hoboi|Hồ bơi mini|2|110000|boi|social+12 cool+8 light+4|2600|5|pooln@8 parasol@150|Bể nhỏ, tiếng la lớn.
 camtrai|Khu cắm trại|1|7800|ngamsao|social+7 green+3|90|2|tent@8 campf@66|Ngủ ngoài trời, cách giường mình bốn tầng.
-rap|Rạp chiếu phim ngoài trời|2|24000|xemphim|social+12|420|3|bigscr@8 benchg@90 benchg@136|Phim hay nhất là lúc mưa chưa tới.
+rap|Rạp chiếu phim ngoài trời|2|14000|xemphim|social+12|420|3|bigscr@8 benchg@90 benchg@136|Phim hay nhất là lúc mưa chưa tới.
 caca|Khu nuôi cá cảnh|1|12500|ngamca|green+7 quiet+2|150|1|tank@6 tank@42 tank@76|Cá đẻ, cả xóm đặt tên.
 nhakinh|Nhà kính trồng cây|1|19000|tuoicay|green+17|260|2|green@6|Lan, sen đá và một cây không ai biết.
 dienmt|Điện mặt trời|1|36000|dibo|light+1|900|1|solar@6 solar@52|Nắng gắt là lời.
@@ -295,7 +298,7 @@ export const HOBBY: Record<string, { n: string; items: [string, string][]; act: 
 
 /* ---------- NHỮNG MÓN CÒN BÁN: mỗi món phải có lợi ích đo được ---------- */
 /** cộng vào giá thuê đề xuất mỗi phòng mỗi tháng */
-export const SYSV: Record<string, number> = { router: 40e3, mangtang: 60e3, mangdoi: 60e3, bonnuoc: 40e3, bomtang: 60e3, thoatnuoc: 50e3, cong1: 50e3, camera: 20e3, hanhlang: 60e3, maicach: 200e3, thangmay1: 200e3, thangmay2: 100e3, pccc: 50e3, baixe2: 40e3, mang4: 80e3, nuoc3: 70e3, nuoc4: 120e3, thoat2: 50e3, thoat3: 70e3, cong2: 60e3, cong3: 80e3, hall2: 60e3, hall3: 100e3, mai2: 150e3, mai3: 200e3, pccc2: 60e3, pccc3: 90e3, thangmay3: 120e3, baixe4: 60e3 };
+export const SYSV: Record<string, number> = { router: 40e3, mangtang: 60e3, mangdoi: 60e3, bonnuoc: 40e3, bomtang: 60e3, thoatnuoc: 50e3, cong1: 50e3, camera: 20e3, hanhlang: 60e3, maicach: 200e3, thangmay1: 250e3, thangmay2: 100e3, pccc: 50e3, baixe2: 40e3, mang4: 80e3, nuoc3: 70e3, nuoc4: 120e3, thoat2: 50e3, thoat3: 70e3, cong2: 60e3, cong3: 80e3, hall2: 60e3, hall3: 100e3, mai2: 150e3, mai3: 200e3, pccc2: 60e3, pccc3: 90e3, thangmay3: 120e3, baixe4: 60e3 };
 export const FACV: Record<string, number> = { giat: 60e3, bepchung: 50e3, gym: 70e3, lamchung: 60e3, sinhhoat: 40e3, quanly: 30e3 };
 /** Mỗi món trong Xây dựng là một dãy bậc từ thấp tới cao. nhóm: gia = cộng giá thuê, thu = thu chung mỗi tháng, cho = thêm chỗ và sức chứa */
 export interface Chain { n: string; g: 'gia' | 'thu' | 'cho'; ids: string[]; ico: string[] }
