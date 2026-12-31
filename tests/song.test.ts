@@ -1,0 +1,26 @@
+import { chuan } from '../src/core/save';
+import { reconcile } from '../src/core/money';
+import { pitches } from '../src/core/estate';
+import { expect, it } from 'vitest';
+import { newGame } from '../src/core/engine';
+import { bust, conH, homes, living, mood, U } from '../src/core/home';
+import { floorQuote, MAXO, ladders } from '../src/core/estate';
+import { loiDien, payments, utility } from '../src/core/life';
+import { issue, today } from '../src/core/money';
+import { cachSua, doiSong, gu, kieu, nang, nhiet, song, songSat } from '../src/core/song';
+import { LOI } from '../src/core/loi';
+const co = (g: any, ...ids: string[]) => { for (const k of ids) g.b.sys[k] = { d: today(g) }; bust(); };
+it('mái cách nhiệt và máy lạnh làm phòng tầng trên bớt nóng thật', () => { const g = newGame({ seed: 5 }), u = homes(g)[0], a = nhiet(g, u); co(g, 'maicach'); const b = nhiet(g, u); expect(b).toBeLessThan(a); u.fin.cool = { t: 4, w: 0 }; bust(); expect(nhiet(g, u)).toBeLessThan(b); });
+it('mạng yếu thì người làm ở nhà bực hơn, người hoài cổ không để ý, lắp thêm là hết', () => { const g = newGame({ seed: 5 }), h = living(g)[0]; h.taste = 'nguoilam'; expect(nang(g, h, 'mang')).toBeGreaterThan(1); h.taste = 'coxua'; h.hobby = 'cay'; for (const i of h.mem) g.people[i].shift = 'd'; expect(nang(g, h, 'mang')).toBe(0);
+  h.taste = 'nguoilam'; const u = U(g, conH(g, h.id)!.u)!, a = song(g, u).find((x) => x.id === 'mang')!; co(g, 'router', 'mangtang', 'mangdoi'); expect(song(g, u).find((x) => x.id === 'mang')!.lv).toBeGreaterThan(a.lv - .1); expect(songSat(g, h).some(([k, v]) => k === 'mang' && v < 0)).toBe(false); });
+it('chê gì cũng có đường tới món để sửa', () => { const g = newGame({ seed: 5 }), u = homes(g)[0]; for (const k of ['cool', 'quiet', 'light', 'net', 'wc', 'store', 'safe', 'green', 'social', 'clean', 'park', 'desk']) expect(cachSua(g, u, k).length, k).toBeGreaterThan(0); for (const q of song(g, u)) if (q.lv < 0) expect(cachSua(g, u, 'd_' + q.id).length, q.id).toBeGreaterThan(0); });
+it('kiểu nào cũng có tên, thứ thích và câu nói riêng', () => { const g = newGame({ seed: 5 }), h = living(g)[0]; for (const t of ['gon', 'matlanh', 'mexe', 'reben', 'coxua']) { h.taste = t as any; expect(kieu(h)).not.toBe('Một mình'); expect(gu(g, h).thich.length).toBeGreaterThan(1); } for (const k of ['nong', 'mang', 'nuoc', 'dien', 'ngap', 'trom', 'toi', 'chay', 'leo', 'xe']) expect(LOI['d_' + k]?.length, k).toBeGreaterThan(0); });
+it('tính trước lợi ích không làm đổi nhà', () => { const g = newGame({ seed: 5 }), a = JSON.stringify(g); expect(doiSong(g, 'router')).not.toBeNull(); expect(JSON.stringify(g)).toBe(a); });
+it('giá điện cao: lời đúng gấp đôi, cả nhà giảm 5 điểm', () => { const g = newGame({ seed: 5 }), h = living(g)[0], c = conH(g, h.id)!, x = utility(g, h, c, 1), m = mood(g, h, c).s; expect(x.bill).toBeGreaterThan(x.cost); g.pol.dienCao = true; const y = utility(g, h, c, 1); expect(Math.abs(y.bill - y.cost - 2 * (x.bill - x.cost))).toBeLessThan(3); expect(m - mood(g, h, c).s).toBeCloseTo(5, 0); expect(loiDien(g, true)).toBeGreaterThan(loiDien(g, false) * 1.9); });
+it('mỗi tầng tối đa bốn phòng, không còn mở rộng ngang, nhà cũ rộng hơn vẫn xây tiếp được', () => { const g = newGame({ seed: 5 }); expect(ladders(g).some((r) => r.c.ids.some((k) => k.startsWith('ngang')))).toBe(false); g.b.cols = 7; const q = floorQuote(g, 'coban').units; expect(q.filter((u) => u.k).length).toBe(MAXO); expect(q.length).toBe(7); });
+it('tiền hàng quán, biển tự vào quỹ', () => { const g = newGame({ seed: 5 }), d = today(g), v = issue(g, { con: 'zz', who: 'x', at: 'nha', ym: '2026-01', kind: 'bien', label: 'biển', amt: 1e6, due: d + 5 })!; v.day = d - 6; const c = g.cash; payments(g); expect(v.st).toBe('paid'); expect(g.cash - c).toBeGreaterThanOrEqual(1e6); });
+it('bản lưu cũ: tủ nước thành máy giặt, đồ ăn vặt thành sân phơi, trò chơi hoàn tiền', () => {
+  const g = newGame({ seed: 4 }) as any, c = g.cash; Object.assign(g.b.sys, { maynuoc2: { d: 1 }, anvat2: { d: 1 }, gapthu2: { d: 1 } }); g.b.dec.push('maynuoc', 'anvat', 'gapthu', 'bangtin');
+  const x = chuan(g); expect(Object.keys(x.b.sys)).toEqual(expect.arrayContaining(['maygiat', 'maygiat2', 'sanphoi', 'sanphoi2'])); expect(Object.keys(x.b.sys).some((k) => /maynuoc|anvat|gapthu/.test(k))).toBe(false); expect(x.b.dec).toContain('bangtin'); expect(x.b.dec).not.toContain('gapthu'); expect(x.cash).toBe(c + 28e6); expect(reconcile(x)).toEqual({ cash: 0, esc: 0 });
+});
+it('sân trước: mỗi bậc thêm một chỗ cho thuê', () => { const g = newGame({ seed: 4 }), n = pitches(g).length; ['sanrong', 'sanrong2', 'sanrong3'].forEach((k, i) => { g.b.sys[k] = { d: 1 }; expect(pitches(g).length).toBe(n + i + 1); }); });

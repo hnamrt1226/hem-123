@@ -24,8 +24,8 @@ const PT = `dung|s|0,0|0,0|||1
 vay|s|0,150|0,120|e5||0
 ngoi|i|0,0|0,0|||0
 lam|i|-35,-35|-35,-20|e11||0
-dt|s|0,-60|0,-60|e1|phone@25,29|0
-dtngoi|i|0,-60|0,-60|e1|phone@25,33|0
+dt|s|0,-60|0,-60|e1|phone@12,24|0
+dtngoi|i|0,-60|0,-60|e1|phone@12,28|0
 an|i|-30,-70|-30,-110|e1|bowln@11,33|0
 uong|s|0,-60|0,-130|e1||0
 doc|i|-40,-40|-40,-40|e2|bookh@11,33|0
@@ -62,15 +62,17 @@ interface Pose { leg: string; a: [number, number][]; face: string; prop: string;
 for (const l of PT.split('\n')) { const [n, leg, a, b, face, pr, bob] = l.split('|'), [k, at] = (pr || '').split('@'), [px, py] = (at || '0,0').split(',').map(Number); POSE[n] = { leg, a: [a, b].map((s) => s.split(',').map(Number) as [number, number]), face, prop: at ? k : '', px, py, bob: +bob }; }
 export const PW = 72, PH = 72, AX = 36, AY = 64; const OX = 20, OY = 18; let cache = new Map<string, Cv>();
 const sub = (x: Cx, slot: string, key: string, f: number, cx: number, cy: number, cw: number, ch: number, dx = 0, dy = 0) => { if (!key) return; const a = kit.map.get(`actor/${slot}/${key}_${f}`) ?? kit.map.get(`actor/${slot}/${key}`); if (!a) return; x.drawImage(kit.atlas, a.rect[0] + cx, a.rect[1] + cy, cw, ch, OX + cx + dx, OY + cy + dy, cw, ch); };
+/** Xoay xong mép bị nhoè như bóng mờ: điểm nào mờ thì bỏ hẳn, còn lại tô đặc */
+function net(c: Cv, q: Cx) { const m = q.getImageData(0, 0, c.width, c.height), D = m.data; for (let i = 3; i < D.length; i += 4) D[i] = D[i] < 120 ? 0 : 255; q.putImageData(m, 0, 0); }
 export function drawLook(x: Cx, L: Look, pose = 'dung', f = 0, walk = -1, blink = false, face = '') {
   const P = POSE[pose] ?? POSE.dung, sit = P.leg === 'i' || P.leg === 'k', back = P.leg === 'b', wf = walk >= 0 ? walk : 0, [aL, aR] = walk >= 0 ? (L.hand || pose === 'be' ? P.a[0] : ([[0, 0], [12, -12], [0, 0], [-12, 12]][wf] as [number, number])) : P.a[f], drop = (L.kid ? 7 : 2 - (L.tall ?? 1)) + (sit ? (P.leg === 'k' ? 6 : 5) : 0) - (P.bob && f ? P.bob : 0), up = P.bob >= 2 && f && !sit ? -P.bob : 0;
   if (!back) { sub(x, 'back', L.hair, 0, 0, 0, 32, 48, 0, drop); }
   // chân: khi ngồi chỉ còn ống chân, khi thấp thì thân che bớt
-  const top = sit ? 38 : 33; for (const [s, k] of [['skin', L.skin], ['bottom', L.bottom], ['shoes', L.shoes]]) sub(x, s, k, wf, 0, top, 32, 48 - top, 0, up);
+  const top = sit ? 38 : 33; for (const [s, k] of [['skin', L.skin], ['bottom', L.bottom], ['shoes', L.shoes]]) if (s === 'skin' && top < 36) { sub(x, s, k, wf, 9, top, 14, 36 - top, 0, up); sub(x, s, k, wf, 0, 36, 32, 12, 0, up); } /* hàng 33 tới 35 của lớp da có hai bàn tay buông, vẽ vào là thừa tay */ else sub(x, s, k, wf, 0, top, 32, 48 - top, 0, up);
   if (sit && P.leg === 'i') { sub(x, 'bottom', L.bottom, 0, 0, 33, 32, 6, 0, 4); }
   sub(x, 'skin', L.skin, 0, 0, 0, 32, 25, 0, drop); sub(x, 'skin', L.skin, 0, 9, 25, 14, 10, 0, drop); if (!back) sub(x, 'face', blink ? 'e6' : face || P.face || L.face, 0, 0, 0, 32, 48, 0, drop); sub(x, 'bottom', L.bottom, 0, 0, 33, 32, 5, 0, drop); sub(x, 'top', L.top, 0, 9, 0, 14, 48, 0, drop);
   if (!back) { sub(x, 'extra', L.extra, 0, 0, 0, 32, 48, 0, drop); sub(x, 'detail', L.detail, 0, 0, 0, 32, 48, 0, drop); sub(x, 'hair', L.hair, 0, 0, 0, 32, 48, 0, drop); } else sub(x, 'back', L.hair, 0, 0, 0, 32, 48, 0, drop); sub(x, 'hat', L.hat, 0, 0, 0, 32, 48, 0, drop);
-  for (const r of [0, 1]) { const ang = r ? -aR : aL, X = r ? 20 : 5, px = OX + (r ? 23 : 9), py = OY + 26 + drop; x.save(); if (ang) { x.translate(px, py); x.rotate((ang * Math.PI) / 180); x.translate(-px, -py); } sub(x, 'skin', L.skin, 0, r ? 21 : 6, 26, 5, 10, 0, drop); sub(x, 'top', L.top, 0, r ? 21 : 6, 24, X ? 5 : 5, 12, 0, drop); x.restore(); }
+  for (const r of [0, 1]) { const ang = r ? -aR : aL, X = r ? 21 : 6, px = OX + (r ? 23 : 9), py = OY + 26 + drop; const ve = (q: Cx) => { sub(q, 'skin', L.skin, 0, X, 26, 5, 10, 0, drop); sub(q, 'top', L.top, 0, X, 24, 5, 12, 0, drop); }; if (!ang) ve(x); else { const [c, q] = mk(PW, PH); q.translate(px, py); q.rotate((ang * Math.PI) / 180); q.translate(-px, -py); ve(q); net(c, q); x.drawImage(c, 0, 0); } }
   if (P.prop) { const c = spr(P.prop); if (c) x.drawImage(c, OX + P.px, OY + P.py + drop - (sit ? 5 : 0)); } if (L.hand && !P.prop && walk >= 0) sub(x, 'hand', L.hand, 0, 0, 0, 32, 48, 0, Math.max(0, drop - 2));
 }
 const lk = (L: Look) => `${L.skin}${L.hair}${L.top}${L.bottom}${L.shoes}${L.hat}${L.detail}${L.extra}${L.hand}${L.face}${L.kid ? 'k' : ''}${L.tall}`;

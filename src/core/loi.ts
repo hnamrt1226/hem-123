@@ -1,4 +1,5 @@
 /** Khách nói gì: gom hoàn cảnh thật của người đó, rồi chọn câu trong kho thoai.txt. Không câu nào bịa ra chuyện không có. */
+import { DAY, nang, song } from './song';
 import THOAI from '../content/thoai.txt?raw';
 import type { Game, HH, Person } from './types';
 import { bienLv, bienNow } from './bien';
@@ -34,6 +35,8 @@ export function hoanCanh(g: Game, h: HH, p: Person, hour: number): [string, numb
   for (const [re, k, lau, sw] of NHO) if (h.memo.some((x) => d - x.d < lau && re.test(x.t))) them(k, sw);
   const n = nam(g, h); if (n >= 3) them('lau3', 2); if (n >= 1) them('lau1', 1.5); if (!g.khu && h.since <= (g.flags.start ?? 0) + 40 && g.b.floors >= 4) them('dau', 3); if (d - h.since < 20) them('moivo', 6); if (c.leave) them('sapdi', 9);
   if (lift(g) && u.f >= 2) them('maychi', .8); if (g.jobs.some((j) => j.kind === 'floor' && j.began !== null)) them('xay', 3); if (d - (g.flags.tangmoi ?? -999) < 30) them('xayxong', 4); if (hasSys(g, 'baove')) them('baove', 1); else if (hasSys(g, 'camera')) them('antoan', 1);
+  for (const q of song(g, u)) { const n = nang(g, h, q.id); if (!n) continue; if (q.lv < 0) them('d_' + q.id, (q.lv < -1 ? 5 : 2.5) * n); else if (q.lv > 0) them('c_' + q.id, DAY[q.id].ids.some((k) => g.b.sys[k] && d - g.b.sys[k].d < 45) ? 6 * n : .8 * n); }
+  if (g.pol.dienCao) them('diencao', 4);
   if (h.sat >= 74) them('vui', 3); if (h.sat < 42) them('buon', 6); if (h.mem.some((i) => g.people[i]?.age === 'kid')) them('con', 3);
   for (const { P, o } of known(g, h)) if (o.h !== h) { const k = quanHe(g, P); if (k === 'cu' && d - (P.ex ?? 0) < 150) them('chiatay', 5); else if (LOI[k]) O.push([k + ':' + o.p.n, k === 'ban' ? 1.5 : 3]); }
   return O;

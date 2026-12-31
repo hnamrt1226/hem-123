@@ -89,3 +89,14 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - Hợp đồng hàng quán chỉ còn tiền cố định hoặc phần trăm doanh thu. Bản lưu cũ có "sàn cộng %" tự đổi thành tiền cố định, bằng mức trung bình họ đã trả (`chuan` trong `src/core/save.ts`).
 - Cài đặt có thêm "Tự bỏ qua cảnh dẫn khách xem phòng", mặc định tắt.
 - Danh hiệu sáu bậc từ Dãy trọ nhỏ tới Chung cư mini cao cấp (`src/core/danh.ts`), xét mỗi tối 20 giờ, lên bậc có popup, cộng 3 tiếng lành mỗi bậc và cho đổi bảng hiệu. Điều kiện xem ở đầu bảng Xây dựng.
+
+## Điều kiện ở, giá điện nước, máy giặt và sân phơi
+
+- `src/core/song.ts`: mỗi phòng có nhiệt độ, mạng, nước, điện, ngập, trộm, đèn, cháy, giặt phơi, lên xuống, chỗ xe. Món xây dựng đổi thẳng các chỉ số này. Tuỳ kiểu khách mà khó chịu, bỏ qua hoặc thích.
+- Hồ sơ khách ghi kiểu người, Thích và Ghét. Lý do có gạch chân là liên kết tới đúng món cần làm. Phần ẩm đã bỏ hẳn.
+- Bỏ mở rộng ngang, tối đa 4 phòng mỗi tầng. Bản lưu cũ rộng hơn vẫn giữ phòng đang có.
+- Tiền quán, biển, tiện ích tự vào quỹ mỗi tháng. Điện nước có hai mức giá: đúng giá hoặc lãi gấp đôi nhưng khách bực. Tiền phòng và điện nước tách riêng khi thu.
+- Bỏ tủ nước, đồ ăn vặt, trò chơi. Thay bằng Máy giặt và Sân phơi, mỗi món ba bậc, hình riêng. Bản lưu cũ đổi tủ nước thành máy giặt, đồ ăn vặt thành sân phơi, trò chơi hoàn tiền (`chuan` trong `src/core/save.ts`).
+- Sân trước: mỗi bậc thêm một chỗ cho thuê, tối đa 5 chỗ.
+- Bảng trên điện thoại chia mục, món chưa nâng nằm trên. Bong bóng thoại co theo mức phóng. Sửa lỗi thừa tay khi cử động.
+- Chưa chạy lại mô phỏng 10 năm sau khi đổi Máy giặt, Sân phơi và chỗ thuê ở sân.

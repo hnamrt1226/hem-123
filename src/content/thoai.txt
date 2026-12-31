@@ -1,3 +1,68 @@
+@d_nong|do
+Trong phòng nóng hơn ngoài sân luôn đó.
+Mái tôn trưa nay chiên trứng được.
+Quạt thổi ra toàn gió nóng.
+Em ngủ mà dậy tắm ba lần.
+@c_nong|xanh
+Trưa rồi mà phòng vẫn mát rượi.
+Giờ ngủ trưa được rồi, mát ghê.
+Khỏi ra quán cà phê ngồi ké máy lạnh nữa.
+@d_mang|do
+Mạng lag quá, gọi video toàn hình đứng.
+Phim xoay vòng vòng từ nãy tới giờ.
+Mạng này gửi tấm hình mà như gửi thư tay.
+Cả xóm xài chung nên mạng yếu xìu.
+@c_mang|xanh
+Mạng bay luôn, tải cái vèo.
+Bốn người coi phim mà không giật.
+@d_nuoc|do
+Nước chảy rỉ rỉ, tắm nửa tiếng chưa xong.
+Đang gội đầu thì hết nước, trời ơi.
+Vòi trên này yếu quá, hứng hoài chưa đầy xô.
+@c_nuoc|xanh
+Có nước nóng tắm đêm, sướng thiệt.
+Nước ở đây sạch, khỏi mua bình.
+@d_dien|do
+Bật máy lạnh cái là nhảy cầu dao.
+Đèn chớp chớp, ai cắm bếp điện nữa vậy?
+@c_dien|xanh
+Cả hẻm cúp điện, nhà mình vẫn sáng.
+@d_ngap|do
+Mưa cái là sân thành hồ, dép trôi mất.
+Nước vô tới thềm rồi, kê đồ lên lẹ.
+@c_ngap|xanh
+Ngoài hẻm ngập tới gối, sân mình khô ran.
+@d_trom|do
+Cổng không khoá, đêm nghe tiếng động là hết hồn.
+Dép để ngoài cửa còn sợ mất, nói gì xe.
+@c_trom|xanh
+Có người coi cổng, ngủ ngon hẳn.
+@d_toi|do
+Hành lang tối thui, em toàn bật đèn điện thoại.
+Tối đi về mò ổ khoá muốn khóc.
+@c_toi|xanh
+Hành lang sáng đẹp, về khuya cũng ấm bụng.
+@d_chay|do
+Nhà cao vầy mà không thấy bình chữa cháy ta.
+@c_chay|xanh
+Phòng nào cũng có báo khói, yên tâm nấu nướng.
+@d_giat|do
+Giặt tay mỏi nhừ, phơi trong phòng ba ngày chưa khô.
+Treo đồ khắp phòng, em đi phải cúi đầu.
+@c_giat|xanh
+Bỏ đồ vô máy, xuống lấy là khô thơm.
+Có sân phơi, áo thơm mùi nắng luôn.
+@d_leo|do
+Leo tới phòng là hết hơi, khỏi tập thể dục.
+Quên chìa khoá dưới sân, thôi khỏi xuống luôn.
+@c_leo|xanh
+Thang máy lên cái vèo, xách gạo khỏi lo.
+@d_xe|do
+Về trễ là hết chỗ để xe.
+Dắt xe ra phải dời bốn chiếc khác.
+@diencao|do
+Tiền điện tháng này tính sao cao dữ vậy?
+Có dùng gì đâu mà hoá đơn điện dài thòng.
 @lv1|thuong
 Ở tạm vài tháng thôi.
 Ủa sao cái quạt nó đứng nhìn mình?

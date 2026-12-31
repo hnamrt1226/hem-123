@@ -169,9 +169,9 @@ Hai người lên nhận giải, trao đổi hạt giống như trao đổi cầ
 =phieu|Hẻm ngước nhìn|flag.bancong;foot+2
 Người đi đường ngước lên bỏ phiếu. Có một vụ va xe nhẹ, cả hai bên đều đang ngắm hoa.
 
-# matngu|Hội người mất ngủ|kt|dec:maynuoc hh>=4|A:shift=n;B:any
+# matngu|Hội người mất ngủ|kt|sys:maygiat hh>=4|A:shift=n;B:any
 @a|0
-_: 02 giờ 13. Máy bán nước rớt lon trà. {A} quay lại, thấy {B} cũng đang chờ một lon.
+_: 02 giờ 13. Máy giặt kêu tít tít. {A} xuống lấy đồ, thấy {B} cũng đang ngồi chờ mẻ của mình.
 A: Mai mình nhất định ngủ sớm. Hôm qua mình cũng nói câu này, đúng chỗ này.
 *Để đèn sảnh dịu hơn||cash-200;sat.A+5|b
 *Kê hai cái ghế nhựa||cash-100;rel.A.B+15|b

@@ -1,5 +1,6 @@
 import { bienCau, bienSat } from './bien';
 import { hongSat } from './hong';
+import { songGia, songSat } from './song';
 import type { Attr, Attrs, Game, HH, RoomCon, Unit } from './types';
 import { ATTRS, CTX, HABIT, TASTE } from '../content/people';
 import { DEC, FAC, FINISH, FLOOR, ROOF, SHOP, SIGNSPOT, SLOT, slotsOf, SYSM, theoRong, TPL, FACV, INC, SYSV } from '../content/house';
@@ -28,7 +29,7 @@ export const cellUnit = (g: Game, f: number, c: number) => g.b.units.find((u) =>
 export const jobOn = (g: Game, u: string) => g.jobs.find((j) => j.units.includes(u));
 export const residents = (g: Game) => living(g).reduce((s, h) => s + h.mem.length, 0);
 export const bikesNow = (g: Game) => living(g).reduce((s, h) => s + h.bikes, 0);
-export const bikeCap = (g: Game) => CFG.bikeSpots + (hasSys(g, 'baixe1') ? 2 : 0) + (hasSys(g, 'baixe2') ? 4 : 0) + (hasSys(g, 'baixe3') ? 16 : 0) + (hasSys(g, 'baixe4') ? 20 : 0) + (hasSys(g, 'sansau') ? 6 : 0) + g.b.floors * 2 - g.stalls.filter((s) => s.st === 'active' && s.spot.startsWith('san') && !s.small).length;
+export const bikeCap = (g: Game) => CFG.bikeSpots + (hasSys(g, 'baixe1') ? 3 : 0) + (hasSys(g, 'baixe2') ? 5 : 0) + (hasSys(g, 'baixe3') ? 8 : 0) + (hasSys(g, 'baixe4') ? 10 : 0) + (hasSys(g, 'sansau') ? 4 : 0) + g.b.floors - g.stalls.filter((s) => s.st === 'active' && s.spot.startsWith('san') && !s.small).length;
 export const kwUse = (g: Game) => { let k = 0; for (const u of g.b.units) for (const [s, f] of Object.entries(u.fin)) k += SLOT[s]?.t[f.t - 1]?.kw ?? 0; for (const s of Object.keys(g.b.sys)) k += Math.max(0, SYSM[s].kw); return k * .55; };
 export const kwCap = (g: Game) => 8 + Object.keys(g.b.sys).reduce((s, k) => s + Math.max(0, -SYSM[k].kw), 0);
 
@@ -68,8 +69,7 @@ export function interactions(g: Game, u: Unit): Inter[] {
   if (t('kit') >= 1 && t('kit') < 4 && t('reno') <= 1) add('amkhoi', 'Khói bếp quẩn', 'clean', -7, 'Có bếp mà phòng bí.', 'Cải tạo phòng hoặc bếp có hút mùi');
   if (t('wc') >= 4 && kwUse(g) > kwCap(g)) add('nuocnguoi', 'Nước nóng chập chờn', 'wc', -7, 'Máy nước nóng thiếu điện.', 'Nâng tải điện');
   if (bikesNow(g) > bikeCap(g)) add('chenxe', 'Chen chỗ xe', 'park', -Math.min(26, 6 + (bikesNow(g) - bikeCap(g)) * 4), 'Xe nhiều hơn chỗ, sáng phải dắt giùm nhau.', 'Nâng bãi xe hoặc thu gọn quầy');
-  if (u.f >= 3 && !hasSys(g, 'bomtang')) add('nuocyeu', 'Nước yếu', 'wc', -8, 'Tầng cao vòi chảy nhỏ.', 'Bơm tăng áp'); if (residents(g) > 12 && !hasSys(g, 'bonnuoc')) add('thieunuoc', 'Hay hết nước', 'clean', -9, 'Đông người, bồn cũ nhỏ.', 'Bồn nước lớn');
-  if (residents(g) > 10 && !hasSys(g, 'router')) add('khongmang', 'Mạng chập chờn', 'net', -8, 'Cả xóm chia nhau một cục phát cũ.', 'Mạng chung'); if (hasSys(g, 'hanhcay') && !hasSys(g, 'thoatnuoc') && u.f === 0) add('muoi', 'Muỗi sân', 'clean', -4, 'Cây nhiều mà nước đọng.', 'Cống thoát nước sân');
+  if (hasSys(g, 'hanhcay') && !hasSys(g, 'thoatnuoc') && u.f === 0) add('muoi', 'Muỗi sân', 'clean', -4, 'Cây nhiều mà nước đọng.', 'Cống thoát nước sân');
   if (t('decor') >= 4 && (u.c === 0 || u.f + u.h >= g.b.floors)) add('goccay', 'Góc cây trọn vẹn', 'green', 8, 'Nhiều cây lại đủ nắng.', ''); if (t('desk') >= 4 && hasSys(g, 'router')) add('goclam', 'Góc làm chuẩn', 'desk', 6, 'Bàn tốt đi với mạng tốt.', '');
   if (g.b.roof.some((r) => r.id === 'cafe') && u.f + u.h >= g.b.floors) add('cafetren', 'Quán ngay trên đầu', 'quiet', -7, 'Tiếng ghế kéo trên mái.', 'Cách âm'); if (g.town.includes('site')) add('congtruong', 'Công trường đầu hẻm', 'quiet', u.f < 3 ? -8 : -4, 'Đang đào đường.', 'Cách âm hoặc chờ xong'); if (g.town.includes('metro2')) add('metro', 'Gần ga metro', 'park', 10, 'Bớt phải đi xe.', '');
   return o;
@@ -104,7 +104,7 @@ export const market = (g: Game, u: Unit) => Math.round(marketRaw(g, u) / 50_000)
 export function marketRaw(g: Game, u: Unit): number {
   const t = TPL[u.k]; if (!t) return 0; const a = attrs(g, u); let own = 0, n = 0; for (const s of slotsOf(u.k)) { const f = u.fin[s.id]; if (f?.t) for (const x in s.t[f.t - 1].fx) own += s.t[f.t - 1].fx[x as Attr]!; } for (const k of ATTRS) n += a[k];
   const place = clamp((n - own) / ATTRS.length - 30, -14, 30), m = g.mk[segment(u)] / 100; // phần cộng thêm nhờ vị trí và tiện ích chung
-  return (t.rent + tierValue(u) + commonValue(g, u)) * CTX[g.ctx].price * (1 + place * .011) * (1 + (m - 1) * .7) * (1 + (g.mk.dat / 100 - 1) * .12) * (.94 + g.rep / 800);
+  return (t.rent + tierValue(u) + commonValue(g, u)) * CTX[g.ctx].price * (1 + place * .011) * (1 + (m - 1) * .7) * (1 + (g.mk.dat / 100 - 1) * .12) * (.94 + g.rep / 800) * songGia(g, u);
 }
 /** Tính thử với hạng mục khác mà không đụng vào phòng thật */
 export function withFin<T>(u: Unit, fin: Unit['fin'], fn: () => T): T { const old = u.fin; u.fin = fin; bust(); try { return fn(); } finally { u.fin = old; bust(); } }
@@ -122,6 +122,8 @@ export function mood(g: Game, h: HH, c: RoomCon) {
   for (const x of h.mods) if (x.until > d) { const n = (x.a > 0 ? '+' : '') + '~' + x.why, o = parts.find((q) => q[0] === n); if (o) o[1] += x.a; else parts.push([n, x.a]); if (Math.abs(x.a) >= 5) why.push([x.a * 5, (x.a > 0 ? '+' : '') + '~' + x.why]); }
   for (const p of parts) if (p[0].includes('~')) { p[1] = clamp(p[1], -14, 18); s += p[1]; }
   const bi = bienSat(g, h), ho = hongSat(g, h); if (bi) { s += bi; parts.push([bi < 0 ? 'bien' : '+bien', bi]); if (Math.abs(bi) > 3) why.push([bi * 5, bi < 0 ? 'bien' : '+bien']); } if (ho) { s += ho; parts.push(['hong', ho]); why.push([ho * 6, 'hong']); }
+  for (const [k, v] of songSat(g, h)) { s += v; parts.push([(v < 0 ? 'd_' : '+d_') + k, v]); if (Math.abs(v) >= 2) why.push([v * 6, (v < 0 ? 'd_' : '+d_') + k]); }
+  if (g.pol.dienCao || d - (g.flags.dienD ?? -99) < 30) { s -= 5; parts.push(['dien', -5]); why.push([-24, 'dien']); }
   const fr = Object.values(h.rel).reduce((q, v) => q + (v > 40 ? 2 : v < -20 ? -2 : 0), 0); s += clamp(fr, -8, 9); parts.push([fr < 0 ? 'ghet' : '+than', clamp(fr, -8, 9)]);
   const t = TPL[u.k]; if (t && h.mem.length > t.cap) { s -= 9; parts.push(['chat', -9]); why.push([-60, 'chat']); } if (h.pet && !g.pol.pet) { s -= 7; parts.push(['thu', -7]); why.push([-50, 'thu']); }
   return { s: clamp(s), parts, why: why.sort((x, y) => Math.abs(y[0]) - Math.abs(x[0])).slice(0, 3).map((x) => x[1]) };

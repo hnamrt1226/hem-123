@@ -297,13 +297,13 @@ A: Em có sáu khách ruột rồi. Xin mở góc nail nhỏ, em đóng thêm ti
 *Sửa một góc đẹp cho thuê||cash-1500;mon+950x9:Góc nail có mái;sat.A+10;foot+4|Có mái, có đèn, có bảng hiệu viết tay.
 ~22|cash-1500;mon+300x9:Góc nail có mái;sat.A+5|Khách thưa hơn {A} tính. Tiền chỗ xin đóng ít lại.
 *Từ chối||sat.A-5;foot-1|{A} làm nail cho bạn trong phòng, mùi sơn len ra hành lang.
-# v158|Đặt máy bán nước miễn phí|d>40 !dec:maynuoc
-^san khach:noi +maynuoc@36,60 *tien
+# v158|Đặt máy giặt miễn phí|d>40 !sys:maygiat
+^san khach:noi +maygiat@36,60 *tien
 khach: Máy tụi em lo, điện nhà mình lo. Bán được chia cho nhà mình một ít.
-*Nhận chia 30%||mon+350x12:Chia tiền máy nước;sat*+1|Máy đứng góc sân, đêm nào cũng có người ra mua lon nước.
-*Đòi 45%||mon+520x12:Chia tiền máy nước;sat*+1|Họ gật nhanh quá, chắc vẫn còn lời.
+*Nhận chia 30%||mon+350x12:Chia tiền máy giặt;sat*+1|Máy đứng góc sân, đêm nào cũng có người ôm thau đồ ra.
+*Đòi 45%||mon+520x12:Chia tiền máy giặt;sat*+1|Họ gật nhanh quá, chắc vẫn còn lời.
 ~50|mod.quiet+1x30|Họ nói để suy nghĩ. Suy nghĩ tới giờ.
-*Tự mua máy riêng||cash-6500;dec.maynuoc;sat*+1|Máy của mình thì tiền về mình, hết lon tự đi mua.
+*Tự mua máy riêng||cash-9500;sys.maygiat;sat*+1|Máy của mình thì tiền về mình, hư cũng mình sửa.
 *Không đặt||mod.quiet+1x60|Sân vẫn trống, khỏi nghe tiếng máy rù rì.
 # v159|Hội chợ cuối tuần|d>90 hh>=4
 ^san hanh:ban nhan:ban +co@4,18 *lap

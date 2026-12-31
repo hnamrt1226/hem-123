@@ -1,5 +1,5 @@
 import { natOf } from '../core/fam';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Game } from '../core/types';
 import { conOf, U, vacant } from '../core/home';
 import { LEAK, mergeWith } from '../core/estate';
@@ -8,7 +8,7 @@ import type { Sheet as Sh } from './store';
 import { today } from '../core/money';
 import { floorY, unitX } from '../render/agents';
 import { RH, RW } from '../render/room';
-import { FaceN, Sheet } from './bits';
+import { FaceN, Seg, Sheet } from './bits';
 import { bump, clock, closeAll, persist, S, setOpt } from './store';
 /** Hướng dẫn chơi từ đầu. Mỗi bài bắt người chơi làm thật, chữ đổi theo bảng đang mở. */
 export const guiding = (g: Game) => S.opt.tips && (g.flags.hd ?? (g.stats.signed > 0 || today(g) > g.flags.start + 3 ? 99 : 0)) < 99;
@@ -34,7 +34,7 @@ export const baiKe = (g: Game, i: number) => { let j = i + 1; while (j < LESSONS
 export function tipKeys(g: Game, s: Sh | undefined): string[] {
   if (!s) return []; const id = s.id ?? '', u = U(g, id);
   switch (s.t) {
-    case 'room': return u && u.st === 'home' ? ['phong', ...(u.k === 'tro' && !conOf(g, id) && mergeWith(g, u).length ? ['gop'] : [])] : [];
+    case 'room': return u && u.st === 'home' ? ['phong', 'oduoc', ...(u.k === 'tro' && !conOf(g, id) && mergeWith(g, u).length ? ['gop'] : [])] : [];
     case 'up': return ['nangcap', ...(u?.k === 'canho' ? ['canho'] : [])]; case 'slot': return s.s === 'cool' ? ['mat'] : []; case 'use': return ['congdung']; case 'nego': return ['nego']; case 'guest': return ['khach', ...(g.hhs[id] && natOf(g, g.hhs[id]) ? ['nuocngoai'] : [])];
     case 'build': return ['xay', ...(g.b.floors >= 4 ? ['tro'] : [])]; case 'offer': { const o = g.offers.find((x) => x.id === id); return o ? [o.kind === 'stall' ? 'hang' : 'bien'] : []; } case 'stall': return ['quan']; case 'moi': return ['moi']; case 'gia': return ['gia']; case 'chuyen': return ['chuyen2'];
     case 'danh': return s.s === 'moi' ? [] : ['danh']; case 'khu': return ['khutro']; case 'tiem': return ['tiem']; case 'people': return ['nguoi']; case 'hh': return ['ho', 'loi', 'quanhe']; case 'rel': return ['quanhe']; case 'story': return []; case 'loan': return ['vay']; case 'me': return ['minh']; case 'save': return ['saoluu']; case 'money': return ['tien']; case 'inbox': return ['tin'];
@@ -70,7 +70,9 @@ export function Guide() {
 }
 const HELP: [string, string][] = [
   ['Cho thuê phòng', 'Phòng có chữ “Có khách” là đang có người hỏi. Chạm vào phòng, chọn khách rồi dẫn đi xem. Khách tự ra giá, con chốt hoặc đòi thêm. Con chọn lấy cọc hay không, ký 6 tháng, 12 tháng hoặc không hợp đồng.'],
-  ['Thu tiền', 'Mùng 1 hằng tháng con đi gõ cửa từng phòng, sau đó xem tổng kết tháng. Ai chưa đủ sẽ gửi sau, vào Tài chính để thu hoặc nhắc.'],
+  ['Thu tiền', 'Mùng 1 hằng tháng con đi gõ cửa từng phòng, sau đó xem tổng kết tháng. Mỗi phòng ghi riêng tiền phòng và tiền điện nước. Ai đóng sau, tiền hàng quán, biển quảng cáo đều tự vào quỹ. Vào Tài chính, mục Chưa đóng để nhắc người trễ.'],
+  ['Giá điện nước', 'Vào Tài chính, mục Tháng để chọn. Đúng giá thì lời ít mà khách vui. Giá cao thì lời gấp đôi, đổi lại mỗi nhà giảm 5 điểm hài lòng.'],
+  ['Phòng này ở ra sao', 'Chạm vào phòng để xem mấy độ, mạng bao nhiêu, nước, điện, an ninh. Mỗi kiểu khách để ý một khác: người làm ở nhà ghét mạng chậm, người già ngại leo thang, người mê nắng không thấy nóng. Làm đúng món trong Xây dựng là chỗ đó hết ngay. Phòng nóng thì lắp mái cách nhiệt hoặc nâng Làm mát. Chạm vào ô đỏ hoặc lý do có gạch chân là tới thẳng món cần làm.'],
   ['Khách vui hay buồn', 'Mở hồ sơ khách để xem tháng này điểm hài lòng tăng hay giảm bao nhiêu và vì sao. Câu nói trên đầu khách cũng cho biết phòng thiếu gì: khung đỏ là bực, xanh là hài lòng, hồng là chuyện tình cảm, xám là mệt. Khách buồn lâu sẽ bỏ đi, bỏ luôn tiền cọc. Khách ở hết hợp đồng thì mình trả cọc lại.'],
   ['Nâng cấp', 'Mua là có ngay, không chờ thợ. Mỗi phòng thường có 7 món, căn hộ có 9 món, mỗi món 5 cấp. Khách cần máy lạnh chỉ nhận phòng có mục làm mát từ cấp 3. Giá hợp đồng đang ký không tự tăng, giá mới áp cho khách sau hoặc khi gia hạn.'],
   ['Cốt truyện', 'Truyện chính có 10 chương, mỗi chương vài hồi. Vào Tin nhắn, bấm Cốt truyện để xem đang tới đâu, hồi trước mình chọn gì. Chương nào hợp hoàn cảnh nhà mình thì tới trước. Xong mỗi chương có một món quà, ví dụ xây tầng kế rẻ hơn.'],
@@ -88,11 +90,11 @@ const HELP: [string, string][] = [
   ['Tên bạn và tên nhà trọ', 'Chọn lúc bắt đầu ván mới. Tên nhà trọ hiện trên bảng hiệu nóc nhà, khách gọi con là anh hay chị theo nhân vật đã chọn. Đổi lại lúc nào cũng được trong Cài đặt.'],
   ['Lưu và sao lưu', 'Game tự lưu trong trình duyệt. Mỗi tháng có thêm một bản sao lưu tự động, giữ bốn tháng gần nhất. Vào Cài đặt, Lưu và sao lưu để cất bản riêng, quay lại bản cũ, hoặc tải tệp về máy. Xoá dữ liệu trình duyệt là mất hết, chỉ tệp trong máy là còn.'],
   ['Vay ngân hàng', 'Vào Tài chính, bấm Vay ngân hàng. Được vay bao nhiêu tuỳ mức lời ba tháng gần nhất. Lãi 1,2% mỗi tháng trên số còn nợ, trả cố định vào mùng 1. Muốn trả thêm lúc nào cũng được, phần trả thêm trừ thẳng vào nợ nên bớt lãi.'],
-  ['Thuế và chi phí', 'Tháng nào thu hơn 50 tr thì mùng 1 tháng sau đóng thuế trên phần vượt: 15%, qua 120 tr là 30%, qua 250 tr là 45%. Nhà càng nhiều phòng thì tiền người phụ việc và giá lắp thiết bị cũng tăng.'],
+  ['Thuế và chi phí', 'Tháng nào thu hơn 50 tr thì mùng 1 tháng sau đóng thuế trên phần vượt: 15%, qua 120 tr là 30%, qua 250 tr là 45%, qua 500 tr là 60%. Nhà càng nhiều phòng thì tiền người phụ việc và giá lắp thiết bị cũng tăng.'],
   ['Khu vực lên xuống', 'Cứ vài năm quanh đây lại có lúc sôi động, lúc ế ẩm. Lúc sôi động khách đông, giá nhích lên. Lúc ế thì phòng trống lâu hơn, nên giữ người đang ở và đừng đòi giá cao. Tin nhắn sẽ báo khi đổi mùa.'],
   ['Khách không ở tiếp', 'Hết hợp đồng, có khách sẽ dọn đi. Giá cao hơn quanh đây hoặc khách không vui thì dễ đi hơn. Người trẻ hay đổi chỗ, nhà có con nhỏ thường ở lâu.'],
   ['Xây dựng', 'Đủ tiền là xây thêm tầng được, tối đa 10 tầng. Giá báo đã gồm móng, điện, nước nếu nhà còn thiếu. Còn phòng trống vẫn xây được, chỉ là lâu hoàn vốn hơn. Hai phòng thường cạnh nhau có thể gộp thành căn hộ, và tách lại được.'],
   ['Hàng quán, biển quảng cáo', 'Lâu lâu có người tới hỏi thuê sân hoặc treo biển. Chọn tiền cố định hoặc chia phần trăm doanh thu rồi đề nghị, tối đa 3 lượt. Họ chê thì sẽ ra giá lại. Bán đêm hay đèn sáng khuya có thể làm khách khó ngủ.'],
   ['Điều khiển', 'Kéo để xem, chụm hai ngón để phóng to hoặc thu nhỏ xem cả toà, chạm vào người hoặc phòng để mở. Bấm Toà nhà để về góc nhìn cũ. Muốn ẩn hết nút để ngắm thì vào Cài đặt. Trên máy tính: phím cách dừng hoặc chạy, 1 và 2 đổi tốc độ, Esc quay lại.'],
 ];
-export function HelpSheet() { const g = S.g!; return <Sheet title="Cách chơi" foot={<button className="btn full" onClick={() => { for (const k in TIPS) delete g.flags['tip_' + k]; g.flags.hd = 0; for (const k of ['slot', 'build']) delete g.flags['mo_' + k]; setOpt({ tips: true }); closeAll(); }}>Xem lại toàn bộ hướng dẫn</button>}>{HELP.map(([n, t]) => <div key={n} className="sec"><h3>{n}</h3><p>{t}</p></div>)}<h3>Từng tính năng</h3>{Object.values(TIPS).map(([n, t]) => <details key={n}><summary>{n}</summary><p>{t}</p></details>)}</Sheet>; }
+export function HelpSheet() { const g = S.g!, [v, setV] = useState<'chung' | 'meo'>('chung'); return <Sheet title="Cách chơi" foot={<button className="btn full" onClick={() => { for (const k in TIPS) delete g.flags['tip_' + k]; g.flags.hd = 0; for (const k of ['slot', 'build']) delete g.flags['mo_' + k]; setOpt({ tips: true }); closeAll(); }}>Xem lại toàn bộ hướng dẫn</button>}><Seg label="Mục" v={v} on={setV} o={[['chung', 'Cách chơi'], ['meo', 'Từng tính năng']]} /><div>{(v === 'chung' ? HELP : Object.values(TIPS)).map(([n, t]) => <details key={v + n} name="cachchoi"><summary>{n}</summary><p>{t}</p></details>)}</div></Sheet>; }

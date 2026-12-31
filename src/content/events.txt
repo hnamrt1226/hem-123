@@ -263,10 +263,6 @@ _: Diều mắc trên nóc. Đứa nhỏ dưới đường nhìn lên, không d�
 _: Bể cá sáng nay có thêm mười chín con nhỏ xíu. Con số bốn vẫn chưa ai đếm được.
 *Đặt tên hết||sat*+3|Mười chín cái tên, trong đó có bốn "Cơm".
 *Chia cho phòng nào thích||sat*+2;mod.green+2x120|Hai tuần sau có hội phụ huynh cá.
-# gau|Con gấu góc trái|dec:gapthu
-_: Sau bốn tháng, có người gắp được con gấu góc trái. Cả sảnh đứng dậy.
-*Treo ảnh người thắng||sat*+3;scene.anmung|Người thắng tặng gấu lại cho máy, "để người khác còn có mục tiêu".
-*Bỏ vô con mới||cash-120;sat*+2|Con mới nằm góc phải, trông còn khó hơn.
 # xichhu|Xích đu quá tải|dec:xichdu
 _: Bốn người lớn ngồi một xích đu. Xích đu có ý kiến.
 *Gia cố||cash-250;sat*+2|Giờ chịu được năm người. Có năm người.
@@ -298,7 +294,7 @@ _: Có thư gửi cho {X}, phòng {X.room}. Con dấu là của sáu tháng trư
 # doithang|Thang máy đầy người|sys:thangmay1 hh>=8
 _: Bảy giờ sáng, thang máy chật tới mức có người đi ngược lên để được đi xuống.
 *Chia giờ chẵn lẻ||sat*+1;rep+1|Tầng lẻ dậy sớm hơn. Tầng chẵn đẹp hơn.
-*Khuyến khích đi bộ, tặng nước||cash-150;sat*+3|Tủ nước ở chân cầu thang hết trong mười phút.
+*Khuyến khích đi bộ, tặng nước||cash-150;sat*+3|Thùng nước ở chân cầu thang hết trong mười phút.
 # penho|Nhìn từ trên cao|fl>=7
 _: Có người phát hiện từ tầng bảy thấy được nhà cũ của mình, nhỏ bằng hạt gạo.
 *Đặt ống nhòm ở hành lang||cash-450;mod.light+4x400;sat*+3|Ai cũng tìm nhà mình trước, rồi mới tìm pháo hoa.

@@ -1,8 +1,8 @@
 import type { Game } from './types';
 import { CFG } from './config';
 import { newGame } from './engine';
-import { reconcile } from './money';
-import { SYSM } from '../content/house';
+import { post, reconcile } from './money';
+import { DEC, SYSM } from '../content/house';
 import { baoHong } from './hong';
 const DB = 'hem123', ST = 'saves';
 export interface Slot { n: number; name: string; day: number; cash: number; units: number; at: number; bad?: boolean }
@@ -25,6 +25,11 @@ export function chuan(x: any): Game {
   // Kiểu "sàn cộng %" đã bỏ: hợp đồng cũ thành tiền cố định, bằng mức họ trả trung bình trước giờ
   for (const s of x.stalls ?? []) if (s.mode === 'min') { const H = s.hist ?? [], tb = H.length ? H.reduce((a: number, h: any) => a + h.fee, 0) / H.length : s.fee * .8; s.mode = 'fix'; s.fee = Math.max(1e5, Math.round(tb / 5e4) * 5e4); }
   for (const o of x.offers ?? []) if (o.back?.mode === 'min') { o.back = undefined; o.note = ''; }
+  // tủ nước thành máy giặt, đồ ăn vặt thành sân phơi, trò chơi trả lại tiền
+  { const B = x.b, d = Math.floor(x.tick / 144), S = B.sys, MOI: Record<string, string> = { maynuoc: 'maygiat', anvat: 'sanphoi' }; let hoan = 0; for (const [k, v] of [['gapthu', 12e6], ['gapthu2', 16e6], ['gapthu3', 28e6]] as const) { if (S[k] || B.dec.includes(k)) hoan += v; delete S[k]; } x.jobs = x.jobs.filter((j: any) => { if (/^gapthu/.test(j.k)) { hoan += j.cost; return false; } j.k = j.k?.replace(/^(maynuoc|anvat)(?=[23]?$)/, (q: string) => MOI[q]); return true; });
+    for (const k in MOI) for (const n of ['', '2', '3']) if (S[k + n] || (!n && B.dec.includes(k))) { S[MOI[k] + n] ??= S[k + n] ?? { d }; delete S[k + n]; } B.dec = B.dec.filter((k: string) => DEC[k]); if (hoan) post(x, 'xay', hoan, 'Trả lại tiền góc trò chơi', { at: 'nha' }); }
+  // chuyện phòng ẩm đã bỏ
+  for (const k in x.hhs ?? {}) x.hhs[k].why = (x.hhs[k].why ?? []).filter((w: string) => w !== 'dry' && w !== '+dry'); for (const q of x.guests ?? []) { if (q.must === 'kho') q.must = ''; if (q.hate === 'am') q.hate = 'nong'; } for (const m of x.msgs ?? []) if (m.kind === 'gen' && m.data?.attr === 'dry') m.done = true;
   if (x.pol) x.pol.pet = true; const B = x.b, d = Math.floor(x.tick / 144), S = B.sys, bac: Record<string, string> = { bienlon2: 'bien4', bienlon3: 'bien5' };
   if (B.roof?.some((r: any) => r.id === 'bienlon')) { S.khungbien ??= { d }; S.bien3 ??= { d }; B.roof = B.roof.filter((r: any) => r.id !== 'bienlon'); } for (const k in bac) if (S[k]) { S.bien3 ??= { d }; S.bien4 ??= { d }; S[bac[k]] ??= S[k]; delete S[k]; }
   for (const j of x.jobs) if (j.k === 'bienlon') Object.assign(j, { kind: 'sys', k: 'bien3' }); else if (bac[j.k]) j.k = bac[j.k];

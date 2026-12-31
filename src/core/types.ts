@@ -30,7 +30,7 @@ export interface Alum { h: string; n: string; look: number; job: string; unit: s
 export interface Vow { id: string; h: string; what: string; by: number; st: 'open' | 'kept' | 'broken' }
 export interface Market { dan: number; cap: number; ghep: number; mb: number; dat: number; foot: number; job: number; riv: number }
 export interface Bld { cols: number; floors: number; units: Unit[]; sys: Record<string, { d: number }>; dec: string[]; roof: { id: string; c: number }[] }
-export interface Policy { dep: 0 | 1 | 2; term: Term; pet: boolean; late: 'mem' | 'vua' | 'chat'; maint: boolean }
+export interface Policy { dep: 0 | 1 | 2; term: Term; pet: boolean; late: 'mem' | 'vua' | 'chat'; maint: boolean; /** thu điện nước giá cao, lời gấp đôi */ dienCao?: boolean }
 /** Một cặp người. Các con số là ẩn, giao diện chỉ hiện tên quan hệ đã lộ. [0] là phía a, [1] là phía b nên có thể lệch nhau. */
 export interface Pair { a: string; b: string; fr: number; k: number; l: [number, number]; t: number; f: number; p: [number, number]; x: [number, number]; s: [number, number]; tinh: '' | 'timhieu' | 'yeu' | 'chung' | 'cuoi'; gh: number; tg: string[]; n: number; d0: number; st: number; seen: boolean; mem: { d: number; t: string }[]; cs?: string; dt?: number; dy?: number; dc?: number; ex?: number; hc?: number; cuoi?: number }
 export interface Soc { p: Record<string, Pair>; ym: string; hap: number; big: number; last: number; now?: { t: number; who: [string, string]; tx: [string, string]; em: string }; q: { id: string; a: string; b: string; d: number }[]; /** cặp đôi chờ căn hộ gộp xong */ wait: { h: string; u: string; rent: number; d: number }[] }

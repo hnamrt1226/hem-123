@@ -89,8 +89,8 @@ cong1|Cổng có khoá, đèn sân|An ninh|3800|2|safe+13|20|96|.1|cong2|x|Tối
 camera|Camera cổng và khu xe|An ninh|6400|1|safe+8|50|60|.1|cam|x|Có bảng báo đang ghi hình. Chỉ quay cổng và chỗ để xe.|cong1|1
 pccc|Vòi chữa cháy, lối thoát|An ninh|4000|6|safe+17|40|180|0|pccc|x|Mong không bao giờ xài.||2
 baixe1|Kẻ vạch chỗ xe|Xe|900|1|park+9|0|24|0|xe|x|Ai cũng có ô của mình.||1
-baixe2|Mái che và rãnh xe|Xe|8800|5|park+24|0|96|0|xe|x|Thêm bốn chỗ, xe khô.|baixe1|1
-baixe3|Bãi xe hai tầng|Xe|46000|14|park+38 safe+6|180|180|.6|xe|x|Thêm mười sáu chỗ.|baixe2|3
+baixe2|Mái che và rãnh xe|Xe|8800|5|park+24|0|96|0|xe|x|Thêm năm chỗ, xe khô.|baixe1|1
+baixe3|Bãi xe hai tầng|Xe|24000|10|park+38 safe+6|180|180|.6|xe|x|Thêm tám chỗ.|baixe2|3
 sanrong|Mở rộng sân trước|Sân|28000|8|social+5 green+4|0|240|0|san|x|Thêm một ô cho hàng quán.||1
 sansau|Mở sân sau|Sân|34000|10|green+9 clean+7 cool+4|0|240|0|sansau|x|Phòng cuối dãy có thêm gió.||1
 ngang5|Mở rộng nhà lên 5 ô mỗi tầng|Khung nhà|85000|16||0|999|0|ngang|x|Mua phần đất bên cạnh, thêm một cột.||1
@@ -125,18 +125,18 @@ pccc2|Báo khói từng phòng|An ninh|6500|4|safe+8|60|120|0|pccc|x|Chiên cá 
 pccc3|Vòi phun nước tự động|An ninh|13000|7|safe+9|120|180|0|pccc|x|Mong không bao giờ ướt.|pccc2|2
 thangmay3|Thang kính ngắm phố|Lối đi|100000|14|social+4 light+3|600|144|3|lift|x|Khách đi lên rồi đi xuống chỉ để ngắm.|thangmay2|3
 dien4|Trạm điện có máy phát|Điện nước|78000|10|safe+4|200|240|-100|dien|x|Cả phường cúp, mình vẫn sáng.|dien3|4
-baixe4|Bãi xe tự động, có sạc điện|Xe|88000|14|park+20|300|180|0|xe|x|Bấm nút là xe chạy ra.|baixe3|3
+baixe4|Bãi xe tự động, có sạc điện|Xe|42000|12|park+20|300|180|0|xe|x|Bấm nút là xe chạy ra.|baixe3|3
 sanrong2|Sân lát gạch, có bàn ghế|Sân|12000|4|social+4|0|180|0|san|x|Khách ngồi lại lâu hơn.|sanrong|1
 sanrong3|Sân chợ đêm|Sân|26000|6|social+5|0|180|0|san|x|Tối thứ Bảy đông như hội.|sanrong2|1
 so2|Mã QR trước từng phòng|Vận hành|4500|1||0|96|0|so|x|Quét một cái là xong.|sotudong|1
 so3|Ứng dụng thu tiền|Vận hành|12000|2||0|96|0|so|x|Đỡ giấy, đỡ mực, đỡ cãi.|so2|1
 ngang7|Mở rộng nhà lên 7 ô mỗi tầng|Khung nhà|220000|24||0|999|0|ngang|x|Hết đất để mua thêm rồi.|ngang6|3
-maynuoc2|Tủ nước đôi, nhiều món|Buôn bán|12000|0|social+1|0|72|0|quay|x|Có cả nước sâm.|maynuoc|1
-maynuoc3|Máy pha cà phê tự động|Buôn bán|20000|0|social+2|0|72|0|quay|x|Một nút là có ly nóng.|maynuoc2|1
-gapthu2|Thêm máy đua xe|Buôn bán|16000|0|social+2|0|72|0|quay|x|Người lớn mê hơn con nít.|gapthu|1
-gapthu3|Góc trò chơi|Buôn bán|28000|0|social+4|0|72|0|quay|x|Có giải tháng, phần thưởng là gói mì.|gapthu2|1
-anvat2|Tủ mì ly, có nước nóng|Buôn bán|14000|0|kitchen+2|0|72|0|quay|x|Hai giờ sáng vẫn có mì.|anvat|1
-anvat3|Cửa hàng tự động|Buôn bán|26000|0|kitchen+3|0|72|0|quay|x|Quét mã, lấy hàng, tự đóng cửa.|anvat2|1
+maygiat|Máy giặt chung|Buôn bán|9500|0|clean+4|0|72|0|quay|x|Bỏ xu vô là quay, khỏi giặt tay.||1
+maygiat2|Dãy máy giặt sấy|Buôn bán|17000|0|clean+4|0|72|0|quay|x|Mưa cả tuần vẫn có đồ khô mặc.|maygiat|1
+maygiat3|Tiệm giặt tự động, quét mã|Buôn bán|32000|0|clean+4|0|72|0|quay|x|Hẹn giờ trên điện thoại, xong nó báo.|maygiat2|1
+sanphoi|Dây phơi ngoài sân|Vận hành|2500|0|clean+3|0|72|0|quay|x|Hai cọc một dây, nắng lo phần còn lại.||1
+sanphoi2|Sân phơi có mái che|Vận hành|6000|0|clean+4|0|72|0|quay|x|Mưa bất chợt khỏi chạy lấy đồ.|sanphoi|1
+sanphoi3|Sân phơi mái kính, có bàn ủi|Vận hành|13000|0|clean+4|0|72|0|quay|x|Áo thẳng thớm trước giờ đi làm.|sanphoi2|1
 dienmt2|Hai hàng pin mặt trời|Mái|40000|6||0|240|0|mai|x|Mái nhà thành đồng lúa xanh.|dienmt|1
 dienmt3|Pin mặt trời có bộ trữ|Mái|58000|6|safe+2|0|240|0|mai|x|Tối vẫn xài nắng ban ngày.|dienmt2|1
 cafe2|Cà phê có đèn dây, thêm bàn|Mái|52000|6|social+3|0|120|0|mai|x|Tối cuối tuần phải đặt chỗ.|cafe|3
@@ -152,10 +152,7 @@ export const SYS: Sys[] = rows(S).map((r) => ({ ...item(r), req: r[12] || undefi
 
 /* ---------- ĐỒ VUI: đẹp trước, có người dùng ---------- */
 export interface Dec { id: string; n: string; cost: number; at: 'san' | 'sanh' | 'tuong'; act: string; fx: Fx; inc: number; d: string; ev?: string }
-const D = `maynuoc|Máy bán nước tự động|9500|sanh|muanuoc|social+2|420|Mười hai giờ đêm vẫn có trà đá.
-gapthu|Máy gắp thú|12000|sanh|gapthu|social+4|520|Con gấu góc trái chưa ai gắp được.
-anvat|Máy bán đồ ăn vặt|10500|sanh|muanuoc|kitchen+2|380|Bánh rớt nửa chừng phải vỗ nhẹ.
-maycafe|Máy pha cà phê|8800|sanh|uongcafe|social+3|300|Đắng đúng gu người trực đêm.
+const D = `maycafe|Máy pha cà phê|8800|sanh|uongcafe|social+3|300|Đắng đúng gu người trực đêm.
 tukem|Tủ kem|7200|sanh|ankem|social+3 cool+1|260|Con nít biết giờ mở khoá.
 tuhang|Tủ nhận hàng|6500|sanh|nhanhang|store+4 safe+3|0|Mã sáu số, khỏi chạy bộ.
 massage|Ghế massage|13500|sanh|massage|social+2|240|Mười phút, quên mình đang nợ deadline.
@@ -274,7 +271,7 @@ tranhve|Lớp vẽ|tiem|8|20|9,18|16|120|.25|3700|0|1|0|1|v|easel|ve
 vanphongpham|Tiệm văn phòng phẩm|tiem|7|20|8,16|62|24|.6|3500|0|0|0|1|b|books|ban`;
 export const SHOPS: Shop[] = rows(SH).map((r) => ({ id: r[0], n: r[1], t: r[2] as Shop['t'], from: +r[3], to: +r[4], peak: r[5].split(',').map(Number), cust: +r[6], bill: +r[7] * 1000, cogs: +r[8], rent: +r[9] * 1000, food: r[10] === '1', noise: +r[11], smell: +r[12], trash: +r[13], col: r[14], good: r[15], act: r[16] })) as Shop[]; export const SHOP = Object.fromEntries(SHOPS.map((x) => [x.id, x]));
 
-export const PITCH = [{ id: 'san1', n: 'Sân bên trái cổng', k: 1.05, bike: 1 }, { id: 'san2', n: 'Sân bên phải cổng', k: 1, bike: 1 }, { id: 'san3', n: 'Ô sân mở rộng', k: .9, bike: 0 }];
+export const PITCH = [{ id: 'san1', n: 'Sân bên trái cổng', k: 1.05, bike: 1 }, { id: 'san2', n: 'Sân bên phải cổng', k: 1, bike: 1 }, { id: 'san3', n: 'Ô sân mở rộng', k: .9, bike: 0 }, { id: 'san4', n: 'Ô sân lát gạch', k: .9, bike: 0 }, { id: 'san5', n: 'Ô sân chợ đêm', k: .9, bike: 0 }];
 
 /* ---------- BIỂN ---------- */
 /** Chỗ treo 'bien' là chỗ duy nhất còn dùng, các chỗ khác chỉ để hợp đồng của ván cũ chạy hết hạn */
@@ -302,7 +299,7 @@ export const HOBBY: Record<string, { n: string; items: [string, string][]; act: 
 
 /* ---------- NHỮNG MÓN CÒN BÁN: mỗi món phải có lợi ích đo được ---------- */
 /** cộng vào giá thuê đề xuất mỗi phòng mỗi tháng */
-export const SYSV: Record<string, number> = { router: 40e3, mangtang: 60e3, mangdoi: 60e3, bonnuoc: 40e3, bomtang: 60e3, thoatnuoc: 50e3, cong1: 50e3, camera: 40e3, hanhlang: 60e3, maicach: 200e3, thangmay1: 250e3, thangmay2: 100e3, pccc: 50e3, baixe2: 40e3, mang4: 80e3, nuoc3: 70e3, nuoc4: 120e3, thoat2: 50e3, thoat3: 70e3, cong2: 60e3, baove: 110e3, cong3: 150e3, hall2: 60e3, hall3: 100e3, mai2: 150e3, mai3: 200e3, pccc2: 60e3, pccc3: 90e3, thangmay3: 120e3, baixe4: 60e3 };
+export const SYSV: Record<string, number> = { sanphoi: 40e3, sanphoi2: 60e3, sanphoi3: 80e3, router: 40e3, mangtang: 60e3, mangdoi: 60e3, bonnuoc: 40e3, bomtang: 60e3, thoatnuoc: 50e3, cong1: 50e3, camera: 40e3, hanhlang: 60e3, maicach: 200e3, thangmay1: 250e3, thangmay2: 100e3, pccc: 50e3, baixe2: 40e3, mang4: 80e3, nuoc3: 70e3, nuoc4: 120e3, thoat2: 50e3, thoat3: 70e3, cong2: 60e3, baove: 110e3, cong3: 150e3, hall2: 60e3, hall3: 100e3, mai2: 150e3, mai3: 200e3, pccc2: 60e3, pccc3: 90e3, thangmay3: 120e3, baixe4: 60e3 };
 export const FACV: Record<string, number> = { giat: 60e3, bepchung: 50e3, gym: 70e3, lamchung: 60e3, sinhhoat: 40e3, quanly: 30e3 };
 /** Mỗi món trong Xây dựng là một dãy bậc từ thấp tới cao. nhóm: gia = cộng giá thuê, thu = thu chung mỗi tháng, cho = thêm chỗ và sức chứa */
 export interface Chain { n: string; g: 'gia' | 'thu' | 'cho'; ids: string[]; ico: string[] }
@@ -313,10 +310,9 @@ An ninh|gia|cong1 i_khoa,camera i_cam,cong2 i_cong2,baove i_baove,cong3 i_cong3
 Hành lang|gia|hanhlang i_hanh,hall2 i_hall2,hall3 i_hall3
 Mái nhà|gia|maicach i_mai,mai2 i_mai2,mai3 i_mai3
 Chữa cháy|gia|pccc i_pccc,pccc2 i_pccc2,pccc3 i_pccc3
+Sân phơi|gia|sanphoi i_phoi1,sanphoi2 i_phoi2,sanphoi3 i_phoi3
 Thang máy|gia|thangmay1 i_thang,thangmay2 i_thang2,thangmay3 i_thang3
-Tủ nước|thu|maynuoc maynuoc,maynuoc2 i_maynuoc2,maynuoc3 i_maynuoc3
-Đồ ăn vặt|thu|anvat anvat,anvat2 i_anvat2,anvat3 i_anvat3
-Trò chơi|thu|gapthu gapthu,gapthu2 i_gapthu2,gapthu3 i_gapthu3
+Máy giặt|thu|maygiat i_giat1,maygiat2 i_giat2,maygiat3 i_giat3
 Điện mặt trời|thu|dienmt solar,dienmt2 i_dienmt2,dienmt3 i_dienmt3
 Cà phê sân thượng|thu|cafe i_cafe,cafe2 i_cafe2,cafe3 i_cafe3
 Rạp phim sân thượng|thu|rap i_rap,rap2 i_rap2,rap3 i_rap3
@@ -325,12 +321,11 @@ Bãi xe|cho|baixe1 i_xe1,baixe2 i_xe2,baixe3 i_xe3,baixe4 i_xe4
 Tải điện|cho|dien2 i_dien,dien3 i_dien3,dien4 i_dien4
 Sân trước|cho|sanrong i_san,sanrong2 i_san2,sanrong3 i_san3
 Thu tiền phòng|cho|sotudong i_so,so2 i_so2,so3 i_so3
-Mở rộng nhà|cho|ngang5 i_ngang,ngang6 i_ngang6,ngang7 i_ngang7
 Biển quảng cáo|cho|bat i_bat,khungbien i_bien,bien3 i_hopden,bien4 i_bien2,bien5 i_bien3`).map(([n, g, t]) => { const L = t.split(',').map((x) => x.split(' ')); return { n, g: g as Chain['g'], ids: L.map((x) => x[0]), ico: L.map((x) => x[1]) }; });
-export const SHOWDEC = ['maynuoc', 'gapthu', 'anvat'], SHOWROOF = ['dienmt', 'cafe', 'rap', 'hoboi'];
+export const SHOWDEC: string[] = [], SHOWROOF = ['dienmt', 'cafe', 'rap', 'hoboi'];
 export const SHOWSYS = CHAINS.flatMap((c) => c.ids).filter((id) => SYSM[id]);
 /** Thu thêm mỗi tháng của các bậc trên. Cách tính: nguoi = theo số người ở, khach = theo khách qua đường, deu = tháng nào cũng vậy */
-export const INC: Record<string, [number, 'nguoi' | 'khach' | 'deu']> = { maynuoc2: [800e3, 'nguoi'], maynuoc3: [1300e3, 'nguoi'], gapthu2: [1100e3, 'nguoi'], gapthu3: [1900e3, 'nguoi'], anvat2: [950e3, 'nguoi'], anvat3: [1700e3, 'nguoi'], dienmt2: [1500e3, 'deu'], dienmt3: [2300e3, 'deu'], cafe2: [3000e3, 'khach'], cafe3: [4800e3, 'khach'], rap2: [850e3, 'khach'], rap3: [1700e3, 'khach'], hoboi2: [2400e3, 'khach'], hoboi3: [3900e3, 'khach'], sanrong2: [500e3, 'khach'], sanrong3: [1100e3, 'khach'], so3: [450e3, 'deu'] };
+export const INC: Record<string, [number, 'nguoi' | 'khach' | 'deu']> = { maygiat: [650e3, 'nguoi'], maygiat2: [1300e3, 'nguoi'], maygiat3: [2300e3, 'nguoi'], dienmt2: [1500e3, 'deu'], dienmt3: [2300e3, 'deu'], cafe2: [3000e3, 'khach'], cafe3: [4800e3, 'khach'], rap2: [850e3, 'khach'], rap3: [1700e3, 'khach'], hoboi2: [2400e3, 'khach'], hoboi3: [3900e3, 'khach'], so3: [450e3, 'deu'] };
 /** Đồ vui không bán nữa: cả xóm tự góp mỗi khi có cột mốc */
 export const GIFTS = ['cotuong', 'xichdu', 'bangtin', 'hoagiay', 'vong', 'xoai', 'denday', 'banda', 'nhameo', 'chuoi', 'guong', 'hangrao', 'beca', 'odu', 'khe', 'neon', 'koi', 'noel', 'mai', 'phunnuoc'];
 for (const id of SHOWSYS) if (SYSM[id]) SYSM[id].run = Math.round(SYSM[id].run * .35); SYSM.baove.run = 1500e3; SYSM.cong3.run = 700e3; /* lương bảo vệ mỗi tháng */ for (const id of SHOWDEC) DEC[id].inc *= 1.7; for (const id of SHOWROOF) ROOF[id].inc *= 1.4;

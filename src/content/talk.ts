@@ -1,7 +1,7 @@
 import type { Attr } from '../core/types';
 /** Câu nói trên đầu khách. Câu than và câu khen lấy từ chỉ số thật của phòng nên nghe là biết phòng thiếu gì. */
 export const BAD: Partial<Record<Attr, string[]>> = {
-  dry: ['Tường lại rịn nước rồi…', 'Mùi ẩm này giặt hoài không hết.', 'Mưa là phải kê thau.'],
+  dry: [],
   cool: ['Nóng quá trời nóng!', 'Quạt chạy hết số mà vẫn đổ mồ hôi.', 'Ước gì có cái máy lạnh.', 'Trưa nay phòng này rang được đậu.'],
   quiet: ['Ồn vầy sao ngủ nổi.', 'Phòng bên mở phim gì mà mình thuộc thoại luôn.', 'Lại tiếng xe rú ngoài hẻm.'],
   light: ['Ban ngày mà cũng phải bật đèn.', 'Phòng tối om, không biết mấy giờ.', 'Cây của mình thiếu nắng rồi.'],
