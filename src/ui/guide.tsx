@@ -35,14 +35,14 @@ export function tipKeys(g: Game, s: Sh | undefined): string[] {
   if (!s) return []; const id = s.id ?? '', u = U(g, id);
   switch (s.t) {
     case 'room': return u && u.st === 'home' ? ['phong', ...(u.k === 'tro' && !conOf(g, id) && mergeWith(g, u).length ? ['gop'] : [])] : [];
-    case 'up': return u?.k === 'canho' ? ['canho'] : []; case 'slot': return s.s === 'cool' ? ['mat'] : []; case 'use': return ['congdung']; case 'nego': return ['nego']; case 'guest': return ['khach', ...(g.hhs[id] && natOf(g, g.hhs[id]) ? ['nuocngoai'] : [])];
+    case 'up': return ['nangcap', ...(u?.k === 'canho' ? ['canho'] : [])]; case 'slot': return s.s === 'cool' ? ['mat'] : []; case 'use': return ['congdung']; case 'nego': return ['nego']; case 'guest': return ['khach', ...(g.hhs[id] && natOf(g, g.hhs[id]) ? ['nuocngoai'] : [])];
     case 'build': return ['xay', ...(g.b.floors >= 4 ? ['tro'] : [])]; case 'offer': { const o = g.offers.find((x) => x.id === id); return o ? [o.kind === 'stall' ? 'hang' : 'bien'] : []; } case 'stall': return ['quan']; case 'moi': return ['moi']; case 'gia': return ['gia']; case 'chuyen': return ['chuyen2'];
-    case 'khu': return ['khutro']; case 'tiem': return ['tiem']; case 'people': return ['nguoi']; case 'hh': return ['ho', 'quanhe']; case 'rel': return ['quanhe']; case 'story': return []; case 'loan': return ['vay']; case 'me': return ['minh']; case 'save': return ['saoluu']; case 'money': return ['tien']; case 'inbox': return ['tin'];
+    case 'khu': return ['khutro']; case 'tiem': return ['tiem']; case 'people': return ['nguoi']; case 'hh': return ['ho', 'loi', 'quanhe']; case 'rel': return ['quanhe']; case 'story': return []; case 'loan': return ['vay']; case 'me': return ['minh']; case 'save': return ['saoluu']; case 'money': return ['tien']; case 'inbox': return ['tin'];
     case 'msg': { const m = g.msgs.find((x) => x.id === id); return !m ? [] : m.kind === 'defer' ? ['khat'] : m.kind === 'hong' || m.kind === 'xingiam' ? ['hong'] : m.kind === 'trom' ? ['trom'] : m.kind === 'bung' ? ['bung'] : m.kind === 'late' ? ['tre'] : m.kind === 'renew' ? ['giahan'] : m.kind === 'doi' ? ['doiphong'] : m.kind === 'arc' ? ['chuyen'] : m.kind === 'event' ? ['sukien'] : ['chung', 'ghep', 'tach'].includes(m.kind) ? ['vechung'] : []; }
   } return [];
 }
 const seen = (g: Game, k: string) => !!g.flags['tip_' + k], mark = (g: Game, k: string) => { g.flags['tip_' + k] = 1; void persist(); bump(); };
-const Box = ({ k, inline }: { k: string; inline?: boolean }) => { const g = S.g!, [n, t] = TIPS[k]; return <div className={inline ? 'coach in' : 'coach up'} role="status"><FaceN n="Dì May" look={87} /><div><div className="ct"><b>{n}</b><button className="sk" onClick={() => mark(g, k)}>Đã hiểu</button></div><p>{t}</p></div></div>; };
+const Box = ({ k, inline }: { k: string; inline?: boolean }) => { const g = S.g!, [n, t] = TIPS[k]; return <button type="button" className={inline ? 'coach cham in' : 'coach cham up'} onClick={() => mark(g, k)}><FaceN n="Dì May" look={87} /><div><div className="ct"><b>{n}</b><small>Chạm để tiếp tục</small></div><p>{t}</p></div></button>; };
 /** Mẹo lần đầu cho bảng đang mở */
 export function Tip() { const g = S.g!, k = !S.opt.tips ? undefined : tipKeys(g, S.stack[S.stack.length - 1]).find((x) => !seen(g, x)); return k ? <Box key={k} k={k} /> : null; }
 /** Mẹo nằm trong cửa sổ, dùng cho gõ cửa và tổng kết */
@@ -71,8 +71,8 @@ export function Guide() {
 const HELP: [string, string][] = [
   ['Cho thuê phòng', 'Phòng có chữ “Có khách” là đang có người hỏi. Chạm vào phòng, chọn khách rồi dẫn đi xem. Khách tự ra giá, con chốt hoặc đòi thêm. Con chọn lấy cọc hay không, ký 6 tháng, 12 tháng hoặc không hợp đồng.'],
   ['Thu tiền', 'Mùng 1 hằng tháng con đi gõ cửa từng phòng, sau đó xem tổng kết tháng. Ai chưa đủ sẽ gửi sau, vào Tài chính để thu hoặc nhắc.'],
-  ['Khách vui hay buồn', 'Mở hồ sơ khách để xem tháng này điểm hài lòng tăng hay giảm bao nhiêu và vì sao. Câu nói trên đầu khách cũng cho biết phòng thiếu gì. Khách buồn lâu sẽ bỏ đi, bỏ luôn tiền cọc. Khách ở hết hợp đồng thì mình trả cọc lại.'],
-  ['Nâng cấp', 'Mỗi phòng thường có 7 món, căn hộ có 9 món, mỗi món 5 cấp. Khách cần máy lạnh chỉ nhận phòng có mục làm mát từ cấp 3. Giá hợp đồng đang ký không tự tăng, giá mới áp cho khách sau hoặc khi gia hạn.'],
+  ['Khách vui hay buồn', 'Mở hồ sơ khách để xem tháng này điểm hài lòng tăng hay giảm bao nhiêu và vì sao. Câu nói trên đầu khách cũng cho biết phòng thiếu gì: khung đỏ là bực, xanh là hài lòng, hồng là chuyện tình cảm, xám là mệt. Khách buồn lâu sẽ bỏ đi, bỏ luôn tiền cọc. Khách ở hết hợp đồng thì mình trả cọc lại.'],
+  ['Nâng cấp', 'Mua là có ngay, không chờ thợ. Mỗi phòng thường có 7 món, căn hộ có 9 món, mỗi món 5 cấp. Khách cần máy lạnh chỉ nhận phòng có mục làm mát từ cấp 3. Giá hợp đồng đang ký không tự tăng, giá mới áp cho khách sau hoặc khi gia hạn.'],
   ['Cốt truyện', 'Truyện chính có 10 chương, mỗi chương vài hồi. Vào Tin nhắn, bấm Cốt truyện để xem đang tới đâu, hồi trước mình chọn gì. Chương nào hợp hoàn cảnh nhà mình thì tới trước. Xong mỗi chương có một món quà, ví dụ xây tầng kế rẻ hơn.'],
   ['Chuyện bất ngờ', 'Mỗi tháng có vài chuyện cần con quyết. Lúc đó giờ tự dừng, trả lời xong game chạy tiếp. Lựa chọn phải mua hay thuê thì ghi giá. Bấm xong mới biết hậu quả, và cách đắt nhất chưa chắc hay nhất.'],
   ['Khách tự yêu, tự ghét', 'Khách tự làm quen, thân, yêu hoặc giận nhau, con không ghép đôi được. Mở hồ sơ một khách, xem mục Quan hệ trong xóm, chạm vào một người để đọc chuyện của họ. Ở gần, cùng sở thích, hay gặp nhau thì dễ thân. Ồn, mùi, tranh chỗ thì dễ ghét. Cách âm, đổi phòng hoặc hoà giải sẽ đỡ hơn.'],

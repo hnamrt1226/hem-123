@@ -75,3 +75,12 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - Làm quen (`src/core/tiem.ts`): hỏi thăm 3 ngày một lần thêm 8 điểm, mua ủng hộ 7 ngày một lần thêm 15 điểm. 30 điểm là quen mặt, 70 là thân thiết.
 - Lợi ích: nấu bữa chung, giới thiệu khách, bớt tiền sửa đồ, giặt chăn mền, khen giùm, cho cây. Quen mặt nhờ được 60 ngày một lần, thân thiết 30 ngày.
 - Chưa chạy lại mô phỏng 10 năm sau các thay đổi này.
+
+## Chuyện mới, thoại trên đầu khách, cảnh phố
+
+- `src/content/moi.txt`: 80 chuyện, gồm 15 chuyện biển quảng cáo (qc), 46 chuyện hàng xóm, tiền phòng và chuyện vui (n), 16 chuyện theo mùa (m), 3 chuyện an ninh (a). Chuyện đúng mùa và chuyện về biển đang treo được ưu tiên khi chọn.
+- `src/content/thoai.txt`: 350 câu ngắn và 72 đoạn đối đáp. `src/core/loi.ts` gom hoàn cảnh thật của từng khách (phòng, đồ hỏng, tiền, nghề, trời, biển, quan hệ, trí nhớ) rồi mới chọn câu. Câu vừa nói thì nghỉ, không lặp gần.
+- Bong bóng đổi màu theo tâm trạng, có loại chỉ hiện biểu tượng. Tối đa 3 trên điện thoại, 5 trên máy tính, mỗi người nghỉ 20 tới 45 giây, nhà dưới sáu người thì nghỉ 9 tới 18 giây.
+- `src/render/nho.ts`: 18 cảnh nhỏ ngoài phố chỉ để ngắm. Thêm bốn kiểu người đi đường, trời mưa thì mặc áo mưa.
+- Nâng cấp trong phòng có ngay khi mua, không cần thợ, không cần phòng trống. Bản lưu cũ đang chờ thợ thì qua một ngày là xong.
+- Màn hình dọc: mép dưới dừng ở mặt đường, phần dư để cho trời.

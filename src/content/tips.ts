@@ -35,6 +35,8 @@ export const TIPS: Record<string, [string, string]> = {
   moi: ['Mời khách dọn đi', 'Còn hợp đồng mà mời đi ngay thì trả cọc, đền thêm một khoản bằng cọc. Báo trước tới cuối tháng hoặc chờ hết hợp đồng thì nhẹ tiền hơn.'],
   gia: ['Chỉnh giá thuê', 'Giảm thì khách vui liền, chọn được giảm bao lâu. Tăng thì phải được khách gật đầu và chỉ tính từ kỳ sau, tiền đã đóng không đổi.'],
   chuyen2: ['Đề nghị đổi phòng', 'Chọn phòng rồi báo giá. Cho dọn miễn phí hoặc bớt tiền hai tháng đầu thì khách dễ chịu hơn.'],
+  nangcap: ['Nâng cấp phòng', 'Mua là có ngay, phòng đang có người ở vẫn làm được. Khách ở sẵn thì vui hơn, còn giá thuê giữ tới lúc gia hạn.'],
+  loi: ['Khách nói gì', 'Câu trên đầu khách là chuyện thật của họ. Đỏ là đang bực, xanh là hài lòng, hồng là chuyện tình cảm, xám là mệt. Họ nhớ cả lúc bạn sửa nhanh hay để chờ lâu.'],
   hong: ['Đồ hỏng', 'Chạm hình cờ lê để sửa. Đặt lịch thì rẻ hơn nhưng chờ hai ngày. Tự sửa rẻ nhất mà có khi hỏng thêm. Để quá năm ngày khách bực hơn. Xong rồi thì hết bị trừ điểm.'],
   trom: ['Mất đồ', 'Chưa chắc là trộm, có khi để quên hay mèo tha. Tìm giúp là khách đỡ buồn. Muốn ít bị hơn thì nâng An ninh trong Xây dựng.'],
   bung: ['Khách bỏ đi trong đêm', 'Tiền cọc đã tự trừ vào khoản còn thiếu. Chọn cách xử lý phòng, muốn cho thuê lại liền thì gọi người dọn.'],

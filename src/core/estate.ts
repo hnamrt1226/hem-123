@@ -60,16 +60,15 @@ export function roofBlock(g: Game, id: string) { if (g.b.roof.some((r) => r.id =
 export function buildRoof(g: Game, id: string, crew: Crew = 'thuong') { if (roofBlock(g, id)) return false; const r = ROOF[id]; return enqueue(g, { kind: 'roof', units: [], k: id, n: r.n, v: { c: roofFree(g, r.w) }, cost: r.cost, days: 3 + r.w * 3, crew }, crew); }
 export function removeRoof(g: Game, id: string) { g.b.roof = g.b.roof.filter((r) => r.id !== id); if (id === 'bienlon') for (const s of g.signs) if (s.st === 'active' && s.spot === 'mai') endSign(g, s, 'gỡ khung biển'); bust(); }
 export function buyDec(g: Game, id: string) { const d = DEC[id]; if (g.b.dec.includes(id) || !spend(g, d.cost)) return false; post(g, 'xay', -d.cost, d.n, { at: 'nha' }); g.b.dec.push(id); bust(); return true; }
-/** Nâng một hạng mục. Việc trong ngày thì xong liền, việc lâu vào lịch thợ. Cải tạo cần phòng trống. */
-export function slotBlock(g: Game, u: Unit, s: string, t: number) { const x = SLOT[s]; if (t < 1 || t > 5) return 'Đã cao nhất'; if (x.apt && u.k !== 'canho') return 'Chỉ có ở căn hộ'; if ((u.fin[s]?.t ?? 0) >= t && !u.fin[s]?.b) return 'Đã có'; if (jobOn(g, u.id)) return 'Phòng đang sửa'; if (u.st !== 'home') return 'Chưa phải phòng ở'; if (x.big && conOf(g, u.id)) return 'Cần phòng trống'; return ''; }
+/** Nâng một hạng mục trong phòng. Mua là có ngay, không cần thợ, có người ở vẫn làm được. */
+export function slotBlock(g: Game, u: Unit, s: string, t: number) { const x = SLOT[s]; if (t < 1 || t > 5) return 'Đã cao nhất'; if (x.apt && u.k !== 'canho') return 'Chỉ có ở căn hộ'; if ((u.fin[s]?.t ?? 0) >= t && !u.fin[s]?.b) return 'Đã có'; if (jobOn(g, u.id)) return 'Phòng đang sửa'; if (u.st !== 'home') return 'Chưa phải phòng ở'; return ''; }
 export function slotCost(u: Unit, s: string, t: number) { const cur = u.fin[s]?.t ?? 0; return Math.max(50_000, Math.round(((val(s, t) - (cur < t ? val(s, cur) * .3 : 0)) * theoRong(s, u.w)) / 5e4) * 5e4); }
 export const upFin = (u: Unit, s: string, t: number) => ({ ...u.fin, [s]: { t, w: 0 } });
 /** Giá thuê đề xuất tăng thêm nếu nâng */
 export const slotGain = (g: Game, u: Unit, s: string, t: number) => Math.round((withFin(u, upFin(u, s, t), () => marketRaw(g, u)) - marketRaw(g, u)) / 1e4) * 1e4;
 export function buySlot(g: Game, u: Unit, s: string, t: number): boolean {
   if (slotBlock(g, u, s, t)) return false; const c = slotCost(u, s, t), k = conOf(g, u.id), n = `${SLOT[s].n} cấp ${t} · ${u.id}`; if (!spend(g, c)) return false;
-  if (SLOT[s].days < 1) { post(g, 'xay', -c, n, { at: u.id }); u.fin[s] = { t, w: 0, d: today(g) }; thayMon(g, u.id, s); bust(); if (k) thank(g, k.h); return true; }
-  return enqueue(g, { kind: 'slot', units: [u.id], k: s, n, v: [[s, t]], cost: c, days: SLOT[s].days, crew: 'thuong' }, 'thuong');
+  post(g, 'xay', -c, n, { at: u.id }); u.fin[s] = { t, w: 0, d: today(g) }; thayMon(g, u.id, s); bust(); if (k) thank(g, k.h); return true;
 }
 const thank = (g: Game, h: string) => { if (!g.hhs[h].mods.some((m) => m.why === 'phòng vừa được nâng cấp')) g.hhs[h].mods.push({ a: 7, until: today(g) + 75, why: 'phòng vừa được nâng cấp' }); };
 export const LEAK = { cost: 6_000_000, days: 10 };
@@ -79,7 +78,7 @@ export function startJobs(g: Game) { let on = g.jobs.filter((j) => j.began !== n
 export function cancelJob(g: Game, id: string): number { const j = g.jobs.find((x) => x.id === id); if (!j) return 0; const back = j.began === null ? j.cost : Math.round(j.cost * (j.left / j.days) * .7); g.jobs = g.jobs.filter((x) => x !== j); post(g, 'huyxay', back, `Huỷ ${j.n}`, { at: j.units[0] ?? 'nha' }); if (j.began !== null && j.kind !== 'slot' && j.kind !== 'leak') for (const i of j.units) { const u = U(g, i); if (u) u.st = TPL[u.k] ? 'home' : 'frame'; } startJobs(g); return back; }
 function finishJob(g: Game, j: Job) {
   const d = today(g), b = g.b;
-  if (j.kind === 'floor') { b.floors++; for (const s of j.v.add) b.sys[s] ??= { d }; for (const x of j.v.units) b.units.push(mkUnit(g, b.floors - 1, x.c, x.k, x.st)); }
+  if (j.kind === 'floor') { b.floors++; g.flags.tangmoi = d; for (const s of j.v.add) b.sys[s] ??= { d }; for (const x of j.v.units) b.units.push(mkUnit(g, b.floors - 1, x.c, x.k, x.st)); }
   else if (j.kind === 'merge') { const A = U(g, j.units[0])!, B = U(g, j.units[1])!, u = mkUnit(g, A.f, A.c, 'canho'); u.fin = mergedFin(A, B); u.hist = [...A.hist, ...B.hist, { d, t: `Gộp phòng ${A.id} và ${B.id} thành căn hộ` }]; b.units = b.units.filter((x) => x !== A && x !== B); b.units.push(u); }
   else if (j.kind === 'unit' || j.kind === 'split') { const from = U(g, j.units[0]); b.units = b.units.filter((u) => !j.units.includes(u.id)); const { f, c, w, h, kind } = j.v; if (j.kind === 'split') for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const n = mkUnit(g, f + y, c + x, 'tro'); if (!x && from) for (const s of slotsOf('tro')) if (from.fin[s.id]) n.fin[s.id] = { ...from.fin[s.id] }; b.units.push(n); } else b.units.push(mkUnit(g, f, c, j.k, kind === 'tpl' ? 'home' : kind)); }
   else if (j.kind === 'sys') { b.sys[j.k] = { d }; if (j.k.startsWith('ngang')) { const c = b.cols++; for (let f = 0; f < b.floors; f++) b.units.push(mkUnit(g, f, c, '', 'frame')); } }
@@ -87,7 +86,7 @@ function finishJob(g: Game, j: Job) {
   else if (j.kind === 'leak') { const u = U(g, j.units[0])!; u.st = 'home'; u.fin.reno = { t: Math.max(2, u.fin.reno?.t ?? 0), w: 0 }; u.vac = d; u.next = d; bust(); }
   b.units.sort((a, c) => a.f - c.f || a.c - c.c); bust();
 }
-export function workDay(g: Game): Job[] { const done: Job[] = []; for (const j of [...g.jobs]) if (j.began !== null) { j.left--; if (j.left <= 0) { g.jobs = g.jobs.filter((x) => x !== j); finishJob(g, j); done.push(j); } } startJobs(g); return done; }
+export function workDay(g: Game): Job[] { const done: Job[] = []; /* bản lưu cũ còn việc nâng cấp đang chờ thợ thì cho xong luôn */ for (const j of g.jobs) if (j.kind === 'slot') { j.began ??= today(g); j.left = 0; } for (const j of [...g.jobs]) if (j.began !== null) { j.left--; if (j.left <= 0) { g.jobs = g.jobs.filter((x) => x !== j); finishJob(g, j); done.push(j); } } startJobs(g); return done; }
 
 /* ---------- SÂN & TIỆM ---------- */
 const CLEAN = 30;
