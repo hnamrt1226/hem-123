@@ -2,6 +2,10 @@
 
 Game web quản lý nhà trọ, tranh pixel 2D, chơi được trên điện thoại và máy tính. Không cần máy chủ, dữ liệu lưu ngay trong trình duyệt.
 
+Chơi ngay: https://hnamrt1226.github.io/hem-123/
+
+Mỗi lần cập nhật nhánh `main`, GitHub Actions tự build và đưa bản mới lên link này (`.github/workflows/pages.yml`).
+
 ## Chạy trên máy
 
 Cần Node 22 trở lên.
