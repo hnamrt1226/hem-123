@@ -59,37 +59,3 @@ lau|Quán lẩu, đông là vui, vui là ồn, nói trước cho rõ.
 chay|Quán chay, yên tĩnh, mùi nấm nhẹ thôi.
 tranhve|Lớp vẽ cho người mới. Ai cũng vẽ mèo, không ai giống mèo.
 vanphongpham|Bút thử bao nhiêu cũng được, miễn đừng vẽ lên tường.`.split('\n').map((l) => { const i = l.indexOf('|'); return [l.slice(0, i), l.slice(i + 1)]; }));
-/** id|tên|ngành|màu|giá k|lời chào */
-export const ADS = `toc|Tóc Anh Tẹo|làm đẹp|P|1300|Tóc trên biển là tóc thật của ảnh, hồi còn nhiều.
-com|Cơm Nhà Bếp Trưởng|ăn uống|r|1100|Biển có hình đĩa cơm to bằng cái xe. Ai đi qua cũng đói.
-ngoaingu|Ngoại ngữ Hé Lô|giáo dục|b|1500|Chữ trên biển đã kiểm tra chính tả ba lần. Sai lần thứ tư.
-gym|Gym Bắp Chuối|thể thao|k|1450|Người mẫu trên biển là trái chuối có cơ bắp.
-dt|Điện thoại Hai Sim|công nghệ|c|1700|Tụi em cần chỗ sáng để thấy rõ chữ “giảm giá”.
-nha|Nha khoa Cười Đi|sức khoẻ|W|1800|Hàm răng trên biển dài hai mét, ban đêm hơi đáng sợ.
-giat|Giặt là Thơm Phức|dịch vụ|t|1000|Biển trắng tinh. Dơ là tụi em mang về giặt.
-tra|Trà sữa Mây Lười|ăn uống|p|1550|Linh vật là cục mây đang ngủ, treo lên thấy buồn ngủ liền.
-xe|Xe điện Vọt|xe cộ|l|2000|Xe chạy êm nên biển phải nói to giùm.
-phim|Rạp Bắp Bơ|giải trí|y|1750|Mỗi tháng đổi hình phim mới, tháng này phim ma.
-banhkeo|Kẹo Dẻo Dai|ăn uống|p|1200|Kẹo nhai từ đầu hẻm tới cuối hẻm chưa hết.
-nuocngot|Nước Ngọt Sủi Bọt|ăn uống|r|1900|Hãng lớn, trả tiền đúng ngày, đòi biển thật to.
-migoi|Mì Gói Một Giờ Sáng|ăn uống|o|1650|Khách hàng của tụi em đang ở ngay trong nhà mình đó.
-caphe|Cà phê Thức Trắng|ăn uống|n|1400|Biển ghi: “Ngủ đi rồi mai uống”.
-vetinh|Internet Nhanh Như Chớp|công nghệ|b|1850|Mạng nhanh, chỉ có thợ lắp là tới chậm.
-app|App Giao Hàng Tới Liền|công nghệ|l|2100|Tụi em hứa “tới liền”, còn liền là bao lâu thì tuỳ hẻm.
-nganhang|Ngân hàng Heo Đất|tài chính|t|2300|Con heo trên biển to, bụng còn trống, ý nghĩa vậy thôi.
-baohiem|Bảo hiểm Lo Xa|tài chính|b|1950|Tụi em đã mua bảo hiểm cho chính cái biển này.
-noithat|Nội thất Vừa Khít|nhà cửa|n|1600|Sofa trong hình bỏ vừa phòng trọ, đã đo.
-son|Sơn Không Tróc|nhà cửa|c|1500|Tụi em sơn luôn mảng tường sau biển, khỏi tính tiền.
-nem|Nệm Ngủ Quên|nhà cửa|v|1700|Đèn biển xin tắt sớm, chớ bán nệm mà làm người ta mất ngủ.
-thuoc|Nhà thuốc Khoẻ Re|sức khoẻ|l|1350|Biển xanh, chữ trắng, không có hình viên thuốc biết cười.
-mat|Mắt kính Thấy Rồi|sức khoẻ|c|1300|Chữ trên biển cố tình hơi mờ. Ai thấy mờ thì ghé.
-yoga|Yoga Từ Từ|thể thao|m|1150|Người trên biển đang gập người. Từ từ rồi sẽ thẳng.
-bongda|Sân bóng Hết Hơi|thể thao|g|1250|Thuê sân một tiếng, chạy mười phút, thở năm chục phút.
-trungtam|Toán Cô Hiền|giáo dục|y|1200|Cô tên Hiền. Chỉ tên thôi.
-daylai|Dạy lái xe Bình Tĩnh|xe cộ|r|1450|Học viên tụi em đã đậu. Đậu vô lề.
-dulich|Du lịch Đi Đại|giải trí|b|1800|Hình biển xanh cát trắng, treo ở đây ai kẹt xe cũng muốn nghỉ việc.
-karaoke|Karaoke Lạc Tông|giải trí|v|1650|Đèn biển nhiều màu, xin phép sáng tới khuya được không?
-thucung|Spa Thú Cưng Lông Xù|dịch vụ|o|1100|Mẫu ảnh là Mèo Cam. Cát-xê hai hộp pate.
-chuyennha|Chuyển nhà Nhẹ Tênh|dịch vụ|k|1250|Treo ở nhà trọ là đúng khách nhất, nói nhỏ vậy thôi.
-cuoi|Áo cưới Gật Đầu|làm đẹp|P|1750|Tháng nào đẹp ngày là biển này có người đứng ngắm lâu lắm.`;
-export const ADSAY: Record<string, string> = Object.fromEntries(ADS.split('\n').map((l) => [l.split('|')[0], l.split('|')[5]]));

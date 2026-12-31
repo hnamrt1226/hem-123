@@ -12,6 +12,8 @@ import { dailyStalls, freshFin, mkUnit, workDay } from './estate';
 import { arrivals, auto, bizOffers, endings, info, monthStart, moods, msg, openH, payments } from './life';
 import { waitDay } from './don';
 import { doiNgay } from './doiphong';
+import { bungNgay, tromNgay } from './anninh';
+import { hongNgay } from './hong';
 import { chup } from './album';
 import { chayNgam, doiKhu, muaKhu } from './khu';
 import { socialDay } from './soc';
@@ -46,6 +48,7 @@ function festive(g: Game) { const d = today(g), a = ymd(d), t = tetDay(a.y).day;
 export function tick(g: Game): void {
   g.tick++; if (g.lo?.length) chayNgam(g, tick); const m = tickMin(g.tick), d = today(g); if (m % 60) return; const h = m / 60;
   if (h === 0) { bust(); endings(g); const a = ymd(d); if (a.d === 1) monthStart(g); if (a.d === 1 && a.m === 1) yearEnd(g); festive(g); }
+  if (h === 4) { bungNgay(g); tromNgay(g); } if (h === 7) hongNgay(g);
   if (h === 8) { arrivals(g); if (!g.flags.tiem && d >= g.flags.start + 4) { g.flags.tiem = d; info(g, 'Mấy tiệm trong hẻm', 'Dì May dặn: kéo qua hai bên nhà, chạm vào tiệm để làm quen. Thân với người ta thì có ngày nhờ được việc.'); } } if (h === 9) { payments(g); chase(g); }
   if (h === 10) for (const j of workDay(g)) { info(g, `Xong: ${j.n}`, 'Đội thợ dọn đồ, để lại mùi sơn mới.'); g.flags.xong = d; if (j.kind === 'floor') for (const u of vacant(g)) u.next = Math.min(u.next, d + 1); }
   if (h === 11) { waitDay(g); bizOffers(g); } if (h === 12) director(g); if (h === 18) { socialDay(g); doiNgay(g, (x) => msg(g, { ...x, until: d + 12 })); } if (h === 20) { moods(g); if (!g.khu && g.b.floors >= 10 && !g.flags.mokhu) { g.flags.mokhu = d; info(g, 'Mười tầng rồi, tính chuyện xa hơn', 'Dì May nghe có mấy miếng đất rao bán. Bấm nút bản đồ ở góc phải để coi. Mua hay không tuỳ con, nhà này vẫn chạy bình thường.'); } if (!g.khu) for (const x of GOALSET) if (!g.goals[x.id] && x.ok(g)) { g.goals[x.id] = d; const gift = GIFTS.find((k) => !g.b.dec.includes(k)); if (gift) { g.b.dec.push(gift); bust(); } info(g, x.n, `${x.d}${gift ? ` Cả xóm góp tặng: ${DEC[gift].n.toLowerCase()}.` : ''}`); } }

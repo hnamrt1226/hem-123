@@ -1,3 +1,4 @@
+import { CHUNG, suaHet } from './hong';
 /** Khu trọ thứ hai. Mỗi khu là một ván đầy đủ, dùng lại toàn bộ phòng, hợp đồng, khách. Khu đang mở giữ ví chung và danh sách các khu kia ở g.lo. */
 import type { Game } from './types';
 
@@ -6,7 +7,7 @@ import { clamp, hash } from './rng';
 import { ym, ymd } from './cal';
 import { collectReady, nid, post, today } from './money';
 import { bust, conOf, homes, living, market, U } from './home';
-import { acceptSign, acceptStall, fixAll, fixLeak, mkUnit } from './estate';
+import { acceptSign, acceptStall, fixLeak, mkUnit } from './estate';
 import { makeHH, negotiate } from './guest';
 
 import { info } from './life';
@@ -51,9 +52,9 @@ function gop(g: Game, x: Game) {
 }
 /** Người trông coi: thu tiền, cho thuê, trả lời chuyện thường, sửa đồ hư. Không tự xây hay nâng cấp. */
 export function trong(x: Game) {
-  const d = today(x); collectReady(x); for (const m of [...x.msgs]) { if (m.done) { m.read = true; continue; } const v = view(x, m); if (!v || !v.ch.length) continue; const free = v.ch.map((c, i) => (c.ok && !c.hint ? i : -1)).filter((i) => i >= 0), i = free.length ? (['gen', 'chung', 'ghep', 'tach'].includes(m.kind) ? free[free.length - 1] : free[0]) : v.ch.findIndex((c) => c.ok); if (i >= 0) decide(x, m.id, i); m.read = true; }
+  const d = today(x); collectReady(x); for (const m of [...x.msgs]) { if (m.done) { m.read = true; continue; } const v = view(x, m); if (!v || !v.ch.length) continue; const free = v.ch.map((c, i) => (c.ok && !c.hint ? i : -1)).filter((i) => i >= 0), i = free.length ? (['gen', 'chung', 'ghep', 'tach', 'hong'].includes(m.kind) ? free[free.length - 1] : free[0]) : v.ch.findIndex((c) => c.ok); if (i >= 0) decide(x, m.id, i); m.read = true; }
   for (const q of [...x.guests]) { const u = U(x, q.unit); if (!x.guests.includes(q) || !u || conOf(x, u.id)) continue; if (q.neg.st === 'moi') negotiate(x, q, { a: 'xem' }); for (let k = 0; k < 4 && x.guests.includes(q) && (q.neg.st === 'ban' || q.neg.st === 'chot'); k++) negotiate(x, q, q.neg.offer < market(x, u) * .82 ? { a: 'tuchoi' } : { a: 'dongy' }); }
-  const leak = x.b.units.find((u) => u.st === 'leak'); if (leak) fixLeak(x, leak); if (x.cash > 15e6) for (const u of homes(x)) fixAll(x, u); for (const o of [...x.offers]) if (o.kind === 'stall') acceptStall(x, o, 'fix', o.price, false); else acceptSign(x, o, { price: o.price, lit: !!o.lit, off: 22 });
+  const leak = x.b.units.find((u) => u.st === 'leak'); if (leak) fixLeak(x, leak); if (x.cash > 15e6) { for (const u of homes(x)) suaHet(x, u.id); suaHet(x, CHUNG); } for (const o of [...x.offers]) if (o.kind === 'stall') acceptStall(x, o, 'fix', o.price, false); else acceptSign(x, o, { price: o.price, lit: !!o.lit, off: 22 });
   if (ymd(d).d === 1 && living(x).length) post(x, 'chung', -CONG, 'Công người trông coi', { at: 'chung' });
 }
 /** Tính một giờ của khu không mở. Ví chung được cho mượn trong lúc tính để khu đó không tưởng mình hết tiền. */

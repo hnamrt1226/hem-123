@@ -265,7 +265,7 @@ _: Đèn sẽ rọi thẳng vô mấy phòng tầng thấp.
 *Nhận, chỉ bật tới 22 giờ||mon+900x6:Biển quảng cáo tối;rep+1|Tín gãi đầu rồi đồng ý, trả ít hơn một chút.
 *Nhận, treo ở hông nhà||mon+800x6:Biển hông nhà;mod.light+2x180|Đèn rọi ra hẻm, đường đi sáng hơn.
 *Bật cả đêm lấy đủ tiền||mon+1500x6:Biển sáng đêm;sat*-3;mod.quiet-6x180|Tiền đều. Cả tầng hai mua rèm.
-*Chọn bên khác||sign.toc;rep+1|Tín hẹn giới thiệu bên dễ chịu hơn.
+*Chọn bên khác||sign.trasua;rep+1|Tín hẹn giới thiệu bên dễ chịu hơn.
 # v154|Tiệm trà sữa muốn mở rộng|cart
 ^san nhan:ban +lytra@20,56 +lytra@44,56 *lap
 _: Hàng của quầy trong sân dài ra tới cổng. Chủ quầy xin thêm chỗ kê bàn.

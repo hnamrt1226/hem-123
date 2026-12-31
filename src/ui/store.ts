@@ -18,8 +18,10 @@ export const resetTrack = () => { cashWas = S.g?.cash ?? 0; };
 export const pop = (s: string) => { S.pop = s; S.popN++; bump(); };
 export const bill = (t: string, rows: Bill['rows'], net: string, up: boolean) => { S.bill = { t, rows, net, up, n: Date.now() }; bump(); };
 export function open(s: Sheet, reset = false) { S.bill = null; if (S.g && !S.g.flags['mo_' + s.t]) S.g.flags['mo_' + s.t] = 1; if (!S.stack.length) { clock.hold('sheet'); if (s.t !== 'intro') S.scene?.keep(); } if (reset) S.stack = [s]; else S.stack.push(s); bump(); }
+/** Bảng tự bật: xong là chạy lại tốc độ cũ, và để game chạy ít nhất NGHIB mili giây rồi mới bật bảng kế tiếp */
+export const NGHIB = 25000; export const tuBat = { on: false, ran: NGHIB }; export function openAuto(s: Sheet) { open(s, true); tuBat.on = true; }
 export function back() { S.stack.pop(); if (S.scene) S.scene.preview = null; if (!S.stack.length) closeAll(true); bump(); }
-export function closeAll(done = false) { if (S.stack.length || done) clock.release('sheet'); S.stack = []; S.tab = 'nha'; if (S.scene) { S.scene.sel = ''; S.scene.preview = null; S.scene.padR = 0; S.scene.padB = S.scene.nav; S.scene.restore(); } bump(); }
+export function closeAll(done = false) { if (S.stack.length || done) clock.release('sheet'); S.stack = []; if (tuBat.on) { tuBat.on = false; tuBat.ran = 0; } S.tab = 'nha'; if (S.scene) { S.scene.sel = ''; S.scene.preview = null; S.scene.padR = 0; S.scene.padB = S.scene.nav; S.scene.restore(); } bump(); }
 let cur: Promise<void> | null = null, again = false, snapped = '';
 /** Lưu ván. Gọi dồn thì lưu thêm một lần sau cùng, không bỏ sót. Qua tháng mới thì tự sao lưu. */
 export function persist(): Promise<void> {

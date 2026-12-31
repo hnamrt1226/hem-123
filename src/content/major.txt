@@ -81,17 +81,17 @@ Cô bán ngoài đầu hẻm. Mỗi sáng vẫn có một gói treo trên cổng
 tin: Em đo xong tường rồi! Bảng này sáng tới mức phi công cũng ghé.
 A: Em mới mua rèm cản sáng hôm qua. Cản được đèn đường thôi nha, không cản được phi công.
 *Xem thử bảng ban đêm từ cửa sổ||rep+1|b
-*Chỉ nhận bảng không đèn||sign.toc;sat.A+3|c
+*Chỉ nhận bảng không đèn||sign.comma;sat.A+3|c
 *Từ chối luôn||sat.A+6|=toi
 @b|2
 _: Bảy giờ tối, anh Tín bật đèn thử. Phòng của {A} sáng tới mức thấy rõ hạt cơm dưới gầm bàn.
 *Đặt hẹn giờ tắt lúc 22 giờ|cash>=1|cash-900;sys.hengio;sign.gym;sat.A+3|c
-*Mua rèm dày cho {A}|cash>=1|cash-950;sign.dt;sat.A+2|c
-*Tiền là tiền, bật tới sáng||sign.dt;sat.A-12;foot+2|d
+*Mua rèm dày cho {A}|cash>=1|cash-950;sign.novi;sat.A+2|c
+*Tiền là tiền, bật tới sáng||sign.novi;sat.A-12;foot+2|d
 @c|25
 tin: Chủ bảng mở thêm chi nhánh. Họ hỏi có tường nào "người ta còn ngủ được" không.
 *Giới thiệu nhà chú Kế||rep+3;cash+1500|e
-*Đòi giá cao hơn cho xóm mình||cash+800;sign.nha|e
+*Đòi giá cao hơn cho xóm mình||cash+800;sign.nhakhoa|e
 @d|15
 A: Em ngủ bằng khăn trùm mặt mười hai đêm. Đêm thứ mười ba em trùm luôn cái bảng.
 _: Tấm bảng đội một chiếc chăn hoa. Khách đi đường chụp hình rất đông.

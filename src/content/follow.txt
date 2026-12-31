@@ -48,3 +48,8 @@ A: Tụi em để dành được rồi. Cho em ghi thêm tên người yêu vô 
 A: Em được nhận rồi! Nhờ cú điện thoại đó á. Tối nay em mời trà cả xóm.
 *Chung vui với {A}||raise.A;sat.A+8;sat*+1;scene.lau|Tối đó bàn đá ngồi mười một người, hai người không quen ai.
 *Dặn {A} để dành tiền||raise.A;sat.A+4|{A} nghe lời, mời đúng một bình trà.
+# f_quaylai|Gói đồ gửi về nhà cũ||A:any
+^san A:be:e5 +thung@40,60 *hoi
+A: Có người gửi gói này cho mình nè. Họ nói hồi trước đi vội quá, giờ gửi lại cái chìa khoá với ít bánh quê.
+*Gọi cảm ơn họ||rep+1|Bên kia im một lúc rồi cười. Họ nói đang làm ở quê, đỡ nhiều rồi.
+*Chia bánh cho cả xóm||sat.A+3;sat*+1|Bánh hết trong mười phút. Chìa khoá treo lại lên bảng.

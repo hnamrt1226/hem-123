@@ -1,6 +1,11 @@
 # Tiến độ HẺM 123
 
 ## Đã có
+- Mời khách dọn đi (4 cách), đề nghị đổi phòng, chỉnh giá thuê ngay trong bảng phòng (`src/core/hopdong.ts`, `src/ui/hopdong.tsx`). Khách sắp đi thì rao phòng trước được.
+- An ninh 5 cấp, 15 kiểu mất đồ, khách bùng tiền trọ (`src/core/anninh.ts`, `src/content/trom.ts`).
+- Biển quảng cáo một chỗ trước nhà, 5 cấp, 36 đối tác (`src/core/bien.ts`, `src/content/bien.ts`, vẽ ở `src/render/bien.ts`).
+- Đồ hỏng: hình cờ lê trên phòng, gọi thợ, đặt lịch, nhờ hàng xóm, tự sửa, thay mới (`src/core/hong.ts`, `src/content/hong.ts`). Tối đa 3 món một tháng.
+- Bảng tự bật cách nhau ít nhất 25 giây game chạy, đóng xong chạy tiếp tốc độ cũ, khoá máy mở lại cũng vậy.
 - Lõi: giờ thật, hoá đơn theo tháng, cọc giữ riêng, hợp đồng 0, 6, 12 tháng, xin khất, bỏ cọc, sổ khớp từng đồng.
 - Hướng dẫn 3 việc bắt buộc khi vào game (cho thuê phòng, sửa phòng dột, cho thời gian chạy), chỉ chỗ cần chạm sáng lên (`Den` trong `src/ui/guide.tsx`). Có thể bỏ qua, xem lại trong Cài đặt, Cách chơi.
 - Mỗi tính năng có mẹo riêng hiện lần đầu gặp (`src/content/tips.ts`). Thêm tính năng thì phải thêm mẹo.

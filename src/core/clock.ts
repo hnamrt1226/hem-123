@@ -20,7 +20,9 @@ export class Clock {
   /** Bảng lồng nhau: mỗi bảng giữ một khoá, chỉ chạy lại khi mọi khoá đã nhả. */
   hold(k: string) { this.holds.set(k, (this.holds.get(k) ?? 0) + 1); }
   release(k: string) { const n = (this.holds.get(k) ?? 0) - 1; if (n > 0) this.holds.set(k, n); else this.holds.delete(k); }
-  /** Ẩn tab, khoá máy: ngừng hẳn, quay lại phải bấm chạy. */
+  /** Ẩn tab, khoá máy thì tạm giữ, mở lại là chạy tiếp đúng tốc độ cũ. */
+  an(hidden: boolean) { if (hidden) this.holds.set('an', 1); else this.holds.delete('an'); }
+  /** Ngừng hẳn: rời ván hoặc ván đang mở ở tab khác. */
   background() { this.speed = 0; }
   advance(ms: number): number {
     if (!this.running) return 0;

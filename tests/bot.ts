@@ -4,9 +4,10 @@ import { avgSat, newGame, runDays } from '../src/core/engine';
 import { missing, negotiate } from '../src/core/guest';
 import { conOf, homes, living, market, residents, U, vacant } from '../src/core/home';
 import { collectReady, reconcile, today } from '../src/core/money';
-import { buyUp, upgrades, acceptSign, acceptStall, buildFloor, buildSys, buySlot, fixAll, fixLeak, floorQuote, slotCost, slotBlock, slotGain, sysBlock } from '../src/core/estate';
+import { buyUp, upgrades, acceptSign, acceptStall, buildFloor, buildSys, buySlot, fixLeak, floorQuote, slotCost, slotBlock, slotGain, sysBlock } from '../src/core/estate';
 import { decide, view, ARC } from '../src/core/story';
 import { SLOTS, SYS } from '../src/content/house';
+import { suaHet } from '../src/core/hong';
 import { EXT, extCost, takeExt } from '../src/core/life';
 import { rint, rnd } from '../src/core/rng';
 import type { Game } from '../src/core/types';
@@ -20,7 +21,7 @@ export function play(seed: number, plan: Plan, years: number, log = false) {
     for (const x of [...g.guests]) { if (!g.guests.includes(x) || conOf(g, x.unit)) continue; if (x.neg.st === 'moi') negotiate(g, x, { a: 'xem' }); for (let k = 0; k < 4 && g.guests.includes(x) && (x.neg.st === 'ban' || x.neg.st === 'chot'); k++) negotiate(g, x, plan === 'cao' && k < 2 ? { a: 'gia', price: Math.max(x.neg.offer, market(g, U(g, x.unit)!)) * 1.18 } : plan === 'cao' && x.neg.offer < market(g, U(g, x.unit)!) * 1.1 ? { a: 'tuchoi' } : plan === 'lieu' && k < 2 ? { a: 'giu' } : { a: 'dongy' }); }
     const leak = g.b.units.find((u) => u.st === 'leak'); if (leak) fixLeak(g, leak);
     const res = plan === 'hien' ? 11e6 : plan === 'xay' ? 9e6 : 5e6;
-    for (const u of homes(g)) if (g.cash > res) fixAll(g, u);
+    for (const u of homes(g)) if (g.cash > res) suaHet(g, u.id);
     for (const o of [...g.offers]) if (o.kind === 'stall') acceptStall(g, o, 'fix', o.price, false); else acceptSign(g, o, { price: o.price, lit: !!o.lit, off: 22 });
     const danh = floorQuote(g, 'coban'), cat = plan !== 'lieu' && day > 100 && !danh.no && vacant(g).length === 0 && g.cash > danh.cost * .3; // đang để dành xây tầng thì chưa mua đồ
     if (day % 6 === 0 && plan !== 'lieu' && !cat) { let best: { u: string; s: string; t: number; v: number } | null = null; for (const u of homes(g)) for (const s of SLOTS) { const t = (u.fin[s.id]?.t ?? 0) + 1; if (slotBlock(g, u, s.id, t)) continue; const c = slotCost(u, s.id, t); if (g.cash < c + res * 2 || t > (plan === 'hien' ? 4 : 3)) continue; const v = slotGain(g, u, s.id, t) / c * (conOf(g, u.id) ? .5 : 1); if (!best || v > best.v) best = { u: u.id, s: s.id, t, v }; } if (best && best.v > .008) buySlot(g, U(g, best.u)!, best.s, best.t); }

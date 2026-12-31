@@ -1,3 +1,5 @@
+import { bienCau, bienSat } from './bien';
+import { hongSat } from './hong';
 import type { Attr, Attrs, Game, HH, RoomCon, Unit } from './types';
 import { ATTRS, CTX, HABIT, TASTE } from '../content/people';
 import { DEC, FAC, FINISH, FLOOR, ROOF, SHOP, SIGNSPOT, SLOT, slotsOf, SYSM, theoRong, TPL, FACV, INC, SYSV } from '../content/house';
@@ -62,7 +64,7 @@ export function interactions(g: Game, u: Unit): Inter[] {
   const o: Inter[] = [], t = (s: string) => u.fin[s]?.t ?? 0, add = (id: string, n: string, attr: Attr, a: number, why: string, fix: string) => o.push({ id, n, attr, a, why, fix });
   const over = kwUse(g) - kwCap(g); if (over > 0 && t('cool') >= 3) add('taidien', 'Quá tải điện', 'cool', -Math.min(22, 8 + over * 2), 'Máy lạnh nhảy cầu dao giờ cao điểm.', 'Nâng tải điện');
   if (t('cool') >= 3 && t('reno') >= 5 && t('decor') < 3) add('kinhnong', 'Kính hứng nắng', 'cool', -6, 'Cửa kính lớn không rèm làm máy lạnh đuối.', 'Nâng trang trí lên cấp 3 để có rèm');
-  const signs = g.signs.filter((s) => s.st === 'active' && s.lit); for (const s of signs) { const sp = SIGNSPOT.find((x) => x.id === s.spot)!; if (Math.abs(sp.f - u.f) < 1 && s.off > 22) { let a = -4 * sp.bright; if (hasSys(g, 'hengio')) a *= .15; if (hasSys(g, 'chansang')) a *= .4; if (t('decor') >= 3) a *= .4; add('biensang', 'Biển sáng khuya', 'quiet', Math.round(a), 'Đèn biển rọi qua cửa sổ.', 'Hẹn giờ, tấm chắn hoặc rèm cản sáng'); } }
+  const signs = g.signs.filter((s) => s.st === 'active' && s.lit && s.spot !== 'bien'); for (const s of signs) { const sp = SIGNSPOT.find((x) => x.id === s.spot)!; if (Math.abs(sp.f - u.f) < 1 && s.off > 22) { let a = -4 * sp.bright; if (hasSys(g, 'hengio')) a *= .15; if (hasSys(g, 'chansang')) a *= .4; if (t('decor') >= 3) a *= .4; add('biensang', 'Biển sáng khuya', 'quiet', Math.round(a), 'Đèn biển rọi qua cửa sổ.', 'Hẹn giờ, tấm chắn hoặc rèm cản sáng'); } }
   if (t('kit') >= 1 && t('kit') < 4 && t('reno') <= 1) add('amkhoi', 'Khói bếp quẩn', 'clean', -7, 'Có bếp mà phòng bí.', 'Cải tạo phòng hoặc bếp có hút mùi');
   if (t('wc') >= 4 && kwUse(g) > kwCap(g)) add('nuocnguoi', 'Nước nóng chập chờn', 'wc', -7, 'Máy nước nóng thiếu điện.', 'Nâng tải điện');
   if (bikesNow(g) > bikeCap(g)) add('chenxe', 'Chen chỗ xe', 'park', -Math.min(26, 6 + (bikesNow(g) - bikeCap(g)) * 4), 'Xe nhiều hơn chỗ, sáng phải dắt giùm nhau.', 'Nâng bãi xe hoặc thu gọn quầy');
@@ -107,7 +109,7 @@ export function marketRaw(g: Game, u: Unit): number {
 /** Tính thử với hạng mục khác mà không đụng vào phòng thật */
 export function withFin<T>(u: Unit, fin: Unit['fin'], fn: () => T): T { const old = u.fin; u.fin = fin; bust(); try { return fn(); } finally { u.fin = old; bust(); } }
 /** mức hút khách theo giá: 1 là đúng giá */
-export function interest(g: Game, u: Unit, price = market(g, u)) { const m = market(g, u) || 1, seg = g.mk[segment(u)] / 100; return clamp(Math.exp(-(price / m - 1) * 4.2) * seg * CTX[g.ctx].dem * (.75 + g.rep / 200) * (110 / (60 + g.mk.riv * .5)), .02, 2.4); }
+export function interest(g: Game, u: Unit, price = market(g, u)) { const m = market(g, u) || 1, seg = g.mk[segment(u)] / 100; return clamp(Math.exp(-(price / m - 1) * 4.2) * seg * CTX[g.ctx].dem * (.75 + g.rep / 200) * (110 / (60 + g.mk.riv * .5)) * bienCau(g), .02, 2.4); }
 export const interestName = (x: number) => (x > 1.5 ? 'Rất cao' : x > 1.05 ? 'Cao' : x > .65 ? 'Trung bình' : x > .35 ? 'Thấp' : 'Rất thấp');
 /** Ghìm từng lý do: lệch ít thì tính gần đủ, lệch nhiều thì chậm dần, không lý do nào một mình cộng hay trừ quá 12 điểm */
 const ghim = (x: number) => (x < 0 ? -12 * (1 - Math.exp(x / 12)) : 12 * (1 - Math.exp(-x / 12)));
@@ -119,6 +121,7 @@ export function mood(g: Game, h: HH, c: RoomCon) {
   const pr = clamp(((m - rent) / m) * 60, -15, 14); s += pr; parts.push([pr < 0 ? 'gia' : '+gia', pr]); if (pr < -8) why.push([pr * 4, 'gia']); if (pr > 8) why.push([pr * 3, '+gia']);
   for (const x of h.mods) if (x.until > d) { const n = (x.a > 0 ? '+' : '') + '~' + x.why, o = parts.find((q) => q[0] === n); if (o) o[1] += x.a; else parts.push([n, x.a]); if (Math.abs(x.a) >= 5) why.push([x.a * 5, (x.a > 0 ? '+' : '') + '~' + x.why]); }
   for (const p of parts) if (p[0].includes('~')) { p[1] = clamp(p[1], -14, 18); s += p[1]; }
+  const bi = bienSat(g, h), ho = hongSat(g, h); if (bi) { s += bi; parts.push([bi < 0 ? 'bien' : '+bien', bi]); if (Math.abs(bi) > 3) why.push([bi * 5, bi < 0 ? 'bien' : '+bien']); } if (ho) { s += ho; parts.push(['hong', ho]); why.push([ho * 6, 'hong']); }
   const fr = Object.values(h.rel).reduce((q, v) => q + (v > 40 ? 2 : v < -20 ? -2 : 0), 0); s += clamp(fr, -8, 9); parts.push([fr < 0 ? 'ghet' : '+than', clamp(fr, -8, 9)]);
   const t = TPL[u.k]; if (t && h.mem.length > t.cap) { s -= 9; parts.push(['chat', -9]); why.push([-60, 'chat']); } if (h.pet && !g.pol.pet) { s -= 7; parts.push(['thu', -7]); why.push([-50, 'thu']); }
   return { s: clamp(s), parts, why: why.sort((x, y) => Math.abs(y[0]) - Math.abs(x[0])).slice(0, 3).map((x) => x[1]) };
