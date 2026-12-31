@@ -14,7 +14,6 @@
 
 ## Chưa làm, chưa kiểm
 - Chưa thử trên điện thoại thật, Safari, Firefox.
-- Chưa có âm thanh.
 - Phòng gần như luôn kín khách trong mô phỏng, độ khó về sau còn nhẹ.
 
 ## Cốt truyện rõ mạch, tiện ích ghi rõ lợi ích
@@ -52,3 +51,7 @@
 - Điện thoại: lớp đệm cho nền và toà nhà khi nhìn xa, người ngoài khung nhìn cập nhật 4 lần mỗi giây, tự giảm độ nét khi dưới 25 khung mỗi giây.
 
 Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi chơi lâu dài; 9 ván mô phỏng 10 năm chưa chạy lại sau V5.
+
+## Âm thanh
+
+- `src/ui/am.ts` tự tạo nhạc nền ngày và đêm, 9 tiếng động, mưa, chim, dế, xe bằng Web Audio, không có tệp nhạc. Nút loa ở góc phải và màn đầu, hai thanh âm lượng trong Cài đặt.
