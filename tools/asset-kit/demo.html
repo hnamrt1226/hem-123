@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hẻm 47 · Xưởng phối đồ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#142f35;color:#fff1cf;font:16px/1.45 system-ui}main{max-width:940px;margin:auto;padding:14px}h1{font-size:clamp(21px,4vw,31px);margin:4px 0 10px}b{color:#ffbc65}canvas{width:100%;image-rendering:pixelated;display:block}header{position:sticky;top:0;z-index:1;background:#142f35;padding-bottom:8px}#stage{background:#24464b;border-radius:9px;overflow:hidden;max-width:820px;margin:auto}nav,#actions{display:flex;gap:5px;flex-wrap:wrap;margin:8px auto 0}button,select{font:inherit;color:inherit;min-height:44px;border:1px solid #659093;background:#24464b;border-radius:7px;cursor:pointer;padding:5px 10px}button.on,#mix{background:#ffc275;color:#233440;border-color:transparent;font-weight:700}label{display:grid;gap:5px;color:#f4cc9e;font-size:14px}select{min-width:0;width:100%;font-size:16px;color:#fff9e6}#fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;padding:12px 0}p{color:#bcd4ca;font-size:14px}button{flex:auto}@media(max-height:520px){header{position:static}}
+</style><main><h1><b>HẺM 47</b>　Xưởng phối đồ</h1>
+<header><div id="stage"><canvas width="256" height="112"></canvas></div>
+<nav><button>Nhân vật</button><button>Phòng</button><button>Quầy &amp; bếp</button></nav>
+<div id="actions"><button id="mix">Phối ngẫu nhiên</button><button id="move">Đi thử</button><button id="face">Quay mặt</button></div></header>
+<div id="fields"></div><button id="save">Lưu bộ phối JSON</button> <button id="pic">Tải ảnh PNG</button>
+<p>Chọn từng món để thay đổi. Tóc trước và sau tự ghép cùng mẫu. Chế độ quầy cho xem riêng các món ngoại thất và bếp. Ảnh PNG lưu đúng khung đang xem.</p></main>
+<script>
+/*RENDER*/
+const manifest=/*MANIFEST*/, atlas=new Image()
+const names={skin:'Tông da',face:'Biểu cảm',hair:'Tóc',top:'Áo',bottom:'Quần / váy',shoes:'Giày dép',hat:'Nón / cài tóc',detail:'Chi tiết mặt',extra:'Phụ kiện áo',hand:'Đồ cầm',wall:'Tường',floor:'Sàn',window:'Cửa sổ',door:'Cửa ra vào',bed:'Giường',desk:'Bàn',seat:'Ghế',storage:'Tủ / kệ',rug:'Thảm',plant:'Cây',cool:'Làm mát',light:'Đèn',side:'Đồ dùng',art:'Tranh',shelf:'Kệ treo',stall:'Quầy',sign:'Biển',awning:'Mái hiên',balcony:'Ban công',kitchen:'Bếp'}
+const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d'),tabs=[...document.querySelectorAll('nav button')],parts=['actor','room','street']
+let kit,tab=0,walking=false,flip=false,tick=0
+const state={actor:{skin:'s1',hair:'h2c1',face:'e1',top:'t3c0',bottom:'b2c6',shoes:'q0c5',hat:'m5',extra:'a0'},room:{},street:{}}
+function slots(){return Object.keys(names).filter(k=>kit.options(parts[tab]+'/'+k).length)}
+function panel(){
+ tabs.forEach((b,i)=>b.classList.toggle('on',tab===i))
+ $('#fields').replaceChildren()
+ for(const k of slots()){
+ const group=parts[tab],l=document.createElement('label'),select=document.createElement('select')
+ l.textContent=names[k]
+ if(!['skin','hair','face','top','bottom','shoes','wall','floor'].includes(k))select.add(new Option('Bỏ món này',''))
+ for(const opt of kit.options(group+'/'+k))select.add(new Option(opt.label,opt.key))
+ select.value=state[group][k]||''
+ select.onchange=()=>{state[group][k]=select.value;paint()}
+ l.append(select);$('#fields').append(l)
+ }
+ $('#move').hidden=$('#face').hidden=tab===2;paint()
+}
+function paint(){
+ ctx.fillStyle='#24464b';ctx.fillRect(0,0,256,112)
+ if(tab===2){
+ for(const [k,x,y] of [['awning',65,24],['balcony',65,59],['sign',190,30],['stall',190,99],['kitchen',65,102]])if(state.street[k])kit.draw(ctx,'street/'+k+'/'+state.street[k],x,y)
+ return
+ }
+ kit.room(ctx,state.room,64)
+ let frame=walking?tick%4:0,blink=walking&&tick%32===0
+ kit.actor(ctx,state.actor,32,102,{frame,blink,flip,scale:2})
+ kit.actor(ctx,state.actor,walking?90+Math.abs(tick%80-40)*3.5:152,103,{frame,blink,flip:walking?(tick%80<40)!==flip:flip})
+}
+tabs.forEach((b,i)=>b.onclick=()=>{tab=i;panel()})
+$('#mix').onclick=()=>{for(const k of slots()){let g=parts[tab],opts=kit.options(g+'/'+k);state[g][k]=['hat','extra','detail','hand'].includes(k)&&Math.random()<0.55?'':opts[Math.floor(Math.random()*opts.length)].key}panel()}
+$('#face').onclick=()=>{flip=!flip;paint()}
+$('#move').onclick=()=>{walking=!walking;$('#move').textContent=walking?'Dừng':'Đi thử';paint()}
+function dl(url,file){let a=document.createElement('a');a.href=url;a.download=file;a.click()}
+$('#save').onclick=()=>dl('data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify({version:1,...state},null,2)),'hem47-look.json')
+$('#pic').onclick=()=>{const c=document.createElement('canvas');c.width=1024;c.height=448;const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(canvas,0,0,1024,448);dl(c.toDataURL(),'hem47.png')}
+atlas.onload=()=>{kit=makeKit(manifest,atlas)
+ for(let a of manifest.assets){if(a.slot.startsWith('room/')&&(a.key==='wall2'||a.key==='v2'))state.room[a.slot.split('/')[1]]=a.key;if(a.slot.startsWith('street/')&&a.key==='v0')state.street[a.slot.split('/')[1]]=a.key}
+ panel();setInterval(()=>{if(walking&&!document.hidden&&tab!==2){tick++;paint()}},140)}
+atlas.src='data:image/png;base64,/*ATLAS*/'
+</script></html>

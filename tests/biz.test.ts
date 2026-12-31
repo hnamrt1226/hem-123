@@ -1,0 +1,13 @@
+import { expect, it } from 'vitest';
+import { newGame, runDays } from '../src/core/engine';
+import { negotiate } from '../src/core/guest';
+import { SHOPS, PARTNER } from '../src/content/house';
+import { ADSAY, SEASON, SHOPSAY } from '../src/content/biz';
+import { spr } from '../src/render/px';
+import { ACT } from '../src/render/people';
+import { ymd } from '../src/core/cal';
+import { today } from '../src/core/money';
+void spr;
+it('hàng nào cũng đủ dữ liệu, có lời chào', () => { expect(new Set(SHOPS.map((s) => s.id)).size).toBe(SHOPS.length); expect(SHOPS.length).toBeGreaterThan(55); expect(PARTNER.length).toBeGreaterThan(30); for (const s of SHOPS) { expect(SHOPSAY[s.id], s.id).toBeTruthy(); expect(Number.isFinite(s.rent * s.cust * s.bill * s.cogs), s.id).toBe(true); expect(s.peak.every((p) => p >= 0 && p < 24), s.id).toBe(true); } for (const p of PARTNER) { expect(ADSAY[p.id], p.id).toBeTruthy(); expect(p.price).toBeGreaterThan(5e5); } void ACT; });
+it('người tới hỏi đa dạng, ít lặp lại, hàng mùa đúng mùa', () => { const g = newGame({ seed: 11 }), stall: string[] = [], sign: string[] = []; const done = new Set<string>(); runDays(g, 365 * 2, (g) => { for (const o of [...g.offers]) { if (done.has(o.id)) continue; done.add(o.id); (o.kind === 'stall' ? stall : sign).push(o.model); if (o.kind === 'stall' && SEASON[o.model]) expect(SEASON[o.model]).toContain(ymd(today(g)).m); } g.offers = []; }); console.log(stall.length, sign.length); expect(stall.length).toBeGreaterThan(15); expect(sign.length).toBeGreaterThan(10); expect(new Set(stall).size / stall.length).toBeGreaterThan(.7); expect(new Set(sign.slice(0, 20)).size).toBeGreaterThan(Math.min(20, sign.length) * .85); }, 60000);
+it('ván mới nào cũng có ít nhất một khách chịu thuê ngay, không kẹt hướng dẫn', () => { for (let s = 1; s <= 400; s++) { const g = newGame({ seed: s }); expect(g.guests.length, 'hạt ' + s).toBe(3); const x = g.guests[0]; negotiate(g, x, { a: 'xem' }); for (let k = 0; k < 4 && g.guests.includes(x) && x.neg.st !== 'thoi'; k++) negotiate(g, x, { a: 'dongy' }); expect(g.stats.signed, 'hạt ' + s).toBe(1); } }, 60000);

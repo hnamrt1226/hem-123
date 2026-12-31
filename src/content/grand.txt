@@ -1,0 +1,442 @@
+# homay|Xóm trọ của Dì May|dai||A:any|giay=.55
+@a|3
+may: Con coi nhà hai bữa nay, thấy sao? Chân Dì bớt đau rồi, mà đi còn phải chống gậy.
+may: Có cái hộp thiếc Dì bỏ quên trong tủ bếp. Con mở ra giùm Dì.
+_: Trong hộp có ba mươi tấm hình, mỗi năm một tấm, chụp người thuê đứng trước cổng. Có một tấm là má và bạn hồi nhỏ. Dưới cùng là tờ giấy đất đã ố.
+_: Tấm hình đầu tiên có hai cô gái trẻ khoác vai nhau. Một người là Dì May. Mặt người kia bị gấp lại.
+*Hỏi Dì về tờ giấy đất||flag.hopthiec|b
+*Hỏi Dì người bị gấp mặt là ai||flag.hopthiec;rep+1|b
+*Treo ba mươi tấm hình lên hành lang||cash-300;sat*+3|b
+@b|6
+to: Tôi nghe có người gọi lên phường hỏi mua cả Hẻm 123. Không xưng tên, chỉ để lại số điện thoại đuôi 99.
+ke: Họ gọi tui trước. Họ hỏi giá, hỏi diện tích, hỏi hẻm có dễ dọn người không.
+A: Dọn người là dọn tụi con hả?
+*Lên phường hỏi giấy đất cho chắc||cash-200;flag.hoiphuong|c
+*Hỏi thẳng Dì May||sat*+1|c
+*Hứa với cả nhà là không ai phải dọn||sat*+4;rep+1|c
+@c|9
+may: Đất này má để lại cho hai chị em. Muốn bán hay muốn giữ đều phải có chữ ký của nó. Nó tên Lành.
+may: Ba mươi năm trước hai đứa cãi nhau, nó bỏ đi. Dì viết thư xin lỗi, nó không trả lời lần nào.
+_: Số đuôi 99 chắc chắn cũng đang tìm cô Lành.
+*Chở Dì May đi gặp cô Lành||cash-500;sat.A+4|[t:giay]d/e
+*Nhờ người làm giấy tờ đàng hoàng|cash>=6|cash-6000;flag.luatsu|d
+*Rủ cả xóm viết thư cho cô Lành||sat*+4;flag.thuxom|d
+*Đưa lá thư chú Bảy giữ ba mươi năm|flag:thulanh|sat*+5;rep+2|d
+*Để hai chị em tự tính||sat*+1|e
+@d|8
+_: Một chiều mưa, có người phụ nữ đứng ngoài cổng rất lâu. Tay cầm ổ bánh, tay cầm cây bút.
+may: Lành hả? Vô nhà đi, ướt hết rồi.
+_: Cô Lành nhìn dãy phòng, nhìn cái cổng cũ, rồi hỏi: "Chị vẫn để chìa khoá phòng em trên cái đinh đó hả?"
+*Mời hai cô ăn cơm với cả xóm||cash-400;sat*+5;scene.tiec|f
+*Để hai chị em ngồi riêng ngoài sân||rep+1|f
+*Xin góp tiền mua dần phần đất của cô|cash>=12|cash-12000;mon-600x12:Góp phần đất của cô Lành;flag.muadat|f
+@e|8
+_: Sáng nay có người tới đo đất. Họ nói cô Lành đã nhận lời bán, chỉ còn chờ ký.
+may: Nó muốn bán thì Dì cũng không trách được. Dì có lỗi trước.
+A: Tụi con dọn đi đâu giờ? Phòng rẻ vầy đâu còn chỗ nào.
+*Gom hết tiền mua lại phần cô Lành|cash>=15|cash-15000;flag.muadat|f
+*Gửi cô cuốn sổ hình của cả xóm||sat*+4;flag.thuxom|f
+*Trả cô tiền thuê sân hông mỗi tháng||mon-300x12:Thuê sân hông của cô Lành;mod.park+4x700|f
+@f|7
+_: Tờ giấy đất đã đủ hai chữ ký. Số đuôi 99 gọi tới một lần nữa, nghe tin rồi cúp máy.
+may: Xong rồi. Giờ Dì giao thiệt đó. Con muốn chỗ này sau này thành cái gì?
+*Một xóm trọ ai cũng biết tên nhau||sat*+5|[flag:thuxom]=xom/=nha
+*Một toà nhà cao, sáng đèn||rep+3;foot+2|=cao
+*Một chỗ rẻ, sạch, không dột||sat*+3|=nha
+=xom|Con hẻm có tên|rep+5;sat*+4;dec.bangtin;flag.xomdimay
+Tấm hình thứ ba mươi mốt được chụp trước cổng. Lần này không ai bị gấp mặt. Cô Lành xin một phòng để cuối tuần về ngủ.
+=cao|Lời hẹn với bầu trời|rep+3;mkp.cap+6;flag.xomdimay
+Dì May đứng dưới sân chỉ tay lên trời, hỏi cô Lành thích ở tầng mấy. Cô nói tầng nào cũng được, miễn gần chị.
+=nha|Bớt dột là được|sat*+6;flag.xomdimay
+Dì May để lại hộp thiếc cho bạn. Trong hộp có thêm một tấm hình mới: người đang giữ chùm chìa khoá.
+
+# sotdat|Cơn sốt đất|dai|d>=60 done:homay|A:any|sap=.6;co=.45
+@a|3
+ship: Dạo này giao toàn tài liệu nhà đất. Đầu đường có sáu công ty nhà đất, chung một số điện thoại. Đuôi 99.
+ke: Miếng của tui sáng nay được trả gấp rưỡi. Tui chưa kịp tưới cây.
+_: Giá đất quanh hẻm bắt đầu nhảy.
+*Ngồi yên quan sát||town.broker;mkp.dat+14|b
+*Hỏi giá phần nhà mình||town.broker;mkp.dat+14;flag.hoigia|b
+*Hỏi ông Ba nguồn tin||town.broker;mkp.dat+14;flag.nguontin|b
+@b|32
+_: Bảng "Mua đất" mọc nhanh hơn cỏ. Có tin sắp mở trung tâm thương mại.
+A: Con lo quá. Người ta gõ cửa hỏi con có phải chủ không, con nói con thuê, họ xin lỗi như có tang.
+*Trấn an cả xóm bằng văn bản||sat*+5;flag.camket|c
+*Tăng giá phòng trống theo trào lưu||mk.dan+8;sat*-3|c
+*Vay nóng mua miếng bên cạnh|cash>=20|cash-20000;flag.omdat|c
+*Bán bớt quyền thuê bãi xe||cash+9000;mod.park-10x500|c
+@c|40
+to: Bản đồ quy hoạch treo ở quán cà phê là đồ in ngoài tiệm. Tôi coi góc giấy có logo tiệm in.
+_: Có thể ông Ba nói đúng. Có thể người ta in lại bản thật.
+*Đem bản đồ đi kiểm tra||cash-500;flag.banthat|d
+*Cảnh báo hàng xóm đừng đặt cọc||rep+3;flag.canhbao|d
+*Giữ kín, tranh thủ bán phần đã ôm|flag:omdat|cash+26000;rep-3;flag.bansom|d
+@d|45
+ke: Tui nhận cọc rồi. Họ hẹn thứ Hai. Tui không nhớ họ nói thứ Hai nào.
+A: Quán nước hôm nay không ai nói chuyện đất nữa. Lạ ghê.
+*Giúp chú Kế đòi quyền lợi||cash-1500;rep+3|[t:sap]e/f
+*Mua rẻ lại miếng của chú Kế|cash>=25|cash-25000;flag.omdat|[t:sap]e/f
+*Đứng ngoài||sat*-1|[t:sap]e/f
+@e|30
+_: Giá rơi nhanh như lúc lên. Mấy tấm bảng xiêu vẹo, có tấm được lấy che chuồng gà.
+*Miễn một tháng tiền sân cho hàng quán khó khăn||cash-2000;rep+4;mkp.dat-20;untown.broker|[flag:camket]=giu/=vo
+*Mua đất lúc không ai mua|cash>=30|cash-30000;mkp.dat-20;untown.broker;flag.datre|=om
+*Quay về việc sửa phòng||sat*+3;mkp.dat-20;untown.broker|[flag:camket]=giu/=vo
+@f|30
+_: Hoá ra có dự án thật. Hai dãy nhà cuối đường được mua, dựng cẩu tháp.
+*Cho thợ công trình thuê phòng||town.site;mk.dan+14;refer2|=that
+*Ký giữ giá cho người ở cũ||town.site;sat*+6;rep+3|=giu
+*Bán quyền đặt biển cho dự án||town.site;cash+8000;sat*-2|=that
+=giu|Không ai phải dọn|rep+5;sat*+5
+Tờ cam kết in chữ to vẫn dán ở cổng. Người thuê xin một bản để gửi về quê cho má coi.
+=vo|Bong bóng và chuồng gà|rep+1
+Chú Kế giữ lại tấm bảng "Đất vàng" lợp chuồng. Gà đẻ đều.
+=om|Miếng đất cỏ mọc|mon+900x36:Cho thuê đất trống;town.park
+Miếng đất chưa xây gì. Con nít đá banh ở đó, bà Tư đặt thùng nước mát thu tiền.
+=that|Cẩu tháp sau mái nhà|town.tower;mkp.cap+10;foot+4
+Hai toà cao mọc lên. Buổi chiều bóng của nó che mát sân nhà mình đúng bốn mươi phút.
+
+# moduong|Con đường mở rộng|dai|d>=150 fl>=2|A:any;B:any|giaitoa=.4
+@a|3
+_: Sáng nay trên tường có một dấu sơn đỏ. Trưa có thêm dấu thứ hai, lệch dấu đầu nửa mét.
+to: Đường có thể mở. Mười hai mét hay tám mét thì mỗi người nói một kiểu.
+ke: Dấu đỏ ngay giữa phòng ngủ tui. Nằm bên nào mới còn nhà?
+*Chụp hình, lưu lại từng dấu||town.plan;flag.hoso|b
+*Lên phường xin bản vẽ||town.plan;cash-300;flag.banve|b
+*Sơn lại tường cho đẹp||town.plan;cash-200;sat*+2|b
+@b|35
+B: Con nghe hẻm có nguy cơ bị giải toả. Con vừa mua cái tủ ba cánh.
+_: Khách hỏi phòng bắt đầu ngại ký dài hạn.
+*Họp xóm, nói đúng những gì mình biết||sat*+4;scene.hopxom;flag.noithat|c
+*Nói chắc là không sao||sat*+2;flag.hualieu|c
+*Giảm giá để giữ người||mon-500x4:Giảm giá thời quy hoạch;sat*+5|c
+*Tìm sẵn chỗ dời cho người yếu||cash-3000;rep+3;flag.duphong|c
+@c|42
+tho: Nếu mở tám mét thì mình lùi cái cổng. Mười hai mét thì lùi luôn cái phòng đầu.
+to: Tuần sau họp lấy ý kiến. Ai có giấy tờ rõ ràng thì nói trước.
+*Đưa hồ sơ hình ảnh ra họp|flag:hoso|rep+4;flag.thuyetphuc|d
+*Vận động xóm ký phương án tám mét||cash-500;sat*+3;flag.thuyetphuc|d
+*Đề nghị nhận đền bù sớm||cash+22000;mod.park-12x900|d
+*Bán lại phần sân trước|cash<40|cash+35000;mod.park-16x1200;sat*-4|d
+@d|50
+_: Kết quả dán ở phường. Người đứng coi đông hơn coi kết quả thi.
+*Đọc to cho mọi người nghe||sat*+1|[t:giaitoa !flag:thuyetphuc]e/f
+*Nhờ {A} đọc giùm||sat.A+3|[t:giaitoa !flag:thuyetphuc]e/f
+*Đợi mai vắng rồi đọc||rep+1|[t:giaitoa !flag:thuyetphuc]e/f
+@e|24
+_: Đường mở mười hai mét. Nhà mình mất bức tường hông và sân bên trái phải thu lại.
+*Dựng tường mới, làm mặt tiền luôn|cash>=18|cash-18000;foot+8|=mattien
+*Nhận đền bù, giữ nhà gọn lại||cash+30000;mod.quiet-4x700|=gon
+*Nhờ cả xóm phụ dời đồ||cash-4000;sat*+6;scene.chuyennha|=mattien
+@f|24
+_: Đường mở tám mét. Dấu đỏ dừng cách cổng đúng một gang tay.
+ke: Phòng ngủ tui còn nguyên. Tui ngủ luôn trên dấu đỏ cho chắc.
+*Trồng cây dọc lề mới||cash-2500;town.trees;sat*+4|=ganhtay
+*Mở thêm chỗ buôn bán||cash-3000;foot+7|=mattien
+*Ăn mừng||cash-600;scene.tiec;sat*+5|=ganhtay
+=mattien|Nhà bỗng ra mặt tiền|town.road;untown.plan;foot+8;mkp.mb+18
+Xe chạy ngang cửa cả ngày. Hẻm 123 giờ có người chỉ đường bằng cách nói "chỗ có đèn vàng đó".
+=gon|Căn nhà lùi một bước|town.road;untown.plan;rep+3;foot+4
+Bức tường mới còn mùi vôi. Người ở cũ khắc chiều cao của mình lên đó, vì tường cũ đã mất dấu.
+=ganhtay|Cách một gang tay|town.road;untown.plan;rep+4;sat*+4
+Dấu sơn đỏ được giữ lại, đóng khung. Con nít đo chân lên đó mỗi năm.
+
+# daihoc|Trường đại học dời về|dai|d>=120 fl>=2|A:any|that=.7
+@a|3
+ship: Em giao hai ngàn cái ghế nhựa cho khu đất ngoài bờ sông. Không ai mua hai ngàn cái ghế để ngắm sông.
+lai: Nghe nói trường đại học. Chị đang học cách pha ly mười hai ngàn.
+*Chuẩn bị phòng giá mềm||flag.giamem|b
+*Chờ thông báo chính thức||sat*-1|b
+*Dò hỏi người trong trường||cash-300;flag.dohoi|b
+@b|34
+_: Trường mở cổng tạm. Sinh viên đi thành đoàn, hỏi phòng thành đoàn.
+A: Tối qua có ba bạn hỏi thuê chung cái ban công. Nhà mình không có ban công.
+*Nhận nhóm bạn ở ghép||town.uni;mkp.ghep+16;refer2;mod.quiet-3x120|c
+*Chỉ nhận người yên tĩnh||town.uni;mkp.dan+8;refer1;sat*+2|c
+*Ký với trường làm nhà ở liên kết|rep>=55|town.uni;mon+1500x10:Liên kết nhà ở sinh viên;flag.lienket|c
+@c|50
+_: Mùa thi. Ba giờ sáng cả dãy còn sáng đèn, có người đọc bài cho con mèo nghe.
+A: Con đi làm ca sáng, mà mấy bạn học nhóm vui quá. Vui lúc hai giờ.
+*Mở phòng học chung tới khuya|cash>=4|cash-4000;sat*+4;mod.desk+6x300|d
+*Đặt giờ yên lặng sau 23 giờ||sat.A+6;rep+1|d
+*Bán mì gói ca khuya||mon+350x6:Mì gói mùa thi;sat*+2;scene.mitoi|d
+@d|60
+to: Trường gửi giấy hỏi hẻm mình có muốn làm "khu trọ kiểu mẫu" không. Có bảng tên, có thanh tra.
+*Nhận, sửa cho đúng chuẩn|cash>=10|cash-10000;rep+6;flag.kieumau|e
+*Từ chối, giữ nếp cũ||sat*+4|e
+*Nhận bảng tên, xin miễn thanh tra||rep-1;foot+3|e
+@e|60
+_: Khoá đầu tiên sắp ra trường. Họ hỏi có được giữ phòng tới khi có việc không.
+*Cho nợ hai tháng đầu đi làm||mon-900x2:Cho sinh viên mới ra trường nợ;rep+5|=nho
+*Giới thiệu việc quanh hẻm||sat*+4;mk.job+6|=viec
+*Đón khoá mới, giá mới||mkp.ghep+6;foot+4|[flag:kieumau]=mau/=pho
+=nho|Nợ một mùa hè|flag.svnho;refer1
+Ba năm sau có người gửi lại đủ tiền, kèm tấm danh thiếp in chữ nhỏ và một lời mời đám cưới.
+=viec|Việc đầu tiên cách nhà trăm mét|mkp.job+5
+Tiệm photo, quán cà phê, tiệm sửa điện thoại đều có người của khoá đầu. Họ vẫn gọi nhau bằng số phòng.
+=mau|Khu trọ kiểu mẫu|mkp.ghep+8;rep+3
+Bảng tên gắn ở cổng. Con mèo hay ngủ trên đó nên không ai đọc được hai chữ cuối.
+=pho|Phố sinh viên|foot+6;mkp.ghep+10
+Hẻm có thêm bốn quán trà. Tối nào cũng có người đàn sai cùng một đoạn.
+
+# catviec|Khu công nghiệp cắt việc|dai|d>=180 hh>=4|A:any;B:any|laimo=.55
+@a|3
+ship: Dạo này em giao nhiều thùng giấy trống. Người ta mua thùng để dọn đồ.
+A: Công ty kêu tụi em họp. Họ chuẩn bị nước suối, em thấy lo.
+*Hỏi thăm từng phòng||sat*+4;flag.hoitham|b
+*Để dành tiền phòng khi||flag.dudat|b
+*Coi như chưa nghe||sat*-1|b
+@b|22
+_: Khu công nghiệp cắt nửa số ca. Trong hẻm có người không còn phải đặt báo thức.
+B: Em xin đóng trễ. Em vẫn mặc đồ đi làm mỗi sáng, chưa dám nói với nhà.
+*Lập quỹ khất tiền phòng|cash>=6|cash-6000;mk.job-22;sat*+7;flag.quy|c
+*Giảm 10% cho người mất việc||mk.job-22;cut.B10x4;sat.B+10|c
+*Giữ nguyên, chỉ cho trả góp||mk.job-22;sat*-2|c
+*Nhận họ phụ việc trong nhà||mk.job-22;cash-3500;sat.A+8;sys.dungcu|c
+@c|40
+A: Tụi em tính nấu cơm bán. Có người nấu, có người biết chạy xe, có người biết xin lỗi khách.
+hanh: Cô chỉ nghề cho. Cô chỉ sợ dạy xong nó bán đắt hơn cô.
+*Cho mượn sân miễn phí hai tháng||mod.kitchen+5x120;sat*+5;offer.cavien;flag.bep|d
+*Góp vốn, chia lời|cash>=8|cash-8000;mon+700x18:Phần lời bếp cơm;flag.bep|d
+*Khuyên họ tìm việc nơi khác||leave.A25;rep-2|d
+@d|50
+_: Có tin nhà máy mở lại. Có tin nhà máy bán luôn cái cổng.
+*Dán tin tuyển dụng ở cổng||cash-100;mk.job+6;sat*+2|[t:laimo]e/f
+*Tổ chức chợ đồ cũ cuối tuần||cash-400;foot+3;scene.thudo|[t:laimo]e/f
+*Chờ tin chính thức||rep+1|[t:laimo]e/f
+@e|30
+_: Nhà máy mở lại, gọi người cũ trước. Báo thức trong hẻm reo so le lúc năm giờ.
+*Tiễn mọi người đi ca đầu||mk.job+20;sat*+5;scene.anmung|[flag:quy]=quy/=ca
+*Thu lại tiền khất từ từ||mk.job+20;cash+2500|=ca
+*Giữ bếp cơm hoạt động buổi tối|flag:bep|mk.job+20;foot+4|=com
+@f|30
+_: Nhà máy bán cổng thật. Khu đất treo bảng cho thuê kho.
+*Đổi phòng trống thành chỗ làm nghề||cash-5000;mk.job+8;sat*+4|=com
+*Giúp người muốn về quê||cash-2000;leave.B20;rep+4|=que
+*Quảng bá phòng cho thợ kho||cash-800;mk.dan+8;refer1|=ca
+=quy|Quỹ hộp bánh|rep+7;sat*+5;flag.quyhem
+Hộp bánh đựng tiền khất vẫn còn. Giờ người ta bỏ vô nhiều hơn lấy ra, không ai biết ai bỏ.
+=com|Bếp cơm số 123|mon+800x24:Bếp cơm góp sân;foot+4;rep+3
+Cơm hộp dán tên người nấu. Khách quen gọi món bằng tên phòng.
+=ca|Báo thức năm giờ|mkp.job+4;rep+1
+Mọi người lại than thiếu ngủ. Ai cũng than với vẻ rất vui.
+=que|Chuyến xe về quê|rep+4
+Có người gửi lên một bao khoai. Trên bao ghi số phòng cũ, chữ nắn nót.
+
+# doithu|Chuỗi căn hộ Lá Mạ|dai|d>=200 units>=8 done:sotdat|A:any|noxau=.5
+@a|3
+_: Cuối đường mọc lên một toà sáng trưng. Bảng ghi: "Lá Mạ. Sống xanh, sống sang, từ 2,9 triệu". Số điện thoại đuôi 99.
+A: Con đi coi thử. Đẹp thiệt. Cây trong sảnh bằng nhựa, con tưới rồi mới biết.
+*Đi xem tận mắt||town.rival;mkp.riv+18;flag.ditham|b
+*Hỏi người thuê cần gì hơn||town.rival;mkp.riv+18;sat*+4|b
+*Giảm giá ngay||town.rival;mkp.riv+18;mon-800x3:Giảm giá cạnh tranh|b
+@b|34
+_: Lá Mạ tặng hai tháng đầu và một cái nồi chiên. Hai khách đang hỏi phòng quay xe.
+ship: Bên đó mỗi lần em giao phải ký tên ba chỗ. Có chỗ ký cho cái thang máy.
+*Chạy chương trình bạn giới thiệu bạn||cash-1500;refer2;foot+2|c
+*Nâng sân và hành lang|cash>=8|cash-8000;mod.social+6x400;mod.green+5x400;rep+3|c
+*Tung tin bên đó nứt tường||mk.riv-10;rep-5;flag.tungtin|c
+*Đề nghị chia khách với họ||flag.bat;rep+1|c
+@c|46
+tin: Lá Mạ rủ anh treo biển ngay trước cổng nhà mình. Anh nói để anh hỏi.
+_: Có tin họ đang chậm lương bảo vệ. Có tin họ sắp mua luôn hẻm này.
+*Tìm hiểu sổ sách của họ||cash-1000;flag.soho|d
+*Gặp quản lý bên đó uống cà phê||cash-100;flag.bat|d
+*Tập trung giữ người cũ||sat*+6|d
+@d|50
+_: Quản lý Lá Mạ gửi thư: họ muốn mua Hẻm 123, giá cao, trả làm bốn lần.
+_: Anh ta nói nhỏ: ý này không phải của Lá Mạ. Có người đứng sau, theo hẻm này lâu lắm rồi.
+*Từ chối, treo thư lên bảng tin||rep+4;sat*+6|[t:noxau]e/f
+*Xin gặp để hỏi kỹ bốn lần đó||flag.soho|[t:noxau]e/f
+*Đề nghị ngược: mình quản lý giúp họ|flag:bat|flag.quanho|[t:noxau]e/f
+@e|34
+_: Lá Mạ tắt đèn sảnh lúc tám giờ để tiết kiệm. Người thuê bên đó sang hỏi phòng.
+*Nhận người, giữ giá thường||refer2;rep+6;mkp.riv-24|=don
+*Nhận người, tăng giá một chút||refer2;mk.dan+8;rep-2;mkp.riv-24|=don
+*Thuê lại một tầng của họ|cash>=30|cash-30000;mon+2600x30:Tầng thuê lại ở Lá Mạ;mkp.riv-20|=mot
+@f|34
+_: Lá Mạ sống khoẻ. Họ xây thêm toà thứ hai, cây vẫn bằng nhựa.
+*Bắt tay làm lễ hội chung cả đường||cash-1500;foot+8;scene.tiec;town.rival2|=ban
+*Chọn đường riêng: nhà có người quen||sat*+6;rep+4;town.rival2|=rieng
+*Bán suất ăn sáng cho cư dân Lá Mạ||mon+700x24:Suất ăn sáng bên Lá Mạ;foot+5;town.rival2|=ban
+=don|Đèn sảnh tắt lúc tám giờ|mkp.dan+8;rep+3
+Người mới mang theo cái nồi chiên khuyến mãi. Hẻm có bảy cái, tối nào cũng có khoai.
+=mot|Một tầng ở nhà người ta|rep+4;mkp.cap+6
+Việc đầu tiên mình làm ở đó là đổi cây nhựa lấy cây thật. Việc thứ hai là học cách không tưới quá tay.
+=ban|Hai đầu một con đường|foot+5;mkp.dan+5
+Hai bên cãi nhau vui về việc ai có mèo mập hơn. Hẻm 123 thắng, có cân làm chứng.
+=rieng|Chỗ có người quen|sat*+5;rep+5
+Khách tới xem hỏi điểm khác nhau. Con nít trong sân trả lời hộ: "Bên đây kêu tên con".
+
+# metro|Tuyến metro qua hẻm|dai|d>=240 fl>=3|A:any;B:any|tre=.6
+@a|3
+_: Hai hàng rào tôn dựng lên giữa đường. Trên rào vẽ một đoàn tàu đang cười.
+to: Ga sẽ cách mình ba trăm mét. Hoàn thành khi nào thì bảng ghi "sắp".
+*Chuẩn bị cho hai năm ồn ào||town.site;flag.chuanbi|b
+*Đầu tư trước khi có ga|cash>=20|cash-20000;town.site;flag.dautu|b
+*Hỏi lịch khoan để báo người làm đêm||town.site;sat*+3;flag.lichkhoan|b
+@b|36
+_: Khoan bắt đầu lúc bảy giờ sáng, đúng lúc người trực đêm vừa nhắm mắt.
+B: Em nghe tiếng khoan trong mơ. Trong mơ nó còn khoan đẹp hơn.
+*Dán kín cửa sổ cho các phòng|cash>=6|cash-6000;mod.quiet-3x200;sat*+4|c
+*Giảm giá trong mùa khoan||mod.quiet-9x260;mon-900x5:Giảm giá mùa khoan;sat*+3|c
+*Đón thợ công trình vào phòng trống||mod.quiet-9x260;refer2;mk.dan+8|c
+*Kiến nghị đổi giờ khoan||mod.quiet-6x260;rep+3|c
+@c|55
+_: Tuyến phố bị rào, hàng quán vắng. Chủ quán nào cũng nói "ráng chút" với nhau.
+*Miễn tiền sân hai tháng||cash-2500;rep+5;flag.nangdo|d
+*Tự làm bảng chỉ lối vào hẻm||cash-600;town.metro1;foot+3|d
+*Giữ nguyên hợp đồng||foot-5;rep-1|d
+@d|70
+_: Người ta gắn tên ga. Có hai phương án: Ga Bờ Sông và Ga Hẻm 123.
+A: Con viết đơn xin tên thứ hai. Con ký giùm con mèo luôn.
+*Vận động chữ ký cả khu||cash-300;town.metro1;rep+3;flag.tenga|[t:tre]e/f
+*Xin gian hàng trong ga|cash>=10|cash-10000;town.metro1;flag.gianhang|[t:tre]e/f
+*Để người ta quyết||town.metro1|[t:tre]e/f
+@e|80
+_: Ngày chạy thử dời lần thứ ba. Đoàn tàu trên hàng rào đã bạc màu nụ cười.
+*Vẽ lại đoàn tàu với con nít trong hẻm||cash-500;town.mural;sat*+5|f
+*Bớt chi, chờ thêm||sat*+1|f
+*Cho thuê ngắn hạn kỹ sư||mon+900x5:Kỹ sư thuê ngắn hạn|f
+@f|45
+_: Đoàn tàu đầu tiên chạy ngang mái nhà. Cả sân thượng vẫy tay, có người vẫy bằng cái chảo.
+*Mời cả xóm đi chuyến đầu||cash-400;sat*+7;scene.anmung|[flag:tenga]=ten/=tau
+*Nâng giá phòng mới theo metro||mkp.dan+14;sat*-1|=gia
+*Mở lối tắt từ ga vào sân||cash-3000;foot+10|=tau
+=ten|Ga Hẻm 123|town.metro2;untown.site;untown.metro1;foot+12;rep+6;mkp.dan+10
+Loa trong tàu đọc tên hẻm bằng giọng rất nghiêm túc. Lần nào có người ở đây đi cũng quay phim lại.
+=tau|Chuyến tàu ngang mái|town.metro2;untown.site;untown.metro1;foot+10;mkp.dan+12
+Sáu phút một chuyến. Người ở lâu nói họ thôi đeo đồng hồ.
+=gia|Cách ga ba trăm mét|town.metro2;untown.site;untown.metro1;mkp.dan+16;mkp.dat+12
+Dòng "cách ga 300 mét" nằm trên mọi tin cho thuê. Cô Hạnh đo lại: ba trăm mười hai.
+
+# trieucuong|Mùa nước lớn|dai|d>=60 m:7,8,9,10|A:any;B:any|demdinh=.5
+@a|2
+to: Triều năm nay cao. Bảng nước ở bờ kè tôi phải kê ghế mới đọc được số.
+_: Miệng cống trong hẻm kêu ùng ục cả đêm.
+*Thông cống trước mùa mưa||cash-1500;flag.thongcong|b
+*Mua bao cát để sẵn||cash-900;flag.baocat|b
+*Lập nhóm trực nước||sat*+3;flag.truc|b
+@b|14
+_: Nước ngập tới mắt cá. Đôi dép của ai đó đi qua cổng trước chủ nó.
+A: Phòng dưới đất con kê đồ lên bốn viên gạch rồi. Con hết gạch.
+*Đưa đồ tầng trệt lên cao||town.flood;sat*+5;rep+2|c
+*Thuê máy bơm|cash>=3|cash-3000;town.flood;mod.dry-4x40;flag.bom|c
+*Đắp bao cát trước cổng|flag:baocat|town.flood;mod.dry-3x40|c
+*Đợi nước rút||town.flood;mod.dry-12x60;sat*-4|c
+@c|12
+ship: Đêm nay đỉnh triều, mưa nữa. Em giao xong đơn này là ngủ trên nóc tủ.
+B: Bà cụ cuối hẻm ở một mình. Ai qua đón bà?
+*Mở phòng trống cho người bị ngập||sat*+4;rep+6;flag.domoi;scene.mitoi|[t:demdinh]d/e
+*Đi đón bà cụ trước||rep+4;flag.bacu|[t:demdinh]d/e
+*Lo cho nhà mình trước||mod.dry+4x40|[t:demdinh]d/e
+@d|10
+_: Một giờ sáng nước vô nhà. Người cầm đèn, người bồng mèo, người bồng cái nồi cơm.
+*Đánh thức cả nhà lên lầu||sat*+5|f
+*Đổi máy bơm lớn|cash>=8|cash-8000;mod.dry+6x60;sat*+4|f
+*Chạy đi cắt cầu dao||rep+2;sat*+3|f
+@e|10
+_: Nước dừng cách bậc cửa hai đốt tay rồi rút. Không ai ngủ, ai cũng đói.
+*Nấu nồi cháo lớn||cash-300;sat*+6;scene.lau|f
+*Quét bùn ngay trong đêm||rep+2;sat*+2|f
+*Đi ngủ, mai tính||sat*-1|f
+@f|30
+to: Phường hỏi có hẻm nào chịu góp phần làm bờ ngăn không. Góp rồi thì năm sau đỡ.
+*Góp làm bờ ngăn|cash>=12|cash-12000;town.levee;untown.flood|=ke
+*Nâng nền sân và cống riêng|cash>=9|cash-9000;sys.thoatnuoc;untown.flood|=nen
+*Trồng cây giữ nước, đào mương nhỏ||cash-3000;town.trees;untown.flood;sat*+3|=muong
+*Để tiền sửa phòng||untown.flood|[flag:domoi]=dem/=vach
+=ke|Bờ ngăn có tên người|rep+7;mod.dry+7x1500
+Trên bờ có khắc tên từng nhà góp. Tên Hẻm 123 nằm cạnh tên con mèo, không ai nhận đã viết.
+=nen|Sân cao hơn một gang|mod.dry+9x1500;rep+2
+Mưa lớn, nước chạy vòng qua cổng. Vịt nhà chú Kế đứng ngoài nhìn vô.
+=muong|Con mương có cá|mod.green+7x1500;mod.dry+3x900;rep+3
+Mương đào để thoát nước, tháng sau có cá. Không ai thả.
+=dem|Đêm cả hẻm ở chung|rep+8;sat*+6;flag.demnuoc
+Người lạ năm đó giờ quen mặt. Mỗi mùa triều họ gửi tin hỏi nước tới đâu rồi.
+=vach|Vạch nước trên tường|rep+1
+Vạch nước còn trên tường, cao tới đầu gối. Bên cạnh có người ghi ngày và chữ "ướt".
+
+# antoan|Cuộc tổng kiểm tra|dai|d>=220 fl>=3|A:any;B:any|nghiem=.5
+@a|3
+_: Quận khác vừa có một đám cháy. Tin nhắn từ quê gửi lên cả buổi sáng, ai cũng hỏi cùng một câu.
+to: Tháng tới tổng kiểm tra nhà trọ. Tôi nói trước để khỏi ai trách.
+*Tự rà từng tầng ngay hôm nay||cash-500;flag.ra|b
+*Hỏi danh sách cần có||sat*+1|b
+*Dọn hành lang cho gọn trước||sat*-1;flag.don|b
+@b|25
+tho: Dây điện chỗ này chắp ba đời. Đời thứ hai là tui, tui xin lỗi.
+A: Lối ra của tụi con đang để ba chiếc xe và một cái tủ lạnh hư.
+*Làm lại điện và lối thoát|cash>=16|cash-16000;mod.safe+12x1500;flag.suado|c
+*Làm phần gấp trước|cash>=6|cash-6000;mod.safe+6x900;flag.suanua|c
+*Tập thoát hiểm với cả nhà||cash-200;sat*+3;flag.tap|c
+*Mượn đồ về trưng cho qua||cash-400;flag.muon|c
+@c|24
+_: Đoàn kiểm tra tới lúc mười giờ. Có người mặc áo sơ mi, có người mang thang.
+B: Con dắt họ đi xem được không? Con thuộc hết chỗ nào có nước.
+*Để họ xem mọi chỗ||rep+2|[flag:muon]d/[flag:suado]f/e
+*Kể thẳng chỗ chưa làm||rep+3;flag.noithiet|[flag:suado]f/e
+*Mời nước, dẫn đi đường đẹp||sat*+1|[t:nghiem]d/e
+@d|20
+_: Biên bản dài hai trang. Tầng trên phải ngưng nhận khách mới cho tới khi sửa xong.
+*Sửa đủ ngay|cash>=12|cash-12000;mod.safe+10x1500|f
+*Xin trả góp phần sửa||mon-1100x12:Góp sửa phòng cháy;mod.safe+8x1500;rep-2|f
+*Kêu cả xóm góp công||cash-5000;sat*+3;mod.safe+7x1200|f
+@e|20
+_: Đoàn cho ba mươi ngày. Họ để lại một tờ danh sách và quên một cây bút.
+*Làm hết danh sách|cash>=8|cash-8000;mod.safe+9x1500|f
+*Làm từng tầng một||mon-700x10:Sửa an toàn từng tầng;mod.safe+7x1200|f
+*Rủ nhà bên mua chung thiết bị||cash-4000;rep+3;mod.safe+6x1200|f
+@f|40
+to: Phường muốn làm lại cả khu phố, bắt đầu từ hẻm nào sẵn sàng. Có người hỏi ai chịu làm trước.
+*Nhận làm hẻm mẫu||cash-6000;town.trees;town.mural;foot+6|=mau
+*Dạy các nhà khác tập thoát hiểm||rep+6;sat*+4|=tap
+*Chỉ lo nhà mình cho chắc||mod.safe+4x900|=chac
+=mau|Khu phố có lối đi|rep+7;mkp.dan+6
+Dây điện gọn lại, trời rộng hơn. Có người đứng nhìn một lúc mới biết thiếu gì.
+=tap|Hồi chuông thứ Bảy|rep+6;sat*+3
+Mỗi quý chuông reo một lần. Kỷ lục xuống sân là hai phút mười, giữ bởi con rùa vì nó xuống từ hôm trước.
+=chac|Bình đỏ ở mỗi tầng|sat*+4;rep+2
+Không có gì xảy ra. Đó là cái kết ai cũng muốn.
+
+# daiket|Con hẻm mười năm|dai|big>=9 fl>=4|A:any;B:any;X:alum|quy=.5
+@a|4
+_: Một bưu phẩm không ghi người gửi. Trong đó là bản vẽ Hẻm 123, từng phòng, từng người, cả chỗ con mèo hay nằm.
+may: Dì không gửi. Dì mà vẽ thì con mèo ra con heo.
+*Tìm người vẽ||flag.timnguoi|b
+*Treo bản vẽ ở sảnh||sat*+4|b
+*Hỏi những người từng ở đây||rep+2;flag.goinguoi|b
+@b|30
+X: Tôi có giữ một tấm. Ở cuối bản vẽ có một dòng: "Chỗ này rồi sẽ thành gì?"
+to: Số đuôi 99 chịu xưng tên rồi. Là một quỹ lớn, đứng sau Lá Mạ và sáu công ty hồi sốt đất. Họ muốn làm khu nghỉ dưỡng "mang hồn xóm trọ".
+*Nghe họ trình bày||flag.nghequy|c
+*Từ chối ngay||rep+4;sat*+5|c
+*Đưa ra cho cả xóm bàn||sat*+4;scene.hopxom;flag.xomban|c
+@c|40
+A: Nếu bán thì tụi con đi đâu? Nếu không bán thì mình già đi ở đây hả?
+B: Con có câu trả lời, mà nó dài. Để con pha trà.
+*Lập hợp tác xã nhà ở với người thuê|flag:xomban|cash-10000;flag.htx|d
+*Giữ quyền chủ, viết quy ước mười điều||rep+3;flag.quyuoc|d
+*Thương lượng bán một phần|flag:nghequy|cash+60000;sat*-4;flag.banphan|d
+*Mở rộng thành nhiều hẻm|cash>=60|cash-60000;flag.morong|d
+@d|45
+_: Quỹ gửi lại hợp đồng. Trang mười bốn ghi: "cư dân hiện hữu được phép lưu lại làm cảnh quan".
+*Đọc to trang mười bốn cho cả sân nghe||rep+5;sat*+6;scene.hopxom|e
+*Sửa trang mười bốn rồi gửi lại||flag.suahd|e
+*Cất hợp đồng vào hộp thiếc||sat*+3|e
+@e|40
+_: Đêm cuối năm, người cũ về đông nghẹt sân. Có người mang theo con, có người mang theo cái ghế nhựa năm xưa mượn quên trả.
+_: Cô Lành đứng dậy, đặt cây bút chì lên bàn. Bản vẽ là của cô. Mỗi cuối tuần về hẻm, cô vẽ một phòng.
+may: Dòng chữ cuối là Dì hỏi. Chỗ này rồi sẽ thành gì? Con trả lời giùm hai chị em Dì đi.
+*Trao hẻm cho cả xóm cùng giữ|flag:htx|sat*+10;scene.phaohoa|=chung
+*Giữ nhà, giữ giá mềm, giữ người||sat*+8;scene.tiec|=nha
+*Xây tiếp, thành khu nhà lớn của thành phố|cash>=40|cash-40000;foot+10;scene.phaohoa|=pho
+*Ký với quỹ, chọn điều khoản tốt nhất|flag:banphan|cash+120000;sat*-6|=quy
+=chung|Hẻm của những người ở lại|rep+12;mkp.dan+8;flag.ketchung
+Mười hai chữ ký và một dấu chân mèo. Bản vẽ được thêm một dòng trả lời: "Thành nhà".
+=nha|Đèn vẫn sáng|rep+10;sat*+8;flag.ketnha
+Không có gì thay đổi, và đó là việc khó nhất đã làm được. Sáng hôm sau bạn vẫn quét sân.
+=pho|Thành phố đứng|foot+12;mkp.cap+14;rep+5;flag.ketpho
+Từ trên cao nhìn xuống, hẻm nhỏ như đường chỉ tay. Người tới sau vẫn hỏi vì sao toà nhà lớn vậy mà tên có chữ Hẻm.
+=quy|Người giữ chìa khoá cũ|mkp.dat+20;flag.ketquy
+Bảng tên mới bằng đồng. Bạn vẫn giữ dãy phòng của mình, và là người duy nhất biết công tắc đèn hành lang nằm sau cánh cửa.

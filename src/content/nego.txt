@@ -1,0 +1,178 @@
+# mem|Mềm mỏng|em
+giam|Dạ phòng thương lắm, mà ví em thì chưa thương tới {gia}.
+giam|Chị bớt cho em chút xíu thôi, chút xíu kiểu {gia} đó.
+giam|Em ngại nói quá… {gia} được không ạ?
+ok|Dạ vậy em cảm ơn, em ở ngoan lắm.
+coc|Cọc em xin chậm lại một chút được không ạ? Em mới đóng học phí.
+do|Dạ nếu có thêm {mon} thì em khỏi nghĩ luôn.
+dai|Em ở lâu mà, một năm lận. Chị tính {gia} nghen.
+nghi|Dạ cho em về hỏi má một tiếng.
+di|Dạ phòng đẹp mà em với không tới. Em xin lỗi.
+giu|Dạ… chị giữ giá hả. Để em hít thở cái.
+# chogia|Dân chợ|chị
+giam|Trời ơi {gia} thôi, mở hàng cho chị đi cưng!
+giam|Chị trả {gia}. Chị bước ra cổng là em kêu lại liền.
+giam|Phòng này mà ở chợ là em phải tặng thêm bó hành.
+ok|Chốt! Chưa thấy ai bán phòng dễ thương vậy.
+coc|Cọc gì mà nặng hơn ký thịt vậy em?
+do|Bù cho chị {mon} đi, coi như thêm cọng ngò.
+truoc|Chị đưa liền ba tháng tiền tươi, {gia} một tháng nghen.
+nghi|Để chị đi vòng một vòng coi mấy chỗ kia hét nhiêu.
+di|Thôi giá đó để em ở luôn đi cưng.
+giu|Ủa đứng yên một chỗ vậy? Nhúc nhích chút đi em.
+# bangtinh|Bảng tính|em
+giam|Em chia ra mỗi ngày, trừ giờ ngủ, thì hợp lý là {gia} ạ.
+giam|Theo ba chỗ em đã xem, trung vị là {gia}.
+giam|Lệch so với bảng của em một chút. Ô bên phải ghi {gia}.
+ok|Khớp. Em tô xanh ô này nha.
+coc|Tiền cọc nằm im một chỗ, em thấy tội nó. Mình giảm được không?
+do|Thêm {mon} thì điểm tổng của phòng tăng đủ để em ký.
+dai|Hợp đồng một năm, giá {gia}. Em có biểu đồ nếu anh cần.
+nghi|Em cần chạy lại số liệu. Mai em có kết quả.
+di|Vượt ngưỡng rồi ạ. Bảng tính đỏ hết trơn.
+giu|Vậy biến số giá là hằng số hả anh?
+# thoquen|Người quen của người quen|em
+giam|Em quen anh Ba tổ trưởng đó. Anh Ba nói chỗ mình chừng {gia}.
+giam|Chỗ quen biết cả, {gia} cho vui vẻ nha.
+giam|Bà Tư tạp hoá bảo em cứ nói tên bà là được {gia}.
+ok|Đó, em nói rồi, người quen dễ nói chuyện.
+coc|Người nhà với nhau mà cọc chi, em có chạy đâu.
+do|Bà Tư nói phòng nào cũng có {mon} mà ta?
+dai|Em giới thiệu thêm ba người nữa, mình tính {gia} nghen.
+nghi|Để em hỏi lại anh Ba một tiếng.
+di|Vậy chắc bà Tư nhớ lộn hẻm rồi.
+giu|Ủa anh chưa nghe tên bà Tư hả?
+# nongtinh|Chốt lẹ|anh
+giam|Anh không trả giá dài dòng. {gia}, xách đồ vô liền.
+giam|{gia}. Gật thì anh kêu xe luôn.
+ok|Được! Xe tới rồi, anh kêu từ hồi nãy.
+ok|Xong. Chìa khoá đâu em?
+coc|Cọc ít thôi, anh cần tiền chở đồ.
+do|Lắp {mon} đi, tối anh ngủ luôn.
+truoc|Trả trước ba tháng, {gia}. Quyết trong bài hát này thôi.
+nghi|Anh ra ngoài hút miếng gió, quay lại trả lời.
+di|Thôi khỏi, anh qua hẻm bên.
+giu|Vậy thôi hả? Em cứng dữ.
+# kechuyen|Kể khổ có duyên|em
+giam|Em kể chị nghe, tháng này em nuôi hai người: em với cái răng khôn. {gia} nha chị.
+giam|Bạn em mới cưới, bạn em mới sanh, chỉ có lương em là chưa mới. {gia} được không?
+giam|Hồi nhỏ em ngủ chung bốn người một giường, giờ em mơ một phòng giá {gia}.
+ok|Chị làm em muốn khóc. Để em khóc trong phòng mới.
+coc|Tiền cọc em đang nằm trong con heo, con heo đang nằm ở quê.
+do|Nếu có {mon} thì chuyện đời em sang chương mới đó chị.
+dai|Em ở một năm cho chị nghe hết chuyện, {gia} thôi.
+nghi|Để em về kể cho con mèo nghe rồi em quyết.
+di|Thôi chị, chuyện này buồn, em kể chỗ khác.
+giu|Chị nghe hết rồi mà giá không cảm động gì hết hả?
+# chuyenvien|Soi từng góc|tôi
+giam|Trần có vết nứt ba mươi hai phân. Tôi đề nghị {gia}.
+giam|Ổ cắm lệch, gạch lệch. Giá cũng nên lệch xuống {gia}.
+giam|Tôi đo rồi, thiếu ba tấc so với tin đăng. {gia}.
+ok|Đạt. Tôi sẽ ghi vào biên bản, mục "tốt".
+coc|Tôi cần thấy điều khoản hoàn cọc bằng chữ rõ ràng, và ít hơn.
+do|Hạng mục thiếu: {mon}. Bổ sung thì tôi ký.
+sua|Sửa chỗ hư này trước, rồi mình nói chuyện tiếp.
+nghi|Tôi quay lại vào ban đêm để kiểm tra tiếng ồn.
+di|Không đạt. Không phải tại anh, tại cái góc tường.
+giu|Vậy tôi soi thêm một vòng nữa.
+# ngoaigiao|Lịch sự tuyệt đối|mình
+giam|Mình rất trân trọng căn phòng, và cũng trân trọng con số {gia}.
+giam|Không biết bên bạn có thể cân nhắc {gia} không ạ? Mình cảm ơn trước.
+giam|Mình xin phép đề xuất nhẹ nhàng: {gia}.
+ok|Thật vinh hạnh. Mình sẽ là một hàng xóm nhỏ tiếng.
+coc|Mình xin phép trao đổi thêm về phần cọc, nếu không phiền.
+do|Giá mà có thêm {mon} thì thật trọn vẹn.
+dai|Mình cam kết gắn bó một năm, với mức {gia}.
+nghi|Mình xin phép suy nghĩ và phản hồi sớm nhất.
+di|Mình xin gửi lời chào, chúc căn phòng gặp đúng người.
+giu|Dạ mình hiểu ạ. Mình hiểu nhưng ví mình thì chưa.
+# hoiden|Hỏi tới cùng|em
+giam|Sao lại giá đó mà không phải {gia} ạ? Em hỏi thiệt.
+giam|Nếu em tự thay bóng đèn thì có xuống {gia} không? Nếu em thay hai bóng?
+giam|Người trước thuê bao nhiêu? Sao họ đi? {gia} được không?
+ok|Vậy em hết câu hỏi rồi. À còn một câu: đổ rác thứ mấy?
+coc|Cọc để đâu ạ? Ai giữ? Giữ bằng gì? Bớt được không?
+do|Sao phòng chưa có {mon}? Mình thêm được không ạ?
+khac|Còn phòng nào khác không ạ? Bên trái? Bên trên? Bên trong?
+nghi|Em ghi được mười bốn câu trả lời, để em về đọc lại.
+di|Câu cuối: chỗ nào rẻ hơn ở gần đây ạ?
+giu|Không bớt vì sao ạ? Dạ. Vì sao ạ?
+# lanhlung|Ít lời|em
+giam|{gia}.
+giam|Hơi cao. {gia}.
+ok|Ừ.
+ok|Được.
+coc|Cọc ít thôi.
+do|Thiếu {mon}.
+dai|Một năm. {gia}.
+nghi|Để nghĩ.
+di|Thôi.
+giu|…
+# phongthuy|Phong thuỷ|cô
+giam|Cửa này hướng tài lộc đi ra, nên giá phải đi xuống: {gia}.
+giam|Số cô hợp số {gia}, thầy coi rồi.
+giam|Bếp nhìn thẳng nhà vệ sinh là hao. Hao thì {gia} thôi con.
+ok|Hợp tuổi! Mai mười giờ mười lăm cô dọn vô, đừng ai đứng cửa.
+coc|Tháng này cô kỵ xuất tiền lớn, cọc nhẹ thôi con.
+do|Góc này thiếu {mon}, khí nó không đứng lại được.
+khac|Còn phòng nào quay hướng Đông Nam không con?
+nghi|Để cô xin keo đã.
+di|Phòng đẹp mà khắc tuổi. Tiếc cho cái phòng.
+giu|Con giữ giá là con giữ luôn cái hao đó nghen.
+# hungbien|Thuyết trình|anh
+giam|Thứ nhất, anh sạch. Thứ hai, anh êm. Thứ ba, {gia}.
+giam|Hãy tưởng tượng một người thuê đóng tiền đúng hẹn mười hai tháng. Người đó trả {gia}.
+giam|Em mất gì ở mức {gia}? Mất một nỗi lo phòng trống.
+ok|Một quyết định đúng đắn. Cho cả hai bên. Cảm ơn quý vị.
+coc|Tiền cọc là niềm tin. Mà niềm tin thì đâu cần nhiều tiền?
+do|Có {mon}, căn phòng này bước sang kỷ nguyên mới.
+truoc|Anh trả trước ba tháng ở mức {gia}. Dòng tiền, em hiểu không?
+nghi|Anh sẽ trở lại với phần hai của bài trình bày.
+di|Phần kết luận: anh đi.
+giu|Anh ghi nhận phản biện của em.
+# dongdoi|Đi cả nhóm|tụi em
+giam|Tụi em họp nhanh: ba phiếu cho {gia}, một phiếu cho đi ăn trước.
+giam|Đứa giữ tiền nói {gia}. Tụi em sợ nó lắm.
+giam|{gia} đi chủ nhà ơi, tụi em rửa chén luôn sân cho.
+ok|Yeahhh! Khoan, ai cầm tiền?
+coc|Cọc chia đầu người mà có đứa chưa lãnh lương.
+do|Có {mon} là tụi em khỏi giành nhau.
+dai|Tụi em ở nguyên năm, hứa bằng cả nhóm: {gia}.
+nghi|Để tụi em bỏ phiếu lại. Nhóm trưởng đang giận.
+di|Nhóm quyết định đi. Có một đứa buồn, là đứa này.
+giu|Tụi em nhìn nhau. Nhìn nhau xong vẫn nghèo.
+# vecuu|Hoài cổ|bác
+giam|Hồi bác thuê phòng đầu tiên giá có năm chục ngàn. Thôi, {gia} đi con.
+giam|Bác không rành giá bây giờ. Bác chỉ rành trong túi có {gia}.
+giam|Căn này giống căn bác ở năm đó. Cho bác ở lại với {gia} nghen.
+ok|Ừ, tiếng cửa kêu y hệt. Bác ở.
+coc|Hồi đó người ta cọc bằng lời hứa. Giờ cho bác cọc ít thôi.
+do|Có {mon} cho đỡ mỏi lưng thì bác khỏi đi coi nữa.
+khac|Có căn nào thấp hơn cho đầu gối bác đỡ giận không?
+nghi|Để bác về nằm nghĩ, tuổi này nghĩ phải nằm.
+di|Thôi con, để dành cho đứa trẻ hơn.
+giu|Con cứng y như dì May hồi trẻ.
+# daodien|Drama nhẹ|em
+giam|Em mơ thấy phòng này rồi. Trong mơ giá là {gia}.
+giam|Nếu không phải {gia} thì đây là lần cuối ta gặp nhau.
+giam|Đừng nhìn em như vậy, nhìn số {gia} nè.
+ok|Cắt! Hoàn hảo. Em dọn vô cảnh sau.
+coc|Tiền cọc đó… chia cắt chúng ta.
+do|Căn phòng có tất cả, trừ {mon}. Như đời em vậy.
+truoc|Em trả trước ba tháng, giá {gia}, và một lời thề.
+nghi|Em cần một mình. Khoảng một ngày.
+di|Em đi đây. Đừng gọi. Mà nếu giảm thì gọi.
+giu|Lạnh lùng ghê. Em thích. Nhưng em nghèo.
+
+# nuocngoai|Đang học tiếng Việt|tôi
+giam|Tôi tra từ điển rồi: “bớt chút” nghĩa là {gia}, đúng không ạ?
+giam|Bạn tôi dặn phải trả giá. Tôi ngại lắm, nhưng mà {gia} nhé?
+giam|Ở nhà tôi không ai trả giá hết. Ở đây tôi xin thử một lần: {gia}.
+ok|Đồng ý! Tôi học thêm được một câu rồi: “Chốt đơn”.
+coc|Tôi đang chờ ngân hàng chuyển tiền qua. Cọc ít hơn được không ạ?
+do|Nếu có thêm {mon} thì tôi nói với ba má là tôi ở khách sạn.
+dai|Tôi ở trọn một năm. Vậy {gia} một tháng được không ạ?
+truoc|Tôi trả trước ba tháng cho gọn, {gia} một tháng nhé.
+nghi|Cho tôi gọi về nhà hỏi một chút. Bên đó đang là nửa đêm.
+di|Cảm ơn đã cho tôi xem phòng. Giá này tôi chưa theo được.
+giu|À, im lặng nghĩa là không bớt. Tôi hiểu rồi.

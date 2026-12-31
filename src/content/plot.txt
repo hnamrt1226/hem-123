@@ -1,0 +1,316 @@
+# homay|Bạn về trông Hẻm 123 cho Dì May, nơi hồi nhỏ hai má con từng thuê phòng 104. Có người lạ ngồi xe đen cứ tới chụp hình dãy trọ. Mà giấy đất của hẻm còn một chỗ chưa trọn, Dì chưa kể.|Tìm hiểu giấy đất còn thiếu gì, để không ai bán được hẻm sau lưng bạn.|Bắt đầu ngay
+@a|Hộp thiếc trong tủ bếp|Dì May nhờ bạn mở cái hộp cũ Dì bỏ quên. Bên trong có hình, có giấy đất, và một chuyện Dì chưa kể.
+>Dì May im một lúc. Dì nói tờ giấy đó chưa trọn, còn thiếu một chữ ký, rồi Dì xin về sớm.
+>Dì May vuốt thẳng nếp gấp trên tấm hình. Dì nói đó là em gái Dì, rồi Dì gấp lại như cũ.
+>Ba mươi tấm hình lên tường. Người thuê tìm coi ai từng ở phòng mình. Dì May đứng rất lâu trước tấm đầu tiên.
+@b|Số điện thoại đuôi 99|Có người giấu tên muốn mua cả hẻm và dọn hết người thuê. Muốn biết họ có mua được không, phải biết đất đứng tên ai.
+>Phường xác nhận: đất đứng tên hai chị em, Dì May và cô Lành. Thiếu một người thì không ai bán được.
+>Dì May thở dài: đất đứng tên hai người. Người kia ba mươi năm rồi Dì chưa gặp.
+>Cả nhà nghe bạn hứa thì yên lòng. Còn bạn thì mất ngủ, vì chưa biết giữ lời bằng cách nào.
+@c|Cô Lành|Cô Lành giữ nửa quyền đất. Nếu số đuôi 99 tìm được cô trước, họ sẽ mua phần của cô. Bạn phải nhanh hơn họ.
+>Bạn chở Dì May tới nhà cô Lành. Hai chị em nhìn nhau qua cánh cổng. Không ai nói câu nào, nhưng cũng không ai quay đi.
+>Người làm giấy tờ tìm ra địa chỉ và gửi hồ sơ. Cô Lành trả lời một dòng: “Để tôi về coi nhà đã”.
+>Cả xóm viết chung lá thư dài ba trang. Trang cuối chỉ có một câu của Dì May: “Phòng em chị vẫn để trống”.
+>Cô Lành đọc lá thư đến muộn ba mươi năm ngay trước cổng. Đọc xong cô hỏi: “Chị đâu rồi?”
+>Bạn để hai chị em tự tính. Dì May không dám gọi. Số đuôi 99 thì gọi.
+@d|Người đứng ngoài cổng|Cô Lành đã về. Cô chưa hứa ký, cô chỉ muốn coi nhà. Buổi chiều này quyết định nhiều thứ.
+>Mâm cơm có mười bốn người và một nồi canh chua. Ăn tới chén thứ ba, cô Lành xin cây bút.
+>Hai chị em ngồi ngoài sân tới khuya. Không ai nghe họ nói gì. Sáng ra, tờ giấy đã đủ chữ ký.
+>Cô Lành chịu để bạn mua dần phần đất. Cô ký, rồi xin giữ lại cái chìa khoá phòng cũ.
+@e|Cô Lành nhận lời bán|Số đuôi 99 đã tới trước. Cô Lành chưa ký, bạn còn đúng một cơ hội.
+>Bạn gom hết tiền mua lại phần đất. Cô Lành đếm xong thì hỏi: “Con giữ hẻm giùm chị tôi thiệt hả?”
+>Cô Lành lật cuốn sổ hình tới tấm đầu tiên, thấy mặt mình đã được vuốt thẳng. Cô xé tờ giấy bán đất.
+>Cô Lành nhận tiền thuê sân tháng đầu, rồi nói: “Vậy thì tôi khỏi bán. Tháng sau tôi về lấy, sẵn thăm chị tôi”.
+@f|Chùm chìa khoá|Hẻm đã giữ được. Dì May giao hẳn cho bạn và hỏi một câu. Câu trả lời sẽ theo bạn tới cuối truyện.
+>Dì May gật đầu. Dì nói vậy là Dì giao đúng người.
+>Dì May ngước nhìn khoảng trời trên mái, rồi hỏi nhỏ: có thang máy không con?
+>Dì May cười: bớt dột thôi mà ba mươi năm Dì làm chưa xong đó.
+
+# sotdat|Đất quanh hẻm tăng giá từng ngày. Sáu công ty đi gom đất mà dùng chung một số điện thoại đuôi 99, y số của người từng hỏi mua Hẻm 123.|Qua cơn sốt đất mà người thuê không phải dọn và bạn không mắc bẫy.|Xong chương Xóm trọ của Dì May
+@a|Sáu công ty, một số điện thoại|Có người đang gom đất cả khu. Bạn cần chọn cách đối phó: ngồi coi, dò giá, hay tìm hiểu ai đứng sau.
+>Bạn chưa làm gì. Bảng “Mua đất” mọc thêm ở ba căn đầu đường.
+>Họ trả giá phần nhà bạn cao gấp rưỡi. Bạn chưa trả lời, họ đã gọi lại hai lần.
+>Ông Ba dò ra: cả sáu công ty đều mới lập trong tháng này.
+@b|Tin đồn trung tâm thương mại|Người ta đồn sắp có trung tâm thương mại nên ai cũng mua bán. Người thuê sợ bị đuổi. Bạn trấn an họ hay kiếm lời theo cơn sốt?
+>Bạn dán giấy cam kết ở cổng: không ai phải dọn. Cả sân thở ra một lượt.
+>Giá phòng trống lên theo khu. Người đang ở nhìn bảng giá mới, không nói gì.
+>Bạn ôm miếng đất bên cạnh. Từ hôm đó bạn coi giá đất trước khi đánh răng.
+>Bán bớt chỗ để xe có tiền liền. Xe trong sân giờ phải xếp như xếp cá.
+@c|Tấm bản đồ in ngoài tiệm|Bản đồ quy hoạch ai cũng tin có thể là đồ giả. Nếu giả thì người đã đặt cọc sẽ mất tiền.
+>Người ở phường coi xong, hỏi bạn mua bản này ở tiệm nào.
+>Bạn đi từng nhà dặn khoan đặt cọc. Có người nghe, có người đã đặt hồi sáng.
+>Bạn bán miếng đất đã ôm đúng lúc giá cao. Người mua cười tươi hơn bạn.
+@d|Người mua biến mất|Chú Kế nhà bên nhận cọc bán nhà rồi không ai liên lạc nữa. Số đuôi 99 cũng tắt máy. Bạn giúp chú hay lo phần mình?
+>Bạn đi cùng chú Kế lên phường làm đơn. Chú mang theo con gà để có bạn.
+>Bạn mua lại miếng đất với giá mềm. Chú Kế bán xong vẫn qua tưới cây.
+>Bạn đứng ngoài, chờ coi tin trung tâm thương mại là thật hay giả.
+@e|Bong bóng vỡ|Không có trung tâm thương mại nào hết. Giá đất rớt, hàng quán ế. Bạn làm gì lúc cả khu đang buồn?
+>Mấy hàng quán được miễn tiền sân. Bà bán nước gửi bạn một bình trà đá mỗi ngày.
+>Bạn mua đất lúc không ai dám mua. Người ta nói bạn liều, rồi hỏi mua được bao nhiêu.
+>Bạn quay về sửa phòng. Hoá ra chuyện này chắc ăn nhất từ đầu.
+@f|Dự án có thật|Hai dãy nhà cuối đường được mua để xây toà cao. Thợ xây tới đông, giá phòng sẽ lên. Bạn ưu tiên ai?
+>Thợ công trình vô ở. Sáng năm giờ cả dãy cùng khuấy cà phê.
+>Bạn ký giữ giá cho người cũ. Có người đóng khung tờ giấy treo đầu giường.
+>Tấm biển dự án che mất nửa cổng, nhưng tiền tới đều.
+
+# trieucuong|Mùa mưa năm nay nước triều cao nhất nhiều năm. Hẻm thấp, cống cũ, dễ ngập vô tới phòng tầng trệt.|Giữ người và đồ đạc an toàn qua đêm đỉnh triều.|Vào mùa mưa, tháng 7 tới tháng 10
+@a|Cống kêu ùng ục|Ông Ba báo nước sẽ lên trong hai tuần nữa. Bạn kịp chuẩn bị một việc.
+>Thợ móc từ cống lên hai cái chảo và một chiếc giày. Nước rút nhanh hẳn.
+>Bốn mươi bao cát xếp cạnh cổng. Con mèo chọn luôn bao trên cùng.
+>Nhóm trực nước có tám người, chia ca và chia cả bánh mì.
+@b|Nước tới mắt cá|Nước đã vô sân. Phòng tầng trệt bắt đầu bị thấm, cần xử lý ngay.
+>Cả nhà chuyền đồ lên lầu như chuyền gạch. Không bể món nào, trừ một cái ly vốn đã nứt.
+>Máy bơm chạy suốt đêm. Ồn nhưng ai cũng nghe thành tiếng ru.
+>Bao cát chặn được phần lớn nước. Phần còn lại vô lịch sự hơn.
+>Nước rút sau hai ngày, để lại mùi ẩm và nhiều tiếng thở dài.
+@c|Trước đêm đỉnh triều|Đêm nay nước cao nhất mà trời còn mưa. Cuối hẻm có một bà cụ ở một mình. Bạn lo việc nào trước?
+>Phòng trống thành chỗ ngủ cho ba nhà bị ngập. Có người mang theo cả nồi cơm điện đang nấu.
+>Bà cụ ngồi trên vai hai thanh niên, tay vẫn cầm rổ rau. Bà dặn đi chậm kẻo rớt hành.
+>Bạn chèn kín cửa nhà mình. Bà cụ được nhà bên đón, bạn nghe kể lại sáng hôm sau.
+@d|Một giờ sáng, nước vô nhà|Nước tràn qua bậc cửa. Có vài phút để chọn việc cần làm nhất.
+>Cả nhà ngồi trên lầu ăn mì gói. Lần đầu tầng trệt và tầng trên biết tên nhau.
+>Máy bơm lớn kéo nước ra kịp. Sáng ra nền nhà sạch lạ thường.
+>Bạn cắt điện đúng lúc. Mười phút sau nước ngập tới ổ cắm.
+@e|Nước dừng trước cửa|Nước chỉ cách bậc cửa hai đốt tay rồi rút. Mọi người mệt, đói mà không ngủ được.
+>Nồi cháo hết trong mười phút. Ông Ba ăn ba chén rồi mới nhớ mình đang trực.
+>Quét xong bùn thì trời sáng. Hẻm mình sạch trước cả đường lớn.
+>Bạn ngủ một giấc tới trưa. Bùn vẫn nằm đợi.
+@f|Để năm sau đỡ ngập|Nước rút rồi, nhưng năm sau sẽ lại lên. Phường hỏi hẻm nào chịu góp làm bờ ngăn.
+>Hẻm 123 góp phần đầu tiên. Mấy hẻm khác thấy vậy cũng góp theo.
+>Thợ nâng sân và đặt cống riêng. Sân cao hơn đường đúng một gang.
+>Cả xóm đào mương và trồng cây cuối tuần. Đào thì ít, chụp hình thì nhiều.
+>Bạn để dành tiền sửa phòng. Vạch nước còn trên tường làm dấu.
+
+# daihoc|Một trường đại học dời về gần hẻm. Sinh viên kéo tới tìm phòng, vui mà cũng ồn, và người ở cũ bắt đầu thấy mệt.|Đón được sinh viên mà người ở cũ vẫn ngủ ngon.|Nhà có 2 tầng
+@a|Hai ngàn cái ghế nhựa|Có tin trường đại học sắp mở gần đây. Bạn chuẩn bị trước hay chờ cho chắc?
+>Bạn dọn sẵn vài phòng giá mềm. Người hỏi đầu tiên tới trước cả bảng tên trường.
+>Bạn chờ. Ba tuần sau cổng trường dựng lên, khỏi cần thông báo.
+>Bác bảo vệ kể hết: khoá đầu tám trăm em, ký túc xá mới xây tới móng.
+@b|Sinh viên hỏi phòng thành đoàn|Trường mở cửa, ai cũng tìm chỗ ở. Bạn muốn nhận kiểu khách nào?
+>Phòng đầy tiếng cười và tiếng dép. Tường mỏng hơn bạn nhớ.
+>Bạn chọn người yên tĩnh. Buổi phỏng vấn ngắn nhất: em gật đầu, không nói gì.
+>Trường ký giấy liên kết. Tiền tới đều, kèm một tập nội quy dày như sách.
+@c|Mùa thi, ba giờ sáng|Sinh viên thức học nhóm, người đi làm ca sáng không ngủ được. Hai bên đều có lý.
+>Phòng học chung mở tới khuya. Ồn dồn về một chỗ, các phòng khác yên lại.
+>Sau 23 giờ, ai cũng nói thầm. Có người cười thầm mới khó.
+>Nồi mì ca khuya bán hết sạch. Người than ồn cũng xuống ăn hai tô.
+@d|Khu trọ kiểu mẫu|Phường mời hẻm bạn làm nơi trọ mẫu cho sinh viên. Được tiếng tốt nhưng phải sửa nhiều và chịu kiểm tra.
+>Bạn sửa đủ chuẩn. Người kiểm tra khen rồi hỏi còn phòng không.
+>Bạn từ chối. Người ở cũ góp tiền mua cho bạn cái bánh, ghi “Cảm ơn vì không đổi”.
+>Bạn nhận bảng tên mà né kiểm tra. Ông Ba nhìn cái bảng, rồi nhìn bạn.
+@e|Khoá đầu ra trường|Sinh viên ở từ ngày đầu sắp tốt nghiệp mà chưa có việc. Họ xin giữ phòng thêm ít lâu.
+>Bạn cho nợ hai tháng. Có em viết giấy nợ đẹp như bằng tốt nghiệp.
+>Bạn giới thiệu từng em cho hàng quán quanh hẻm. Chị Lài nhận hai em, than là nhận ba.
+>Khoá cũ dọn ra, khoá mới dọn vô. Cái ghế nhựa thì ở lại.
+
+# moduong|Đường trước hẻm có thể mở rộng. Mở 8 mét thì nhà còn nguyên, mở 12 mét thì mất tường hông và một phần sân.|Giữ nhà, hoặc đổi được cái giá xứng đáng.|Nhà có 2 tầng
+@a|Dấu sơn đỏ trên tường|Có người sơn dấu đo đường lên tường nhà bạn mà không nói gì. Bạn phản ứng ra sao?
+>Bạn chụp đủ mười hai dấu, ghi ngày giờ. Hai dấu khác nhau tới nửa mét.
+>Phường cho xem bản vẽ: có hai phương án, 8 mét và 12 mét, chưa chốt.
+>Tường đẹp lại. Hai hôm sau có dấu đỏ mới, sơn cẩn thận hơn.
+@b|Tin giải toả lan ra|Người thuê nghe hẻm sắp bị giải toả, khách mới ngại ký dài. Bạn nói gì với mọi người?
+>Bạn nói thật là chưa ai biết. Lạ là nghe xong ai cũng bớt lo.
+>Bạn nói chắc sẽ không sao. Mọi người tin bạn, giờ tới lượt bạn lo.
+>Giá giảm nên không ai dọn đi. Ví bạn thì có dọn bớt.
+>Bạn tìm sẵn chỗ ở tạm cho người lớn tuổi. Họ chưa cần tới, nhưng ngủ được.
+@c|Trước buổi họp|Tuần sau phường họp dân để chọn 8 hay 12 mét. Đây là lúc bạn có thể tác động.
+>Bạn trải mười hai tấm hình lên bàn. Phòng họp im, rồi có người xin bản sao.
+>Cả hẻm ký tên xin làm 8 mét. Chữ ký dài hơn lá đơn.
+>Bạn nhận đền bù sớm và mất một phần sân. Ít ra là tiền thật.
+>Bạn bán phần sân trước. Người thuê đi vòng qua chỗ sân cũ theo thói quen.
+@d|Ngày có kết quả|Kết quả đã dán ở phường. Cả xóm chờ bạn.
+>Bạn đứng lên ghế đọc to từng chữ. Tới số mét thì cả sân nín thở.
+>{A} đọc rõ ràng, chỉ run ở đúng con số.
+>Bạn chờ vắng người mới ra đọc. Cả xóm cũng chờ vắng như bạn nên lại đông.
+@e|Đường mở 12 mét|Nhà bạn mất tường hông và một phần sân. Giờ dựng lại thế nào?
+>Tường mới dựng xong, bên hông thành mặt tiền sáng trưng.
+>Bạn nhận đền bù và thu nhà gọn lại. Đồ dư ra đúng một cái tủ không ai nhận.
+>Cả xóm khiêng đồ phụ. Xong việc mới phát hiện khiêng nhầm tủ nhà bên.
+@f|Đường mở 8 mét|Nhà bạn còn nguyên. Con đường mới sát cổng là cơ hội tốt, bạn dùng nó làm gì?
+>Hàng cây mới trồng thấp hơn con nít. Đứa nào cũng nhận một cây.
+>Chỗ buôn bán mở ra sát lề. Ngày đầu đã có người hỏi đường ghé mua.
+>Tiệc kéo tới khuya. Chú Kế kể chuyện dấu đỏ lần thứ chín.
+
+# catviec|Khu công nghiệp gần hẻm cắt nửa số ca. Nhiều người thuê mất việc, không đủ tiền phòng.|Giúp người thuê qua lúc khó mà nhà mình không sập theo.|Có 4 hộ đang ở
+@a|Thùng giấy trống|Có dấu hiệu công ty sắp cho nghỉ nhiều người. Người thuê của bạn đang lo mà chưa dám nói.
+>Bạn đi hỏi từng phòng. Có người nói ổn, rồi rót cho bạn ly nước đầy tràn.
+>Bạn để dành một khoản. Chưa ai biết, kể cả người sắp cần tới nó.
+>Bạn coi như chưa nghe. Hai tuần sau thì ai cũng nghe.
+@b|Nửa số ca bị cắt|Tin thành thật. Nhiều phòng xin đóng trễ. Bạn giúp bằng cách nào?
+>Quỹ khất đặt trong hộp bánh. Người mượn ghi tên, người góp thì không.
+>Tiền phòng giảm mấy tháng. Người mất việc quét sân thay lời cảm ơn, quét mỗi ngày hai lần.
+>Bạn cho trả góp. Công bằng, và hơi lạnh.
+>Mấy người mất việc sửa giúp cả dãy. Cái cửa kẹt ba năm giờ mở êm ru.
+@c|Bếp cơm trong sân|Người mất việc muốn góp nhau nấu cơm bán. Họ cần chỗ, và cần có người tin.
+>Bếp nhóm lên ngay trong sân. Ngày đầu nấu sáu mươi phần, bán được mười hai, cả xóm ăn phần còn lại.
+>Bạn góp vốn. Cuốn sổ chia lời có dấu dầu ăn ở mọi trang.
+>Có người đi tìm việc nơi khác. Cái bếp chưa kịp nhóm.
+@d|Nhà máy mở lại hay đóng hẳn?|Có hai tin trái ngược nhau. Trong lúc chờ, bạn làm gì cho xóm?
+>Tờ tuyển dụng dán buổi sáng, trưa đã bị xé hết phần số điện thoại.
+>Chợ đồ cũ đông hơn dự tính. Có người mua lại đúng cái áo mình vừa bán.
+>Cả xóm chờ. Tin chính thức tới bằng một chiếc xe tải.
+@e|Nhà máy gọi người về|Nhà máy mở lại, người cũ được gọi trước. Khoản tiền đã giúp nhau giờ tính sao?
+>Cả hẻm dậy lúc năm giờ tiễn ca đầu. Tiễn xong thì ngủ lại.
+>Tiền khất trả về từng chút. Có người trả dư, nói là tiền lời của lòng tốt.
+>Ban ngày họ đi làm, tối về vẫn nấu. Bếp cơm giờ có khách quen.
+@f|Nhà máy đóng hẳn|Nhà máy bán luôn khu đất. Người thuê phải tính đường khác, bạn giúp họ hướng nào?
+>Phòng trống thành chỗ làm nghề. Tiếng máy may thay tiếng còi tan ca.
+>Bạn lo vé xe cho người về quê. Họ để lại chìa khoá và một hũ dưa.
+>Thợ kho tới thuê. Họ hỏi mua cơm ở đâu, cả sân cùng chỉ.
+
+# doithu|Toà căn hộ Lá Mạ mở cuối đường, giá rẻ, sáng đẹp, và đang kéo khách của bạn. Tờ rơi của họ in số điện thoại đuôi 99.|Giữ được người thuê, và biết Lá Mạ thật sự muốn gì ở Hẻm 123.|Xong chương sốt đất, nhà có 8 phòng
+@a|Cây nhựa trong sảnh|Lá Mạ chính là người từng gom đất và hỏi mua hẻm. Giờ họ thành đối thủ. Bước đầu bạn làm gì?
+>Bạn đi coi thử. Đẹp thiệt, nhưng không ai trong thang máy chào nhau.
+>Người thuê kể thứ họ cần. Không ai nhắc tới sảnh.
+>Bạn giảm giá trước. Khách ở lại, còn sổ thu thì mỏng đi.
+@b|Lá Mạ tặng nồi chiên|Họ tặng hai tháng đầu kèm quà. Hai khách của bạn đã đổi ý. Bạn đáp lại thế nào?
+>Người thuê rủ bạn mình tới. Không ai quảng cáo giỏi bằng người đang ở.
+>Sân và hành lang khang trang hơn. Có người bên Lá Mạ qua ngồi ké.
+>Tin đồn bay nhanh. Nó cũng bay ngược về, kèm tên bạn.
+>Bạn gửi thư đề nghị hợp tác. Họ trả lời trong bốn phút, hơi nhanh.
+@c|Họ muốn mua luôn hẻm này|Có tin Lá Mạ thiếu tiền, lại có tin họ sắp mua hẻm bạn. Bạn cần biết tin nào đúng.
+>Sổ sách cho thấy Lá Mạ vay rất nhiều. Tiền đứng sau họ là một quỹ lạ.
+>Quản lý bên đó uống hết ly cà phê, rồi thú thật là chưa có lương.
+>Bạn lo cho người đang ở. Không phòng nào treo giấy trả phòng tháng đó.
+@d|Lá thư trả làm bốn lần|Lá Mạ chính thức hỏi mua Hẻm 123, giá cao nhưng trả làm bốn lần. Bạn trả lời sao?
+>Bạn từ chối và dán lá thư lên bảng tin. Con nít vẽ thêm râu cho cái logo.
+>Bạn hỏi kỹ bốn lần trả. Lần thứ tư ghi: “khi thuận tiện”.
+>Bạn đề nghị quản lý giúp họ. Bên kia im rất lâu rồi hỏi: “Thiệt hả?”
+@e|Lá Mạ tắt đèn|Lá Mạ hết tiền, người thuê bên đó chạy sang hỏi phòng bạn.
+>Bạn nhận người, giữ giá cũ. Họ nhớ chuyện này lâu hơn cái nồi chiên.
+>Bạn nhận người và tăng giá một chút. Họ vẫn vô, nhưng nhìn bảng giá hơi lâu.
+>Bạn thuê lại một tầng bên Lá Mạ. Giờ tới lượt bạn thay bóng đèn cho họ.
+@f|Lá Mạ xây toà thứ hai|Lá Mạ trụ được và còn lớn hơn. Hai bên phải sống cạnh nhau lâu dài.
+>Lễ hội chung kéo đông cả đường. Cây nhựa được treo đèn, nhìn cũng ra cây.
+>Bạn đi đường riêng: nhà nhỏ, ai cũng biết tên nhau.
+>Cư dân Lá Mạ xuống mua xôi mỗi sáng. Có người hỏi thầm bên mình còn phòng không.
+
+# antoan|Một đám cháy ở quận khác làm cả thành phố lo. Nhà trọ nào cũng bị kiểm tra an toàn, mà dây điện nhà bạn thì đã cũ.|Qua đợt kiểm tra, và để người thuê thật sự an toàn.|Nhà có 3 tầng
+@a|Tin nhắn từ quê|Tháng tới có đoàn kiểm tra. Bạn bắt đầu từ đâu?
+>Bạn đi từng tầng với cuốn sổ. Hết hai tầng thì hết trang.
+>Ông Ba đưa danh sách ba mươi hai mục. Ông nói mục ba mươi ba là thật thà.
+>Hành lang trống ra. Ai cũng khen rộng, rồi hỏi cái tủ của họ đâu.
+@b|Dây điện ba đời|Chú Sáu thợ báo dây điện chắp vá, lối thoát bị chặn. Sửa hết thì tốn tiền, mà không sửa thì nguy hiểm.
+>Dây mới, lối thoát thông. Chú Sáu tháo dây cũ ra, chụp hình làm kỷ niệm.
+>Chỗ nguy nhất đã sửa. Phần còn lại nằm trong sổ, gạch chân đỏ.
+>Tập lần đầu mất chín phút. Có người quay lại lấy dép.
+>Bình chữa cháy mượn về xếp thẳng hàng. Có cái còn dán tên trường mẫu giáo.
+@c|Đoàn kiểm tra tới cổng|Họ sẽ đi coi từng tầng. Bạn dẫn họ đi kiểu gì?
+>Họ xem hết, kể cả gầm cầu thang. Con mèo ở đó cũng bị ghi vô sổ.
+>Bạn chỉ luôn chỗ chưa làm xong. Người cầm bút dừng lại, nhìn bạn lâu hơn chút.
+>Bạn dẫn họ đi lối đẹp. Tới ngã rẽ thì có người hỏi: “Còn bên kia?”
+@d|Biên bản hai trang|Bạn không đạt. Tầng trên phải ngưng nhận khách mới cho tới khi sửa xong.
+>Thợ làm liền ba tuần. Tờ biên bản được gỡ xuống, để lại bốn lỗ đinh.
+>Phường cho trả góp. Mỗi tháng một khoản, mỗi khoản một mục được gạch.
+>Cả xóm góp công. Người biết điện dạy, người không biết thì nấu nước.
+@e|Ba mươi ngày để sửa|Bạn gần đạt, còn vài mục phải làm trong ba mươi ngày.
+>Danh sách xong trước hạn chín ngày. Ông Ba kiểm lại hai lần vì không tin.
+>Bạn làm từng tầng. Tầng nào xong thì dán một ngôi sao, tầng khác bắt đầu hối.
+>Mua chung nên rẻ hơn. Nhà bên giờ cũng có bình chữa cháy và cũng khoe.
+@f|Hẻm nào chịu làm trước?|Phường muốn làm lại cả khu cho an toàn và cần một hẻm đi đầu.
+>Hẻm 123 làm mẫu. Tuần nào cũng có người tới đo, chụp, rồi uống trà.
+>Bạn dạy các nhà khác tập thoát hiểm. Tiếng chuông của bạn giờ cả phường thuộc.
+>Bạn lo cho nhà mình thật chắc. Đêm đó bạn ngủ ngon, đã lâu mới vậy.
+
+# metro|Thành phố làm tuyến metro sát hẻm. Sẽ có nhiều năm khoan đào ồn ào, đổi lại khi xong thì hẻm sẽ có giá.|Giữ người thuê qua mùa công trường, để kịp thấy đoàn tàu đầu tiên.|Nhà có 3 tầng
+@a|Hàng rào giữa đường|Công trường bắt đầu. Bạn chuẩn bị cho mấy năm tới ra sao?
+>Bạn báo trước cho cả nhà là sẽ ồn. Ai cũng cảm ơn, rồi hỏi ồn cỡ nào.
+>Bạn bỏ tiền trước khi có ga. Người ta nói sớm quá, bạn nói cảm ơn.
+>Bạn dán lịch khoan ở cầu thang. Người làm đêm chép lại bằng bút đỏ.
+@b|Khoan lúc bảy giờ sáng|Tiếng khoan làm người trực đêm mất ngủ, có người tính dọn đi.
+>Cửa sổ dán kín, tiếng khoan nhỏ lại như muỗi. Một con muỗi to.
+>Giá giảm trong mùa khoan. Người ở lại nói: ồn mà rẻ thì cũng dễ thương.
+>Thợ công trình vô ở. Họ xin lỗi trước mỗi sáng rồi đi khoan.
+>Họ đổi giờ khoan sang chín giờ. Hai tiếng yên đó quý hơn vàng.
+@c|Phố bị rào, quán vắng|Đường vô hẻm bị che, hàng quán trong sân ế. Bạn giúp họ không?
+>Hàng quán được miễn tiền sân. Họ nhớ, và cho bạn thêm trứng tới tận bây giờ.
+>Tấm bảng chỉ lối có mũi tên cong ba khúc. Khách lạc ít hơn, cười nhiều hơn.
+>Hợp đồng giữ nguyên. Có quán dọn đi, để lại mảnh sân trống.
+@d|Đặt tên cho nhà ga|Ga sắp có tên: Ga Bờ Sông hoặc Ga Hẻm 123. Đây là dịp ghi tên hẻm lên bản đồ.
+>Bạn xin được bốn trăm chữ ký. Con mèo ký bằng chân, vẫn được tính.
+>Bạn giữ được một gian hàng trong ga. Giờ chỉ thiếu cái ga.
+>Bạn để người ta quyết. Hai tên vẫn treo cạnh nhau, chưa ai gỡ.
+@e|Dời lần thứ ba|Ngày chạy thử lại dời. Mọi người bắt đầu nản, bạn làm gì trong lúc chờ?
+>Con nít vẽ lại đoàn tàu, có thêm cánh. Người đi đường dừng lại chụp hình.
+>Bạn bớt chi và chờ. Chờ cũng là một nghề, làm lâu thì quen.
+>Kỹ sư thuê ngắn hạn. Họ biết ngày chạy thật mà nhất định không nói.
+@f|Đoàn tàu đầu tiên|Metro đã chạy. Bao năm chịu ồn, giờ là lúc được đền bù.
+>Cả xóm đi chuyến đầu, ngồi hết một toa. Tới ga cuối thì đi ngược về.
+>Giá phòng mới lên theo ga. Người hỏi thuê vẫn đông.
+>Lối tắt mở thẳng vô sân. Khách xuống tàu, ba phút sau đã cầm ly nước.
+
+# daiket|Quỹ đứng sau Lá Mạ và số điện thoại đuôi 99 lộ mặt, trả giá rất cao để mua Hẻm 123. Cùng lúc, ai đó gửi tới bản vẽ con hẻm với một câu hỏi.|Trả lời câu Dì May hỏi từ chương đầu: Hẻm 123 sẽ thành gì, và thuộc về ai.|Xong cả chín chương trước, nhà có 4 tầng
+@a|Bưu phẩm không tên|Ai đó vẽ lại Hẻm 123 kỹ tới từng phòng rồi gửi cho bạn, không ghi tên. Bạn làm gì với bản vẽ?
+>Tiệm bán giấy nhớ người mua: một cô lớn tuổi, đeo sợi dây có chiếc chìa khoá cũ.
+>Cả nhà tìm phòng mình trong tranh. Ai cũng thấy mình được vẽ gầy hơn.
+>Người cũ gọi về từng người. Ai cũng hỏi phòng mình giờ ai ở.
+@b|Quỹ muốn mua cả hẻm|Số đuôi 99 gọi lại, lần này xưng tên: quỹ đứng sau Lá Mạ. Họ muốn biến hẻm thành khu nghỉ dưỡng.
+>Họ chiếu hình đẹp lắm. Trong hình không có người thuê nào.
+>Bạn từ chối. Họ nói sẽ gọi lại, giọng rất kiên nhẫn.
+>Bạn đem ra cho cả xóm bàn. Họp ba tiếng, hết hai nồi chè.
+@c|Bán hay giữ?|Người thuê hỏi thẳng tương lai của họ. Bạn cần chọn cách giữ, hoặc cách bán.
+>Người thuê góp vốn cùng giữ nhà. Chữ ký đầu tiên run nhất.
+>Mười điều quy ước dán ở cổng. Điều mười là: không được bỏ điều nào.
+>Quỹ chịu mua một phần, tiền về liền. Sân tối đó vắng hơn thường lệ.
+>Bạn mở thêm hẻm mới theo cách của Hẻm 123. Bản vẽ phải nối thêm giấy.
+@d|Trang mười bốn|Hợp đồng của quỹ ghi người thuê được ở lại “làm cảnh quan”. Bạn xử lý câu đó thế nào?
+>Bạn đọc to cho cả sân nghe. Có người đứng yên làm cây, cả xóm cười tới chảy nước mắt.
+>Bạn gạch chữ “cảnh quan”, viết vô “chủ nhà”. Gửi lại bằng thư bảo đảm.
+>Bạn cất hợp đồng vô hộp thiếc, nằm cạnh tờ giấy đất năm nào.
+@e|Đêm người cũ trở về|Người vẽ bản vẽ là cô Lành, câu hỏi là của Dì May. Cả hẻm đang chờ bạn trả lời lần cuối.
+>Bạn trao hẻm cho cả xóm cùng giữ. Dì May ký tên đầu tiên, cô Lành ký ngay bên cạnh.
+>Bạn giữ nhà, giữ giá, giữ người. Dì May nói vậy là Dì ngủ được rồi.
+>Bạn quyết xây tiếp. Cô Lành lấy bút, vẽ thêm mười tầng lên bản vẽ cũ.
+>Bạn ký với quỹ. Số đuôi 99 gọi tới lần cuối, chỉ để nói cảm ơn.
+
+# baykhoa|Chú Bảy thợ khoá ở phòng 101 từ thời Dì May còn trẻ. Trong thùng đồ nghề của chú có một ngăn khoá kín.|Giúp chú Bảy trả lại điều chú giấu ba mươi năm.|
+@a|Ngăn khoá kín|Chú Bảy giữ một bí mật trong thùng đồ nghề. Bạn mới làm quen, hỏi tới đâu là vừa?
+>Chú đóng thùng lại cái cạch. “Để bữa khác nghen con”. Tay chú run.
+>Chú uống hết hai ấm trà, kể đủ chuyện, trừ chuyện cái ngăn. Ra tới cửa chú còn quay lại nhìn bạn.
+>Chú thay ổ khoá, đưa bạn hai chìa. Chìa thứ ba chú cầm, rồi nghĩ sao lại đưa luôn cho bạn.
+@b|Phong thư ngả vàng|Lá thư xin lỗi của Dì May chưa bao giờ tới tay cô Lành, vì chú Bảy đã giữ lại. Nó có thể giúp hai chị em gặp nhau.
+>Chú gật đầu. Chú nói chú sẽ đưa, nhưng nhờ bạn đi cùng.
+>Chú đặt lá thư vô tay bạn, nhẹ hẳn như vừa bỏ xuống một bao gạo.
+>Chú cúi đầu rất lâu: “Con nói đúng. Chú đợi ba mươi năm để có người nói câu đó”.
+@c|Trước cửa phòng 101|Dì May vừa biết chuyện. Chú Bảy đã xếp đồ, chờ Dì đuổi.
+>Dì May nói: “Ở lại đi. Anh đi rồi ai mở khoá cho xóm này”.
+>Cửa phòng 101 đóng lại một tiếng đồng hồ. Lúc mở ra, thùng đồ của chú đã được dỡ xuống.
+>Ba người, một nồi cháo. Dì May múc cho chú Bảy trước, vậy là xong.
+@d|Chiếc chìa cuối cùng|Cô Lành về hẻm mỗi cuối tuần. Chú Bảy phân vân có nên nói lòng mình.
+>Chú mặc cái áo sơ mi mới, cài lệch một nút, đi ra sân.
+>Chú gói chìa khoá vô khăn tay, đặt trước cửa phòng cô.
+
+# handuy|Hân trực đêm ở bệnh viện, Duy làm bánh từ khuya. Hai người thuê phòng 102, để dành tiền cưới, mà mỗi ngày chỉ gặp nhau bốn mươi phút.|Giúp Hân và Duy tới được ngày cưới.|
+@a|Giấy nhắn trên cửa|Hân và Duy thương nhau mà gần như không gặp. Bạn làm được gì nho nhỏ cho họ?
+>Sáu giờ sáng, hai người ăn xôi ngoài sân. Bốn mươi phút, họ nói chuyện hết ba mươi chín.
+>Cái đèn ngủ hình trăng để bên cửa sổ. Ai về trước thì bật cho người về sau.
+>Cả dãy đi nhón chân buổi sáng. Có người bưng dép đi chân không.
+@b|Hộp tiền trống|Duy đã dùng tiền cưới lo cho má mà chưa nói với Hân. Duy hỏi ý bạn.
+>Duy thức trắng đêm tập nói. Sáng ra, cậu chỉ nói được: “Anh xin lỗi”.
+>Hộp tiền đầy lại. Duy cảm ơn bạn, nhưng mắt vẫn không vui.
+>Bạn giữ kín. Ba hôm sau Hân mở hộp ra để đếm.
+@c|Bậc thềm phòng 102|Hân đã biết. Cô buồn vì Duy giấu, không phải vì tiền. Hai người chưa nói chuyện được.
+>Ăn hết tô mì, Hân nói: “Thôi, để em vô kêu ảnh ăn”.
+>Duy chạy về còn dính bột tới khuỷu tay. Hân nhìn, rồi phủi bột cho cậu trước khi mắng.
+>Hai ngày sau, trên cửa có tờ giấy nhắn mới. Chữ của Hân: “Lần sau kêu em”.
+@d|Tụi em cưới|Hai bạn đã làm lành và quyết định cưới, chỉ thiếu chỗ làm và ít tiền.
+>Cả xóm quét sân từ hôm trước. Ông Ba xung phong giữ xe, bà Tư lo trà đá.
+>Bạn đưa phong bì. Hân không nhận, Duy cũng không, rồi cả hai cùng khóc và nhận.
+>Hai bạn gật đầu: “Dạ, chờ được. Tụi em quen chờ rồi”.
+
+# havy|Hạ Vy thuê phòng 103 vì má em từng ở đúng phòng đó hai mươi năm trước, rồi bỏ đi. Em chỉ có một tấm hình chụp trước cổng.|Giúp Vy tìm má và biết vì sao má không quay lại.|
+@a|Tấm hình trước cổng|Vy đi tìm người má đã bỏ em lại. Manh mối duy nhất là Hẻm 123.
+>Trong hộp thiếc có một tấm chụp cùng ngày, cùng góc. Vy đặt hai tấm cạnh nhau, tay không buông.
+>Vy chỉ nhớ mùi canh má nấu và một câu hát. Em hát cho bạn nghe, sai lời hai chỗ.
+>Vy cảm ơn. Em nói em chờ quen rồi, chờ thêm chút cũng được.
+@b|Con Thu nấu ăn ngon|Dì May nhận ra má của Vy là cô Thu, và có một địa chỉ cũ. Có nên đi tìm tiếp không?
+>Lá thư gửi đi. Ngày nào Vy cũng hỏi người đưa hàng có thư không.
+>Chú Bảy nhớ: cô Thu trả chìa khoá lúc bốn giờ sáng, vừa đi vừa ngoái lại. Chú cho Vy một số điện thoại.
+>Vy nghĩ ba đêm. Đêm thứ tư, em tự viết thư gửi đi.
+@c|Thư từ miền Trung|Vy đã biết vì sao má đi. Em vừa thương vừa giận, và cần có người ngồi cạnh.
+>Lá thư viết đi viết lại bảy lần. Bản gửi đi chỉ có một dòng: “Con ở phòng 103”.
+>Vy ngồi im rồi gật đầu: “Vậy em cứ từ từ”. Tối đó em ngủ được.
+>Cô Thu trả lời rất nhanh: “Chủ nhật này cô ghé. Nếu nó không muốn gặp, cô đứng ngoài thôi”.
+@d|Đúng chỗ trong tấm hình|Cô Thu đang đứng ngoài cổng. Vy sợ.
+>Vy nắm tay áo bạn đi ra. Tới cổng thì em buông tay, tự bước tiếp.
+>Bạn nói sao cũng được. Vy đứng sau cánh cửa, tay đặt lên nắm đấm.

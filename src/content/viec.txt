@@ -1,0 +1,395 @@
+% ro
+# v121|Tháng này em hơi kẹt|d>40|A:homnay,days>30
+^hanh A:buon:e7 +vi@40,58 *hoi
+A: Công ty cắt giờ làm nên lương em hụt một khúc. Em xin đóng trễ ít hôm được không ạ?
+_: {A} mở ví cho coi. Trong ví có một tờ hai chục và ba cái hoá đơn trà sữa.
+*Gia hạn 7 ngày||han.A7;sat.A+5|Bảy ngày sau {A} gửi đủ, kèm chữ "cảm ơn" có ba dấu chấm than.
+~22|han.A20;sat.A+3|Bảy ngày thành hai mươi ngày. {A} ngại tới mức đi cửa sau.
+*Cho trả một nửa||nua.A;sat.A+4|{A} đưa trước một nửa, nửa kia hẹn sau nửa tháng.
+*Giảm một phần tháng này||cut.A20x1;sat.A+9|{A} đứng im một lúc rồi nói sẽ nhớ hoài chuyện này.
+*Giữ nguyên thỏa thuận||sat.A-9|{A} gật đầu, vay bạn để đóng. Tối đó đèn phòng tắt sớm.
+~25|sat.A-4;rep+1|{A} chạy thêm cuốc xe đêm và đóng đúng hạn. Chuyện sòng phẳng, chỉ hơi mệt.
+% ro
+# v122|Ở lâu có được giảm không?|d>700|A:days>650
+^hanh A:noi may:cuoi *hoi
+A: Em ở đây hơn hai năm rồi đó. Ở lâu có được giảm giá khách quen không ạ?
+_: {A} đếm được cả số viên gạch nứt ngoài hành lang.
+*Giảm 5% lâu dài||gia.A-5;sat.A+10|{A} khoe với cả xóm mình là khách ruột.
+~30|gia.A-5;sat.A+10;next.f_dongiax12|{A} khoe với cả xóm. Hơi nhiều người nghe.
+*Tặng một món trang trí||up.A.decor;sat.A+8|Phòng {A} có góc mới. {A} chụp hình từ bốn hướng.
+*Giữ giá cũ||sat.A-4|{A} nói hiểu mà. Rồi đi so giá mấy chỗ gần đây.
+*Hẹn tới lúc gia hạn sẽ bàn||sat.A+1;flag.henbot|{A} ghi vào lịch, khoanh đỏ.
+# v123|Phòng bên rẻ hơn|hh>=4|A:days>60;B:any
+^hanh A:noi:e7 B:dung +hoadon@30,40
+A: Sao phòng {B.room} đóng ít hơn em vậy? Em tình cờ thấy tờ giấy nhà bên đó.
+_: Tờ giấy tình cờ nằm trong thùng rác, tình cờ được mở ra.
+*Giải thích phòng khác nhau chỗ nào||sat.A+1|Bạn dẫn {A} đi từng món: cửa sổ, vòi nước, nắng chiều. {A} gật gù.
+~35|sat.A-6;rel.A.B-10|Giải thích xong {A} vẫn thấy mình thiệt, giờ nhìn phòng {B.room} hơi khác.
+*Hứa chỉnh lại khi gia hạn||sat.A+3|{A} chịu chờ, miễn là có ngày rõ ràng.
+*Giảm luôn 4%||gia.A-4;sat.A+7|{A} vui. Phòng {B.room} chưa biết gì, tạm thời.
+# v124|Trả trước một năm|d>120|A:days>90,sat>50
+^phong A:be:e5 +tien@32,30 *tien
+A: Em có khoản tiền thưởng. Nếu em đóng luôn một năm, mình giảm 15% được không?
+_: Tiền về ngay một cục, nhưng cả năm sau phòng này không đóng thêm đồng nào.
+*Đồng ý giảm 15%||truoc.A12x15;sat.A+10|{A} chuyển khoản liền. Điện thoại kêu ting nghe rất đã.
+*Đề xuất giảm 8%||truoc.A12x8;sat.A+4|{A} bấm máy tính một hồi rồi đồng ý.
+~35|sat.A-2|{A} suy nghĩ rồi thôi, để tiền đó gửi ngân hàng.
+*Từ chối, đóng từng tháng||sat.A-1|{A} nói không sao, tiền thưởng thành cái xe đạp mới.
+# v125|Tiền cọc đi đâu rồi?|d>90|A:coc,days>60
+^phong A:noi:e7 +hoadon@38,44 *hoi
+A: Cánh cửa tủ gãy lúc em dọn đồ. Mình có trừ vào cọc của em không? Em lo nguyên đêm.
+*Đi xem hư thật tới đâu||cash-180;sat.A+5;fix.A.ward|Chỉ là con ốc lỏng. Vặn lại hết 180k, {A} thở phào.
+~30|cash-420;sat.A+2;fix.A.ward|Mở ra thấy bản lề cũng mục. Tốn hơn dự tính, nhưng không trừ của {A}.
+*Mỗi bên chịu một nửa||cash-200;sat.A+2;fix.A.ward|Chia đôi hoá đơn, hai bên ký tên vui vẻ.
+*Miễn phí sửa cho {A}||cash-400;sat.A+9;fix.A.ward|{A} kể chuyện này trong nhóm chat, có người thả tim.
+*Để cuối hợp đồng tính||sat.A-6;hong.A.ward|Cánh tủ dựa tường tới ngày trả phòng. {A} cũng để ý luôn mấy thứ khác.
+# v126|Xin đổi ngày đóng tiền|d>30|A:days>25
+^hanh A:noi may:dung +lich@30,34
+A: Lương em về ngày 10 mà hạn đóng là ngày 5. Tháng nào em cũng đi mượn năm bữa.
+*Cho đổi hạn tới ngày 12||hen.A7;sat.A+8|Từ tháng sau phòng {A.room} đóng ngày 12. {A} hết phải đi mượn.
+*Chỉ gia hạn tháng này||han.A7;sat.A+3|{A} đỡ được một tháng. Tháng sau chắc lại hỏi.
+*Giữ lịch cũ||sat.A-5|{A} xoay được. Bạn bè {A} bắt đầu né điện thoại đầu tháng.
+% lam
+# v127|Chuyển khoản nhầm|d>45|A:days>30
+^hanh A:hoanho:e2 +dt@32,40 *tien
+A: Trời ơi em bấm nhầm, chuyển dư nguyên một tháng tiền phòng rồi!
+_: Tiền đã nằm trong tài khoản của bạn.
+*Hoàn lại liền||sat.A+9;rep+2|{A} nhận lại tiền trong năm phút, kể với đồng nghiệp là chủ trọ mình tử tế.
+*Hỏi {A} trừ vào kỳ sau||truoc.A1x0;sat.A+4|{A} đồng ý, coi như tháng sau khỏi lo.
+~20|sat.A+1|{A} cần tiền gấp nên xin lại. Bạn chuyển trả ngay trong buổi chiều.
+% ro
+# v128|Xin chuyển xuống phòng rẻ hơn|hh>=3|A:days>90,re
+^hanh A:be:e7 +vali@44,60
+A: Em muốn ở lại xóm này mà phòng hiện tại hơi quá tay. Có phòng nào rẻ hơn không ạ?
+*Cho đổi xuống phòng rẻ hơn|nn|doi.A-;sat.A+8|{A} dọn trong một buổi chiều. Phòng cũ trống ra, cho người khác thuê được.
+*Giảm 6% để {A} ở lại phòng cũ||gia.A-6;sat.A+6|{A} khỏi phải khiêng tủ. Ai cũng nhẹ người.
+*Bảo chờ phòng phù hợp||sat.A-3|{A} chờ. Đồ ăn trong phòng chuyển dần sang mì gói.
+~30|sat.A-3;leave.A45|{A} chờ không nổi, báo 45 ngày nữa sẽ trả phòng.
+# v129|Một người đi, một người ở|d>90|A:ghep,size>1
+^phong A:buon:e7 +thung@44,60 *vo
+A: Bạn cùng phòng em về quê luôn rồi. Một mình em gánh tiền phòng không nổi.
+_: Nửa cái tủ trống trơn, còn sót một chiếc vớ.
+*Giúp tìm người ghép||bot.A;next.f_ghepmoix14;sat.A+6|Bạn dán tờ giấy ở đầu hẻm. {A} viết thêm: "ưu tiên người không ngáy".
+*Cho chuyển sang phòng nhỏ hơn|nn|bot.A;doi.A-;sat.A+5|{A} dọn qua phòng vừa túi tiền.
+*Giảm 25% trong 3 tháng||bot.A;cut.A25x3;sat.A+8|{A} có ba tháng để xoay.
+*Giữ nguyên hợp đồng||bot.A;sat.A-9|{A} nhận thêm việc cuối tuần để kham nổi.
+% lam
+# v130|Đặt cọc rồi đổi ý|vac>=1
+^hanh ship:dt:e7 +hoadon@44,50 *hoi
+_: Khách đã gửi 1 triệu giữ phòng, tới sát ngày thì nhắn: "Mẹ em bắt ở nhà dì, em ngại quá…"
+*Hoàn đủ tiền giữ chỗ||rep+3;hut.A;foot+1|Khách cảm động, giới thiệu ngay một người bạn đang tìm phòng.
+*Giữ lại một phần công chờ||cash+400;rep-1|Hai bên thống nhất 400k tiền giữ phòng. Sòng phẳng.
+*Cho dời ngày nhận phòng||cash+200|Khách gửi thêm 200k, hẹn tháng sau. Phòng để trống ít bữa.
+~45|cash+1000;rep-1|Khách im luôn. Tiền giữ chỗ thành tiền chờ.
+% ro
+# v131|Phòng trên đi như đóng cọc|fl>=2 hh>=4|A:~ke;B:~
+^phong A:buon:e7 +loa@44,18 *gian
+A: Phòng {B} đi lại như đang đóng cọc. Chín giờ đóng, mười một giờ đóng tiếp.
+_: {B} nói mình chỉ mang dép gỗ. Dép gỗ có khắc rồng.
+*Nhắc nhở {B}||sat.A+4;sat.B-3|{B} đổi sang dép bông. Con rồng về hưu.
+~30|sat.A-3;tie.A.B.xich|{B} đi nhẹ được ba ngày, rồi quên.
+*Mua tấm thảm cho {B}||cash-350;sat.A+6;sat.B+4;tie.A.B.nguoi|Tiếng đóng cọc thành tiếng mưa xa.
+*Đổi phòng cho {A}|nn|xadoi.A;sat.A+7|{A} dọn chỗ khác, ngủ một mạch tới trưa.
+*Kệ, nhà nào chẳng có tiếng||sat.A-7;tie.A.B.xich|{A} mua cây chổi, chuyên để gõ.
+# v132|Đôi dép oan nghiệt|hh>=4|A:any;B:any
+^hanh A:hoanho:e7 B:dung:e2 +dep@32,60 *hoi
+A: Dép em lại bị ai lấy đi rồi! Đây là lần thứ tư trong tháng!
+B: Tôi chỉ mang nhầm thôi. Sao tối nào mấy người cũng nhìn chân tôi vậy?
+*Xem lại chỗ để giày||sat*+1;mod.store+3x60|Hoá ra ba đôi giống nhau như đúc. Ai cũng xin lỗi ai.
+*Mua kệ có tên từng phòng||cash-600;sat*+3;dec.tugiay|Kệ mới có bảng tên. {B} dán thêm hình bàn chân.
+*Để họ tự giải quyết||tie.A.B.xich;sat.A-3|{A} viết tên lên dép bằng bút xoá. {B} cũng viết, cùng một chỗ.
+~40|tie.A.B.gan;sat.A+2;sat.B+2|Hai người đi mua chung hai đôi khác màu. Tự nhiên thành bạn.
+# v133|Mùi mắm xuyên tường|hh>=4|A:any;B:any
+^hanh A:buon:e7 B:nau +khoi@40,30 *gian
+A: Mùi mắm phòng {B} đi xuyên tường luôn. Áo sơ mi em giờ hợp với bún hơn là hợp công ty.
+B: Mắm quê em đó, ngon lắm. Để em đem qua một chén.
+*Nhờ {B} đóng cửa, mở quạt khi nấu||sat.A+3;sat.B-1|Mùi giảm một nửa. Nửa kia ai cũng quen.
+*Mua quạt hút cho {B}||cash-750;sat.A+6;sat.B+6|Quạt chạy êm. Mùi đi ra hẻm, có người đi ngang hỏi mua mắm.
+*Hẹn giờ nấu với hai bên||sat.A+2;sat.B+1;tie.A.B.nguoi|Mắm chỉ nấu cuối tuần. {A} cuối tuần đi chơi.
+~30|tie.A.B.gan;sat.A+4;sat.B+4|{A} ăn thử chén mắm, giờ tự xách tô qua đúng giờ nấu.
+# v134|Đại chiến điều hoà|d>60|A:ghep,slot=cool/3
+^phong A:buon:e7 +mlanh@24,20 *lanh
+_: Một người kêu nóng, chỉnh 18 độ. Một người kêu lạnh, chỉnh 27. Cái máy lạnh đứng giữa, thở dài.
+A: Ngủ dậy em không biết mình ở Sài Gòn hay Sa Pa.
+*Đổi chỗ hai cái giường||sat.A+5|Người mê lạnh nằm ngay dưới máy. Hoà bình lập lại, có đắp mền.
+*Gắn tấm hướng gió||cash-180;sat.A+6|Gió đi lên trần rồi rơi xuống đều.
+*Gọi thợ kiểm tra máy||cash-300;fix.A.cool;sat.A+4|Máy bẩn nên chỉnh bao nhiêu cũng như nhau. Vệ sinh xong 25 độ là vừa.
+*Tự hai người chia ca||sat.A-5|Ca đêm lạnh, ca sáng nóng. Cái đồng hồ mệt nhất.
+# v135|Máy giặt là của riêng chị à?|hh>=4|A:any;B:any
+^hanh A:noi:e7 B:dung +maygiat@42,60 *gian
+A: Phòng {B} giặt đồ ba tiếng rồi, đồ em sắp thành đồ tái chế!
+B: Có hai mẻ à. Mẻ thứ hai là mền thôi mà.
+*Dán giờ giặt từng phòng||sat*+1;mod.clean+3x90|Tờ giờ giặt được tuân thủ nghiêm hơn lịch thi.
+*Mua thêm một máy||cash-4500;sat*+5;mod.clean+9x360|Hai máy quay song song. Cả xóm thơm mùi nước xả.
+*Nhắc riêng {B}||sat.A+3;sat.B-3|{B} giặt nhanh hơn, và nhìn {A} lâu hơn.
+~30|sat.A+3;sat.B+1;tie.A.B.gan|{B} rủ {A} giặt chung một mẻ cho tiện. Hai cái áo ra màu hồng.
+# v136|Sân phơi bị chiếm đóng|hh>=4|A:any;B:any
+^mai A:phoi +day@8,34 *hoi
+B: Dây phơi hôm nay chỉ còn đúng một chỗ, vừa một chiếc vớ.
+_: {A} đang phơi mười hai cái mền, chuẩn bị cho mùa đông Sài Gòn.
+*Chia dây theo tầng||sat*+1;mod.clean+3x90|Mỗi tầng một dây, có kẹp màu riêng.
+*Làm thêm giàn phơi||cash-1200;sat*+4;mod.clean+7x240|Giàn mới dài tới mức có người phơi cả võng.
+*Yêu cầu {A} thu gọn||sat.A-4;sat.B+3|{A} ôm mền vô, phòng giờ như tổ chim.
+# v137|Phòng bên livestream xuyên đêm|hh>=4|A:~ke;B:~
+^toi A:ngugat:e6 B:hat:e1 +denlive@40,60 *noi
+B: Xin chào cả nhà! Đêm nay mình live tới sáng nha!
+A: Em không phải cả nhà. Em chỉ muốn ngủ.
+*Nhắc sau 22 giờ nói nhỏ||sat.A+3;sat.B-3|{B} chuyển sang live thì thầm. Người xem tăng gấp đôi.
+~35|sat.A-3;sat.B-3;tie.A.B.xich|{B} nhỏ tiếng đúng một đêm.
+*Dán bông cách âm cho {B}||cash-1300;sat.A+7;sat.B+6;tie.A.B.nguoi|Phòng {B} giờ nhìn như hộp trứng, mà êm.
+*Mời {B} qua phòng xa hơn|nn|xadoi.B;sat.A+7;sat.B+1|{B} dọn máy móc cả buổi. {A} ngủ mười tiếng.
+*Để hai bên tự nói||sat.A-6;tie.A.B.xich|{A} lên live ngồi ngáp phía sau. Người xem thích {A} hơn.
+# v138|Hành lang thành nhà kho|hh>=4|A:any
+^hanh A:be +thung@8,60 +thung@44,60 *hoi
+to: Hành lang tầng này giờ chỉ có mèo đi lọt. Người thì phải nghiêng.
+A: Dạ hàng em để tạm. Tạm từ tháng trước.
+*Yêu cầu dọn ngay hôm nay||sat.A-5;sat*+2|{A} dọn trong một buổi, phòng giờ đi phải nhảy lò cò.
+*Phụ {A} dời đồ vào góc sân||cash-150;sat.A+4;sat*+1|Bạn thuê xe đẩy. Lối đi thoáng, người lớn tuổi mừng nhất.
+*Cho {A} thuê một góc làm kho||mon+300x6:Tiền góc kho;sat.A+3;mod.store-4x180|{A} trả 300k một tháng, hàng xếp có bảng tên.
+*Lơ đi||mod.safe-6x60;sat*-2|Ba ngày sau có người vấp. Thùng trên cùng là dép.
+# v139|Chiếc xe chắn lối|hh>=5|A:any;B:any
+^san A:dung:e7 B:dung +bike@14,62 *gian
+_: 7 giờ sáng. {A} ra lấy xe đi làm mà đúng chiếc của {B} chắn ngang.
+B: Em ngủ quên… Chìa khoá em để đâu ta?
+*Chia chỗ cố định từng phòng||sat*+2;mod.park+6x360|Mỗi phòng một ô, ghi bằng phấn. Mưa một trận phải ghi lại.
+*Kẻ vạch sơn đàng hoàng||cash-450;sat*+3;mod.park+10x720|Vạch trắng tinh. Xe nào cũng đứng nghiêm.
+*Thuê thêm bãi ngoài hẻm||mon-500x6:Thuê bãi xe ngoài;sat*+4;mod.park+18x180|Sáng ra khỏi dắt xe ai. Mỗi tháng tốn thêm một khoản.
+*Dặn mọi người tự ý thức||mod.park-4x60;tie.A.B.xich|Ý thức kéo dài được tới sáng hôm sau.
+# v140|Hai phòng không nhìn mặt nhau|pair:kho|A:~kho;B:~
+^hanh A:dung:e7 B:dung:e7 *gian
+_: Phòng {A.room} đi sớm, phòng {B.room} đi trễ, chỉ để khỏi gặp nhau ở cầu thang.
+A: Em không có gì để nói với người đó.
+B: Người đó là ai?
+*Mời hai bên ra uống trà||cash-80;tie.A.B.hoa;sat.A+3;sat.B+3|Ly trà thứ hai thì có người bật cười trước.
+~40|cash-80;tie.A.B.xich;sat.A-2;sat.B-2|Hai ly trà nguội ngắt. Ai cũng nhìn điện thoại.
+*Đổi phòng cho {A}|nn|xadoi.A;tie.A.B.nguoi;sat.A+4|Cách nhau thêm mấy bức tường, dễ thở hơn hẳn.
+*Cho {A} kết thúc hợp đồng sớm, trả cọc||leave.A15;sat.B+3;rep+1|{A} đi trong êm đẹp, cọc nhận đủ.
+*Kệ, người lớn cả rồi||tie.A.B.xich;sat*-1|Cả xóm học được cách đi rón rén qua hai cánh cửa đó.
+# v141|Toilet đình công||A:slot~wc/5
+^phong A:hoanho:e2 +toi@40,60 *giot
+A: Toilet không trôi nữa. Em nói chuyện nhẹ nhàng rồi mà nó không nghe.
+*Gọi thợ ngay||cash-450;fix.A.wc;sat.A+5|Thợ thông trong hai mươi phút, móc ra một con vịt cao su.
+~25|cash-950;fix.A.wc;sat.A+3|Hoá ra nghẹt cả đường ống. Đục một ô gạch, tốn hơn báo giá.
+*Nhờ Mẫn điện nước chiều ghé||cash-220;fix.A.wc;sat.A+1|Mẫn tới trễ hai tiếng, làm mười phút là êm.
+~35|sat.A-6;hong.A.wc;next.v141x9|Mẫn làm xong, ba hôm sau nó lại đình công.
+*Nâng cấp luôn nhà vệ sinh||up.A.wc;sat.A+10|Nhà vệ sinh mới. {A} đăng hình cái bồn cầu, được năm chục tim.
+# v142|Máy lạnh chảy nước||A:slot=cool/3
+^phong A:hoanho:e2 +mlanh@24,20 +xo@30,60 *giot
+A: Phòng em có thác nước mini luôn rồi. Hay mình bán vé?
+*Vệ sinh máy||cash-250;fix.A.cool;sat.A+5|Lưới lọc bụi dày như áo len. Rửa xong máy chạy êm.
+~25|cash-250;hong.A.cool;sat.A-3|Vệ sinh xong vẫn chảy, lần này chảy đều hơn.
+*Gọi thợ sửa hẳn||cash-650;fix.A.cool;sat.A+6|Thay ống thoát nước. Thác nước đóng cửa.
+*Thay máy đời cao hơn||up.A.cool;sat.A+10|Máy mới mát rượi. Cái xô được về hưu.
+*Đưa {A} cái xô lớn hơn||sat.A-7;mod.dry-3x40;hong.A.cool|Xô đầy lúc nửa đêm. Phòng dưới gửi lời hỏi thăm.
+# v143|Giường phát ra tiếng động lạ||A:slot~bed/5
+^phong A:hoanho:e2 +giuong@6,60 *noi
+A: Đêm qua giường em kêu như ma ám. Em nằm im mà nó vẫn kêu.
+*Siết lại khung||cash-120;fix.A.bed;sat.A+4|Ba con ốc lỏng, và một hạt bắp rang từ đời trước.
+~25|cash-120;hong.A.bed;sat.A-4|Siết xong nó đổi giọng, giờ kêu như mèo.
+*Thay giường mới cùng loại||cash-900;fix.A.bed;sat.A+6|Giường mới im re. {A} thấy hơi trống vắng.
+*Nâng cấp giường xịn hơn||up.A.bed;sat.A+10|{A} ngủ quên hai ngày liên tiếp, bị trừ chuyên cần mà vẫn cười.
+# v144|Bức tường nở hoa||A:slot~reno/5
+^phong A:dung:e2 +hoatuong@38,40 *giot
+A: Tường phòng em tự nhiên có hoa văn mới, mỗi ngày một cánh.
+_: Đó là ẩm mốc. Nhìn kỹ thì cũng đẹp.
+*Tìm nguồn ẩm trước||cash-300;sat.A+3;mod.dry+3x120|Ống nước phòng tắm rỉ một giọt mỗi phút. Vá lại là khô.
+~30|cash-300;sat.A-2;next.v144x20|Thợ dò cả buổi chưa ra. Cánh hoa thứ sáu vừa nở.
+*Chống thấm bức tường||cash-1500;fix.A.reno;sat.A+7;mod.dry+4x300|Lớp chống thấm mới, tường trắng trơn.
+*Cải tạo phòng lên một cấp||up.A.reno;sat.A+11|Phòng như mới. {A} hơi tiếc mấy cánh hoa.
+*Treo tấm lịch che lại||sat.A-6;hong.A.reno|Tờ lịch cũng bắt đầu nở hoa.
+# v145|Vòi sen yếu như ý chí đi làm||A:slot~wc/5
+^phong A:tuoi:e7 +voisen@42,40 *giot
+A: Em tắm mười phút mà ướt được một bên vai.
+*Kiểm tra đường nước||cash-150;sat.A+4;fix.A.wc|Đầu vòi nghẹt cát. Rửa xong nước ra ào ào.
+~30|cash-150;sat.A-1|Đường ống không sao. Thủ phạm là phòng trên tắm cùng giờ.
+*Lắp bơm nhỏ||cash-900;sat.A+7;mod.wc+4x300|Nước mạnh tới mức xà bông bay.
+*Nâng cấp nhà tắm||up.A.wc;sat.A+10|{A} tắm xong hát luôn một bài, hát trọn vẹn.
+# v146|Tủ quần áo bị mối mọt||A:slot=ward/1
+^phong A:hoanho:e2 +tu@38,60 *hoi
+A: Tủ em có mối! Nó ăn cái áo thun trước, chắc chê áo sơ mi.
+*Thuê xử lý mối||cash-400;fix.A.ward;sat.A+4|Mối dọn đi trong đêm, không trả phòng.
+*Thay tủ mới||cash-1100;fix.A.ward;sat.A+7|Tủ mới thơm mùi gỗ. {A} xếp đồ theo màu được đúng một tuần.
+*Phụ {A} dời đồ, phơi tủ||sat.A+1;mod.clean-2x40|Cả buổi trưa phơi tủ ngoài sân. Mối sợ nắng, tạm thời.
+~40|sat.A-4;hong.A.ward;mod.store-3x60|Tủ khô xong thì rã làm ba miếng.
+# v147|Cửa sổ lọt mưa|rain|A:slot~reno/5
+^mua A:dung:e7 +cuaso@36,34 +xo@44,60 *mua
+A: Mưa ngoài kia mà gối em ướt trong này.
+*Trét khe cửa||cash-160;sat.A+4|Trét xong khô ráo. {A} ngủ nghe mưa cho vui.
+~28|cash-160;sat.A-3|Mưa đêm sau tìm ra khe khác.
+*Thay cánh cửa mới||cash-1200;sat.A+7;mod.dry+3x360|Cửa mới đóng êm, mưa chỉ còn là cảnh.
+*Cải tạo phòng||up.A.reno;sat.A+10|Khung cửa, tường, sàn làm mới một lượt.
+*Đưa {A} cuộn băng keo||sat.A-6;mod.dry-3x40|Băng keo giữ được tới cơn mưa kế.
+# v148|Hoá đơn nước tăng gấp ba|hh>=3
+^san may:ngugat:e2 +hoadon@38,44 *giot
+to: Tháng này xóm mình xài nước như nuôi cá voi. Coi lại đi con.
+*Kiểm tra đồng hồ||cash-100;rep+1|Đồng hồ chạy lố. Bên nước xin lỗi và chỉnh lại.
+~40|cash-900|Đồng hồ đúng. Tiền nước cũng đúng. Đóng đủ 900k.
+*Tìm chỗ rò rỉ||cash-350;mod.dry+3x120|Ống sau bếp rỉ. Vá xong, tháng sau về lại bình thường.
+*Ngồi đối soát từng phòng||sat*-2;cash+150|Tìm ra một vòi quên khoá suốt ba ngày. Chủ vòi góp lại 150k, hơi quê.
+# v149|Thang máy hay báo lỗi|sys:thangmay1|A:any
+^hanh A:hoanho:e2 +thang@36,60 *hoi
+A: Thang dừng giữa tầng ba với tầng tư. Em làm quen được với hai người trong đó.
+*Tạm ngưng, kiểm tra kỹ||cash-600;sat*-1;rep+1|Đi bộ hai ngày, bắp chân ai cũng săn. Thang chạy lại êm.
+*Gọi hãng bảo hành||cash-200;sat*+1|Kỹ thuật tới thay cảm biến cửa. Còn hạn nên chỉ tốn tiền công.
+~35|cash-1500|Hết hạn bảo hành đúng mười một ngày. Đành trả tiền linh kiện.
+*Thay bộ điều khiển mới||cash-6000;sat*+4;mod.safe+6x720|Thang mới nói chuyện lịch sự: "Xin mời vào".
+*Dán giấy "nhấn mạnh tay"||sat*-3;mod.safe-6x60|Nút số ba lõm vào. Tờ giấy bị sửa thành "cầu nguyện".
+# v150|Khách muốn tự sơn phòng|d>40|A:days>40,slot~reno/4
+^phong A:ve +son@44,60 *lap
+A: Em tính sơn phòng màu xanh bơ. Em tự làm, sơn bao đẹp!
+*Đồng ý, trả phòng thì sơn lại||sat.A+8|Phòng xanh bơ nhìn mát thật. Có một vệt trên trần, {A} gọi là mây.
+~22|sat.A+5;hong.A.reno|Sơn lem ra ổ điện, tường loang lổ. {A} rất vui, phòng thì cần sửa.
+*Phụ tiền sơn, chọn màu chung||cash-500;fix.A.reno;sat.A+9|Hai bên chọn màu kem. Phòng sáng hẳn, sau này dễ cho thuê.
+*Từ chối||sat.A-5|{A} dán hình trái bơ lên tường, coi như xong.
+% lam
+# v151|Xin bán bánh mì buổi sáng|d>40|A:days>30
+^san A:ban:e5 +banhmi@24,60 *lap
+A: Em xin một góc sân bán bánh mì từ 5 tới 9 giờ. Ai trong xóm em bớt hai ngàn.
+*Cho thuê theo tháng||shop.A.banhmi;sat.A+7|{A} làm hồ sơ thuê chỗ đàng hoàng, bạn xem rồi chốt giá.
+*Cho bán thử, chưa lấy tiền||sat.A+9;foot+4;sat*+1|Sáng nào hẻm cũng thơm mùi bơ. Người ghé đông hơn.
+~25|sat.A+3;mod.clean-4x60|Bánh ngon, giấy gói bay đầy sân.
+*Chia 20% doanh thu||mon+650x4:Chia tiền bánh mì;sat.A+4;foot+2|{A} đưa tiền mỗi cuối tháng, có kèm một ổ đặc biệt.
+*Từ chối||sat.A-5|{A} bán ở hẻm bên. Sáng nào hẻm bên cũng thơm.
+# v152|Đoàn phim tìm bối cảnh|d>60 hh>=3
+^hanh tin:chup khach:noi +maiquay@34,60 *lap
+khach: Hành lang này đẹp đúng kiểu phim tình cảm. Tụi em thuê hai ngày nha!
+*Hỏi ý cư dân rồi mới nhận||cash+1600;sat*+2;rep+2;scene.phim|Cả xóm đồng ý, ba người được làm vai quần chúng.
+~25|sat*+1|Hai phòng làm ca đêm không chịu. Đoàn phim qua hẻm khác, xóm được ngủ.
+*Đòi thêm tiền||cash+2400;sat*-1;scene.phim|Họ trả 2,4 triệu, quay tới khuya cho đáng tiền.
+~40|rep-1|Họ nhìn nhau rồi đi. Hẻm kế bên lên phim.
+*Từ chối||sat*+1|Hành lang vẫn vắng và yên. Có người hơi tiếc vì đã làm tóc.
+# v153|Biển quảng cáo giá hời|d>90 !sign
+^toi tin:dung:e1 +bien@34,34 *sang
+tin: Biển này trả cao gấp rưỡi. Có điều đèn phải bật cả đêm.
+_: Đèn sẽ rọi thẳng vô mấy phòng tầng thấp.
+*Nhận, chỉ bật tới 22 giờ||mon+900x6:Biển quảng cáo tối;rep+1|Tín gãi đầu rồi đồng ý, trả ít hơn một chút.
+*Nhận, treo ở hông nhà||mon+800x6:Biển hông nhà;mod.light+2x180|Đèn rọi ra hẻm, đường đi sáng hơn.
+*Bật cả đêm lấy đủ tiền||mon+1500x6:Biển sáng đêm;sat*-3;mod.quiet-6x180|Tiền đều. Cả tầng hai mua rèm.
+*Chọn bên khác||sign.toc;rep+1|Tín hẹn giới thiệu bên dễ chịu hơn.
+# v154|Tiệm trà sữa muốn mở rộng|cart
+^san nhan:ban +lytra@20,56 +lytra@44,56 *lap
+_: Hàng của quầy trong sân dài ra tới cổng. Chủ quầy xin thêm chỗ kê bàn.
+nhan: Thêm bốn cái bàn là em bán gấp đôi. Thêm luôn tiền chỗ cho mình.
+*Cho thuê thêm một khoảng sân||mon+700x6:Thêm chỗ kê bàn;mod.park-5x180;foot+3|Bốn cái bàn lúc nào cũng có người. Xe phải để sát hơn.
+*Làm ki-ốt nhỏ cho thuê||cash-1800;mon+1200x9:Thuê ki-ốt;foot+4|Ki-ốt có mái che, trời mưa vẫn bán.
+~25|cash-1800;mon+500x9:Thuê ki-ốt;foot+2|Ki-ốt xong đúng mùa mưa dầm, khách thưa hơn dự tính.
+*Giữ nguyên như cũ||sat*+1|Chủ quầy bán vậy cũng được. Sân vẫn rộng cho mấy đứa nhỏ.
+# v155|Hàng thanh lý khách sạn|d>50|A:slot~bed/4
+^san ship:be +giuong@30,60 *lap
+ship: Khách sạn đầu đường đổi nội thất, đồ xịn mà giá bằng phân nửa! Lấy không, lẹ lên!
+*Mua giường cho phòng {A.room}||cash-900;sat.A+9|Giường khách sạn êm thật. {A} ngủ quên giờ làm.
+~25|cash-900;sat.A+1;hong.A.bed|Giường đẹp, chân giường là chuyện khác. Phải gọi thợ.
+*Mua tủ cho phòng {A.room}||cash-700;fix.A.ward;sat.A+6;mod.store+2x120|Tủ gỗ dày, trong ngăn còn sót một thiệp chúc ngủ ngon.
+*Mua máy lạnh cũ để dành||cash-1500;mon+350x8:Cho thuê máy lạnh lẻ|Bạn cho phòng nóng thuê lại từng tháng.
+~30|cash-1500|Cắm điện vô, máy thở một hơi rồi thôi luôn.
+*Bỏ qua||sat.A-2|Chiếc xe chở đồ đi tiếp. {A} nhìn theo cái giường, tiếc hùi hụi.
+# v156|Khách muốn thuê nguyên tầng|vac>=2
+^hanh khach:noi khachb:dung +hoadon@32,40 *tien
+khach: Công ty tụi em cần chỗ cho nhân viên. Còn bao nhiêu phòng trống tụi em xem hết.
+*Báo giá ưu đãi||cash+1500;hut.A;hut.B;hut.C;rep+1|Họ gửi 1,5 triệu phí giữ chỗ, ngày mai có người tới xem từng phòng.
+*Giữ giá như thường||hut.A;hut.B|Họ cho hai người tới xem trước.
+~40|rep+1|Họ chê cao nhưng khen nhà sạch, hẹn dịp khác.
+*Chỉ nhận từng phòng, từng người||hut.A;sat*+1|Một người tới hỏi. Xóm vẫn là xóm, không thành ký túc xá.
+# v157|Xin mở tiệm nail tại xóm|d>60|A:days>40
+^phong A:ban +nail@38,60 *lap
+A: Em có sáu khách ruột rồi. Xin mở góc nail nhỏ, em đóng thêm tiền chỗ.
+*Cho dùng góc sân||mon+500x6:Góc nail của khách thuê;sat.A+8;foot+3|Góc nail lúc nào cũng có tiếng cười. Ông Ba cũng ghé, nói chỉ hỏi đường.
+*Sửa một góc đẹp cho thuê||cash-1500;mon+950x9:Góc nail có mái;sat.A+10;foot+4|Có mái, có đèn, có bảng hiệu viết tay.
+~22|cash-1500;mon+300x9:Góc nail có mái;sat.A+5|Khách thưa hơn {A} tính. Tiền chỗ xin đóng ít lại.
+*Từ chối||sat.A-5;foot-1|{A} làm nail cho bạn trong phòng, mùi sơn len ra hành lang.
+# v158|Đặt máy bán nước miễn phí|d>40 !dec:maynuoc
+^san khach:noi +maynuoc@36,60 *tien
+khach: Máy tụi em lo, điện nhà mình lo. Bán được chia cho nhà mình một ít.
+*Nhận chia 30%||mon+350x12:Chia tiền máy nước;sat*+1|Máy đứng góc sân, đêm nào cũng có người ra mua lon nước.
+*Đòi 45%||mon+520x12:Chia tiền máy nước;sat*+1|Họ gật nhanh quá, chắc vẫn còn lời.
+~50|mod.quiet+1x30|Họ nói để suy nghĩ. Suy nghĩ tới giờ.
+*Tự mua máy riêng||cash-6500;dec.maynuoc;sat*+1|Máy của mình thì tiền về mình, hết lon tự đi mua.
+*Không đặt||mod.quiet+1x60|Sân vẫn trống, khỏi nghe tiếng máy rù rì.
+# v159|Hội chợ cuối tuần|d>90 hh>=4
+^san hanh:ban nhan:ban +co@4,18 *lap
+hanh: Hội phụ nữ muốn mượn sân bán đồ ăn, đồ thủ công hai ngày cuối tuần. Có trả tiền sân nghe.
+*Cho thuê một lần||cash+1100;foot+5;sat*+2;mod.quiet-4x4;scene.tiec|Đông vui tới tối. Ai cũng xách về một túi mà không nhớ mua gì.
+~25|cash+1100;foot+3;cash-400;mod.clean-6x20|Đông quá, tiền dọn rác hết 400k.
+*Cho thuê mỗi tháng một lần||mon+800x6:Hội chợ hằng tháng;foot+6;sat*-1;mod.quiet-3x180|Hẻm thành điểm hẹn. Phòng tầng trệt bắt đầu biết mặt từng cây kèn.
+*Từ chối||sat*+1;foot-1|Cuối tuần yên. Có người lén đi hội chợ hẻm bên.
+# v160|Khách muốn quay video dạo phòng|hh>=3|A:days>30,sat>40
+^phong A:vay:e5 +denlive@42,60 *lap
+A: Kênh em sắp được một ngàn người theo dõi. Cho em quay phòng với hành lang nha!
+*Cho quay, có thoả thuận rõ||foot+5;rep+2;sat.A+6;hut.A|Video có 40 ngàn lượt xem. Có người nhắn hỏi phòng liền.
+~22|foot+3;rep-2;sat.A+3|Video quay trúng góc hành lang có thùng rác. Bình luận toàn hỏi thùng rác.
+*Phụ trang trí cho đẹp||cash-400;foot+8;rep+3;sat.A+8;hut.A|Góc quay lung linh. Người xem tưởng khách sạn.
+*Từ chối||sat.A-4|{A} quay con mèo ngoài sân. Con mèo nổi tiếng hơn cả nhà.
+% vui
+# v161|Khai một con, đẻ thêm năm con||A:pet
+^phong A:vuot:e2 +meocon@36,60 +meocon@46,60 *tim
+A: Hồi dọn vô em khai nuôi một. Sáng nay… thêm năm con nữa ạ.
+*Cho nuôi tạm hai tháng||sat.A+8;mod.clean-4x60|Sáu cái đuôi chạy dọc hành lang. Cả xóm có việc để ngắm.
+*Giúp tìm nhà cho mấy bé con||sat.A+7;rep+2;foot+2|Bà Tư nhận một, tiệm trà nhận một. Ba bé còn lại có người tới đón cuối tuần.
+*Thêm phụ phí vệ sinh||mon+150x4:Phụ phí thú cưng;sat.A-2|{A} đóng thêm 150k, mua luôn cái máy hút lông.
+*Bắt đưa đi ngay||sat.A-12;rep-1|{A} ôm cái thùng ra cổng, đi ba vòng rồi mới dám đưa.
+# v162|Xin nuôi chó|hh>=2|A:nopet,days>40
+^hanh A:be:e5 +cho@40,60 *tim
+A: Bé này ngoan lắm, không sủa… bậy đâu ạ.
+_: Con chó nhìn bạn, sủa một tiếng nhỏ, đúng ngữ pháp.
+*Đồng ý||pet.A;sat.A+10;mod.quiet-2x120|Phòng {A} có thêm thành viên. Shipper bắt đầu tháo giày trước khi vào.
+*Thử một tháng||sat.A+5;next.f_chothux30|{A} bắt đầu khoá huấn luyện cấp tốc trong phòng.
+*Từ chối||sat.A-6|{A} gửi bé về nhà mẹ. Cuối tuần nào cũng về thăm.
+# v163|Mèo cào nát sofa||A:pet
+^phong A:dung:e7 +meo@40,46 +sofa@20,60 *gian
+_: Cái ghế trong phòng giờ có tua rua. Con vật ngồi trên đó, rất tự hào.
+A: Nó tập thể hình đó ạ…
+*Sửa lại ghế||cash-500;sat.A+4|Ghế bọc vải dày hơn. Con vật coi như thử thách mới.
+~30|cash-500;sat.A-1;next.v163x40|Ghế mới được đúng mười một ngày.
+*{A} góp một nửa||cash-250;sat.A+1|Chia đôi hoá đơn, chia đôi thở dài.
+*Tặng một trụ cào móng||cash-220;sat.A+8|Cái trụ được yêu ngay. Cái ghế thở phào.
+# v164|Sinh nhật bất ngờ|hh>=3|A:days>20;B:any
+^san A:hoanho:e1 B:cuoi +banhkem@28,56 *lap
+A: Em muốn mượn sân tổ chức sinh nhật bất ngờ cho {B}. Đừng nói ai nghe nha!
+_: {B} đang đứng ngay phía sau, giả bộ không nghe.
+*Cho mượn sân miễn phí||sat.A+6;sat.B+8;sat*+1;tie.A.B.gan;scene.tiec|{B} bất ngờ rất khéo. Cả xóm ăn bánh kem tới tối.
+*Lấy 200k phí dọn dẹp||cash+200;sat.A+2;sat.B+5;scene.tiec|Tiệc vui, sáng ra sân sạch bong.
+*Cho tới 9 giờ tối||sat.A+3;sat.B+5;tie.A.B.gan;scene.tiec|Đúng chín giờ tắt nhạc. Chín giờ mốt cả nhóm hát thầm.
+# v165|Mẹ dưới quê lên ở một tháng|d>40|A:days>30,rong,mot
+^hanh A:be hanh:dung +vali@44,60 *tim
+A: Mẹ em lên khám bệnh, xin ở với em một tháng. Mẹ dễ lắm, chỉ thích quét sân.
+*Đồng ý, phòng đủ chỗ||sat.A+10;mod.clean+4x30;sat*+1|Sáng nào sân cũng sạch trước năm giờ. Cả xóm được ăn cá kho.
+*Mời bác ở phòng trống bên cạnh|nn|cash+800;sat.A+6|{A} thuê ngắn hạn một phòng cho mẹ ngủ ngon.
+*Đồng ý, thêm tiền điện nước||cash+250;sat.A+4;mod.clean+3x30|{A} đóng thêm 250k. Mẹ {A} gửi lại nửa ký khô cá.
+# v166|Người yêu muốn dọn vào|d>60|A:free,rong,days>60
+^hanh A:dung:e5 khach:be +vali@46,60 *tim
+A: Người yêu em làm gần đây, tụi em muốn ở chung. Mình ghi thêm tên được không ạ?
+*Ghi thêm tên vào hợp đồng||them.A;gia.A+8;sat.A+10;rep+1|Hợp đồng có thêm một chữ ký. Trước cửa có thêm một đôi dép.
+*Hỏi giá căn hộ rộng hơn||sat.A+2;next.f_canhox45|{A} nói để dành thêm vài tháng rồi tính.
+*Từ chối, phòng này chỉ một người||sat.A-10|{A} hiểu, mà buồn. Tối nào cũng gọi video tới khuya.
+~30|sat.A-10;leave.A40|{A} bàn với người yêu rồi xin trả phòng sau 40 ngày.
+# v167|Xin trồng rau sân thượng|fl>=2 !roof:vuonrau|A:any
+^mai A:tuoi:e5 +rau@40,60 *lap
+A: Trên mái bỏ trống uổng quá. Em xin mấy cái thùng xốp trồng rau, cả xóm ăn chung!
+*Cho phép||sat.A+7;mod.green+6x240;sat*+1|Ba tuần sau có rau cải. Ai cũng được một bó, ai cũng chụp hình.
+~25|sat.A+4;mod.dry-4x60|Rau tốt, nước tưới rỉ xuống tầng trên cùng.
+*Tài trợ đất và chậu||cash-500;sat.A+9;mod.green+11x360;sat*+2|Vườn có lối đi, có bảng tên từng luống. Có luống tên "đừng nhổ".
+*Từ chối||sat.A-4|{A} trồng hành trong ly nhựa ngoài cửa sổ.
+# v168|Xin làm thêm tại xóm|hh>=3|A:days>40
+^hanh A:quet:e7 *hoi
+A: Em mới nghỉ việc. Trong xóm có việc gì cho em làm kiếm thêm không ạ?
+*Thuê dọn vệ sinh 3 tháng||lam.A500x3;sat.A+9;mod.clean+8x90|Hành lang sáng bóng. {A} có tiền đóng phòng, có luôn cây chổi riêng.
+*Thuê trông xe 3 tháng||lam.A400x3;sat.A+8;mod.park+8x90;mod.safe+4x90|Xe xếp ngay hàng. {A} nhớ hết biển số của cả xóm.
+*Giới thiệu chỗ khác||sat.A+4;next.f_vieclamx20|Bạn gọi cho Bà Tư, Bà Tư gọi cho ba người nữa.
+~35|raise.A;sat.A+8|Đúng ngay quán đang thiếu người. Tuần sau {A} đi làm, lương còn khá hơn.
+*Không có việc gì||sat.A-4|{A} cảm ơn, ngồi băng ghế đọc mục tuyển dụng.
+# v169|Đám cưới tiết kiệm|hh>=4 d>150|A:days>60
+^san A:hoanho:e5 +hoacuoi@38,40 +banhkem@28,58 *tim
+A: Em họ em cưới, tụi nó muốn làm nhỏ thôi, ngay sân mình. Hồi nhỏ nó ở đây suốt.
+*Tặng luôn địa điểm||cash-300;sat.A+12;sat*+3;rep+4;scene.phaohoa|Bốn mươi khách, ba bàn, một dàn loa. Dì May khóc trước cô dâu.
+*Cho thuê giá ưu đãi||cash+600;sat.A+7;sat*+1;rep+2;scene.tiec|Hai bên đều vui. Sân còn dính kim tuyến tới tháng sau.
+*Cho thuê giá bình thường||cash+1400;sat.A+1;scene.tiec|Đám cưới diễn ra gọn gàng, hoá đơn cũng gọn gàng.
+~30|sat.A-3|Họ đổi sang sân nhà văn hoá, rẻ hơn hai trăm.
+# v170|Người cũ quay lại xin ở|d>300 vac>=1 alum>=2|X:any
+^hanh X:be:e7 +vali@44,60 *hoi
+X: Em biết hồi đó em đi mà còn thiếu tiền. Giờ em có việc ổn định rồi, cho em thuê lại nha.
+*Cho cơ hội||hut.A;rep+2;cash+500|{X} trả trước 500k nợ cũ, rồi giới thiệu một người bạn tới xem phòng.
+~30|rep+1|{X} cảm ơn, hẹn thứ Hai tới. Thứ Hai trôi qua rất yên tĩnh.
+*Yêu cầu trả đủ nợ cũ trước||cash+900|{X} chuyển khoản tại chỗ, nói vậy mới ngủ ngon được.
+~45|rep-1|{X} gật đầu, nói sẽ gom. Chưa thấy quay lại.
+*Giới thiệu chỗ trọ khác||rep+1|{X} tìm được phòng gần bến xe, có nhắn lại cảm ơn.
+*Từ chối||rep-1|{X} đứng nhìn bảng hiệu một lúc rồi đi.

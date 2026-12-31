@@ -1,0 +1,3 @@
+// node scripts/shot.mjs <url> <ra.png> [rộng] [cao] [dpr]
+import p from 'puppeteer-core'; const [, , url, out, w = 1360, h = 900, d = 1] = process.argv;
+const b = await p.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true }); const t = await b.newPage(); t.on('pageerror', (e) => console.log('LỖI', e.message)); t.on('console', (m) => m.type() === 'error' && console.log('CONSOLE', m.text())); await t.setViewport({ width: +w, height: +h, deviceScaleFactor: +d }); await t.goto(url); await new Promise((r) => setTimeout(r, 1800)); await t.screenshot({ path: out }); await b.close();

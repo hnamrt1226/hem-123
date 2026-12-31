@@ -1,0 +1,50 @@
+# f_nohon|Trả một món nợ cũ||A:any
+_: Một phong bì nhét dưới cửa, có đúng số tiền {A} từng xin khất, và một trái xoài.
+*Nhận tiền, trả lại trái xoài||cash+400;sat.A+3|{A} cắt xoài chia đôi. Coi như huề.
+*Nhận xoài, trả lại tiền||sat.A+8;rep+1|{A} đứng ngoài cửa rất lâu rồi mới chịu cầm.
+# f_meocon|Mấy con mèo con||A:any
+_: Con mèo hoang hay ăn ngoài sân đẻ bốn con trong thùng giấy của {A}.
+*Tìm nhà cho mèo con||cash-100;rep+2|Ba nhà nhận ba con. Con thứ tư tự nhận nhà mình.
+*Nuôi hết trong sân||cash-300;sat*+3;dec.nhameo|Từ nay ai mở hộp cá cũng có khán giả.
+# f_baibao|Có người viết về hẻm||A:any
+A: Bài báo nói hẻm mình "đậm đà". Con đọc ba lần chưa biết khen hay chê.
+*Cắt ra dán bảng tin||foot+3|Có hai khách tới hỏi chỗ nào đậm đà.
+*Viết thư cảm ơn||rep+2|Người viết trả lời, hứa ghé ăn xôi.
+# f_doilen|Cái đèn hôm trước||A:any
+A: Cái đèn mình sửa hôm bữa giờ sáng quá, con dơi cũng dọn đi.
+*Thay bóng dịu hơn||cash-60;sat*+2|Con dơi trở lại vào thứ Năm.
+*Để vậy cho an toàn||mod.safe+3x120|Ai về khuya cũng thấy đường.
+# f_banhang|Người học nghề quay lại||A:any
+A: Dạy nấu mấy buổi thấy mình cũng có nghề. Em muốn mở một hàng nhỏ, anh chị ăn thử giùm.
+*Ăn thử, góp ý thật||sat.A+5;offer.banhtrang|Bớt mặn. {A} ghi lại, gạch chân hai lần.
+*Đặt mười phần cho cả nhà||cash-250;sat*+3;foot+1|Mười phần hết trong bốn phút.
+# f_thucu|Lá thư gửi nhầm năm||A:any
+_: Bưu điện giao một lá thư gửi từ sáu năm trước cho người từng ở phòng này.
+*Tìm người nhận||cash-80;rep+3|Người nhận đọc ngay tại cổng. Đọc xong xin một ly nước.
+*Giữ trong hộp thiếc của Dì||sat*+1|Hộp thiếc có thêm một người đang chờ.
+# f_dongia|Cả xóm hỏi giảm giá||A:any;B:any
+^hanh A:noi B:noi *hoi
+B: Nghe nói ở lâu được giảm 5%? Em ở cũng… khá lâu.
+A: Em lỡ khoe hơi to ạ.
+*Giảm 3% cho {B} luôn||gia.B-3;sat.B+7|{B} hứa giữ bí mật. Cả xóm đã nghe lời hứa đó.
+*Nói rõ chỉ dành cho người ở hai năm||sat.B-3;rep+1|Có luật rõ ràng, ai cũng bắt đầu đếm ngày.
+# f_ghepmoi|Người ghép phòng tới xem||A:rong
+^hanh A:noi khach:be +vali@46,60 *hoi
+A: Có người trả lời tờ giấy rồi! Bạn này hiền, chỉ mang theo sáu chậu cây.
+*Đồng ý cho ở ghép||them.A.ghep;sat.A+8|Tiền phòng chia đôi, cây chia nắng.
+*Chờ người khác||sat.A-4|{A} dán lại tờ giấy, lần này có hình minh hoạ.
+# f_chothu|Hết tháng thử||A:nopet
+^hanh A:be:e5 +cho@40,60 *tim
+A: Hết một tháng rồi ạ. Bé biết ngồi, biết bắt tay, biết giả bộ ngủ khi có khách.
+*Cho nuôi luôn||pet.A;sat.A+9|Con chó ký tên bằng dấu chân.
+*Vẫn không được||sat.A-9;rep-1|{A} ôm bé về quê. Hành lang yên hẳn, hơi yên quá.
+# f_canho|{A} hỏi chuyện căn hộ||A:any
+^hanh A:noi:e5 *tim
+A: Tụi em để dành được rồi. Cho em ghi thêm tên người yêu vô phòng này trước nha?
+*Ghi thêm tên||them.A;gia.A+8;sat.A+9|Phòng có thêm người, thêm tiếng cười và thêm giày.
+*Chưa được||sat.A-6|{A} gật, chuyển sang xem tin cho thuê chỗ khác.
+# f_vieclam|{A} có việc rồi||A:any
+^hanh A:hoanho:e1 +banhkem@38,56 *lap
+A: Em được nhận rồi! Nhờ cú điện thoại đó á. Tối nay em mời trà cả xóm.
+*Chung vui với {A}||raise.A;sat.A+8;sat*+1;scene.lau|Tối đó bàn đá ngồi mười một người, hai người không quen ai.
+*Dặn {A} để dành tiền||raise.A;sat.A+4|{A} nghe lời, mời đúng một bình trà.

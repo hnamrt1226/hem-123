@@ -1,0 +1,103 @@
+import { useEffect, useRef, useState } from 'react';
+import { famName, kindLine, kindOf, natOf } from '../core/fam';
+import type { Crew, Game, Guest, HH, Unit } from '../core/types';
+import { SLOT, SYSM, TPL, FAC, HOBBY, slotsOf } from '../content/house';
+import { ATTR, SHIFT, TASTE } from '../content/people';
+import { conOf, finName, homes, interest, interestName, jobOn, market, posTags, rentNow, U, vacant, bust } from '../core/home';
+import { broken, buildOpt, buySlot, CREW, fixAll, fixCost, facGain, fixLeak, LEAK, mergedFin, mergeOpt, mergeWith, mkUnit, slotBlock, slotCost, slotGain, splitOpt, unitOpts, upFin, type Opt } from '../core/estate';
+import { fmt, short, today } from '../core/money';
+import { appraise, MUSTN, negotiate, slotName, type NegAct } from '../core/guest';
+import { cancelJob } from '../core/estate';
+import { drawUnit, slotIcon } from '../render/room';
+import { lookOf } from '../render/people';
+import { fmtDay } from '../core/cal';
+import { back, bump, closeAll, open, persist, pop, S } from './store';
+import { Face, FaceH, Faces, I, Ico, Lab, Lv, Pix, Seg, Sheet, SlotIco, Step } from './bits';
+const act = (f: () => void) => { f(); bump(); void persist(); };
+export const kindName = (u: Unit) => (u.st === 'home' ? TPL[u.k].n : u.st === 'leak' ? 'Phòng đang dột' : u.st === 'fac' ? FAC[u.k].n : u.st === 'shop' ? 'Mặt bằng buôn bán' : u.st === 'build' ? 'Đang thi công' : 'Khung trống');
+export const termN = (t: number) => (t ? `${t} tháng` : 'Không hợp đồng');
+export function CrewPick({ v, on, cost, days }: { v: Crew; on: (c: Crew) => void; cost: number; days: number }) { return <Lab n="Đội thợ"><Seg label="Đội thợ" v={v} on={on} o={(['thuong', 'nhanh', 'kiem'] as const).map((k) => [k, k === 'thuong' ? 'Chú Sáu' : k === 'nhanh' ? 'Nhanh' : 'Tiết kiệm'] as const)} /><span className="sm" style={{ fontWeight: 400 }}>{CREW[v].note} {fmt(cost * CREW[v].c)}, {Math.max(1, Math.round(days * CREW[v].d))} ngày.</span></Lab>; }
+
+export function RoomSheet({ id }: { id: string }) {
+  const g = S.g!, u = U(g, id); useEffect(() => { if (S.scene) { S.scene.sel = id; S.scene.room(id); } }, [id]); if (!u) return null; const c = conOf(g, id), h = c && g.hhs[c.h], j = jobOn(g, id), br = broken(g, u), gs = g.guests.filter((x) => x.unit === id && x.neg.st !== 'thoi'), mw = mergeWith(g, u), tags = posTags(g, u).slice(0, 4), m = u.st === 'home' ? market(g, u) : 0;
+  return <Sheet title={`Phòng ${u.id}`} sub={u.st === 'home' ? `${kindName(u)}, ${finName(u).toLowerCase()}` : kindName(u)} foot={u.st === 'home' && !j ? <><button className="btn main" onClick={() => open({ t: 'up', id })}>Nâng cấp</button>{h ? <button className="btn" onClick={() => open({ t: 'hh', id: h.id })}>Xem cư dân</button> : gs.length > 0 && <button className="btn go" onClick={() => open({ t: 'guest', id: gs[0].h })}>Gặp khách</button>}</> : undefined}>
+    {j && <div className="sec"><p><b>{j.n}</b></p><div className="bar"><i style={{ width: `${(1 - j.left / j.days) * 100}%` }} /></div><p className="sm">{j.began === null ? 'Đang chờ đội thợ rảnh.' : `Còn ${j.left} ngày.`}</p><button className="btn bad" onClick={() => { const b = cancelJob(g, j.id); pop(`+${short(b)}`); void persist(); }}>Huỷ thi công</button></div>}
+    {u.st === 'home' && <dl className="facts"><div><dt>Người thuê</dt><dd>{h ? famName(g, h) : 'Đang trống'}</dd></div><div><dt>Giá thuê hiện tại</dt><dd>{c ? fmt(rentNow(g, c)) : 'Chốt với khách'}</dd></div><div><dt>Quanh đây khoảng</dt><dd>{fmt(m)}</dd></div>{c && <div><dt>Hợp đồng</dt><dd>{c.end ? `tới ${fmtDay(c.end, true)}` : 'Không ký'}</dd></div>}</dl>}
+    {u.st === 'leak' && !j && <div className="sec"><p>Mái dột, chưa cho thuê được. Sửa mất {LEAK.days} ngày, làm luôn nền gạch và sơn mới.</p><button className="btn main" disabled={g.cash < LEAK.cost} onClick={() => act(() => { if (fixLeak(g, u)) pop(`−${short(LEAK.cost)}`); })}>Sửa dột, {fmt(LEAK.cost)}</button>{g.cash < LEAK.cost && <p className="err">Chưa đủ tiền.</p>}</div>}
+    {br.length > 0 && <div className="sec"><p className="err">Cần sửa: {br.map((k) => SLOT[k].n.toLowerCase()).join(', ')}.</p><button className="btn main" disabled={g.cash < fixCost(u, br, g)} onClick={() => act(() => fixAll(g, u))}>Sửa hết, {fmt(fixCost(u, br, g))}</button></div>}
+    {tags.length > 0 && <div className="tags" aria-label="Đặc điểm vị trí">{tags.map((t) => <span key={t.id} className={`tag ${t.good ? '' : 'no'}`}>{t.n}</span>)}</div>}
+    {u.st === 'home' && !c && !j && <div className="sec"><h3>Khách hỏi thuê</h3>{gs.length ? gs.map((x) => <GuestRow key={x.h} x={x} />) : <p className="sm">Chưa có ai hỏi. Người để ý phòng này: {interestName(interest(g, u)).toLowerCase()}. Nâng cấp phòng và giữ tiếng lành thì khách tới nhanh hơn.</p>}</div>}
+    {mw.map((v) => <button key={v.id} className="btn full" onClick={() => open({ t: 'work', id, x: { o: mergeOpt(g, u, v), fin: mergedFin(u, v) } })}>Gộp thành căn hộ (với phòng {v.id})</button>)}
+    {u.k === 'canho' && !c && !j && u.st === 'home' && <button className="btn full" onClick={() => open({ t: 'work', id, x: { o: splitOpt(u) } })}>Tách thành hai phòng thường</button>}
+    {unitOpts(g, u).length > 0 && <button className="btn full" onClick={() => open({ t: 'use', id })}>{u.st === 'frame' ? 'Làm phòng ở đây' : 'Đổi công dụng'}</button>}
+    {u.hist.length > 0 && <details><summary>Ai từng ở đây</summary>{u.hist.slice(-6).reverse().map((x, i) => <p key={i} className="sm">{fmtDay(x.d, true)}: {x.t}</p>)}</details>}
+  </Sheet>;
+}
+const GuestRow = ({ x }: { x: Guest }) => { const g = S.g!, h = g.hhs[x.h], p = g.people[h.mem[0]]; return <button className="row" onClick={() => open({ t: 'guest', id: x.h })}><Faces h={h} /><span className="g"><b>{famName(g, h)}</b><small><span className="tag n">{kindOf(h)}</span>{natOf(g, h) && <span className="tag">{natOf(g, h)}</span>} {h.mem.length > 1 ? kindLine(h) : p.job}{h.pet ? `, có ${h.pet}` : ''}</small><small>“{h.line}”</small></span><I k="play" s={14} /></button>; };
+
+/** lưới 7 hoặc 9 hạng mục */
+export function UpSheet({ id }: { id: string }) {
+  const g = S.g!, u = U(g, id); if (!u) return null; const L = slotsOf(u.k);
+  return <Sheet title={`Nâng cấp ${u.id}`} sub="Số xanh: giá thuê tăng thêm mỗi tháng"><div className="grid2">{L.map((s) => { const t = u.fin[s.id]?.t ?? 0, j = g.jobs.find((q) => q.kind === 'slot' && q.units[0] === id && q.k === s.id); return <button key={s.id} className="slot" onClick={() => open({ t: 'slot', id, s: s.id })}><SlotIco u={u} s={s.id} t={Math.max(t, s.min)} /><span>{s.n}{j ? <small className="sm">Đang làm</small> : <><Lv t={t} nx={t < 5} /><small className="sm">{t ? `LV${t}` : 'Chưa có'}{t < 5 && slotGain(g, u, s.id, t + 1) > 0 ? <b className="good"> +{short(slotGain(g, u, s.id, t + 1))}</b> : t === 5 ? ' cao nhất' : ''}</small></>}</span></button>; })}</div></Sheet>;
+}
+export function SlotSheet({ id, s }: { id: string; s: string }) {
+  const g = S.g!, u = U(g, id)!, x = SLOT[s], cur = u.fin[s]?.t ?? 0, [t, setT] = useState(Math.min(5, cur + 1)), T = x.t[t - 1], no = cur >= 5 ? 'max' : slotBlock(g, u, s, t), cost = slotCost(u, s, t), [live, setLive] = useState(true), con = conOf(g, id);
+  useEffect(() => { if (!S.scene) return; S.scene.sel = id; S.scene.preview = live && cur < 5 ? { u: id, fin: upFin(u, s, t) } : null; S.scene.room(id); return () => { if (S.scene) S.scene.preview = null; }; }, [t, s, cur, live]);
+  if (cur >= 5) return <Sheet title={x.n} sub="Đã ở cấp cao nhất"><div className="ba" style={{ gridTemplateColumns: '1fr' }}><figure><Pix c={slotIcon(u, s, 5)} label={x.t[4].n} /><figcaption>LV5: {x.t[4].n}</figcaption></figure></div><p>{x.t[4].d}.</p></Sheet>;
+  const buy = () => { if (buySlot(g, u, s, t)) { pop(`−${short(cost)}`); void persist(); back(); } };
+  return <Sheet title={x.n} sub={`Phòng ${id}, đang ở cấp ${cur}`} foot={<button className="btn main full" disabled={!!no || g.cash < cost} onClick={buy}>{no || (g.cash < cost ? `Thiếu ${short(cost - g.cash)}` : `Nâng lên cấp ${t}, ${fmt(cost)}`)}</button>}>
+    <div className="ba"><figure>{cur ? <Pix c={slotIcon(u, s, cur)} label={`Hiện tại: ${x.t[cur - 1].n}`} /> : <Pix c={slotIcon(u, s, 0)} label="Chưa trang bị" />}<figcaption>{cur ? `LV${cur}: ${x.t[cur - 1].n}` : 'Chưa trang bị'}</figcaption></figure><figure><Pix c={slotIcon(u, s, t)} label={`Sau nâng cấp: ${T.n}`} /><figcaption>LV{t}: {T.n}</figcaption></figure></div>
+    {cur < 4 && <Seg label="Cấp muốn nâng" v={t} on={setT} o={[1, 2, 3, 4, 5].filter((k) => k > cur).map((k) => [k, `LV${k}`] as const)} />}
+    <p>{T.d}.</p>
+    <dl className="facts"><div><dt>Chi phí</dt><dd>{fmt(cost)}</dd></div><div><dt>Thời gian</dt><dd>{x.days ? `${x.days} ngày` : 'Xong liền'}</dd></div><div><dt>Giá thuê đề xuất</dt><dd className="good">+{fmt(Math.max(0, slotGain(g, u, s, t)))}</dd></div></dl>
+    <div className="tags">{Object.entries(T.fx).filter(([k, v]) => v! > (cur ? x.t[cur - 1].fx[k as never] ?? 0 : 0)).map(([k]) => <span key={k} className="tag">{ATTR[k as keyof typeof ATTR]}</span>)}{s === 'cool' && t >= 3 && cur < 3 && <span className="tag">Có máy lạnh</span>}</div>
+    {con && !no && <p className="sm">Đang có người thuê: giá hợp đồng giữ nguyên, họ sẽ vui hơn. Muốn đổi giá thì bàn khi gia hạn.</p>}
+    <label className="chk"><input type="checkbox" checked={live} onChange={(e) => setLive(e.target.checked)} />Xem trước ngay trong phòng</label>
+  </Sheet>;
+}
+/** gộp, tách, xây lại: xem trước rồi mới trả tiền */
+export function WorkSheet({ id, x }: { id: string; x: { o: Opt; fin?: Unit['fin'] } }) {
+  const g = S.g!, o = x.o, [crew, setCrew] = useState<Crew>('thuong'), cost = o.cost * CREW[crew].c, pv = useRef<HTMLCanvasElement | null>(null); if (!pv.current) { const k = o.kind === 'merge' ? 'canho' : o.kind === 'split' ? 'tro' : o.k, n = mkUnit(g, o.f, o.c, TPL[k] ? k : 'tro'); if (o.kind === 'fac') { n.st = 'fac'; n.k = o.k; } if (o.kind === 'shop') n.st = 'shop'; if (x.fin) n.fin = x.fin; if (o.kind === 'split') { const src = U(g, id)!; for (const s of slotsOf('tro')) if (src.fin[s.id]) n.fin[s.id] = src.fin[s.id]; } pv.current = drawUnit(null, n); }
+  return <Sheet title={o.n} sub={`Phòng ${o.ids.join(' và ')}`} foot={<button className="btn main full" disabled={!!o.no || g.cash < cost} onClick={() => { if (buildOpt(g, o, crew)) { pop(`−${short(cost)}`); void persist(); closeAll(); S.scene?.floor(o.f); } }}>{o.no || (g.cash < cost ? `Thiếu ${short(cost - g.cash)}` : `Xác nhận, ${fmt(cost)}`)}</button>}>
+    <div className="ba" style={{ gridTemplateColumns: '1fr' }}><figure><Pix c={pv.current} label="Hình xem trước" /><figcaption>Sau khi làm xong</figcaption></figure></div>
+    {o.kind === 'merge' && <p>Phá vách giữa, chia lại thành phòng ngủ, phòng khách, bếp và nhà tắm rộng hơn. Mỗi hạng mục giữ cấp cao hơn của hai phòng.</p>}{o.kind === 'split' && <p>Xây lại vách, cửa và nhà vệ sinh riêng. Phòng bên trái giữ các cấp đang có, phòng bên phải về cấp cơ bản.</p>}{o.kind === 'fac' && <p>{FAC[o.k].d} Ô này sẽ không cho thuê nữa.</p>}
+    <dl className="facts"><div><dt>Chi phí</dt><dd>{fmt(cost)}</dd></div>{!!o.back && <div><dt>Đã trừ đồ thu hồi</dt><dd className="good">−{fmt(o.back)}</dd></div>}<div><dt>Thời gian</dt><dd>{Math.max(1, Math.round(o.days * CREW[crew].d))} ngày</dd></div></dl><CrewPick v={crew} on={setCrew} cost={o.cost} days={o.days} />
+  </Sheet>;
+}
+export function UseSheet({ id }: { id: string }) { const g = S.g!, u = U(g, id)!, L = unitOpts(g, u); return <Sheet title="Đổi công dụng" sub={`Ô ${id}`}>{L.map((o) => <button key={o.k + o.kind} className="row" disabled={!!o.no} onClick={() => open({ t: 'work', id, x: { o } })}><Ico k={o.kind === 'fac' ? FAC[o.k].lay[0][0].replace('shelf', 'books').replace('desk1', 'laptop').replace('bed1', 'cushion') : o.kind === 'shop' ? 'coffee' : 'bedi'} /><span className="g"><b>{o.n}</b><small>{o.no ?? (o.kind === 'fac' ? `Cả nhà thêm khoảng +${short(Math.max(0, facGain(g, o.k)))}/tháng` : o.kind === 'shop' ? 'Chờ tiệm tới thuê.' : TPL.tro.d)}</small></span><span className="r">{short(o.cost)}</span></button>)}</Sheet>; }
+
+/* ---------- KHÁCH VÀ THƯƠNG LƯỢNG ---------- */
+/** Khách với phòng: đạt hay chưa từng món khách cần */
+const Fits = ({ x, u }: { x: Guest; u: Unit }) => <ul className="fits">{Object.entries(x.need).map(([k, t]) => { const ok = (u.fin[k]?.t ?? 0) >= t; return <li key={k} className={ok ? 'ok' : ''}><b>{ok ? '✓' : '✗'}</b>{SLOT[k].n} cấp {t}{!ok && <small>phòng đang cấp {u.fin[k]?.t ?? 0}</small>}</li>; })}{x.must && <li className="warn"><b>!</b>{MUSTN[x.must]}</li>}</ul>;
+const Hero = ({ h, t }: { h: HH; t: string }) => <div className="hero"><Faces h={h} /><div className="bub">{t}</div></div>;
+export function GuestSheet({ id }: { id: string }) {
+  const g = S.g!, x = g.guests.find((q) => q.h === id); if (!x) return <Sheet title="Khách đã đi"><p>Khách này tìm được chỗ khác rồi.</p></Sheet>; const h = g.hhs[id], u = U(g, x.unit)!, n = x.neg, go = () => { const s = S.scene; closeAll(); const end = () => { negotiate(g, x, { a: 'xem' }); open({ t: 'nego', id }, true); void persist(); }; if (s && S.opt.motion) s.startTour(id, h.mem.map((i) => g.people[i]).map((q) => lookOf(q.id, q.look, { name: q.n, age: q.age, job: q.job, fit: 'out' })), u.id, end); else end(); };
+  if (n.st !== 'moi') return <NegoSheet id={id} />;
+  return <Sheet title={famName(g, h)} sub={(h.mem.length > 1 ? `${kindOf(h)}, ${kindLine(h)}` : `Khách ${kindLine(h)}`) + (natOf(g, h) ? `, từ ${natOf(g, h)}` : '')} foot={<><button className="btn main" onClick={go}>Dẫn đi xem phòng {u.id}</button><button className="btn no" onClick={() => act(() => { negotiate(g, x, { a: 'tuchoi' }); back(); })}>Từ chối</button></>}>
+    <Hero h={h} t={h.line} />
+    <div className="deal"><small>Túi tiền khoảng</small><strong>{short(h.pub[0])} đến {short(h.pub[1])}</strong><small>một tháng</small></div>
+    <div className="trio"><div><small>Muốn ở</small><b>{x.term ? `${x.term} tháng` : 'Chưa chắc'}</b></div><div><small>Số người</small><b>{h.mem.length}{h.pet ? ` và ${h.pet}` : ''}</b></div><div><small>Xe</small><b>{h.bikes || 'Không'}</b></div></div>
+    <h3>Khách cần ở phòng {u.id}</h3><Fits x={x} u={u} /><p className="sm">Kiểu người {TASTE[h.taste].n}. {h.mem.map((i) => g.people[i]).filter((q) => q.age !== 'kid').map((q) => `${q.n}: ${q.job}, ${SHIFT[q.shift].n}`).join('. ')}.</p></Sheet>;
+}
+const Terms = ({ x }: { x: Guest }) => { const g = S.g!, n = x.neg; return <div className="terms"><Lab n="Tiền cọc"><Seg label="Tiền cọc" v={n.dep as 0 | 1 | 2} on={(d) => d !== n.dep && act(() => negotiate(g, x, { a: 'coc', dep: d }))} o={[[0, 'Không'], [1, '1 tháng'], [2, '2 tháng']]} /></Lab>{n.dep > x.depMax && <p className="err">Khách chỉ đủ tiền cọc {x.depMax ? `${x.depMax} tháng` : 'bằng không'}.</p>}<Lab n="Hợp đồng"><Seg label="Hợp đồng" v={n.term} on={(t) => t !== n.term && act(() => negotiate(g, x, { a: 'term', term: t }))} o={[[0, 'Không ký'], [6, '6 tháng'], [12, '12 tháng']]} /></Lab></div>; };
+/** Thương lượng: một con số ở giữa. Để nguyên là chốt theo giá khách, chỉnh lên là trả giá lại. */
+export function NegoSheet({ id }: { id: string }) {
+  const g = S.g!, x = g.guests.find((q) => q.h === id), n = x?.neg, [mode, setM] = useState(''), [p, setP] = useState(n?.offer ?? 0), of = n?.offer ?? 0, len = n?.log.length ?? 0; useEffect(() => { setP(of); setM(''); }, [of, len]); if (!x || !n) return <Sheet title="Khách đã đi"><p>Khách này tìm được chỗ khác rồi.</p></Sheet>;
+  const h = g.hhs[id], u = U(g, x.unit)!, look = appraise(g, x, u), name = famName(g, h), m = market(g, u), left = 3 - n.round, gone = n.st === 'thoi', done = n.st === 'chot', same = p === of;
+  const say = (a: NegAct) => { const c = g.cash, ok = negotiate(g, x, a); void persist(); if (ok) { closeAll(); pop(`+${short(g.cash - c)}`); S.note = `${name} đã nhận phòng ${u.id}.`; S.scene?.room(u.id); } else bump(); };
+  const others = vacant(g).filter((v) => v.id !== u.id && TPL[v.k].cap >= h.mem.length).slice(0, 4), gifts = slotsOf(u.k).map((s) => `${s.id}:${(u.fin[s.id]?.t ?? 0) + 1}`).filter((k) => +k.split(':')[1] <= 4 && !n.gift.some((z) => z.split(':')[0] === k.split(':')[0])), costOf = (k: string) => slotCost(u, k.split(':')[0], +k.split(':')[1]);
+  const need = { do: n.slot ? `Bạn làm ${slotName(n.slot)}, chi ${short(costOf(n.slot))} khi ký` : '', dai: 'Ký 12 tháng', truoc: 'Khách trả trước 3 tháng', coc: `Chỉ cọc ${x.depMax ? `${x.depMax} tháng` : 'bằng không'}`, nghi: 'Khách muốn về nghĩ thêm', khac: 'Khách muốn coi phòng khác' }[n.move] ?? '';
+  const main = gone ? n.move === 'sua' ? <button className="btn main" onClick={() => say({ a: 'hen' })}>Hẹn sửa xong mời qua lại</button> : <button className="btn" onClick={() => closeAll()}>Đóng</button> : n.st === 'moi' ? <button className="btn main" onClick={() => say({ a: 'xem' })}>Mời khách vô xem phòng {u.id}</button>
+    : <>{!same ? <button className="btn main" onClick={() => say({ a: 'gia', price: p })}>Đòi {fmt(p)}</button> : n.move === 'khac' ? others.length > 0 && <button className="btn go" onClick={() => setM('khac')}>Chọn phòng khác</button> : <button className="btn go" onClick={() => say({ a: 'dongy' })}>{n.move === 'nghi' ? 'Cho khách về nghĩ' : `Chốt ${fmt(of)}`}</button>}<button className="btn no" onClick={() => say({ a: 'tuchoi' })}>Từ chối</button></>;
+  return <Sheet title={name} sub={`Phòng ${u.id}, ${kindOf(h).toLowerCase()}`} foot={main}>
+    {n.log.slice(-3, -1).map((l, i) => <p key={len + i} className={`old ${l.me ? 'me' : ''}`}>{l.me ? 'Bạn: ' : ''}{l.t}</p>)}{len > 0 && !n.log[len - 1].me ? <Hero h={h} t={n.log[len - 1].t} /> : len > 0 && <p className="old me">Bạn: {n.log[len - 1].t}</p>}
+    {!gone && n.st !== 'moi' && <><div className={`deal ${same ? '' : 'up'}`}><small>{!same ? 'Bạn đòi' : done ? 'Khách đồng ý' : 'Khách trả'}</small><div className="step"><button className="btn sq" aria-label="Bớt 50 ngàn" disabled={p <= 3e5} onClick={() => setP(p - 5e4)}>−</button><strong>{fmt(p)}</strong><button className="btn sq" aria-label="Thêm 50 ngàn" onClick={() => setP(p + 5e4)}>+</button></div>{!same && <small className={p > m * 1.15 ? 'bad' : ''}>{p > of ? 'Cao' : 'Thấp'} hơn giá khách {short(Math.abs(p - of))}{p > m * 1.15 ? ', cao so với quanh đây' : ''}</small>}{same && need && <span className="tag n">{need}</span>}
+      <div className="under"><span>Quanh đây {short(m)}</span><span className="turns" aria-label={`Còn ${left} lượt trả giá`}>{left > 0 ? 'Còn trả giá' : 'Hết lượt trả giá'} {[1, 2, 3].map((k) => <i key={k} className={k <= left ? 'on' : ''} />)}</span></div></div>
+      <div className="btns">{same ? [1e5, 2e5, 3e5].map((d) => <button key={d} className="btn" onClick={() => setP(p + d)}>+{short(d)}</button>) : <button className="btn" onClick={() => setP(of)}>Về giá khách trả</button>}</div>
+      {(look.likes.length > 0 || look.dislikes.length > 0) && <ul className="fits">{look.likes.slice(0, 2).map((t) => <li key={t} className="ok"><b>✓</b>{t}</li>)}{look.dislikes.slice(0, 2).map((t) => <li key={t}><b>✗</b>{t}</li>)}</ul>}
+      <Terms x={x} /><p className="sm">{n.round ? 'Đổi cọc hay hợp đồng lúc này cũng tốn một lượt.' : 'Đổi cọc hay hợp đồng thì khách tính lại giá.'} Khách ở đủ hạn thì trả lại cọc.</p>
+      {mode === 'tang' ? <div className="ch">{gifts.map((k) => <button key={k} className="btn" disabled={g.cash < costOf(k)} onClick={() => say({ a: 'tang', slot: k })}><span>{SLOT[k.split(':')[0]].n} lên cấp {k.split(':')[1]}</span><small>trả {short(costOf(k))} khi khách ký</small></button>)}<button className="btn" onClick={() => setM('')}>Thôi</button></div> : mode === 'khac' ? <div className="ch">{others.map((v) => <button key={v.id} className="btn" onClick={() => say({ a: 'khac', unit: v.id })}><span>Phòng {v.id}</span><small>{TPL[v.k].n}, quanh đây {short(market(g, v))}</small></button>)}<button className="btn" onClick={() => setM('')}>Thôi</button></div>
+        : <div className="btns"><button className="btn" onClick={() => setM('tang')}>Hứa nâng cấp</button>{others.length > 0 && <button className="btn" onClick={() => setM('khac')}>Mời phòng khác</button>}</div>}</>}
+  </Sheet>;
+}
+export { fmtDay, homes, HOBBY, SYSM, today }; export type { Game };

@@ -1,0 +1,3 @@
+import { expect, it } from 'vitest';
+import { play, sane } from './bot';
+it('10 năm, kiểu lieu, hạt 123', () => { const r = play(123, 'lieu', 10, true); sane(r.g); expect(r.g.stats.signed).toBeGreaterThan(20); }, 200000);

@@ -1,0 +1,376 @@
+# xe5|Chiếc xe thứ năm|lon||A:any
+@a|0
+may: Dì đếm đúng bốn chiếc xe mà sao sáng nào cũng dư một chiếc?
+A: Chiếc màu xám đó hả? Từ Tết tới giờ con dắt né nó riết thành quen.
+*Hỏi trong nhóm trọ||rep+1|b
+*Dán giấy lên yên xe||rep+1|c
+*Kệ, còn chỗ mà||sat*-1|c
+@b|2
+tap: Xe thằng Thừa đó. Nó chuyển nghề đi làm mái che, gửi xe dì May "vài bữa".
+_: Vài bữa đã được ba tháng rưỡi.
+*Gọi cho anh Thừa||sat*+1|d
+*Dắt xe ra bãi ngoài, trả giùm phí||cash-300;sat.A+4|d
+@c|4
+_: Tờ giấy bị mưa nhoè, chỉ còn đọc được chữ "xe" và chữ "thương".
+A: Em thấy có người lại sờ yên xe hồi khuya. Không lấy, chỉ sờ thôi.
+*Ngồi canh một tối||rep+1|d
+*Xin bà Tư tạp hoá chỉ người||rep+1|b
+@d|3
+thua: Em xin lỗi. Dì May hứa giữ tới lúc em có chỗ ở. Giờ em lợp mái che cho người ta mà chưa lợp được cái nào cho mình.
+*Nhờ anh Thừa lợp mái xe, trừ tiền gửi|cash>=4|cash-4000;sys.baixe1;flag.thua|e
+*Tính phí gửi tháng đàng hoàng||mon+250x8:Anh Thừa gửi xe;flag.thua|f
+*Hẹn ba ngày phải dời||sat.A+5;rep-1|=doi
+@e|12
+thua: Mái xong rồi. Em lợp dư một tấm, để hồi có người gửi nhờ nữa.
+ke: Mái đẹp vậy? Bãi trống bên hông nhà tui cho mướn để xe, chịu không?
+*Thuê bãi bên cạnh|cash>=2|cash-1500;mon-400x12:Thuê bãi xe chú Kế;mod.park+14x360|=bai
+*Giữ sân mình là đủ||rep+2|=mai
+@f|20
+A: Khách của em tới không có chỗ, mà xe anh Thừa thì có. Ai ở đây trước tính sao anh chị?
+*Ưu tiên người đang thuê phòng||sat.A+8;rep-1|=doi
+*Ai đóng tiền thì có chỗ||sat.A-6;cash+250|=tien
+*Rủ anh Thừa lợp thêm chỗ, chia đôi tiền|cash>=2|cash-2000;mod.park+10x300;sat.A+5|=mai
+=bai|Bãi xe bên hông|rep+2
+Xe thứ năm có chỗ, xe thứ sáu tới thứ mười cũng có. Mỗi lần dắt xe, ai cũng gọi đó là "bãi anh Thừa".
+=mai|Mái che của người chưa có mái|rep+3;flag.maiThua
+Anh Thừa có thêm ba mối lợp nhờ cả hẻm khen. Chiếc xe xám vẫn còn đó, giờ có tên.
+=doi|Chỗ trống có vết dầu|flag.xeDoi
+Chiếc xe đi trong một buổi sáng mưa. Trên nền còn vết dầu hình trái xoài.
+=tien|Chỗ xe có giá|foot+1
+Từ nay chỗ xe tính bằng tiền, rõ ràng và hơi lạnh. Có người đóng đều, có người gửi chỗ khác.
+
+# xoitra|Xôi sáng, trà chiều|lon||A:any
+@a|0
+hanh: Dì May cho cô bán thử ba bữa. Nay bữa thứ mấy thì cô quên rồi.
+_: Tin nhắn cũ ghi: "Ba bữa nha Hạnh. Bữa nào thì tuỳ Hạnh."
+*Mời cô ký chỗ buổi sáng||offer.xoi;rep+1|b
+*Cho bán thử thêm một tuần||sat*+1;foot+1|b
+*Nhờ cô dời ra đầu hẻm||rep-1|c
+@b|10
+nhan: Buổi chiều sân trống mà uổng. Em xin để xe trà tắc, hứa không đụng cái nồi nào của cô Hạnh.
+hanh: Nó đụng cái ghế rồi.
+*Cho Nhàn thuê ca chiều||offer.tratac|d
+*Hỏi ý cô Hạnh trước||flag.honh;rep+1|d
+*Chỉ giữ một quầy cho dễ thở||sat*+2|c
+@c|14
+hanh: Cô bán đầu hẻm, khách quen vẫn xách cà mèn vô đây ngồi ăn. Con tính tiền ghế không?
+*Kê bàn cho khách của cô ngồi||foot+2;sat*+1|d
+*Dạ thôi, sân để cư dân||sat*+2|=dauhem
+@d|18
+_: Xưởng cuối đường hỏi đặt tám chục phần ăn sáng mỗi thứ Hai. Một mình ai cũng không kham nổi.
+*Rủ hai người nhận chung||rep+2;foot+3|e
+*Để cô Hạnh nhận một mình||flag.hanhLon|e
+*Từ chối, sợ ồn sáng sớm||sat*+3|=tachca
+@e|25
+nhan: Tuần đầu tụi em giao nhầm trà cho người đặt xôi. Họ ăn xôi với trà, rồi đặt lại y vậy.
+hanh: Cô tính thuê hẳn một tiệm nhỏ. Tầng trệt con còn chỗ không?
+*Ủng hộ, giảm giá ba tháng đầu||cash-1500;rep+4|=tiem
+*Góp vốn nhỏ với cô|cash>=6|cash-6000;mon+700x14:Cô Hạnh chia lời|=hun
+*Khuyên cô cứ bán xe thêm một năm||sat*+1|=tachca
+=tiem|Tiệm Xôi Tắc|flag.xoitac;foot+4
+Bảng tiệm viết hai màu mực. Khách mới hỏi "xôi tắc là xôi gì", cả hẻm cùng cười.
+=hun|Phần hùn trong nồi xôi|flag.xoitac;foot+2
+Cuối tháng cô đưa phong bì còn dính nếp. Trong sổ của cô, tên bạn nằm cạnh giá đậu xanh.
+=tachca|Hai ca, một cái ghế|foot+1
+Sáng cô Hạnh xếp ghế lại cho Nhàn, chiều Nhàn lau ghế cho cô. Không ai nhắc chuyện đụng ghế nữa.
+=dauhem|Hương nếp đầu hẻm|rep+1
+Cô bán ngoài đầu hẻm. Mỗi sáng vẫn có một gói treo trên cổng, không ghi tên ai.
+
+# bangsang|Tấm bảng sáng hơn tương lai|lon||A:any
+@a|0
+tin: Em đo xong tường rồi! Bảng này sáng tới mức phi công cũng ghé.
+A: Em mới mua rèm cản sáng hôm qua. Cản được đèn đường thôi nha, không cản được phi công.
+*Xem thử bảng ban đêm từ cửa sổ||rep+1|b
+*Chỉ nhận bảng không đèn||sign.toc;sat.A+3|c
+*Từ chối luôn||sat.A+6|=toi
+@b|2
+_: Bảy giờ tối, anh Tín bật đèn thử. Phòng của {A} sáng tới mức thấy rõ hạt cơm dưới gầm bàn.
+*Đặt hẹn giờ tắt lúc 22 giờ|cash>=1|cash-900;sys.hengio;sign.gym;sat.A+3|c
+*Mua rèm dày cho {A}|cash>=1|cash-950;sign.dt;sat.A+2|c
+*Tiền là tiền, bật tới sáng||sign.dt;sat.A-12;foot+2|d
+@c|25
+tin: Chủ bảng mở thêm chi nhánh. Họ hỏi có tường nào "người ta còn ngủ được" không.
+*Giới thiệu nhà chú Kế||rep+3;cash+1500|e
+*Đòi giá cao hơn cho xóm mình||cash+800;sign.nha|e
+@d|15
+A: Em ngủ bằng khăn trùm mặt mười hai đêm. Đêm thứ mười ba em trùm luôn cái bảng.
+_: Tấm bảng đội một chiếc chăn hoa. Khách đi đường chụp hình rất đông.
+*Xin lỗi, lắp tấm chắn sáng|cash>=2|cash-1500;sys.chansang;sat.A+12|e
+*Bắt gỡ chăn xuống||sat.A-10;rep-3|=choi
+*Giữ cái chăn, mời báo hẻm tới||foot+5;sat.A+6|=chan
+@e|30
+tin: Sếp em nhớ xóm mình. Có người trả thêm tiền chỉ để bảng có khung giờ ngủ.
+*Ký kiểu "biển biết ngủ"||mon+500x12:Thưởng biển tắt đèn;rep+2|=ngu
+*Để tường trồng hoa giấy|cash>=3|dec.hoagiay;cash-2000;sat*+3|=toi
+=ngu|Biển biết đi ngủ|flag.bienngu
+Cả quận bắt chước. Trên góc mỗi bảng mới có một dòng nhỏ: tắt lúc 22 giờ.
+=chan|Tấm chăn hoa nổi tiếng|flag.chanhoa
+Hãng chăn gọi điện xin tài trợ. {A} từ chối, lý do: chăn này của má.
+=toi|Bức tường tối|rep+2;sat*+2
+Ban đêm mảng tường chỉ có bóng cây. Anh Tín đi ngang vẫn đo bằng mắt.
+=choi|Sáng nhất hẻm|flag.sangqua;foot+3
+Bảng sáng suốt đêm, tiền vô đều. Có cánh cửa sổ không bao giờ mở nữa.
+
+# damcuoi|Một đám cưới, hai hợp đồng|lon|hh>=4|A:solo,days>=20;B:solo,days>=20
+@a|0
+_: {A} và {B} dạo này đi lấy đồ phơi cùng lúc, dù đồ chưa khô.
+B: Tụi em tính ở chung một phòng. Chỉ là chưa đứa nào chịu bỏ phòng mình.
+*Chúc mừng, để hai người tự tính||rel.A.B+30|b
+*Gợi ý thử ở chung một tháng||rel.A.B+15|b
+*Nhắc hai hợp đồng vẫn còn hạn||sat.A-4;sat.B-4|c
+@b|15
+A: Phòng em có nắng, phòng {B} có tủ. Tụi em bốc thăm. Tờ giấy ghi "hỏi chủ nhà".
+*Dọn về phòng {A}, chuyển cọc gọn gàng||couple.A.B;rep+2|d
+*Để dành, đợi có căn rộng hơn||flag.canho;rel.A.B+10|c
+@c|20
+B: Hôm qua tụi em cãi nhau. Vì cái nồi cơm. Thật ra không phải vì cái nồi cơm.
+*Mời cả hai xuống sân uống trà||rel.A.B+20;cash-60|e
+*Không xen vào||sat*-1|e
+@d|25
+A: Giấy mời đây ạ. Tụi em ghi địa chỉ nhà gái là "Hẻm 123", vì ba má {B} ở xa quá.
+*Cho mượn sân làm tiệc||sat*+6;cash-800;scene.tiec|=sancuoi
+*Phụ một phong bì||cash-1000;sat.A+8|=thiep
+@e|12
+_: Khuya, có hai người ngồi hai đầu chiếc ghế đá. Giữa ghế là bịch bánh tráng chưa ai mở.
+*Đi ngang, tắt bớt đèn sân||rel.A.B+25|d
+*Hỏi thẳng hai đứa tính sao||rel.A.B-20|=haiphong
+=sancuoi|Sân trọ có rạp|flag.damcuoi;rep+4
+Rạp cưới che kín bãi xe. Hôm sau ai cũng tìm thấy kim tuyến trong giày.
+=thiep|Thiệp để trên bàn thờ|flag.damcuoi
+Họ cưới ở quê. Tấm hình gửi về có dán mẩu giấy: "phòng này đủ nắng cho hai người".
+=haiphong|Hai phòng, một dây phơi|sat.A-2;sat.B-2
+Không cưới, không ghét. Đồ của hai người vẫn phơi cách nhau đúng một cái kẹp.
+
+# tiemmay|Tiệm may trong phòng|lon|hh>=3|A:job~may
+@a|0
+A: Em nhận lên lai mấy cái quần thôi. Mà ai cũng nói "mấy cái".
+_: Trước cửa có hai mươi bảy cái.
+*Cho {A} may ban ngày||sat.A+6;mod.quiet-3x20|b
+*Yêu cầu chỉ làm tới 20 giờ||sat.A+2|b
+*Không cho kinh doanh trong phòng||sat.A-10|c
+@b|20
+A: Trường đầu đường đặt sáu chục bộ đồng phục. Em run mà tay em nhận rồi.
+*Cho mượn góc sinh hoạt làm kho||sat.A+8;mod.store-6x30|d
+*Hỏi xóm ai rảnh vô phụ||sat*+3;rep+2;flag.maychung|d
+*Khuyên {A} nhận một nửa||sat.A+1|e
+@c|10
+A: Dạ em ngưng rồi. Chỉ là chị phòng bên vẫn còn cái áo dài mặc thứ Bảy này.
+*Thôi, làm nốt áo dài đi||sat.A+7|b
+*Giới thiệu {A} qua tiệm ngoài hẻm||rep+1;sat.A+2|=ngoai
+@d|18
+_: Đêm giao hàng, cả tầng ngồi cắt chỉ. Có người cắt nhầm luôn cái nơ.
+A: Giờ em tính mướn người. Phòng ở không đủ chỗ cho cái máy thứ ba.
+*Hứa mở phòng làm việc chung để may|cash>=19|vow.A.fac:lamchungx90;sat.A+6|=xuong
+*Giúp {A} tìm mặt tiền||flag.maytiem;rep+3|=mattien
+@e|25
+A: Nửa còn lại chỗ khác may, nút rớt tùm lum. Trường gọi lại em.
+*Lần này nhận hết||raise.A;sat.A+6|d
+*Giữ nhỏ cho đẹp||sat.A+8|=nho
+=xuong|Xưởng nhỏ trên lầu|flag.maychung;foot+1
+Sáng nghe máy may, chiều nghe tám chuyện. Đồng phục trường có đường chỉ xanh, chỉ người trong hẻm biết vì sao.
+=mattien|Bảng hiệu thêu tay|foot+3;raise.A
+Tiệm mở với bảng hiệu thêu bằng chỉ. Trời mưa phải đem vô.
+=nho|Hai mươi bảy cái quần|sat.A+4
+{A} không mở tiệm. Quần của cả hẻm thì không cái nào dài lệch nữa.
+=ngoai|Đường chỉ bên kia đường|rep+1
+{A} đi làm ở tiệm người ta. Tối về vẫn vá giùm, nhưng chỉ vá cho người biết hỏi thăm.
+
+# muanam|Cơn mưa năm ấy|lon|m:6,7,8,9,10 !sys:thoatnuoc|A:any
+@a|0
+to: Đài báo mưa trăm hai chục li. Cống hẻm mình thì chịu được chừng ba cái ca nước.
+*Kê đồ cho phòng tầng trệt||sat*+3|b
+*Mua bơm và bao cát|cash>=2|cash-1800;flag.bom|b
+*Chắc không sao đâu||sat*-1|c
+@b|1
+_: Nước vô tới bậc thềm lúc 18 giờ 40. Dép của cả xóm bơi theo đội hình.
+ke: Nhà tui thấp hơn, cho tui gửi hai chiếc xe với!
+*Cho gửi, cả xóm khiêng phụ||rep+4;mod.park-8x5|d
+*Chỉ đủ chỗ cho người thuê||sat*+2;rep-3|d
+@c|1
+A: Nước vô tới giường rồi! Em đang ngồi trên bàn, cái bàn đang đi.
+*Đón {A} lên tầng khô, đền nệm||cash-1200;sat.A+8|d
+*Hẹn mai tính||sat.A-14;rep-4|d
+@d|6
+to: Muốn hết ngập phải sửa đường thoát. Mỗi nhà góp một ít, hay nhà nào kẹt nhà đó lo?
+*Góp chung với cả hẻm|cash>=5|cash-4500;sys.thoatnuoc;rep+4|=gop
+*Tự làm cống cho sân mình|cash>=8|cash-7500;sys.thoatnuoc|=rieng
+*Để mùa sau tính||flag.nomua|=ghi
+=gop|Đường cống mang tên cả hẻm|flag.congchung;foot+2
+Nắp cống mới có in dấu bàn tay của bảy nhà. Mưa sau, nước chảy đi mà không ghé.
+=rieng|Sân khô giữa hẻm ướt|flag.congrieng
+Sân mình khô. Người đi ngang lội nước nhìn vô, có người cười, có người không.
+=ghi|Vạch phấn trên tường|flag.nomua;mod.dry-6x120
+Ông Ba gạch một vạch ngang mực nước, ghi năm. Ông chừa chỗ phía trên cho vạch sau.
+
+# caphe|Quán cà phê bên kia hẻm|lon|d>=60|A:any
+@a|0
+lai: Chị khai trương bên kia. Ly đầu miễn phí, ly thứ hai chị tính tiền luôn ly đầu.
+_: Loa quán mở đúng bài mà bàn cờ dưới sân đang hát sai lời.
+*Qua uống, bàn chuyện chỗ xe||cash-50;rep+1|b
+*Mở khuyến mãi quầy của mình||cash-800;rev.V+12x40|c
+*Mặc kệ, hẻm đủ rộng||sat*-1|b
+@b|14
+lai: Khách chị hết chỗ để xe. Khách bên em thì hết chỗ ngồi. Em thấy hai cái hết này có quen nhau không?
+*Đổi chỗ xe lấy chỗ ngồi||foot+4;mod.park-6x90|d
+*Cho chị thuê chỗ xe||mon+450x8:Quán chị Lài thuê chỗ xe;mod.park-6x240|d
+*Không, giữ ranh rõ ràng||sat*+1|c
+@c|20
+A: Em qua làm thêm bên chị Lài nha. Đừng nhìn em vậy, em vẫn ngủ bên này.
+*Chúc {A} làm vui||sat.A+5;raise.A|e
+*Nhờ {A} nghe ngóng giá||rep-2;flag.doithu|e
+@d|22
+lai: Bánh mì bên em, cà phê bên chị, chung một phiếu. Lời chia đôi, lỗ thì chia tiếng thở dài.
+*Làm combo hai bên hẻm||foot+4;rev.V+18x120|=combo
+*Thử một tháng rồi tính||foot+2|e
+@e|25
+A: Chị Lài hỏi em có muốn đứng quán không. Em nói phải hỏi người cho em nợ tiền phòng hồi tháng rồi.
+*Khuyến khích {A} nhận||raise.A;sat.A+6;rep+2|=dungquan
+*Rủ {A} mở quầy bên này||offer.cafe;flag.doithu|=doithu
+=combo|Một phiếu, hai bên hẻm|flag.combo
+Khách băng qua băng lại tới mòn vạch sơn. Hẻm mười hai bước chân bỗng thành phố ẩm thực.
+=dungquan|Người của hai bên|foot+2
+{A} đứng quầy bên kia, phơi đồ bên này. Tin tức hai bên từ đó không còn gì là bí mật.
+=doithu|Hai cái loa|foot+3;mod.quiet-4x120
+Hai quán thi nhau mở nhạc cho tới khi ông Ba mang ra một cái chuông. Từ đó mở theo ca.
+
+# trungtuyen|Tờ giấy báo trúng tuyển|lon|m:7,8,9,10|A:young
+@a|0
+A: Em đậu rồi. Giấy báo tới đúng lúc em đang gói đồ về quê.
+_: Trên bàn có một vé xe và một tờ giấy. Cả hai đều ghi ngày thứ Hai.
+*Rủ {A} ngồi tính tiền ăn học||rel.A.B+0;sat.A+4|b
+*Giảm giá phòng một học kỳ||cut.A15x5;sat.A+10|c
+*Để {A} tự quyết||sat*+1|b
+@b|7
+A: Tính rồi. Thiếu đúng bằng tiền phòng. Con số này biết chọn chỗ ghê.
+*Tìm bạn ở ghép giúp||refer2;sat.A+5|c
+*Cho đóng trễ mỗi tháng tới ngày lương||flag.hoctro;sat.A+7|c
+*Khuyên về quê học gần nhà||leave.A20|=ve
+@c|30
+_: Phòng {A} giờ có sáu đôi dép trước cửa. Nhóm học bắt đầu lúc 19 giờ và tranh luận tới 23 giờ.
+*Hứa mở phòng làm việc chung để học|cash>=17|vow.A.fac:lamchungx90;rep+2|d
+*Nhắc giữ yên sau 22 giờ||sat.A-2;sat*+2|d
+@d|60
+A: Có mấy đứa khoá dưới hỏi phòng. Em nói ở đây chủ nhà không hỏi điểm, chỉ hỏi ăn cơm chưa.
+*Đón cả nhóm||refer4;rep+3|=lua
+*Nhận hai đứa trước đã||refer2;sat*+1|=nho
+=lua|Lứa sinh viên của hẻm|flag.svien;foot+2
+Mỗi mùa hè lại có người dúi số điện thoại chủ trọ cho khoá sau. Kèm lời dặn: đừng đụng mèo Cam.
+=nho|Sáu đôi dép|flag.svien
+Nhóm học vẫn đủ sáu người. Có đôi dép mới, nhỏ hơn hẳn, của đứa em lên thăm.
+=ve|Chuyến xe thứ Hai|rep+1
+{A} về quê học. Cuối kỳ có thùng xoài gửi lên, ghi "phòng cũ của em nhận giùm".
+
+# sobia|Dì May và cuốn sổ bìa xanh|lon|d>=90|A:any
+@a|0
+may: Dì dọn tủ thấy cuốn sổ này. Có mấy dòng dì viết mà giờ dì đọc cũng không ra.
+_: "Hai mươi – mái – anh Kế." "Năm – mượn – trả bằng công." "Mười hai – (hình trái tim)."
+*Xác minh từng dòng||rep+1|b
+*Coi như nợ, đi đòi hết||cash+1500;rep-5|c
+*Cất đi, chuyện cũ rồi||sat*-1|c
+@b|8
+ke: Hai chục triệu đó tui góp sửa mái chứ đâu có mượn! Hồi đó mưa dột là dột chung.
+*Ghi lại là khoản góp||rep+4|d
+*Hỏi thêm bà Tư||rep+1|d
+@c|10
+tap: Con đi đòi dòng trái tim đó hả? Đó là tiền ma chay. Hồi đó không ai ghi chữ.
+*Xin lỗi bà, tìm hiểu lại||rep+3|b
+*Trả lại phần lỡ thu||cash-1500;rep+4|d
+@d|14
+may: Còn dòng này là dì thiếu người ta. Bà cụ bán chè, cho dì mượn vốn mở phòng đầu tiên.
+*Đi tìm bà cụ với dì||flag.bache;cash-200|e
+*Gửi tiền qua người quen||cash-5000;rep+2|=tra
+@e|10
+_: Bà cụ không nhớ khoản tiền. Bà chỉ nhớ dì May hồi trẻ ăn chè hay xin thêm nước dừa.
+*Mời bà về hẻm bán chè chiều||offer.traicay;sat*+4;rep+3|=che
+*Để lại phong bì, ngồi chơi tới tối||cash-3000;rep+4|=tra
+=che|Gánh chè trở lại|flag.sobia;foot+2
+Cuốn sổ có dòng cuối, nét chữ của bạn: "đã trả, bằng một chỗ ngồi".
+=tra|Trang cuối gạch hai đường|flag.sobia
+Dì May gạch hai đường dưới dòng cuối. Dì nói ngủ ngon hơn hồi có thuốc.
+
+# suaduong|Cả hẻm sửa đường|lon|d>=150|A:any
+@a|0
+to: Tuần sau đào đường. Ba tuần. Theo lịch thì ba tuần. Theo tui thì năm.
+*Họp xóm chuẩn bị||rep+2|b
+*Xin làm cuốn chiếu từng đoạn||rep+1|b
+*Chờ coi sao||foot-3|c
+@b|7
+_: Mặt tiền rào kín. Shipper đứng đầu hẻm gọi tên từng người như điểm danh.
+*Tổ chức điểm nhận hàng chung||sat*+4;cash-300|d
+*Giảm tiền sân cho người bán||rev.V-15x30;cash-800;rep+3|d
+@c|8
+_: Bụi vô tới tô bún. Một chủ quầy hỏi sang nhượng, một khách hỏi giảm giá.
+*Giảm chút tiền phòng tháng này||cash-1500;sat*+5|d
+*Ai cũng chịu, mình cũng chịu||sat*-6|d
+@d|25
+to: Đường xong rồi! Rộng thêm tám tấc. Tui đi từ đầu tới cuối hẻm hết đúng một điếu thuốc, như cũ.
+*Trồng cây hai bên với xóm|cash>=3|cash-2500;dec.hangrao;foot+4|=xanh
+*Tranh thủ kéo thêm hàng quán||foot+7;offer.cavien;mod.quiet-5x120|=pho
+*Xin đặt gờ giảm tốc||sat*+4;foot+1|=cham
+=xanh|Con hẻm có bóng cây|flag.duongxanh;rep+3
+Người ta đi vòng để đi ngang hẻm. Có đôi chụp hình cưới trước cổng, không xin phép.
+=pho|Phố ăn chiều|flag.duongpho
+Năm giờ chiều đường sáng đèn, mùi nướng tới tận tầng ba. Tìm chỗ yên phải leo cao hơn.
+=cham|Hẻm đi chậm|flag.duongcham;mod.safe+8x700
+Hai cái gờ nhỏ làm cả hẻm chậm lại. Con nít vẽ ô ăn quan giữa đường.
+
+# nhake|Nhà kế bên rao bán|lon|d>=240 cash>=30|A:any
+@a|0
+ke: Tui bán nhà. Lần này thiệt. Hai lần trước là thử giá.
+*Qua coi nhà||rep+1|b
+*Nghe ngóng ai muốn mua||sat*-1|c
+@b|6
+_: Tường ẩm, móng tốt, một cây khế và mười hai cái tủ không ai mở được.
+*Thuê trước một năm|cash>=20|cash-15000;mon+900x18:Cho thuê lại nhà chú Kế;flag.keThue|d
+*Rủ người trong xóm mua chung|cash>=30|cash-30000;mon+2100x36:Phần nhà mua chung;rep+3|e
+*Đắt quá, thôi||rep+1|c
+@c|12
+tin: Có công ty tính mua làm khách sạn con nhộng. Mỗi con nhộng thuê bằng nửa phòng của mình.
+*Vận động chú Kế chờ thêm||rep+2|b
+*Kệ họ, mình làm khác họ||flag.connhong|=nhong
+@d|60
+ke: Ở quê buồn quá. Tui bán đứt cho người quen được không, mà vẫn giữ lại cây khế?
+*Mua đứt, giữ cây khế|cash>=60|cash-55000;mon+2600x60:Nhà chú Kế cho thuê;dec.khe|=khe
+*Trả nhà, chia tay vui vẻ||rep+2|=nhong
+@e|45
+A: Em góp có năm triệu thôi, mà đi ngang cũng thấy oai. Mình là đồng chủ nhà đó nha.
+*Sửa thành phòng cho người mới lên||mon+600x24:Nhà chung thêm phòng;rep+3|=chung
+*Bán lại phần mình, lấy lời||cash+36000|=ban
+=khe|Cây khế ở lại|flag.nhake;foot+2
+Chú Kế mỗi tháng lên một lần, nói là thăm cây khế. Lần nào cũng ở lại ăn cơm.
+=chung|Ngôi nhà bảy chủ|flag.nhake;rep+2
+Giấy tờ ghi bảy cái tên. Chìa khoá thì có mười một cái, không ai giải thích được.
+=ban|Lời ba mươi sáu triệu|foot+1
+Phần nhà bán lại có lời. Người mua mới sơn tường màu tím, cả hẻm học cách quen.
+=nhong|Hàng xóm con nhộng|flag.connhong;foot+4
+Khách sạn mở, vali kéo lộc cộc cả đêm. Bù lại, quầy ăn sáng chưa bao giờ đông vậy.
+
+# khachcu|Người từng ở phòng cuối|lon|alum>=2 d>=300|X:alum;A:any
+@a|0
+X: Còn nhớ em không? {X} nè. Hồi đó em ở phòng {X.room}, đi rồi mới biết ở đâu cũng không có tiếng chổi của xóm mình.
+*Mời vô uống nước||rep+1|b
+*Hỏi thẳng có chuyện gì||sat*+1|c
+@b|1
+X: Em tính tìm phòng cho đứa em. Với lại… em cũng đang coi chỗ làm ăn.
+*Dẫn đi coi phòng trống||refer2;rep+2|d
+*Nghe chuyện làm ăn trước||rep+1|c
+@c|3
+X: Em sắp mở dãy trọ. Cách đây hai con hẻm. Em học nghề ở đây chứ đâu.
+A: Trời, đối thủ mà xách trái cây tới hỏi ý kiến!
+*Chỉ hết những gì mình biết||rep+5|e
+*Đề nghị hùn vốn|cash>=20|cash-20000;mon+1100x30:Dãy trọ của {X}|e
+*Cảm ơn, mỗi người một hẻm||sat*-1|e
+@d|10
+X: Em nó nói phòng này có mùi giống nhà. Em không dám nói là mùi hành phi của phòng bên.
+*Giữ giá người nhà||cash-500;rep+3|=giadinh
+*Giá như mọi người||refer1|=giadinh
+@e|40
+X: Dãy của em kín phòng rồi. Có người hỏi mà em không nhận nổi, em chỉ qua đây.
+*Lập nhóm "chủ trọ tử tế"||rep+5;refer3|=nhom
+*Rủ {X} mua chung vật tư||mod.dry+4x300;cash+1200|=vattu
+=giadinh|Hai đời thuê phòng|flag.khachcu
+Trong sổ có hai cái tên cùng họ, cách nhau mấy năm. Cùng một câu hỏi: "Phòng có dột không ạ?"
+=nhom|Nhóm chủ trọ tử tế|flag.khachcu;foot+2
+Nhóm có chín người, luật duy nhất: không giữ cọc khi chưa nói rõ vì sao.
+=vattu|Mua chung bao xi măng|flag.khachcu
+Hai dãy trọ chung một thợ, một giá sơn, một nỗi sợ mang tên tháng Chín.

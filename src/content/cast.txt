@@ -1,0 +1,606 @@
+# vy|Tối thứ Sáu của Vy|rieng||A:cast=vy
+@a|0
+A: Tối nay em gửi phim cưới bốn mươi gigabyte. Mạng nhà mình đang nghĩ.
+*Cho Vy mượn mạng của mình||sat.A+6|b
+*Kéo đường mạng riêng||cash-900;mod.net+5x500;sat.A+4|b
+*Khuyên gửi bằng ổ cứng||sat.A+1|b
+@b|26
+A: Cô dâu khen em dựng khéo. Em chưa dám nói em cắt nhầm chú rể khỏi cảnh rước dâu.
+*Khuyên nói thật||sat.A+4|c
+*Giúp dựng lại ngay trong đêm||sat.A+7;cash-60|c
+@c|34
+A: Có studio mời em vô làm chính thức. Có điều phải lên văn phòng mỗi ngày.
+*Ủng hộ Vy đi thử||sat.A+5|=studio
+*Gợi ý mở phòng dựng tại đây||cash-700;sat.A+8|=nha
+=studio|Ghế xoay ở tầng chín|rep+2
+Vy vẫn ở đây. Tối thứ Sáu nào cũng về muộn, tay cầm hai ly trà.
+=nha|Phòng dựng 24 giờ|foot+2;mon+150x12:Vy trả thêm tiền mạng
+Khách tới xem phim cưới, khóc trong phòng, ra ngoài mua xôi.
+# bat|Chiếc xe sắp chạy được|rieng||A:cast=bat
+@a|0
+A: Anh Bắc nói mai chiếc kia nổ máy. Ảnh nói câu đó từ hồi em mười bảy tuổi.
+*Cho mượn góc sân để sửa||sat.A+5;mod.quiet-2x60|b
+*Tặng cái bu-gi cũ||cash-50;sat.A+4|b
+@b|28
+A: Nó nổ máy rồi. Nó nổ đúng một lần, làm con mèo nhảy lên nóc tủ.
+*Rủ cả xóm đẩy xe||sat*+3|c
+*Gọi thợ quen tới coi||cash-300;sat.A+5|c
+@c|40
+A: Hai anh em cãi nhau. Anh muốn bán xe, em muốn giữ vì xe của ba.
+*Giúp họ giữ xe||sat.A+7;cash-400|=giu
+*Giúp bán, chia đều||cash+100|=ban
+=giu|Một vòng quanh hẻm|sat*+3;foot+1
+Chiếc xe chạy trọn một vòng rồi tắt ngay trước cổng. Cả hai nói vậy là đủ xa.
+=ban|Tiền mua đồ nghề|offer.tratac;sat.A+2
+Người mua gửi về tấm hình chiếc xe ở Đà Lạt. Hai anh em treo lên cạnh cái cờ lê.
+# sau|Nồi lớn cuối tuần|rieng||A:cast=sau
+@a|0
+A: Bà kho hơi nhiều. Con ăn giùm bà, đừng để bà đếm.
+*Ăn và khen thật lòng||sat.A+6|b
+*Xin công thức||sat.A+4|b
+@b|30
+A: Cháu bà cần đóng học phí. Bà tính bán mắm mà bà không biết đặt tên.
+*Đặt tên "Mắm Bà Sáu"||sat.A+6|c
+*Cho bà ứng trước||cash-1500;sat.A+9|c
+*Dán tin lên bảng tin||sat*+2|c
+@c|38
+A: Có người đặt ba trăm hũ. Bà mới có ba mươi, với hai cái tay.
+*Rủ cả xóm phụ||sat*+5;scene.tiec|=xuong
+*Khuyên bà làm ít mà ngon||sat.A+5|=it
+=xuong|Ba trăm hũ|foot+3;mon+300x18:Bà Sáu góp bếp
+Cả nhà thơm mùi mắm chay suốt một tuần. Không ai than, trừ con mèo.
+=it|Ba mươi hũ, có số|rep+3
+Hũ nào cũng ghi số thứ tự. Người ta đặt trước tới Tết.
+# lamdo|Tiếng đàn sau vách|rieng||A:cast=lamdo
+@a|0
+A: Tôi sửa đàn ban ngày. Ban đêm tôi chỉ… nghe nó có ổn không.
+*Hẹn giờ thử đàn||sat*+1|b
+*Cho dùng phòng chung||sat.A+5|b
+@b|32
+A: Hồi đó tiệm tôi cháy. Còn đúng một cây. Dây số ba của nó kêu như người.
+*Ngồi nghe hết chuyện||sat.A+7|c
+*Mua cây đàn giúp anh||cash-2500;sat.A+4|c
+@c|44
+A: Có người nhận ra tiếng cây đàn cũ. Họ muốn tôi mở lại tiệm.
+*Góp cho anh cái bảng hiệu||cash-800;sat.A+8|=tiem
+*Rủ anh dạy đàn trong sân||foot+2;sat*+3|=day
+=tiem|Tiệm Lâm Đỗ, mở lần hai|foot+3
+Bảng hiệu ghi "sửa đàn, không sửa quá khứ". Khách tưởng là quảng cáo.
+=day|Lớp học dây số ba|sat*+4
+Học trò toàn đàn sai một nốt giống thầy. Người ngang qua nhận ra hẻm bằng nốt đó.
+# tuyetanh|Cái tên trên cửa|rieng||A:cast=tuyetanh
+@a|0
+A: Bún hỏi cửa nhà mình có được dán tên không. Mấy chỗ trước người ta không cho.
+*Đưa Bún hộp màu||cash-60;sat.A+8|b
+*Làm bảng tên gỗ||cash-150;sat.A+7|b
+@b|30
+A: Trường của em cắt lớp chiều. Bún phải ngồi chờ một mình tới sáu giờ.
+*Nhờ hàng xóm trông giùm||sat*+2;sat.A+6|c
+*Mở góc chơi trong sân||cash-1200;mod.social+6x700|c
+@c|45
+A: Có người muốn em về mở nhóm trẻ ngay trong hẻm. Em sợ ồn mọi người.
+*Hỏi cả xóm rồi quyết||sat*+3|=nhom
+*Khuyên chị giữ việc cũ||sat.A+3|=giu
+=nhom|Nhóm trẻ Cửa Có Tên|mod.social+5x1200;foot+2;rep+3
+Mười hai đứa, mười hai bảng tên. Con mèo cũng có một bảng, viết sai chính tả.
+=giu|Vạch bút chì|sat.A+6
+Trên khung cửa có vạch chiều cao của Bún. Vạch nào cũng ghi ngày, vạch cuối có dấu hỏi.
+# khoi|Trò chơi về một cái hẻm|rieng||A:cast=khoi
+@a|0
+A: Em… xin phép vẽ anh chị vô game được không ạ? Nhân vật chủ trọ. Đi hơi chậm.
+*Đồng ý, xin đẹp hơn||sat.A+5|b
+*Đòi được bấm thử||sat.A+6|b
+@b|34
+A: Người chơi thử nói game không có gì xảy ra. Em nói đúng rồi, buổi chiều nó vậy.
+*Khuyên giữ ý mình||sat.A+6|c
+*Góp ý thêm con mèo||sat.A+5|c
+@c|48
+A: Có nhà phát hành muốn mua. Họ đòi thêm xe tăng.
+*Khuyên từ chối xe tăng||sat.A+7|=rieng
+*Khuyên bán, giữ tên tác giả||cash+200|=ban
+=rieng|Bốn trăm người chơi|rep+3;foot+2
+Bốn trăm người mua, ba người tới hẻm chụp hình. Một người thuê luôn phòng.
+=ban|Bản có xe tăng|sat.A-1
+Xe tăng đậu cuối hẻm, không bắn. Khôi cài lén, chưa ai phát hiện.
+# casi|Hai mươi bảy bản đĩa|rieng||A:cast=casi
+@a|0
+A: Em tập giọng một chút xíu. Một chút xíu của em dài hai tiếng.
+*Mượn sân thượng||sat.A+5|b
+*Hẹn tập trước tám giờ tối||sat*+2|b
+@b|28
+A: Hội chợ thiếu tiền công, trả em bằng nồi. Em có chín cái nồi.
+*Mua lại hai cái||cash-300;sat.A+5|c
+*Mở đêm hát đổi nồi||foot+2;scene.tiec;sat*+3|c
+@c|42
+A: Có sân khấu mời em, mà phải đổi tên nghe sang hơn.
+*Giữ tên Út Bống||sat.A+7|=bong
+*Thử tên mới||sat.A+3|=moi
+=bong|Út Bống live tại hẻm|foot+4
+Hai mươi bảy người đầu tiên đều có đĩa rồi. Lần này họ mua thêm nồi.
+=moi|Nghệ danh dài mười chữ|rep+1;foot+2
+Người dẫn chương trình đọc nhầm ba lần. Cả hẻm ngồi dưới hô đúng tên cũ.
+# hung|Ca trực của ba|rieng||A:cast=hung
+@a|0
+A: Con bé thi thử được điểm cao. Chú trực đêm, chưa kịp khen.
+*Dán giấy khen ngoài cửa||sat.A+7|b
+*Canh cổng giùm một tối||sat.A+8|b
+@b|30
+A: Kho chú gác bị mất đồ. Người ta nhìn chú trước tiên.
+*Đưa hình camera cổng nhà||sat.A+9;rep+2|c
+*Đi cùng chú lên làm việc||cash-100;sat.A+7|c
+@c|46
+A: Tìm ra rồi, con chuột tha. Giờ người ta mời chú làm ca ngày, lương ít hơn.
+*Khuyên nhận ca ngày||day.A;sat.A+6|=ngay
+*Bớt tiền phòng để chú khỏi lo||cut.A8x12;sat.A+9|=hoc
+=ngay|Bữa cơm sáu giờ|sat.A+5
+Lần đầu sau năm năm hai cha con ăn cơm cùng giờ. Cơm hơi khô, không ai nói.
+=hoc|Đèn bàn tới khuya|rep+4
+Con bé đậu. Chú xin nghỉ đúng một đêm, đêm đó chú vẫn thức.
+# maymay|Năm khách một ngày|rieng||A:cast=maymay
+@a|0
+A: Tụi em hứa năm khách một ngày. Hôm nay sáu, tại một người dắt theo má.
+*Cho phép, dặn giữ yên||sat.A+5|b
+*Đặt ghế chờ dưới sân||cash-250;sat.A+4;foot+1|b
+@b|26
+A: Mây muốn mở tiệm. Mưa muốn đi học. Tụi em chưa từng muốn hai thứ khác nhau.
+*Rủ hai chị em nói thẳng||sat.A+6|c
+*Cho mượn bàn tính tiền||sat.A+4|c
+@c|40
+A: Tụi em quyết rồi, mà muốn nghe anh chị nói trước.
+*Nói Mưa nên đi học||sat.A+5|=hoc
+*Nói mở tiệm rồi học sau||offer.tratac;sat.A+5|=tiem
+=hoc|Một người học, một người đợi|rep+2
+Mưa học buổi tối. Mây sơn móng cho cả lớp để khỏi nhớ em.
+=tiem|Tiệm Mây Mưa|foot+3
+Trời nắng giảm mười phần trăm. Trời mưa giảm thêm vì đúng tên.
+# ty|Mười hai bữa một tháng|rieng||A:cast=ty
+@a|0
+A: Em về rồi nè. Ủa, phòng em ai tưới cây vậy? Em có cây hả?
+*Nhận là mình tưới||sat.A+6|b
+*Nói cây tự lớn||sat.A+4|b
+@b|34
+A: Xe em chở nhầm một thùng hàng, ghi "gửi người ngồi đợi". Đâu có tên.
+*Cùng đi tìm người nhận||cash-150;sat.A+6;rep+1|c
+*Giữ hộ dưới phòng||sat.A+3|c
+@c|42
+A: Hãng xe cho chọn: chạy tuyến gần, về mỗi tối, hoặc lên tuyến xa lương cao.
+*Khuyên tuyến gần||day.A;sat.A+5|=gan
+*Khuyên cứ đi||sat.A+5;foot+1|=xa
+=gan|Người về mỗi tối|sat.A+4
+Tý biết tên hàng xóm. Trước giờ Tý tưởng bà Tư là hai người.
+=xa|Bưu thiếp trạm dừng|rep+2
+Tháng nào cũng có bưu thiếp, hình nào cũng là trạm dừng chân. Ở sau ghi: "ở đây tô phở nhỏ".
+# nhavan|Truyện ma không có ma|rieng||A:cast=nhavan
+@a|0
+A: Đêm qua có tiếng gõ ba cái. Tôi mừng quá. Hoá ra là ống nước.
+*Sửa ống nước||cash-200;sat.A+4|b
+*Để ống nước cho có không khí||sat.A+5|b
+@b|30
+A: Tôi xin nghe chuyện cũ của căn này. Càng buồn cười càng dễ viết đoạn sợ.
+*Kể chuyện Dì May||sat.A+6|c
+*Dắt thầy lên sân thượng lúc khuya||sat.A+5|c
+@c|44
+A: Bản thảo xong. Con ma trong truyện trả tiền phòng đúng hạn. Nhà in hỏi có thiếu thực tế không.
+*Khuyên giữ con ma tốt||sat.A+7|=tot
+*Khuyên cho nó nợ hai tháng||sat.A+5|=no
+=tot|Con ma đúng hạn|foot+3
+Sách được xếp nhầm vào kệ dạy quản lý tài chính. Bán chạy.
+=no|Con ma thiếu nợ|rep+2;foot+1
+Bạn đọc gửi thư xin số tài khoản để đóng giùm con ma.
+# cuuho|Chỉ một con|rieng||A:cast=cuuho
+@a|0
+A: Đậu có bạn tạm. Tạm thôi. Nó đang nằm trong tủ đồ, với bốn đứa nhỏ.
+*Cho ở tới khi có nhà||sat.A+8;mod.clean-2x60|b
+*Giới hạn hai con||sat.A+2;rep+1|b
+@b|26
+A: Có người bỏ một thùng trước cổng, ghi "tụi nó ngoan". Thùng đang tự di chuyển.
+*Mở ngày nhận nuôi||cash-250;foot+3;sat*+2|c
+*Gọi trạm cứu hộ||sat.A+3|c
+@c|40
+A: Chủ cũ của Đậu tìm tới. Đậu nhìn em, rồi nhìn họ. Nó chưa bao giờ ngồi yên lâu vậy.
+*Để Đậu chọn||sat.A+6|=dau
+*Xin họ cho Đậu ở lại||cash-500;sat.A+7|=dau2
+=dau|Hai nhà của Đậu|rep+3
+Đậu ở với Nâu, cuối tuần về nhà cũ. Nó mập lên bốn ký vì cả hai nơi đều tưởng nơi kia quên cho ăn.
+=dau2|Trạm tạm có bảng tên|rep+3;foot+2;dec.nhameo
+Bảng ghi "Chỉ một con". Chữ "một" được viết trên miếng giấy thay được.
+# tham|Bảy giờ sáng|rieng||A:cast=tham
+@a|0
+A: Em vừa ngủ được mười phút thì có người rao bánh mì. Bánh mì ngon, em khóc.
+*Treo rèm dày cho Thắm||cash-300;sat.A+7|b
+*Xin người bán rao nhỏ lại||sat.A+5;foot-1|b
+@b|28
+A: Đêm qua đông lắm. Em về, ngồi ngoài bậc cửa, quên mất vô nhà.
+*Ngồi cùng, không hỏi gì||sat.A+9|c
+*Nấu cho em tô cháo||cash-40;sat.A+7|c
+@c|46
+A: Bệnh viện cho chuyển sang phòng khám ban ngày. Em sợ nghỉ thì thấy mình bỏ chạy.
+*Nói nghỉ cũng là làm việc||day.A;sat.A+8|=ngay
+*Nói em cứ ở lại nếu còn thương||sat.A+6|=dem
+=ngay|Ngủ lúc trời tối|sat.A+5
+Tuần đầu Thắm dậy lúc hai giờ sáng vì quen. Tuần thứ ba thì ngủ quên.
+=dem|Người của ca đêm|rep+4;sat*+2
+Nửa đêm trong hẻm có ai trặc chân cũng biết gõ cửa nào. Thắm mở cửa trước khi họ gõ.
+# quanghuy|Quán chưa có tên|rieng||A:cast=quanghuy
+@a|0
+A: Huy muốn đặt tên quán là "Quán". Em nói vậy là lười, ảnh nói vậy là tối giản.
+*Bênh Huy||sat.A+4|b
+*Bênh Quang||sat.A+4|b
+*Mời thử cà phê đã||cash-60;sat.A+6|b
+@b|30
+A: Má Huy lên thăm. Tụi em dọn phòng ba lần, mà không biết nên nói với má sao.
+*Mời má uống cà phê dưới sân||sat.A+8;sat*+2|c
+*Giúp hai người có buổi riêng||sat.A+7|c
+@c|44
+A: Má uống xong chỉ nói: "Hai đứa pha đậm quá". Rồi má hỏi chừng nào khai trương.
+*Cho thuê góc sân mở quán||offer.cafe;sat.A+8|=quan
+*Khuyên để dành thêm một năm||buf.A+800;sat.A+4|=danh
+=quan|Quán tên là Má|foot+4;rep+2
+Bảng hiệu do má viết. Dấu sắc hơi dài, nhìn như đang chỉ đường.
+=danh|Hũ tiền ghi chữ Quán|sat.A+5
+Hũ đầy một nửa. Hôm nào cãi nhau, mỗi người bỏ vô thêm mười ngàn.
+# banhmi|Lò cũ, khách cũ|rieng||A:cast=banhmi
+@a|0
+A: Khách cũ hỏi cô dời đi đâu. Cô chỉ có một cái hẻm để chỉ đường.
+*Vẽ giùm cô tấm bảng||cash-120;sat.A+6;foot+1|b
+*Cho cô để lò thử một tuần||sat.A+7;foot+2|b
+@b|28
+A: Bánh ra lò bốn giờ sáng. Phòng bên thơm quá ngủ không được, qua gõ cửa, mua hai ổ.
+*Dời giờ ra lò||sat*+2|c
+*Tặng xóm mỗi nhà một ổ||cash-150;sat*+5|c
+@c|42
+A: Có hãng bánh muốn mua công thức. Trong công thức có một bước là "đợi", họ hỏi đợi cái gì.
+*Khuyên cô giữ lại||offer.banhmi;sat.A+7|=giu
+*Khuyên bán có điều kiện||cash+400;sat.A+4|=ban
+=giu|Bước thứ sáu là đợi|foot+5
+Sáng nào cũng có hàng người đứng đợi. Vậy là họ hiểu công thức.
+=ban|Bánh có tem|rep+2;foot+2
+Trên tem in hình cái lò cũ. Cô Tư mua một ổ, chê, rồi mua thêm ổ nữa.
+# thientai|Bạn cùng tuổi|rieng||A:cast=thientai
+@a|0
+A: Theo số liệu, em nên có 1,8 người bạn ở tuổi này. Em đang có con thằn lằn.
+*Rủ Nhím ăn chè với nhóm sinh viên||cash-80;sat.A+7|b
+*Hỏi tên con thằn lằn||sat.A+6|b
+@b|30
+A: Em tính ra hoá đơn điện của nhà mình có thể giảm chín phần trăm. Em hồi hộp hơn lúc bảo vệ đề tài.
+*Làm theo cách của Nhím||mon+120x12:Nhím tối ưu điện;sat.A+6|c
+*Rủ em giảng cho cả xóm||sat*+3;sat.A+5|c
+@c|44
+A: Có học bổng ở xa. Em tính xác suất hối hận cả hai bên, bằng nhau.
+*Khuyên đi, giữ phòng chờ em||sat.A+6|=di
+*Khuyên ở lại thêm một năm||sat.A+7|=o
+=di|Xác suất năm mươi phần trăm|rep+3;leave.A30
+Nhím gửi thư về hỏi con thằn lằn có khoẻ không. Cả xóm phải đi tìm nó để chụp hình.
+=o|1,8 người bạn|sat*+3
+Nhím có bốn người bạn. Em ghi chú số liệu này là "ngoại lai, giữ lại".
+# donho|Đám cưới không có trống|rieng||A:cast=donho
+@a|0
+A: Trống về nhà rồi ạ. Bạn em cưới vợ, vợ bạn đếm được mỗi tối bao nhiêu nhịp.
+*Cất trống ở phòng kho||sat.A+5|b
+*Cho tập trên sân thượng||sat.A+6;mod.quiet-2x90|b
+@b|30
+A: Show cuối tuần bị huỷ. Ba đứa em còn hai mươi mốt ngàn và một cây kèn.
+*Thuê ba đứa hát cho xóm||cash-500;sat*+5;scene.tiec|c
+*Cho đóng trễ nửa tháng||sat.A+7|c
+@c|46
+A: Có đám cưới lớn mời, mà họ chỉ cần kèn. Một mình nó đi thì kỳ.
+*Khuyên đi đủ ba||sat.A+7|=ba
+*Khuyên đi một, chia tiền||buf.A+500;sat.A+3|=mot
+=ba|Đủ bộ|foot+3;rep+2
+Chủ tiệc trả tiền một người, nuôi cơm ba người. Cuối tiệc họ xin số cả ba.
+=mot|Tiếng kèn đi xa|sat.A+3
+Tiền chia ba phần đều nhau, dán trong ba bao thư. Bao của người thổi kèn dày hơn vì có thêm miếng bánh.
+# hoasen|Ba giờ sáng có hoa|rieng||A:cast=hoasen
+@a|0
+A: Hoa ế chút xíu, cô để trước cửa từng phòng. Có đứa tưởng ai theo đuổi nó.
+*Nói rõ cho mọi người||sat*+2|b
+*Để họ tự đoán||sat*+4|b
+@b|30
+A: Lưng cô đau, bữa nay không bưng nổi thùng hoa.
+*Đi chợ hoa giùm cô||sat.A+9|c
+*Mua cho cô cái xe đẩy||cash-450;sat.A+8|c
+@c|42
+A: Có tiệm lớn muốn cô cắm hoa cho họ. Hoa ở đó không bao giờ được héo.
+*Khuyên cô bán tại hẻm||offer.hoa;sat.A+6|=sap
+*Khuyên cô thử tiệm lớn||buf.A+600;sat.A+4|=tiem
+=sap|Sạp hoa biết héo|mod.green+4x900;foot+3
+Bảng ghi "hoa này sẽ héo, xin mua sớm". Khách mua sớm thật.
+=tiem|Hoa không được héo|rep+2
+Cô vẫn đem hoa héo về cho cả xóm. Ở đây hoa được phép mệt.
+# bacu|Cái giỏ của bà Tám|rieng||A:cast=bacu
+@a|0
+A: Tui hỏi thiệt, phòng này có bớt được năm chục ngàn hông? Tui già, tui đếm từng đồng.
+*Bớt cho bà||cut.A3x12;sat.A+7|b
+*Giữ giá, tặng ấm trà||cash-90;sat.A+5|b
+@b|34
+A: Bà để quên giỏ dưới sân. Trong giỏ có mười một tờ giấy, tờ nào cũng đóng mộc đỏ.
+*Đem trả, không hỏi||sat.A+10;flag.giobatam|c
+*Trả và hỏi thẳng||sat.A+3|c
+@c|50
+A: Con tui đứa nào cũng hỏi giấy trước, hỏi tui sau. Tui muốn giao một miếng cho người biết giữ nhà.
+*Từ chối, mời bà cứ ở đây||sat.A+10|=o
+*Nhận trông coi giùm bà||mon+700x24:Trông đất giùm bà Tám;sat.A+6|=trong
+=o|Người thuê giàu nhất hẻm|rep+6
+Bà vẫn trả giá từng đồng. Tết bà lì xì cả nhà, bao nào cũng dán kỹ kèm câu "đừng nói ai".
+=trong|Miếng đất trồng rau|rep+3;foot+1
+Bà dặn đừng xây vội, cứ trồng rau đã. Rau tốt thì đất mới chịu người.
+# tieuthu|Nồi cơm đầu tiên|rieng||A:cast=tieuthu
+@a|0
+A: Cho em hỏi… cơm thì nấu bằng nước lạnh hay nước đã xin lỗi ạ? Nó khét rồi.
+*Dạy Nhi nấu cơm||sat.A+7|b
+*Nhờ hàng xóm dạy||sat*+2;sat.A+5|b
+@b|26
+A: Có chiếc xe đen đậu đầu hẻm hai hôm. Chắc người nhà em. Đừng nói em ở đây.
+*Giữ kín cho Nhi||sat.A+8|c
+*Khuyên Nhi gọi về báo bình an||sat.A+5;rep+1|c
+@c|38
+A: Ba em đứng dưới sân. Ông cầm hộp cơm, tự nấu. Nó cũng khét.
+*Mời ông lên ngồi||sat.A+7|=com
+*Để Nhi quyết định||sat.A+6|=tu
+=com|Hai nồi cơm khét|rep+3;foot+1
+Hai cha con thi xem nồi nào ít khét hơn. Cả xóm làm giám khảo, không ai dám nuốt trước.
+=tu|Phòng tự trả tiền|sat.A+8
+Nhi trả tháng đầu bằng tiền dịch thuê. Em chụp hình tờ biên lai, đóng khung.
+# thotho|Cổng màu xanh dương|rieng||A:cast=thotho
+@a|0
+A: Ở trụ cổng có khắc một con cá. Của anh đó. Hồi đó anh tưởng là khủng long.
+*Sơn lại cổng màu cũ||cash-400;sat.A+9|b
+*Hỏi anh chuyện ngày xưa||sat.A+6|b
+@b|34
+A: Dì May nhìn anh rất lâu, rồi hỏi: "Con còn thiếu Dì hai cây kem".
+*Mua kem cho cả hai||cash-30;sat.A+7;sat*+2|c
+*Để hai người ngồi riêng||sat.A+6|c
+@c|44
+A: Con anh khắc thêm một con cá cạnh con cũ. Anh la nó, rồi anh tự thấy mắc cười.
+*Che mái cho trụ cổng||cash-300;sat.A+6|=ca
+*Mời anh nhận sửa máy lạnh cho nhà||mon+200x24:Anh Đáng bảo trì giá xóm;sat.A+5|=tho
+=ca|Hai con khủng long|rep+4;sat*+2
+Trên trụ có hai con cá, một con có chân. Đứa nhỏ nói đó mới đúng là khủng long.
+=tho|Thợ của hẻm|mod.cool+3x900
+Máy lạnh nhà ai kêu là anh biết phòng nào. Anh nói nghe quen như tiếng người nhà.
+# rua|Căn thứ chín|rieng||A:cast=rua
+@a|0
+A: Tốc Độ mất tích hai tiếng. Em tìm khắp nhà. Nó đi được bốn mươi phân.
+*Vẽ vạch xuất phát cho rùa||sat.A+6|b
+*Làm rào thấp trước cửa||cash-90;sat.A+5|b
+@b|30
+A: Đề tài của em là vẽ lại căn trọ em thương nhất. Tám căn trước em không nhớ mặt chủ.
+*Ngồi cho em vẽ||sat.A+6|c
+*Đưa em xem bản vẽ cũ của nhà||sat.A+7;rep+1|c
+@c|46
+A: Thầy khen bản vẽ, chê con rùa quá to. Em nói nó đúng tỉ lệ tình cảm.
+*Treo bản vẽ ở sảnh||sat*+4;foot+1|=ve
+*Nhờ Kha thiết kế sân||cash-900;mod.social+5x900|=san
+=ve|Mặt cắt có người|rep+4
+Trong bản vẽ ai cũng có mặt. Chủ trọ đứng ở cầu thang, tay cầm chùm chìa khoá.
+=san|Đường đua của Tốc Độ|foot+3;sat*+2
+Sân có một lối nhỏ dài ba mét. Kỷ lục hiện tại: một buổi sáng.
+# daigia|Ăn tối với ai|rieng||A:cast=daigia
+@a|0
+A: Chú nấu dư một phần. Chú không biết nấu một phần nó ra làm sao.
+*Qua ăn cùng chú||sat.A+9|b
+*Rủ thêm hai phòng bên||sat*+3;sat.A+7|b
+@b|32
+A: Tài xế của chú tới, mang theo giấy tờ cần ký. Cả xóm giờ mới biết chú có tài xế.
+*Vẫn gọi chú là chú||sat.A+8|c
+*Hỏi sao chú đi ở trọ||sat.A+5|c
+@c|44
+A: Con chú gọi, hỏi chừng nào chú về nhà. Chú nói đang ăn cơm. Nó hỏi: với ai?
+*Mời con chú tới ăn||sat.A+8;scene.tiec|=nha
+*Khuyên chú ở thêm một mùa||sat.A+6|=mua
+=nha|Bàn tám người|rep+4;foot+2
+Con chú tới, mang theo trái cây đắt tiền. Bà Tư đổi được cho anh ta một bó rau muống.
+=mua|Phần cơm thứ hai|sat*+4
+Tối nào chú cũng nấu dư. Giờ chú gọi đó là nấu đủ.
+# nhiepanh|Hộp hình chưa ai lấy|rieng||A:cast=nhiepanh
+@a|0
+A: Má có hai trăm tấm hình người ta chụp rồi không quay lại lấy. Má còn nhớ mặt, quên tên.
+*Treo hình ngoài sân tìm chủ||cash-150;foot+2;sat.A+6|b
+*Quét hình giúp má||sat.A+7|b
+@b|34
+A: Có người nhận ra ba mình trong hình. Hồi đó ổng mới hai mươi, đứng cạnh chiếc xe mượn.
+*Tặng họ tấm hình||sat.A+6;rep+3|c
+*Mời họ chụp lại đúng dáng đó||sat.A+7|c
+@c|44
+A: Mắt má mờ rồi. Má muốn chụp một tấm cuối cho đàng hoàng.
+*Gọi cả hẻm ra đứng||sat*+6;scene.anmung|=hem
+*Chụp cho má một tấm||sat.A+9|=ma
+=hem|Đứng thẳng lên coi nào|rep+4;flag.hinhhem
+Trong hình ai cũng nhắm mắt, trừ con mèo. Má nói tấm này được.
+=ma|Người cầm máy|sat.A+8
+Hai mươi năm chụp người khác, đây là tấm đầu tiên có má. Má cười hơi lệch khung.
+# streamer|Mười một người xem|rieng||A:cast=streamer
+@a|0
+A: Hôm nay lên mười hai người! Em mời người mới giới thiệu. Người ta gõ: "Má nè, tài khoản thứ ba".
+*Làm người xem thứ mười ba||sat.A+7|b
+*Nhắc em tắt đèn vòng lúc khuya||sat*+1;sat.A+2|b
+@b|28
+A: Clip con mèo đi ngang màn hình được hai trăm ngàn lượt xem. Em nói chuyện hai năm, nó đi ngang ba giây.
+*Cho mèo ký hợp đồng||sat.A+6;foot+2|c
+*Khuyên em cứ là em||sat.A+7|c
+@c|40
+A: Nhãn hàng trả tiền, đòi em giả bộ khóc. Em khóc thật được không?
+*Từ chối giùm em||sat.A+7|=that
+*Nhận, rồi cười suốt buổi||buf.A+900;sat.A+4|=cuoi
+=that|Buổi phát không kịch bản|foot+3
+Tối đó Trà ngồi gọt xoài, không nói gì. Tám trăm người ở lại xem tới hết trái.
+=cuoi|Khóc không nổi|foot+4;rep-1
+Nhãn hàng bán hết hàng. Bình luận nhiều nhất là hỏi con mèo có khoẻ không.
+# thohai|Tấm tôn ngược sóng|rieng||A:cast=thohai
+@a|0
+A: Chú leo lên sửa tấm tôn rồi. Tiền hả? Tiền gì? À, quên, thôi.
+*Trả đủ tiền công||cash-300;sat.A+7|b
+*Nấu cơm mời chú||cash-60;sat.A+6|b
+@b|30
+A: Chú có cuốn sổ ghi người thiếu công. Hai mươi năm, chưa đòi ai. Chữ đẹp lắm.
+*Giúp chú đòi vài khoản||buf.A+700;sat.A+5|c
+*Khuyên chú xé sổ cho nhẹ||sat.A+6|c
+@c|44
+A: Tụi nhỏ xin học nghề. Chú sợ dạy xong tụi nó cũng quên lấy tiền.
+*Mở lớp trong sân||foot+2;sat.A+7|=lop
+*Mời chú làm thợ của nhà||mon+250x24:Chú Hai bớt tiền công;sat.A+6|=nha
+=lop|Bài một: ghi hoá đơn|rep+4
+Học trò viết hoá đơn giùm thầy. Thầy vẫn quên, nhưng tụi nó thì nhớ.
+=nha|Mái không dột|mod.dry+4x900
+Trời mưa chú thức nghe tiếng tôn. Không có tiếng gì lạ, chú ngủ ngon.
+# hoasi|Người không có khuôn mặt|rieng||A:cast=hoasi
+@a|0
+A: Em lỡ vẽ rồi. Nhỏ thôi. Từ sàn tới trần.
+*Cho giữ lại bức tranh||sat.A+8;mod.light+3x600|b
+*Đưa em bức tường ngoài sân||town.mural;sat.A+6;foot+2|b
+@b|32
+A: Ai cũng hỏi người trong tranh là ai. Em cũng hỏi vậy. Em chỉ nhớ dáng đi.
+*Hỏi Dì May giúp em||sat.A+6|c
+*Khuyên em vẽ khuôn mặt mình||sat.A+5|c
+@c|48
+A: Có người ở Sài Gòn mua một bức, nói đó giống mẹ họ. Họ muốn gặp em.
+*Đi cùng Lan tới gặp||cash-200;sat.A+8|=gap
+*Khuyên em viết thư trước||sat.A+6|=thu
+=gap|Dáng đi giống nhau|rep+3;flag.saigon
+Người mua tranh đi tới từ đầu đường. Mộc Lan nhận ra chị mình trước khi thấy mặt.
+=thu|Bức thư không gửi|foot+2;flag.saigon
+Lan vẽ thay vì viết. Lần đầu tiên người trong tranh có mắt, và đang nhìn ra cửa.
+# daubep|Tôi vẫn đúng|rieng||A:cast=daubep
+@a|0
+A: Nước mắm phải thêm trước khi tắt lửa. Ai nói khác, mời ra sân nói chuyện với tôi.
+*Nếm rồi gật đầu||sat.A+6|b
+*Nói Dì May làm khác||sat.A+3|b
+@b|28
+A: Tối qua tôi nấu cho sáu phòng. Có người ăn xong khen Dì May nấu ngon. Tôi im lặng, lần đầu tiên.
+*Mở bữa cơm chung cuối tuần||cash-300;sat*+5|c
+*Cho anh mượn góc sân||offer.comtam;sat.A+6|c
+@c|44
+A: Nhà hàng cũ gọi tôi về. Ông khách hồi đó viết thư: nước mắm hôm ấy đúng là ngon.
+*Khuyên quay lại trong tư thế cao||sat.A+5;buf.A+800|=ve
+*Khuyên ở lại nấu cho hẻm||sat.A+7;foot+2|=hem
+=ve|Lá thư ép trong thực đơn|rep+2
+Quý ép lá thư vào trang đầu thực đơn. Trang hai là câu "miễn tranh luận".
+=hem|Quán của người đúng|foot+4;sat*+2
+Khách được góp ý. Góp ý được bỏ vào hộp, hộp không có đáy.
+# ngoaihanh|Hạnh và Phúc|rieng||A:cast=ngoaihanh
+@a|0
+A: Vải này pha bảy phần ny-lông. Còn thằng Phúc thì pha mười phần nghịch.
+*Rủ Phúc phụ tưới cây||sat.A+6|b
+*Nhờ ông coi vải rèm||cash-200;sat.A+5;mod.light+2x400|b
+@b|30
+A: Phúc hỏi ba má nó đâu. Tui trả lời mỗi lần một kiểu. Nó ghi lại hết, đem ra so.
+*Khuyên ông nói thật||sat.A+7|c
+*Ngồi cạnh lúc ông nói||sat.A+9|c
+@c|46
+A: Má nó gửi thư, xin được gặp. Nó đọc, sửa hai lỗi chính tả, rồi gấp lại.
+*Mời má Phúc tới hẻm||sat.A+7;cash-120|=gap
+*Để Phúc tự chọn ngày||sat.A+7|=cho
+=gap|Bữa cơm ba đời|rep+4
+Ba người ngồi ăn, ít nói. Phúc gắp cho má miếng cá, dặn coi chừng xương.
+=cho|Ngày khoanh đỏ|sat.A+5
+Phúc khoanh một ngày trên lịch, cuối năm học. Ông ngoại lén mua thêm một cái ghế.
+# giaodem|Mười bốn tháng|rieng||A:cast=giaodem
+@a|0
+A: Em ngủ ngày, thức đêm. Chủ nợ thì thức cả hai.
+*Dời ngày đóng tiền cho Dũng||sat.A+7|b
+*Nhận phong bì đòi nợ giùm em||sat.A+5|b
+@b|32
+A: Người anh gọi, xin mượn thêm. Em chưa nói được chữ không. Em nói "để coi".
+*Tập nói chữ không cùng Dũng||sat.A+7|c
+*Giới thiệu thêm mối giao hoa||buf.A+700;sat.A+5|c
+@c|46
+A: Còn đúng một tháng. Em không biết sáng tháng sau mình dậy làm gì.
+*Rủ em ăn mừng sớm||cash-150;sat.A+7;scene.anmung|=het
+*Khuyên em chuyển sang ca ngày||day.A;sat.A+6|=ngay
+=het|Tháng thứ mười lăm|rep+3;buf.A+500
+Dũng ngủ mười sáu tiếng. Dậy, em mua một bó hoa, lần đầu tiên không phải để giao.
+=ngay|Trưa nóng cũng ngủ được|sat.A+6
+Giờ Dũng ngủ ban đêm. Em nói ban đêm trong hẻm đẹp ghê, tiếc là toàn ngủ mất.
+
+# baykhoa|Lá thư chưa đưa|rieng||A:cast=baykhoa
+@a|5
+A: Chú sửa khoá ở hẻm này ba mươi hai năm. Phòng nào chú cũng có một chìa dự phòng.
+_: Trong thùng đồ nghề của chú Bảy có một ngăn khoá riêng. Chú nói ngăn đó chú làm mất chìa rồi. Chú là thợ khoá.
+*Hỏi thẳng trong ngăn có gì||sat.A+1|b
+*Không hỏi, rủ chú uống trà||cash-50;sat.A+5|b
+*Nhờ chú thay ổ khoá cổng||cash-200;sat.A+4;mod.safe+4x300|b
+@b|5
+_: Tối đó chú Bảy gõ cửa phòng bạn, tay cầm một phong thư đã ngả vàng.
+A: Hồi đó cô Lành bỏ đi, Dì May nhờ chú đưa lá thư này. Chú không đưa.
+A: Chú thương cô Lành. Chú sợ hai chị em làm lành rồi cô theo chồng, chú hết đường gặp. Rốt cuộc chú mất luôn cả hai.
+*Khuyên chú tự đưa thư||sat.A+4;flag.thulanh|c
+*Nhận giữ lá thư giùm chú||sat.A+6;flag.thulanh|c
+*Nói thật là chú đã sai||sat.A-3;rep+1;flag.thulanh|c
+@c|16
+_: Dì May đã biết chuyện lá thư. Dì đứng trước phòng 101 hồi lâu mà không gõ cửa.
+may: Ba mươi năm Dì tưởng nó không thèm trả lời Dì.
+A: Chị May, tui xin lỗi. Tui thu dọn đồ rồi, chị nói đi là tui đi.
+*Xin Dì cho chú ở lại||sat.A+8;rep+2|d
+*Để hai người tự nói chuyện||sat.A+3|d
+*Rủ cả hai ra sân ăn cháo||cash-150;sat*+3;scene.lau|d
+@d|24
+_: Cô Lành về thăm hẻm. Chú Bảy đánh lại chìa phòng cũ cho cô, giũa ba lần vẫn chưa vừa ý.
+A: Chú già rồi, không mong gì nữa. Mà chú có nên nói với cô ấy không con?
+*Nói đi chú, ba mươi năm rồi||sat.A+6|=noi
+*Đưa chìa khoá là đủ rồi||sat.A+5|=chia
+=noi|Ba mươi năm và một câu|rep+3;mod.social+4x600
+Chú nói xong thì cô Lành cười rất lâu. Cô bảo cô biết từ hồi đó. Chiều thứ Bảy nào cũng có hai người ngồi uống trà trước phòng 101.
+=chia|Chiếc chìa vừa khít|rep+3;mod.safe+4x600
+Chìa tra vô ổ, xoay một vòng, êm như mới. Cô Lành đeo nó ở cổ. Chú Bảy thấy vậy là đủ.
+
+# handuy|Bốn mươi phút mỗi ngày|rieng||A:cast=handuy
+@a|9
+A: Hân trực đêm, Duy làm bánh từ khuya. Tụi em gặp nhau đúng bốn mươi phút mỗi ngày, lúc sáu giờ sáng.
+_: Trên cửa phòng 102 dán đầy giấy nhắn. Tờ mới nhất ghi: "Cơm trong nồi. Nhớ em."
+*Cho hai bạn mượn sân ăn sáng chung||sat.A+6;mod.social+2x120|b
+*Tặng hai bạn cái đèn ngủ||cash-150;sat.A+5|b
+*Dặn cả dãy giữ yên buổi sáng||sat.A+5;mod.quiet+3x120|b
+@b|14
+_: Hộp tiền để dành cưới của hai bạn trống trơn. Duy gửi hết về cho má mổ mắt mà chưa dám nói với Hân.
+A: Em, Duy nè. Em lấy tiền cưới gửi về quê rồi. Em tính nói mà sáng nào cổ cũng mệt quá.
+*Khuyên Duy nói ngay sáng mai||sat.A+4;flag.noithat102|c
+*Cho Duy mượn bù vào hộp|cash>=5|cash-5000;mon+500x10:Duy trả tiền mượn;sat.A+7;flag.muon102|c
+*Hứa giữ kín, để Duy tự lo||sat.A+1|c
+@c|14
+_: Sáng nay phòng 102 không có tiếng cười. Hân ngồi ngoài bậc thềm, vẫn mặc áo trực.
+A: Em, Hân đây. Em không giận chuyện tiền. Em giận vì ảnh khổ một mình mà không kêu em.
+*Nấu tô mì, ngồi nghe Hân nói||cash-30;sat.A+6;scene.mitoi|d
+*Gọi Duy về ngay||sat.A+5|d
+*Để hai bạn tự nguội||sat.A+1|d
+@d|24
+_: Cửa phòng 102 dán tờ giấy mới, chữ của hai người: "Tụi em cưới. Chưa có tiền thuê nhà hàng."
+A: Tụi em đi coi nhiều chỗ rồi, chỗ nào cũng đẹp. Mà tụi em chỉ thấy vui khi về tới cổng này.
+*Cho làm đám cưới ngay trong sân||cash-800;sat*+6;scene.tiec|=san
+*Góp tiền cho hai bạn làm lễ nhỏ|cash>=3|cash-3000;sat.A+10|=le
+*Khuyên để dành thêm một năm||sat.A+2|=cho
+=san|Đám cưới sáu giờ sáng|rep+5;foot+2;mod.social+4x600
+Đám cưới làm lúc sáu giờ sáng, vì đó là giờ của hai người. Khách mặc đồ ngủ đi dự, và ai cũng khóc.
+=le|Bốn mươi phút đầu tiên|rep+3
+Lễ dài đúng bốn mươi phút. Xong rồi Hân xin đổi ca, Duy xin đổi lò. Từ nay hai người ăn tối chung.
+=cho|Hộp tiền đầy lại|rep+2
+Hộp tiền giờ dán hai cái tên và một câu: "Lấy ra phải kêu nhau." Hai bạn vẫn hẹn cưới trong sân này.
+
+# havy|Người trong tấm hình|rieng||A:cast=havy
+@a|4
+A: Chủ nhà ơi, em chọn phòng này không phải vì rẻ đâu. Má em từng ở đây. Phòng 103, hai mươi năm trước.
+_: Vy đưa bạn coi một tấm hình chụp trước cổng Hẻm 123. Người phụ nữ trong hình bồng một đứa nhỏ.
+*Lấy hộp hình của Dì May ra so||sat.A+6|b
+*Hỏi Vy về má||sat.A+5|b
+*Hứa hỏi thăm giùm||sat.A+3|b
+@b|12
+may: Con Thu đây mà! Ở được hai năm, nấu ăn ngon nhất xóm. Một hôm nó đi, để con nhỏ cho bà ngoại nuôi.
+A: Em là con nhỏ đó. Em chỉ muốn biết sao má không quay lại.
+_: Sau tấm hình của Dì May có ghi một địa chỉ cũ ở miền Trung.
+*Gửi thư tới địa chỉ đó||cash-50;sat.A+5;flag.thuthu|c
+*Hỏi chú Bảy, chú nhớ hết mọi người||sat.A+5;flag.thuthu|c
+*Khuyên Vy nghĩ kỹ đã||sat.A+2|c
+@c|18
+_: Có thư trả lời. Cô Thu viết: hồi đó cô nợ tiền người ta, sợ họ tìm tới con nên không dám về. Năm nào cô cũng đi ngang hẻm một lần, đứng ngoài cổng.
+A: Em ghét má suốt hai mươi năm. Giờ em không biết phải ghét ai.
+*Cùng Vy viết thư trả lời||sat.A+7|d
+*Nói Vy không cần tha thứ liền||sat.A+7|d
+*Mời cô Thu ghé hẻm một bữa||cash-200;sat.A+5|d
+@d|22
+_: Chiều Chủ nhật, có người phụ nữ đứng ngoài cổng, đúng chỗ trong tấm hình.
+A: Chủ nhà ơi, em run quá. Em có nên ra không?
+*Đi ra cổng cùng Vy||sat.A+10;scene.anmung|=gap
+*Để Vy tự quyết||sat.A+6|=cua
+=gap|Tấm hình chụp lại|rep+4;sat*+3
+Hai mẹ con đứng trước cổng, đúng góc của tấm hình cũ. Đứa nhỏ giờ cao hơn má. Bạn là người bấm máy.
+=cua|Cánh cửa mở hé|rep+3
+Vy không ra. Em mở hé cửa phòng 103 và để đèn sáng. Tuần sau cô Thu lại tới, lần này cô gõ cửa.

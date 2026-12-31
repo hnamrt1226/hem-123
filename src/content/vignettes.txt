@@ -1,0 +1,44 @@
+|hh>=1|{A} xách bịch bún về, đi ngang ba phòng thì còn hai bịch.
+|hh>=1|{A} mang tô qua phòng bên. Lúc về cái tô có thêm ba trái ổi.
+|hh>=2|{A}: "Ừ." {B}: "Ừ gì?" {A}: "Ừ hồi nãy đó."
+|hh>=1|{A} nhắn vô nhóm bảy tin mới xong một câu: xin đừng khoá cổng.
+|hh>=1|{A} tìm chìa khoá mười phút. Chìa đang cắm trên cửa.
+rain|hh>=1|Mưa tới. {A} chạy ra lấy đồ, gom luôn đồ của ba phòng khác.
+rain|hh>=2|{A} và {B} trú chung một mái hiên, nói chuyện thời tiết rất nghiêm túc.
+rain|hh>=1|{A} đứng coi mưa, tay cầm dù mà không bung.
+|pet|Con {A.pet} của {A} nằm chắn cửa. Ai cũng xin lỗi rồi bước qua.
+|kid|Bé nhà {A} đố cả xóm: "Con gì sáng bốn chân, trưa ở trên yên xe?"
+|old|{A} tưới cây lúc năm giờ, tưới luôn chiếc dép để quên.
+|shift=n|{A} đi làm về lúc người ta đi làm. Hai bên chào nhau "ngủ ngon" và "chào buổi sáng".
+|shift=f|{A} họp trực tuyến: áo sơ mi ở trên, quần đùi con vịt ở dưới.
+|shift=s|{A} học bài tới trang bốn. Trang bốn có hình đẹp nên dừng lại hơi lâu.
+|hobby=nhac|{A} lên dây đàn. Hàng xóm tưởng đó là bài hát, còn khen.
+|hobby=bep|{A} chiên trứng. Bốn cánh cửa mở ra cùng lúc.
+|hobby=cay|{A} nói chuyện với cây xương rồng. Cây có vẻ đồng ý.
+|hobby=game|{A} la "sau lưng kìa!". Cả hành lang quay lại nhìn sau lưng.
+|hobby=ban|{A} dán thùng tới khuya. Tiếng băng keo thành bài ru.
+|hobby=dep|{A} đứng trước gương hai mươi phút rồi quyết định ở nhà.
+|hobby=sach|{A} đọc tới đoạn hay, đi ra đi vô ba lần mới dám đọc tiếp.
+|trait=hayquen|{A} đi chợ, về tới cổng mới nhớ là mình đi mua gì. Quay lại lần hai.
+|trait=haypha|{A} dán lên cửa: "Phòng này có chó dữ". {A} nuôi rùa.
+|trait=kytinh|{A} xếp lại dép trước cửa theo màu, rồi theo cỡ, rồi theo tâm trạng.
+|trait=xoixoi|{A} chào từng người ở sân. Có người chào hai lần vì đi vòng.
+|trait=ngainoi|{A} để lại hộp bánh trước cửa phòng bên, gõ cửa rồi chạy.
+|trait=nonglong|{A} bấm thang bốn lần. Nhà chưa có thang máy, đó là công tắc đèn.
+cart|hh>=1|{A} hỏi mua "như cũ". Người bán gật. Không ai nhớ như cũ là gì.
+cart||Người bán chừa một phần cuối. Phần cuối đó hôm nào cũng có người tới lấy đúng lúc.
+food|hh>=1|{A} xuống mua một phần, về với ba phần và một câu chuyện.
+sign||Biển sáng đèn. Thiêu thân họp hội nghị tới khuya.
+roofs|hh>=1|{A} lên sân thượng gọi điện về quê. "Dạ con ăn rồi." Chưa ăn.
+roofs|hh>=2|{A} và {B} giành nhau cái kẹp phơi cuối cùng, rồi nhường, rồi giành lại chuyện nhường.
+sys:thangmay1|hh>=1|{A} đứng trong thang máy, quên bấm số, đứng yên ba phút.
+dec:koi||Mèo Cam ngồi bên hồ cá. Cá thôi không ngoi lên. Hai bên giữ im lặng.
+dec:vong|hh>=1|{A} nằm võng nghỉ năm phút. Đã hai tiếng.
+dec:cotuong|hh>=2|{A} đánh cờ, {B} chỉ nước. {A} thua, {B} nói đã bảo rồi.
+ss:tet|hh>=1|{A} lau cửa, lau tường, lau luôn cái bảng số phòng cho năm mới dễ tìm.
+m:3,4|hh>=1|Nóng. {A} mở tủ lạnh đứng nhìn, không lấy gì hết.
+||Mèo Cam đi một vòng kiểm tra từng cửa, như người đi thu tiền nhà.
+|hh>=2|{A} mượn {B} cây kéo để mở bao bì đựng cây kéo mới.
+|solo|{A} nấu mì cho một người, lấy hai đôi đũa, rồi cất lại một.
+|days>=200|{A} chỉ đường trong nhà cho người mới như hướng dẫn viên có thâm niên.
+|size>=2|Phòng {A} bốc thăm ai rửa chén. Ba tuần rồi cùng một người trúng.

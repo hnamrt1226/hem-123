@@ -1,0 +1,233 @@
+% tinh
+# R01|Ly trà sữa thứ hai|pair:cam|A:~cam;B:~
+^hanh A:be:e5 B:dung +lytra@30,38 *tim
+A: Quán làm dư một ly. Ngày nào quán cũng làm dư, lạ ghê.
+_: Trên ly ghi đúng tên {B}, có vẽ thêm mặt cười.
+*Khen quán có tâm||tie.A.B.tim;sat.A+3|{B} cầm ly trà, cười nguyên buổi chiều. Hôm sau quán lại làm dư.
+*Nhắc {A} nói thẳng cho rồi||sat.A-1;tie.A.B.tim|{A} đỏ mặt bỏ chạy, quên luôn ly của mình.
+~35|tie.A.B.hieu;sat.A+6;sat.B+6|{A} nói thẳng thiệt. {B} hỏi lại: "Sao giờ mới nói?"
+*Coi như không thấy||sat.A+1|Bạn đi tưới cây. Cây ướt gấp đôi mọi ngày vì mải nhìn.
+# R02|Chung một chiếc ô|rain pair:quen|A:~quen,free;B:~,free
+^mua A:cuoi:e5 B:cuoi +du@20,30 *mua
+_: Mưa lớn. {A} và {B} đứng dưới một cái dù vừa đủ một người rưỡi.
+B: Vai bên đó ướt hết rồi kìa.
+*Đưa thêm một cây dù||cash-60;tie.A.B.gan;sat.A+2;sat.B+3|Hai cây dù đi song song, vẫn sát nhau như một.
+*Để yên cho họ đi||tie.A.B.gan;sat.A+3|Từ đầu hẻm vô nhà có 50 mét, họ đi hết sáu phút.
+*Trêu một câu||sat.A-1;tie.A.B.tim|Hai người tách ra liền, ướt cả hai. Tối đó có người pha trà gừng đem qua.
+# R03|Đồ ăn mẹ gửi|pair:ban|A:~ban;B:~
+^hanh A:be:e1 B:cuoi +thung@30,60 *tim
+A: Mẹ em gửi lên một thùng. Mẹ dặn phần này của {B}, mẹ còn ghi tên luôn.
+B: Ủa, mẹ biết em hả?
+*Khen bác gái chu đáo||tie.A.B.gan;sat.A+3;sat.B+5|{B} gửi lại một hộp bánh cho mẹ {A}. Đường dây đặc sản chính thức mở.
+*Xin phần cho cả xóm||sat*+2;tie.A.B.gan|Nồi cá kho để giữa sân, mười phút sau còn cái nồi.
+*Dặn cất tủ lạnh chung cho gọn||mod.kitchen-2x20;sat.A+1|Tủ lạnh chung thơm mùi mắm tới cuối tháng.
+# R04|Mượn cái tua vít|pair:quen|A:~quen;B:~
+^hanh A:noi:e5 B:sua +tuavit@32,40 *hoi
+A: Cho em mượn cái tua vít nha. Lần thứ năm trong tuần rồi, ngại quá.
+_: Trong phòng {A} không có con ốc nào lỏng.
+*Tặng {A} một cái tua vít||cash-50;sat.A-1|{A} cảm ơn mà mặt buồn thiu. Hôm sau qua mượn cái búa.
+*Nhờ {B} qua sửa giùm||tie.A.B.gan;sat.A+5;sat.B+2|{B} sửa hết những thứ không hỏng, xong ở lại ăn cơm.
+*Mua bộ đồ nghề dùng chung||cash-250;sat*+1;mod.safe+2x120;tie.A.B.gan|Bộ đồ nghề treo dưới sân. {A} vẫn thích mượn của {B}.
+# R05|Chuyến xe đi làm|pair:quen|A:~quen;B:~
+^san A:dung B:cuoi +bike@16,62 *noi
+B: Xe em hư rồi. Cho em quá giang tới chỗ làm được không?
+A: Lên đi. Mà em chạy chậm lắm đó.
+*Gọi thợ sửa xe cho {B}||cash-180;sat.B+5|Xe sửa xong trong ngày. {B} vẫn đi ké thêm ba hôm.
+*Để họ đi chung cho vui||tie.A.B.gan;sat.B+3;mod.park+2x30|Đi chung một tuần thì biết hết sếp của nhau.
+~30|tie.A.B.tim;sat.A+3;sat.B+3|Chạy chậm lắm thiệt. Đường 15 phút đi hết 40 phút.
+*Nhắc {A} nhớ đội mũ cho {B}||rep+1;sat.A+1;sat.B+1|Mũ thứ hai hơi rộng, {B} đội lệch cả tuần.
+# R06|Trái tim phòng gym|fac:gym pair:quen|A:~quen,free;B:~,free
+^phong A:ta:e1 B:cau +ta@44,62 *tim
+_: {A} tập đúng giờ {B} tập. Tạ 5 ký mà mặt như đang nâng 50 ký.
+B: Đang cầm ngược kìa.
+*Mua bảng hướng dẫn tập||cash-120;sat*+1;tie.A.B.gan|{A} cầm đúng chiều, {B} khen đúng một câu, {A} nhớ một tháng.
+*Mở nhạc cho có không khí||tie.A.B.tim;sat.A+3;sat.B+2|Bài đầu tiên trúng ngay nhạc tình. Không ai dám nhìn ai.
+*Nhắc giữ trật tự||sat.A-2;sat.B-2;mod.quiet+2x30|Phòng tập im phăng phắc. Nghe rõ cả tiếng tim người khác.
+# R07|Buổi tối sân thượng|fl>=2 pair:cam|A:~cam;B:~
+^mai A:ngoi:e5 B:ngoi +denday@4,22 *tim
+_: Hai cái ghế nhựa, một bịch bắp rang, và một khoảng cách ngắn dần theo từng phút.
+A: Ngôi sao kia sáng ghê.
+B: Đó là đèn máy bay mà.
+*Giăng thêm dây đèn||cash-220;tie.A.B.hieu;sat.A+5;sat.B+5;mod.social+3x120|Mái nhà đẹp hẳn. Máy bay cũng được ngắm nhiều hơn.
+*Đóng cửa thượng lúc 10 giờ||tie.A.B.gan;mod.safe+2x60|Đúng mười giờ hai người đi xuống, chậm như thang bộ dài thêm mấy tầng.
+*Mang trà lên mời||tie.A.B.gan;sat.A+2;sat.B+2|Bạn ngồi đúng năm phút rồi hiểu mình đang ngồi ở giữa.
+# R08|Đêm mất điện|pair:quen|A:~quen;B:~
+^toi A:dung:e2 B:dung:e5 +nen@30,58 *sang
+_: Cả hẻm tối thui. {A} cầm đèn pin, {B} cầm cây nến còn một lóng tay.
+B: Đứng gần chút đi, nến gần tắt rồi.
+*Mua nến cho cả xóm||cash-90;sat*+2;tie.A.B.gan|Hành lang có hai mươi đốm sáng. Có điện rồi mà chưa ai thổi tắt.
+*Kêu mọi người ra sân ngồi||sat*+1;tie.A.B.gan;scene.dan|Có người đem đàn ra. Bài hát dài hơn lúc có điện.
+*Gọi điện lực hối||rep+1;sat*-1|Mười lăm phút có điện. Có người thở dài, không rõ vì sao.
+# R09|Sen gặp sen|hh>=3|A:pet;B:pet
+^hanh A:vuot:e5 B:vuot:e5 +meo@26,60 +meo@38,60 *tim
+_: Con của {A} qua ngủ phòng {B}. Con của {B} qua ăn phòng {A}. Hai người gặp nhau để đổi con lại.
+A: Con em nó quý bé nhà mình lắm.
+*Làm cửa nhỏ cho thú cưng||cash-300;sat.A+6;sat.B+6;tie.A.B.gan|Hai bé đi lại tự do. Hai người vẫn gặp nhau mỗi tối, lý do cũ không còn mà.
+*Nhắc giữ thú trong phòng||sat.A-3;sat.B-3;mod.clean+3x60|Hai cái đuôi đập cửa suốt đêm, đúng nhịp.
+*Lập nhóm "Hội sen hẻm mình"||tie.A.B.gan;sat.A+3;sat.B+3|Nhóm có hai người và bốn trăm tấm hình.
+# R10|Sinh nhật bí mật|pair:tham|A:~tham;B:~
+^hanh A:noi:e5 may:cuoi +banhkem@28,58 *tim
+A: Mai sinh nhật {B}. Em muốn làm gì đó mà không biết làm gì. Giúp em với!
+*Góp tiền trang trí sân||cash-250;tie.A.B.hieu;sat.A+6;sat.B+9;scene.tiec|{B} đứng giữa sân, đèn bật lên, nói không nên lời.
+~35|cash-250;tie.A.B.tim;sat.A+2;sat.B+6;scene.tiec|{B} vui lắm, ôm cả xóm, ôm {A} thứ chín.
+*Chỉ {A} viết một tấm thiệp||tie.A.B.tim;sat.A+3;sat.B+4|Thiệp dài bốn trang. {B} đọc xong cất trong ngăn tủ có khoá.
+*Khuyên {A} cứ chúc bình thường||tie.A.B.gan;sat.A-1|{A} chúc rất bình thường, giọng run như đọc diễn văn.
+# R11|Lời tỏ tình|goi|A:any;B:any
+^san A:be:e5 B:dung:e2 +bohoa@28,40 *tim
+A: Em… em có chuyện muốn nói với {B}. Mà lỡ nói rồi, em đứng đây luôn nha.
+_: Cả tầng tự nhiên ai cũng có việc phải ra hành lang.
+*Mời mọi người về phòng cho họ nói||tie.A.B.yeu;sat.A+10;sat.B+8|{B} gật đầu. Sau mười cánh cửa đóng kín có tiếng vỗ tay.
+~38|tie.A.B.thoi;sat.A-4;sat.B-1;rep+1|{B} nói cảm ơn, và nói mình chỉ xem {A} là bạn. Không ai cười.
+*Mở nhạc cổ vũ||tie.A.B.yeu;sat.A+8;sat.B+3;sat*+1;scene.tiec|Nhạc hơi to, câu trả lời vẫn nghe rõ: "Ừ!"
+~50|tie.A.B.thoi;sat.A-7;sat.B-5|Đông người quá làm {B} ngại, chạy vô phòng. Nhạc tắt giữa chừng.
+*Bảo {A} chờ dịp riêng hơn||tie.A.B.hieu;sat.A+1|{A} cất bó hoa vô thùng nước. Hoa còn tươi thêm được ba ngày.
+# R12|Chỉ là bạn thôi|goi|A:any;B:any
+^hanh A:buon:e7 B:dung *vo
+A: {B} nói chỉ xem em là bạn. Em không sao đâu. Có điều em nói câu này lần thứ sáu rồi.
+*Ngồi uống trà với {A}||cash-40;sat.A+6;tie.A.B.thoi|Trà nguội, chuyện cũng nguội bớt. {A} hỏi mượn cây chổi quét sân cho khuây.
+*Đổi phòng để {A} đỡ gặp|nn|xadoi.A;sat.A+4;tie.A.B.thoi|Khác cầu thang, khác giờ. Một tháng sau hai người chào nhau bình thường.
+*Khuyên {A} thử thêm lần nữa||sat.A+1;sat.B-5;tie.A.B.xich|{B} nói rõ hơn lần trước. Lần này {A} nghe được.
+# R13|Chính thức hẹn hò|goi|A:any;B:any
+^san A:cuoi:e5 B:cuoi:e5 *tim
+A: Tụi em báo cáo với nhà mình… là tụi em quen nhau rồi ạ.
+_: Cả xóm biết trước họ hai tuần. Ai cũng giả bộ bất ngờ rất đạt.
+*Chúc mừng bằng nồi lẩu||cash-300;sat.A+8;sat.B+8;sat*+2;scene.lau|Nồi lẩu có hai người ăn ít hơn mọi khi, chắc no rồi.
+*Chúc mừng, dặn giữ yên giờ khuya||sat.A+3;sat.B+3;mod.quiet+1x60|Hai người gật đầu đều như một.
+*Dặn chuyện tiền phòng vẫn riêng||sat.A-1;sat.B-1;rep+1|Rõ ràng từ đầu, sau này đỡ khó nói.
+# R15|Chiếc chìa khoá thứ hai|goi|A:any;B:any
+^hanh A:noi:e5 B:dung +chiakhoa@32,40 *tim
+A: {B} qua chơi hoài mà cứ phải gọi mở cổng. Em xin thêm một chìa được không ạ?
+*Bàn luôn chuyện về chung một hợp đồng||hoi.chung.A.B;sat.A+4;sat.B+4|Hai người nhìn nhau, rồi nhìn hai cái phòng. Mấy hôm nữa họ sẽ trả lời.
+*Làm chìa, hai phòng vẫn riêng||cash-50;sat.A+5;sat.B+5|Chìa mới có móc hình con mèo. Mỗi người giữ một nửa con mèo.
+*Không làm thêm chìa||sat.A-4;sat.B-3;mod.safe+3x90|Tiếng gọi mở cổng vẫn vang đều mỗi tối.
+# R16|Cơm không lành, canh không ngọt|goi|A:any
+^phong A:buon:e7 +noicom@36,60 *gian
+_: Phòng {A.room} có tiếng chén đũa hơi mạnh, rồi im lặng hơi lâu.
+A: Tụi em không cãi nhau. Tụi em chỉ đang… nói chuyện bằng mắt.
+*Mang qua hai chén chè||cash-40;sat.A+7|Chén chè hết, hai cái muỗng nằm cạnh nhau.
+~25|cash-40;sat.A-2|Chè để ngoài cửa tới sáng. Kiến ăn giùm.
+*Khuyên nói chuyện thẳng với nhau||sat.A+3|Cửa đóng tới khuya. Sáng ra có tiếng cười, nhỏ thôi.
+~30|sat.A-5|Thẳng quá, thành cãi tiếp hiệp hai.
+*Nhắc giữ yên cho xóm ngủ||sat.A-5;mod.quiet+2x30|Phòng im. Im kiểu này nghe còn rõ hơn.
+# R19|Người cũ cùng tầng|pair:cu|A:~cu;B:~
+^hanh A:dung:e7 B:dung:e7 *vo
+A: Sáng nào mở cửa cũng gặp {B}. Chia tay rồi mà gặp nhiều hơn lúc còn quen.
+*Đổi phòng cho {A}|nn|xadoi.A;sat.A+7;sat.B+3;tie.A.B.nguoi|Hai cầu thang, hai khung giờ. Dễ thở hơn hẳn.
+*Rủ hai người phụ dọn sân||tie.A.B.hoa;sat.A+2;sat.B+2;mod.clean+3x30|Quét hết cái sân thì hỏi thăm được nhau một câu.
+~40|sat.A-5;sat.B-5;tie.A.B.xich|Mỗi người quét về một phía. Rác nằm đúng ở giữa.
+*Khuyên thời gian sẽ quen||sat.A-3|{A} đổi giờ đi làm sớm hơn mười phút, tiện thể hết đi trễ.
+# R20|Hôn lễ trong hẻm|goi|A:any;B:any
+^san A:cuoi:e5 B:cuoi:e5 +hoacuoi@38,34 *tim
+_: Thiệp cưới viết tay, địa chỉ ghi: "Sân nhà mình". Bảy chiếc ghế nhựa đã được mượn trước.
+A: Tụi em quen nhau ở đây, nên muốn cưới ở đây luôn.
+*Cho mượn sân, góp dàn đèn||cash-600;tie.A.B.cuoi;sat.A+14;sat.B+14;sat*+4;rep+5;scene.phaohoa|Cả hẻm đứng dậy khi hai người bước ra. Dì May khóc trước, mọi người khóc theo.
+*Cho mượn sân, họ tự lo||tie.A.B.cuoi;sat.A+8;sat.B+8;sat*+2;rep+2;scene.tiec|Đám cưới nhỏ, đồ ăn hết sạch, nhạc tắt đúng chín giờ.
+*Giới thiệu nhà hàng gần đây||tie.A.B.cuoi;sat.A+1;sat.B+1;sat*-1|Tiệc ở nhà hàng, đẹp và lạnh. Cả xóm đi chung ba chiếc taxi.
+# H01|Đừng cho người đó thuê cạnh em|khach|A:days>40
+^hanh A:hoanho:e7 khach:be *gian
+A: Khách mới tới hỏi phòng đó… là người từng ở chung chỗ cũ với em. Đừng cho thuê cạnh em nha!
+_: Vị khách ngoài cổng đang vẫy tay rất thân thiện.
+*Nghe {A}, từ chối khách||duoi.x;sat.A+6;rep-1|Khách đi. {A} thở phào, đem qua một ly nước mía.
+*Vẫn để khách xem phòng||sat.A-6;rep+1|{A} đóng cửa đi ngủ lúc năm giờ chiều.
+~40|sat.A+2;rep+1|Gặp mặt mới biết nhầm người. {A} xin lỗi, còn chỉ khách chỗ mua chiếu.
+*Hỏi {A} chuyện cũ là gì||sat.A+2|Chuyện cũ là một cái nồi mượn không trả. Kể ra rồi thấy cũng nhỏ.
+# H02|Xem rồi nhưng không trả lời|pair:kho|A:~kho;B:~
+^hanh A:dt:e7 B:dung +dt@34,38 *gian
+A: Em nhắn nhờ {B} dời cái xe. Xem rồi, không trả lời. Đăng hình ăn phở thì có!
+B: Em tính trả lời mà quên. Phở ngon nên quên.
+*Nói giùm với {B}||sat.A+4;sat.B-2|{B} dời xe, kèm một chữ "ok" rất ngắn.
+~30|tie.A.B.hoa;sat.A+3;sat.B+2|{B} dời xe, mua luôn cho {A} một tô phở.
+*Bảo hai người tự nhắn nhau||tie.A.B.xich;sat.A-3|Khung chat có thêm bốn mươi tin, không tin nào dễ thương.
+*Lập bảng tin dán giấy||cash-80;mod.social+3x90;tie.A.B.nguoi|Giấy dán lên bảng thì ai cũng thấy ai đã xem.
+# H03|Cái cây vô tội|pair:kho|A:~kho;B:~
+^hanh A:tuoi:e7 B:dung:e7 +cay@34,60 *gian
+_: Chậu cây của {A} bị xoay lưng ra tường. Hôm qua nó xoay sang phải, hôm kia xoay sang trái.
+B: Lá nó quẹt em mỗi lần em đi ngang.
+*Mua kệ treo cho cái cây||cash-120;sat.A+4;sat.B+3;tie.A.B.nguoi|Cái cây lên cao, nhìn xuống cả hai bằng nửa con mắt.
+*Dời cây ra sân chung||sat.A-2;sat.B+3;mod.green+2x120|Ra nắng nó tốt gấp đôi. {A} hơi chạnh lòng.
+*Để cái cây tự lo||tie.A.B.xich;sat.A-3|Cái cây rụng hai lá, đúng hai phía.
+# H04|Người yêu cũ và người yêu mới|pair:cu|A:~cu;B:~
+^hanh A:dung:e2 B:cuoi:e5 khach:cuoi *vo
+A: {B} dẫn người mới về, đi ngang cửa phòng em ba lần. Cho em đổi phòng nha?
+*Đổi phòng cho {A}|nn|xadoi.A;sat.A+8|{A} dọn trong một buổi, bỏ lại đúng một cái móc khoá đôi.
+*Nói khéo với {B}||sat.A+3;sat.B-2;tie.A.B.nguoi|{B} chuyển sang đi cầu thang sau.
+*Nói {A} ráng quen||sat.A-7|{A} mua rèm dày. Rèm rất đẹp, hơi buồn.
+~30|sat.A-7;leave.A40|{A} suy nghĩ một tuần rồi báo 40 ngày nữa sẽ trả phòng.
+# H05|Chiến tranh hàng quán|cart|A:any
+^san hanh:ban nhan:ban *gian
+_: Hai quầy trong hẻm cùng giảm giá. Sáng bớt một ngàn, trưa bớt hai ngàn, chiều cho ăn thử.
+hanh: Bên kia bán sao tui bán vậy. Rẻ hơn năm trăm.
+nhan: Em thì tặng thêm cục đá.
+*Chia giờ bán cho hai bên||rep+1;foot+2;sat*+1|Sáng một bên, chiều một bên. Khách ăn được cả hai.
+*Bày thực đơn ăn chung||cash-150;foot+5;mon+200x4:Thêm tiền chỗ bán;sat*+1|Mua bên này tặng phiếu bên kia. Hai quầy bắt tay, còn dính dầu.
+~30|cash-150;foot-1|Phiếu tặng làm hai bên đếm nhau từng ly.
+*Cứ để giảm giá tiếp||sat*+2;foot+3;mod.clean-4x40|Cả xóm ăn ngon rẻ một tháng. Thùng rác đầy hộp.
+# H06|Tôi biết ai làm đó|pair:kho|A:~kho;B:~
+^hanh A:noi:e7 B:hoanho:e2 +thung@28,60 *hoi
+A: Rác để trước cửa em. Không nói tên ai, nhưng tên đó bắt đầu bằng chữ cái trong bảng chữ cái.
+B: Nhìn em làm gì?
+*Xem camera|sys:camera|sat.A+3;sat.B+3;tie.A.B.hoa|Thủ phạm là con mèo. Nó kéo bịch rác đi nửa hành lang.
+*Mua thùng rác có nắp||cash-200;mod.clean+5x180;tie.A.B.nguoi|Có nắp thì hết chuyện. Con mèo rất thất vọng.
+*Bắt cả tầng dọn chung||sat*-1;mod.clean+3x40|Ai cũng dọn, ai cũng liếc nhau.
+*Tin lời {A}||sat.A+2;sat.B-8;tie.A.B.xich|{B} dọn phần rác không phải của mình, đóng cửa rất khẽ.
+# H07|Nước giặt thơm quá mức|pair:kho|A:~kho;B:~
+^mai A:buon:e7 B:phoi:e5 *gian
+A: {B} đổ nguyên chai nước xả. Em đi làm mà ai cũng hỏi em mới ở tiệm giặt ra hả.
+*Tặng {B} cái ly đong||cash-30;sat.A+3;sat.B+1;tie.A.B.nguoi|{B} đong đúng vạch. Cả tầng ngửi lại được mùi cơm.
+*Chia giờ phơi đồ||sat.A+2;sat.B-1;mod.clean+2x60|{B} phơi buổi trưa, gió đưa mùi thơm qua hẻm khác.
+*Nói {A} tập thở bằng miệng||sat.A-6;tie.A.B.xich|{A} mua khẩu trang, đeo mỗi khi gặp {B}.
+# H08|Hàng xóm hệ âm thanh vòm|pair:kho|A:~kho;B:~
+^toi A:ngugat:e7 B:hat:e1 +loa@44,60 *noi
+A: Loa phòng {B} đánh bốn hướng. Em nằm hướng nào cũng trúng.
+B: Loa này nghe nhỏ mới phí!
+*Thoả thuận giờ mở loa||sat.A+4;sat.B-2;tie.A.B.nguoi|Từ năm tới bảy giờ tối. {B} chuẩn bị danh sách bài như sắp mở hội.
+~30|sat.A-3;tie.A.B.xich|{B} mở đúng giờ. Đúng giờ mà gấp ba âm lượng.
+*Dán cách âm||cash-900;sat.A+7;sat.B+4;tie.A.B.nguoi|Hai bên tường giờ như hai thành phố.
+*Mua tai nghe cho {B}||cash-350;sat.A+6;sat.B+3;tie.A.B.nguoi|{B} đeo tai nghe, và bắt đầu hát theo.
+*Kệ||sat.A-8;tie.A.B.xich|{A} thuộc hết lời, vừa thuộc vừa giận.
+# H09|Chia phe|hh>=6 pair:ghet|A:~ghet;B:~
+^san A:hoanho:e7 B:hoanho:e7 *gian
+_: Cả xóm chia hai phe. Phe {A} ngồi bên cây, phe {B} ngồi bên xe. Con mèo ngồi giữa, ăn cả hai bên.
+*Tổ chức bữa ăn chung||cash-400;sat*+2;tie.A.B.hoa;scene.lau|Một nồi lẩu thì không chia được hai phe. {A} gắp cho {B} cục đậu hũ.
+~35|cash-400;sat*-1|Hai phe ngồi hai đầu bàn. Nồi lẩu nghiêng qua nghiêng lại.
+*Gặp riêng từng người||tie.A.B.nguoi;sat.A+2;sat.B+2|Nghe hai bản kể, tưởng hai chuyện khác nhau.
+*Không theo phe nào||sat*-2;tie.A.B.xich|Bạn đứng giữa sân, bị cả hai phe nhìn.
+# H10|Lời đồn trong thang máy|hh>=5|A:any;B:any
+^hanh A:noi:e2 B:noi *noi
+_: Tầng một nói {A} trúng số. Lên tới tầng trên thì thành {A} mua cả dãy phố.
+A: Em trúng đúng một trăm ngàn thôi. Mà có người hỏi mượn em hai chục triệu.
+*Đính chính trong nhóm||sat.A+4;rep+1|Tin thật chẳng ai chuyển tiếp, mà cũng đủ yên.
+*Tìm người đồn đầu tiên||tie.A.B.xich;sat.B-4;sat.A+2|Lần ngược năm người thì ra {B}, vốn chỉ nói "hình như".
+*Để tin đồn tự nguội||sat.A-4|Tuần sau có tin mới: {A} sắp lên truyền hình.
+~30|sat.A+3;foot+2|Có người ghé xem mặt người trúng số, tiện thể mua ly trà.
+# H11|Tôi chuyển hoặc người đó chuyển|goi|A:any;B:any
+^hanh A:hoanho:e7 B:dung:e7 +vali@28,62 *gian
+A: Em nói rõ. Còn ở cạnh {B} thì hết hạn em không ký tiếp đâu.
+B: Em cũng vậy. Lần đầu tiên hai đứa đồng ý với nhau.
+*Dời {A} sang phòng khác|nn|xadoi.A;tie.A.B.nguoi;sat.A+7;sat.B+4|Cách nhau thêm mấy bức tường. Hai người ngủ ngon cùng một đêm.
+*Dời {B} sang phòng khác|nn|xadoi.B;tie.A.B.nguoi;sat.A+7;sat.B+1|{B} khiêng đồ, nói sẽ nhớ cái cửa sổ, không nhớ người kế bên.
+*Dán cách âm, vẽ lại ranh giới||cash-800;tie.A.B.nguoi;sat.A+3;sat.B+3|Một vạch sơn giữa hành lang, bên nào cũng quét đúng tới vạch.
+*Để {A} đi khi muốn||leave.A40;sat.B+2|{A} giữ lời. Bốn mươi ngày sau trả phòng, trả cả cái móc khoá.
+# H12|Đồng nghiệp cũ|hh>=5|A:days>60;B:any
+^hanh A:dung:e2 B:dung:e2 +hoadon@32,36 *hoi
+A: {B} là trưởng nhóm cũ của em. Em nghỉ việc cũng vì… thôi khỏi nói.
+B: Tôi về nhà rồi, đừng gọi tôi là sếp.
+*Mời hai người ăn một bữa||cash-120;tie.A.B.hoa;sat.A+4;sat.B+3|{B} xin lỗi chuyện bản báo cáo năm đó. {A} nói đã quên, và nhớ rất rõ.
+~35|cash-120;tie.A.B.xich;sat.A-3|Bữa ăn có không khí họp giao ban.
+*Giữ kín cho cả hai||sat.A+3;sat.B+1|Không ai biết. Có điều họ chào nhau rất công sở.
+*Nhờ {B} giới thiệu việc cho {A}||raise.A;tie.A.B.gan;sat.A+5|{B} viết một lá thư giới thiệu dài hai trang. {A} đọc mà ngượng.
+~45|sat.A-5;tie.A.B.xich|{A} nói thà bán trà đá.
+# H14|Món quà làm hoà|pair:kho|A:~kho;B:~
+^hanh A:be:e5 B:dung +hopqua@30,58 *lap
+A: Em nặng lời với {B} bữa trước. Gửi giùm em món này được không? Đừng nói là em khóc nha.
+*Mang qua giùm||tie.A.B.hoa;sat.A+5;sat.B+6|{B} mở hộp: đôi dép bông và chữ "xin lỗi". {B} qua gõ cửa liền.
+*Bảo {A} tự qua đưa||tie.A.B.hoa;sat.A+3;sat.B+7|{A} đứng trước cửa mười phút. Cửa mở trước khi kịp gõ.
+~30|sat.A-3|{B} không có nhà. {A} coi đó là điềm báo, đem quà về.
+*Đừng can vô||sat.A-3|Hộp quà nằm trong phòng {A} tới hết tháng.
+# H15|Không ngờ lại là người đó|pair:kho|A:~kho;B:~
+^mua A:buon:e2 B:dung:e5 +thuoc@32,42 *tim
+_: {A} sốt cao giữa đêm. Người gõ cửa đem cháo và thuốc là {B}, người đã ba tháng không nhìn mặt.
+B: Ăn đi rồi mai ghét tiếp cũng được.
+*Phụ tiền thuốc cho {A}||cash-150;tie.A.B.hoa;sat.A+8;sat.B+5|{A} khoẻ lại, đem trả tô cháo. Trong tô có mấy trái quýt.
+*Khen {B} trước cả xóm||tie.A.B.hoa;sat.B+8;sat.A+3;sat*+1|{B} xua tay nói tiện nấu dư. Cháo gà mà nấu dư đúng một tô.
+*Để hai người tự nói với nhau||tie.A.B.gan;sat.A+4;sat.B+2|Không ai nói cảm ơn. Sáng hôm sau có hai đôi dép trước một cửa.

@@ -1,0 +1,248 @@
+# thangmay|Thang máy đầu tiên|kt|sys:thangmay1|A:f=2
+@a|0
+_: Sáng nay có hàng người đứng trước thang máy. Không ai đi đâu cả, họ chỉ đi lên rồi đi xuống.
+A: Em ở tầng 2 mà. Đi thang bộ thì phụ lòng cái thang máy quá.
+*Để ai cũng đi cho đã||sat*+4|b
+*Dán bảng: tầng 2 ưu tiên cầu thang||sat.A-5;rep+1|c
+@b|9
+A: Em đi thang máy mỗi ngày bốn lượt. Em quen hết người tầng trên rồi, có người còn nhờ em bấm giùm.
+*Phong {A} làm "trưởng thang"||sat.A+8;rep+2|=truong
+*Tặng {A} một đôi giày đi bộ||cash-300;sat.A+3|=giay
+@c|7
+_: Dưới tấm bảng có người viết thêm: "Trừ {A}, vì {A} buồn."
+*Gỡ bảng xuống||sat.A+8;sat*+1|=truong
+*Để nguyên cả hai dòng||rep+1|=giay
+=truong|Trưởng thang máy|flag.truongthang
+Mỗi sáng thang mở ra đã có tiếng chào. Người mới dọn tới tưởng đó là dịch vụ.
+=giay|Bốn mươi hai bậc|sat.A+2
+{A} đi thang bộ, đếm to từng bậc. Con số chưa lần nào giống lần nào.
+
+# canho1|Căn hộ đầu tiên|kt|tpl2|A:any
+@a|0
+_: Bức tường giữa hai phòng đã gỡ. Trong đó có một đồng xu, một lá bùa và tờ giấy "ai thấy thì hạnh phúc".
+*Đóng khung treo trong căn mới||rep+2|b
+*Mời xóm vô tham quan||foot+2;sat*+2|b
+@b|6
+A: Có người hỏi thuê để đón ba má lên. Có cặp mới cưới cũng hỏi. Họ gặp nhau ngay cửa.
+*Ưu tiên người đón ba má||refer2;flag.bama|=bama
+*Ưu tiên cặp mới cưới||refer2;flag.vochong|=cuoi
+*Ai tới trước coi trước||refer3|=cong
+=bama|Phòng có ghế dựa|rep+3
+Việc đầu tiên họ làm là đặt một chiếc ghế dựa ngay cửa sổ. Rồi mới tới cái giường.
+=cuoi|Căn đầu tiên của hai người|rep+2
+Trên tủ lạnh có danh sách việc nhà. Cột bên phải dài hơn, cột bên trái có trái tim.
+=cong|Ai tới trước|rep+1
+Người tới trước đứng coi phòng đúng ba phút. Người tới sau gửi lại số, dặn "nếu họ đổi ý".
+
+# hoigym|Hội gym|kt|fac:gym hh>=5|A:any;B:any
+@a|0
+A: Em lập nhóm tập rồi. Tên nhóm: "Mai Bắt Đầu".
+*Treo lịch tập chung||rel.A.B+15|b
+*Hỏi hôm nay sao không tập||sat.A+2|b
+@b|12
+_: Mười hai ngày. {A} tập bảy buổi. {B} chụp hình trước gương mười chín buổi.
+*Mở kèo: ai bỏ người đó rửa chén||sat*+3;scene.gym|=keo
+*Tặng thêm một tấm gương||cash-1400;dec.guong;sat.B+6|=guong
+=keo|Bảng điểm trên tường|flag.gym;sat*+2
+Chén bát tầng đó sạch chưa từng thấy. Cơ bắp thì chưa kết luận được.
+=guong|Góc soi đẹp nhất hẻm|flag.gym;foot+2
+Người lạ bắt đầu hỏi phòng tập ở đâu. {B} trả lời: "Ở trong tâm."
+
+# santhuong2|Sân thượng của hai người|kt|roofs hh>=4|A:solo;B:solo
+@a|0
+_: {A} lên tưới cây lúc 17 giờ 30. {B} lên hóng gió lúc 17 giờ 31. Mười ngày liền.
+*Kê thêm một cái ghế||cash-200;rel.A.B+20|b
+*Không để ý gì hết||rel.A.B+8|b
+@b|14
+B: Anh chị ơi, trên sân thượng có ổ điện không? Em muốn pha hai ly cà phê. À, một ly. À, hai.
+*Kéo dây điện lên||cash-400;rel.A.B+25|c
+*Đưa bình thuỷ||rel.A.B+12|c
+@c|21
+A: Bữa nay {B} không lên. Em tưới cây hai lần rồi.
+*Nhắn {B} là cây sắp chết đuối||rel.A.B+30|=cung
+*Lên ngồi với {A} một lát||sat.A+8|=ban
+=cung|17 giờ 30|flag.santhuong;scene.honghon
+Hai người giờ lên cùng lúc. Lý do vẫn là tưới cây, dù trời đang mưa.
+=ban|Hai cái ghế, một khoảng trống|rel.A.B+10
+Họ là bạn, kiểu bạn biết người kia uống mấy muỗng đường. Vậy cũng là nhiều.
+
+# maygiat|Trận chiến máy giặt|kt|fac:giat hh>=5|A:any;B:any
+@a|0
+A: Sáng thứ Bảy nào {B} cũng để đồ trong máy từ tối thứ Sáu. Đó là giữ chỗ, đâu phải giặt.
+B: Đồ em ngâm. Ngâm mười một tiếng là bí quyết.
+*Dán lịch theo khung giờ||sat.A+3;sat.B-1|b
+*Để hai người tự thương lượng||rel.A.B-10|c
+*Mua thêm máy|cash>=6|cash-5800;sat*+4|=haimay
+@b|10
+_: Trên lịch, ô thứ Bảy có chín chữ ký. Bốn chữ ký là của cùng một người.
+*Cho đăng ký bằng thẻ phòng||rep+2|=lich
+*Bốc thăm mỗi tuần||sat*+2;scene.maygiat|=lich
+@c|8
+A: Hiệp ước: {B} giặt trước, em phơi trước. Có người làm chứng là mèo Cam.
+*Đóng dấu hiệp ước||rel.A.B+30;rep+1|=hiepuoc
+*Thôi mua thêm máy cho lành|cash>=6|cash-5800;sat*+3|=haimay
+=haimay|Hai cái máy, một bí quyết|flag.maygiat
+Máy mới tới, {B} ngâm đồ ở cả hai. {A} hít sâu và đi mua thau.
+=lich|Thứ Bảy có trật tự|flag.maygiat;sat*+1
+Lịch giặt nghiêm hơn lịch tàu. Người trễ năm phút phải để lại một gói nước xả.
+=hiepuoc|Hiệp ước Mèo Cam|flag.maygiat;sat*+2
+Tờ hiệp ước dán cạnh máy, có dấu chân mèo. Ba năm sau người mới vẫn phải ký.
+
+# khachpent|Vị khách căn hộ tầng cao|kt|pent|A:any
+@a|0
+tin: Có người muốn thuê nguyên tầng cao nhất. Yêu cầu: không có góc nhọn, có chỗ cho bảy chiếc đồng hồ, và cấm hoa ly.
+*Nhận lời gặp||rep+1|b
+*Hỏi trước vì sao bảy chiếc||rep+1|b
+@b|5
+_: Bảy chiếc đồng hồ chỉ bảy giờ khác nhau: mỗi chiếc là một thành phố có người thân của họ.
+*Đóng kệ tròn cho đồng hồ|cash>=3|cash-2800;refer2;rep+3|=dongho
+*Gợi ý chiếc thứ tám cho Hẻm 123||refer2;sat*+2|=thutam
+=dongho|Bảy múi giờ|flag.pent
+Đúng bảy giờ tối, bảy cái chuông reo ở bảy lúc khác nhau. Tầng dưới quen dần, rồi thành nhớ.
+=thutam|Chiếc đồng hồ thứ tám|flag.pent;foot+1
+Chiếc thứ tám chạy chậm năm phút. Người khách nói vậy mới đúng giờ hẻm.
+
+# quanbatdac|Quán ăn bất đắc dĩ|kt|hh>=4 d>=40|A:hobby=bep
+@a|0
+A: Em lỡ nấu dư. Ngày nào em cũng lỡ. Ai ăn giùm em với.
+_: Trước cửa phòng {A} có tám cái tô, xếp hàng trước cả người.
+*Khen thật lòng||sat.A+6|b
+*Đề nghị góp tiền chợ||buf.A+300;sat*+3|b
+@b|14
+A: Hôm nay có người lạ hỏi "quán mở mấy giờ". Em nói đây là phòng ngủ.
+*Khuyến khích thử bán một buổi||offer.cavien;sat.A+5;scene.lau|c
+*Giữ như bữa cơm xóm||sat*+5|=comxom
+@c|20
+A: Hết sạch trong bốn mươi phút. Em còn quên chừa phần em. Em muốn thuê mặt tiền thiệt.
+*Hứa ưu tiên mặt bằng tầng trệt||offer.comtam;rep+3;raise.A|=quan
+*Rủ {A} để dành thêm vốn||buf.A+500;sat.A+3|=comxom
+=quan|Quán Lỡ Tay|flag.quanLo;foot+3
+Bảng hiệu ghi: "Quán Lỡ Tay – nấu dư mỗi ngày". Dư thật, nhưng chưa bao giờ còn.
+=comxom|Tám cái tô|flag.comxom;sat*+2
+Không thành quán. Chỉ thành thói quen: ai về trễ cũng có phần trên tay nắm cửa.
+
+# phimdau|Bộ phim đầu tiên|kt|flag:bigdoithu|A:any;B:any
+@a|0
+_: Phòng chiếu xong. Cuộc bầu phim đầu tiên có mười một phiếu cho mười một phim.
+*Phim tình cảm||rel.A.B+12;scene.phim|b
+*Phim kinh dị||sat*+2;scene.phim|c
+*Phim hoạt hình||sat*+3;scene.phim|b
+@b|7
+A: Hôm đó em không khóc. Bụi phòng mới đó.
+B: Phòng lau ba lần rồi mà.
+*Đặt hộp khăn giấy cạnh ghế||cash-50;sat*+2|=khan
+*Tối sau đổi phim hài||sat*+2|=lichphim
+@c|7
+_: Đêm phim ma, sáu phòng để đèn tới sáng. Tiền điện tăng nhẹ, tình làng nghĩa xóm tăng mạnh.
+*Tuần nào cũng chiếu||sat*+2;rep+1|=lichphim
+*Thôi, chiếu ban ngày||sat*+1|=khan
+=lichphim|Tối thứ Bảy có hẹn|flag.phim
+Lịch chiếu viết tay dán ngoài cửa. Có người dọn đi rồi vẫn quay lại coi tập cuối.
+=khan|Bụi phòng mới|flag.phim
+Hộp khăn giấy hết nhanh hơn bắp rang. Không ai nói gì, chỉ mua hộp khác.
+
+# meo10|Con mèo tầng cao|kt|sys:thangmay1 fl>=6|A:f>=5
+@a|0
+_: Mỗi sáng thang máy mở cửa ở tầng trệt, bên trong chỉ có một con mèo. Nó đi ra như người có hẹn.
+*Đi theo xem nó làm gì||rep+1|b
+*Gắn nút thấp cho mèo|cash>=1|cash-600;sat*+4|b
+@b|6
+A: Nó xin ăn dưới sân xong lại về phòng em ngủ. Em tưởng em nuôi nó. Thì ra nó nuôi cả toà nhà.
+*Làm thẻ cư dân cho mèo||rep+3;foot+2;scene.meo|=the
+*Đặt bát ăn chung ở sảnh||dec.nhameo;sat*+3|=bat
+=the|Cư dân số 0|flag.meo10
+Thẻ ghi: "Tên: Cam. Nghề: kiểm tra thang máy." Ảnh thẻ chụp đúng lúc nó ngáp.
+=bat|Bữa sáng ở sảnh|flag.meo10
+Bát ăn luôn đầy, không ai nhận là mình đổ. Con mèo thì mập lên có bằng chứng.
+
+# bancong|Đại hội góc cây|kt|bal>=2 hh>=4|A:any;B:any
+@a|0
+A: {B} mới treo giỏ hoa. Em không có ganh đua đâu. Chỗ bán đất ở đâu vậy anh chị?
+*Mở cuộc thi góc cây đẹp||cash-500;sat*+4;rep+2|b
+*Nhắc nhau chằng chậu cho chắc||mod.safe+5x120|b
+@b|20
+_: Góc cây thứ nhất có thác nước mini. Góc cây thứ hai có thác nước mini to hơn.
+*Chấm giải đồng hạng||rel.A.B+20;foot+3|=dong
+*Để người đi đường bỏ phiếu||foot+5;sat.A+3|=phieu
+=dong|Hai giải nhất|flag.bancong;mod.green+6x300
+Hai người lên nhận giải, trao đổi hạt giống như trao đổi cầu thủ.
+=phieu|Hẻm ngước nhìn|flag.bancong;foot+2
+Người đi đường ngước lên bỏ phiếu. Có một vụ va xe nhẹ, cả hai bên đều đang ngắm hoa.
+
+# matngu|Hội người mất ngủ|kt|dec:maynuoc hh>=4|A:shift=n;B:any
+@a|0
+_: 02 giờ 13. Máy bán nước rớt lon trà. {A} quay lại, thấy {B} cũng đang chờ một lon.
+A: Mai mình nhất định ngủ sớm. Hôm qua mình cũng nói câu này, đúng chỗ này.
+*Để đèn sảnh dịu hơn||cash-200;sat.A+5|b
+*Kê hai cái ghế nhựa||cash-100;rel.A.B+15|b
+@b|15
+B: Hội giờ có năm người. Nội quy: không ai được hỏi "sao chưa ngủ".
+*Tặng hội một bình trà ấm||rel.A.B+15;sat*+2|=tra
+*Rủ hội đi khám giấc ngủ||sat.A+6;sat.B+6|=ngu
+=tra|Ca trực không lương|flag.matngu;mod.safe+4x400
+Từ ngày có hội, hẻm không mất thêm chiếc dép nào. Đêm nào cũng có người thức giùm.
+=ngu|Bốn người đã ngủ|flag.matngu
+Bốn người ngủ được. Người thứ năm vẫn xuống máy nước, để báo cho bốn chiếc ghế trống.
+
+# khuatnang|Căn phòng khuất nắng|kt|vac>=1 units>=6|A:any
+@a|0
+_: Một người khách đi khắp toà nhà, hỏi phòng nào tối nhất. Không phải ít sáng. Tối nhất.
+*Hỏi họ làm nghề gì||sat*+1|b
+*Chỉ căn dưới bóng cây||refer1|b
+@b|4
+_: Họ tráng phim. Loại phim cuộn, treo bằng kẹp, sợ nắng như sợ chủ nợ.
+A: Vậy là hồi giờ mình chê phòng tối, hoá ra phòng tối chê mình.
+*Sửa phòng tối theo ý khách|cash>=2|cash-1500;refer1;rep+3|=trang
+*Nhờ họ chụp cho xóm một tấm||cash-200;sat*+4;scene.chuphinh|=anh
+=trang|Đèn đỏ sau cánh cửa|flag.phongtoi
+Cánh cửa có bóng đèn đỏ. Đèn sáng là đừng mở, bên trong có hai chục gương mặt đang hiện ra.
+=anh|Tấm hình cả xóm|flag.phongtoi;rep+2
+Tấm hình treo ở sảnh. Có người nhắm mắt, có người quay đi, nhìn chung là rất giống.
+
+# bacuhoa|Bà cụ và tiệm hoa|kt|d>=45|A:old
+@a|0
+A: Hồi trẻ bà bán hoa. Giờ sáng nào bà cũng tỉnh lúc ba giờ, tay không biết làm gì.
+*Dành góc sân nhỏ cho bà||sat.A+10;foot+1|b
+*Lo bà mệt, khuyên nghỉ||sat.A-3|b
+@b|12
+_: Sáng nay trước cổng có sáu xô hoa và một tấm bìa: "Ai buồn lấy một bông, khỏi trả".
+*Giúp bà mở quầy thật||offer.hoa;rep+3|=tiem
+*Để bà bán khi nào thích||sat*+4;rep+2|=saoxo
+=tiem|Tiệm Hoa Ba Giờ Sáng|flag.hoa;foot+3
+Bà không nhớ giá, chỉ nhớ dịp. Hoa xin lỗi luôn được bó thêm một nhánh.
+=saoxo|Sáu xô hoa|flag.hoa
+Có hôm bán hết, có hôm bà mang tặng từng phòng. Hôm nào hành lang cũng thơm.
+
+# noitieng|Hàng xóm nổi tiếng|kt|hh>=4 d>=80|A:hobby=dep
+@a|0
+A: Em quay cái phòng có mười lăm giây thôi. Sáng dậy có bốn trăm ngàn người vô phòng em.
+*Chia vui, xin đừng quay số nhà||sat.A+5|b
+*Tranh thủ đăng tin phòng||refer4;foot+2|c
+@b|6
+_: Có ba người đứng ngoài cổng, giơ điện thoại lên so với bức tường.
+*Mở một buổi tham quan||foot+4;refer3;sat*-3|=noi
+*Treo bảng "nhà có người ngủ"||sat*+4;refer1|=yen
+@c|6
+A: Người ta khen phòng em đẹp, mà ai cũng hỏi "chủ nhà dễ không". Em trả lời sao đây?
+*Trả lời thật||rep+4;refer2|=yen
+*Tặng {A} một tháng giảm giá||cut.A30x1;sat.A+8;refer3|=noi
+=noi|Bức tường bốn trăm ngàn lượt|flag.noitieng;foot+3
+Bức tường có tên trên bản đồ. Nắng bốn giờ chiều phải xếp hàng.
+=yen|Nổi tiếng vừa đủ|flag.noitieng;rep+3
+Phòng vẫn đẹp, hẻm vẫn yên. {A} đăng clip mới: mười lăm giây tiếng chổi quét sân.
+
+# muoitang|Toà nhà mười tầng|kt|fl>=10|A:any;X:alum
+@a|0
+may: Mười tầng! Hồi dì giao cho con, tầng cao nhất là cái mái dột.
+X: Em về coi nè. Phòng em hồi đó giờ nằm dưới chân bao nhiêu người vậy?
+*Mở tiệc sân thượng|cash>=5|cash-5000;sat*+8;scene.phaohoa|b
+*Mời từng người cũ kể một chuyện||rep+4;scene.phaohoa|b
+@b|2
+_: Người kể mái dột, người kể chiếc xe thứ năm, người kể nồi cá kho ai cũng ghét mà ai cũng nhớ.
+A: Vậy phòng em sau này người ta kể gì ta?
+*Treo bảng tên mọi người từng ở||flag.bangten;rep+5|=bangten
+*Trồng một cây trên nóc|cash>=2|cash-2000;mod.green+8x900;flag.cay|=cay
+=bangten|Bức tường tên|sat*+5
+Bức tường còn chừa rất nhiều chỗ trống. Chỗ trống là phần đẹp nhất.
+=cay|Cái cây cao nhất hẻm|sat*+5
+Cây khế trên nóc nhà cao hơn mọi cây khế trong quận. Chua y như nhau.

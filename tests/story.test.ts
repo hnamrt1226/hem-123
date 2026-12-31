@@ -1,0 +1,37 @@
+import { readFileSync } from 'node:fs';
+import { CHAP, FIRST, PLOTM } from '../src/core/plot';
+import { buildFloor, floorQuote } from '../src/core/estate';
+import { expect, it } from 'vitest';
+import { newGame, runDays } from '../src/core/engine';
+import { today } from '../src/core/money';
+import { apply, ARC, ARCS, cond, decide, view, EVENTS, EVM, subst, VIGS } from '../src/core/story';
+import { nexts } from '../src/core/dsl';
+import { ATTR, CAST, NPC } from '../src/content/people';
+import { DEC, FAC, PARTNER, SHOP, SYSM } from '../src/content/house';
+const base = newGame({ seed: 5 }), scn = readFileSync('src/render/scene.ts', 'utf8');
+const fxOk = (fx: string, at: string, roles: string[]) => { for (const x of fx.split(';').map((s) => s.trim()).filter(Boolean)) {
+  const m = /^([\w*]+)\.([a-zA-Z0-9]+)/.exec(x), op = m?.[1], a = m?.[2] ?? '', w = `${at}: ${x}`;
+  if (op === 'scene') expect(scn.includes(` ${a}: () =>`) || scn.includes(`{ ${a}: () =>`), w).toBe(true); if (op === 'dec') expect(DEC[a], w).toBeTruthy(); if (op === 'sys') expect(SYSM[a], w).toBeTruthy(); if (op === 'offer') expect(SHOP[a], w).toBeTruthy(); if (op === 'sign') expect(PARTNER.some((p) => p.id === a), w).toBe(true); if (op === 'mod') expect(a in ATTR, w).toBe(true); if (op === 'mk' || op === 'mkp') expect(a in base.mk, w).toBe(true); if (op === 'next') expect(EVM[/^next\.(\w+?)x\d+$/.exec(x)![1]], w).toBeTruthy();
+  if (op === 'vow') { const [, t, id] = /^vow\.\w\.(\w+):(\w+?)x\d+$/.exec(x)!; expect((t === 'fac' ? FAC : SYSM)[id], w).toBeTruthy(); }
+  if (op && ['sat', 'cut', 'leave', 'raise', 'day', 'buf', 'pet'].includes(op)) expect(roles, w).toContain(a[0]);
+  const g = structuredClone(base); expect(() => apply(g, x, { A: g.con[0].h, B: g.con[1].h, C: g.con[1].h }, 'thu'), w).not.toThrow(); expect(Number.isFinite(g.cash), w).toBe(true); } };
+const who = (l: { who: string; t: string }[], roles: string[], at: string) => { for (const x of l) { if (/^[A-Z]$/.test(x.who)) expect(roles, at).toContain(x.who); else if (x.who !== '_') expect(NPC[x.who], at + ' ' + x.who).toBeTruthy(); for (const m of x.t.matchAll(/\{([A-Z])/g)) expect(roles, at + x.t).toContain(m[1]); } };
+it('mọi tuyến truyện đều hợp lệ, không ngõ cụt', () => {
+  expect(new Set(ARCS.map((a) => a.id)).size).toBe(ARCS.length);
+  for (const a of ARCS) { const R = Object.keys(a.roles), S = Object.keys(a.scenes); expect(() => cond(base, a.cond, { arc: a.id }), a.id).not.toThrow(); const seen = new Set<string>(), ends = new Set<string>(), q = [a.first, ...(a.alt ? [a.alt] : [])]; if (a.first === 'alt') q.push(S[1]);
+    while (q.length) { const s = q.pop()!; if (seen.has(s)) continue; seen.add(s); const sc = a.scenes[s]; expect(sc, `${a.id}.${s}`).toBeTruthy(); expect(sc.lines.length, `${a.id}.${s}`).toBeGreaterThan(0); expect(sc.ch.length, `${a.id}.${s}`).toBeGreaterThan(1); expect(sc.ch.length).toBeLessThan(6); who(sc.lines, R, `${a.id}.${s}`); expect(sc.ch.some((c) => !c.req), `${a.id}.${s} luôn có lối miễn điều kiện`).toBe(true);
+      for (const c of sc.ch) { const at = `${a.id}.${s} "${c.t}"`; expect(() => cond(base, c.req, { arc: a.id }), at).not.toThrow(); fxOk(c.fx, at, R); const n = nexts(c.next); expect(n.length, at).toBeGreaterThan(0); for (const x of n) { if (x.c) expect(() => cond(base, x.c, { arc: a.id }), at).not.toThrow(); if (x.to[0] === '=') { expect(a.ends[x.to.slice(1)], at + x.to).toBeTruthy(); ends.add(x.to.slice(1)); } else q.push(x.to); } } }
+    expect([...seen].sort(), a.id).toEqual(S.sort()); expect([...ends].sort(), a.id).toEqual(Object.keys(a.ends).sort()); for (const e of Object.values(a.ends)) { fxOk(e.fx, `${a.id}=${e.id}`, R); expect(e.text.length, a.id).toBeGreaterThan(5); }
+    if (a.kind === 'dai') { expect(S.length, a.id).toBeGreaterThanOrEqual(4); expect(Object.keys(a.ends).length, a.id).toBeGreaterThanOrEqual(3); } if (a.kind === 'rieng') { expect(S.length, a.id).toBeGreaterThanOrEqual(3); expect(Object.keys(a.ends).length).toBeGreaterThanOrEqual(2); expect(CAST.some((c) => c.id === a.id), a.id).toBe(true); } }
+});
+it('mọi sự kiện đều hợp lệ', () => { for (const e of EVENTS) { const R = [...Object.keys(e.roles), 'A', 'B']; expect(() => cond(base, e.cond), e.id).not.toThrow(); expect(e.ch.length, e.id).toBeGreaterThanOrEqual(2); expect(e.ch.length).toBeLessThan(5); who(e.lines, R, e.id); expect(e.ch.some((c) => !c.req), e.id).toBe(true); for (const c of e.ch) { fxOk(c.fx, e.id, R); expect(c.res, `${e.id} ${c.t}`).toBeTruthy(); expect(() => cond(base, c.req)).not.toThrow(); } } });
+it('đủ số lượng và không còn ký hiệu lạ', () => {
+  const n = (k: string) => ARCS.filter((a) => a.kind === k).length; expect(n('dai')).toBe(10); expect(n('rieng')).toBe(CAST.length); expect(CAST.length).toBeGreaterThanOrEqual(30); expect(VIGS.length).toBeGreaterThan(20);
+  const g = structuredClone(base), r = { A: g.con[0].h, B: g.con[1].h, X: 'x' }; for (const l of [...ARCS.flatMap((a) => [...Object.values(a.scenes).flatMap((s) => s.lines.map((x) => x.t)), ...Object.values(a.ends).map((e) => e.text)]), ...EVENTS.flatMap((e) => [...e.lines.map((x) => x.t), ...e.ch.map((c) => c.res!)])]) { const t = subst(g, l, r); expect(t).not.toMatch(/[{}|~]|undefined|Hẻm 47/); }
+});
+it('Xóm trọ của Dì May luôn là đại cốt truyện đầu tiên', () => { for (const s of [1, 2, 3]) { const g = newGame({ seed: s }); expect(g.arcs.some((a) => a.id === 'homay')).toBe(true); runDays(g, 40); expect(g.arcs.filter((a) => ARCS.find((x) => x.id === a.id)!.kind === 'dai').length).toBeLessThan(2); } });
+
+it('mỗi chuyện tiếp nối đều có nơi gọi tới', () => { const f = EVENTS.filter((e) => e.fu).map((e) => e.id); expect(f.length).toBe(11); const src = readFileSync('src/content/events.txt', 'utf8') + readFileSync('src/content/viec.txt', 'utf8') + readFileSync('src/core/story.ts', 'utf8'); for (const id of f) expect(src, id).toMatch(new RegExp(`next\\.${id}x|id: '${id}'`)); });
+it('truyện bắt đầu từ những ngày đầu, với đúng ba nhà thuê đầu tiên', () => { for (const seed of [1, 9, 20]) { const g = newGame({ seed }); expect(g.con.map((c) => g.hhs[c.h].cast)).toEqual(['baykhoa', 'handuy']); expect(g.hhs[g.guests[0].h].cast).toBe('havy'); expect(g.msgs).toEqual([]); runDays(g, 4); expect(g.msgs.some((m) => m.ref === 'homay')).toBe(true); } });
+it('mạch truyện viết đủ: mỗi hồi có tình huống, mỗi lựa chọn có kết quả', () => { expect(CHAP.length).toBe(10); expect(FIRST).toEqual(['baykhoa', 'handuy', 'havy']); for (const id of [...CHAP, ...FIRST]) { const a = ARC[id], P = PLOTM[id]; expect(P.intro.length, id).toBeGreaterThan(40); expect(P.goal.length, id).toBeGreaterThan(20); expect(Object.keys(P.s).sort(), id).toEqual(Object.keys(a.scenes).sort()); for (const k in P.s) { expect(P.s[k].sit.length, id + k).toBeGreaterThan(20); expect(P.s[k].res.length, id + k).toBe(a.scenes[k].ch.length); } } });
+it('xong chương mới xây được tầng kế tiếp; xem lại được hồi trước', () => { const g = newGame({ seed: 4 }); g.cash += 9e8; g.cash0 += 9e8; expect(floorQuote(g, 'coban').no).toContain('chương 1'); expect(buildFloor(g, 'coban')).toBe(false); runDays(g, 70, (g) => { for (const m of [...g.msgs]) if (!m.done) { const v = view(g, m); if (!v) continue; if (m.ref === 'homay' && v.head!.step.includes('hồi 2/')) { expect(v.head!.last!.r.length).toBeGreaterThan(10); expect(v.head!.sit.length).toBeGreaterThan(10); } decide(g, m.id, Math.max(0, v.ch.findIndex((c) => c.ok))); } }); expect(g.done.homay.log!.length).toBeGreaterThan(3); expect(floorQuote(g, 'coban').no).toBe(''); expect(buildFloor(g, 'coban')).toBe(true); });
