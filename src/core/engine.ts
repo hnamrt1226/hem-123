@@ -11,6 +11,9 @@ import { appraise, makeHH, newGuest } from './guest';
 import { dailyStalls, freshFin, mkUnit, workDay } from './estate';
 import { arrivals, auto, bizOffers, endings, info, monthStart, moods, msg, openH, payments } from './life';
 import { waitDay } from './don';
+import { doiNgay } from './doiphong';
+import { chup } from './album';
+import { chayNgam, doiKhu, muaKhu } from './khu';
 import { socialDay } from './soc';
 import { ambient, ARCS, director, expire, startArc } from './story';
 import { rainOn, raining } from './weather';
@@ -41,13 +44,17 @@ function yearEnd(g: Game) { const d = today(g), y = ymd(d).y - 1; g.yearly.push(
 function festive(g: Game) { const d = today(g), a = ymd(d), t = tetDay(a.y).day; if (d === t) { for (const h of living(g)) h.mods.push({ a: 5, until: d + 25, why: 'không khí Tết' }); g.scene = { id: 'phaohoa', t: g.tick, who: living(g).slice(0, 6).map((h) => h.id) }; g.chat.push({ d, m: 5, who: 'Dì May', look: 87, t: 'Mùng một. Cả nhà ăn Tết vui, nhớ khoá bếp trước khi về quê nghe.' }); } if (a.m === 12 && a.d === 24) g.scene = { id: 'chuphinh', t: g.tick, who: living(g).slice(0, 5).map((h) => h.id) }; }
 /** Một nhịp 10 phút. Mọi việc xảy ra theo giờ cố định nên ×1 và ×2 cho kết quả như nhau. */
 export function tick(g: Game): void {
-  g.tick++; const m = tickMin(g.tick), d = today(g); if (m % 60) return; const h = m / 60;
+  g.tick++; if (g.lo?.length) chayNgam(g, tick); const m = tickMin(g.tick), d = today(g); if (m % 60) return; const h = m / 60;
   if (h === 0) { bust(); endings(g); const a = ymd(d); if (a.d === 1) monthStart(g); if (a.d === 1 && a.m === 1) yearEnd(g); festive(g); }
   if (h === 8) arrivals(g); if (h === 9) { payments(g); chase(g); }
   if (h === 10) for (const j of workDay(g)) { info(g, `Xong: ${j.n}`, 'Đội thợ dọn đồ, để lại mùi sơn mới.'); g.flags.xong = d; if (j.kind === 'floor') for (const u of vacant(g)) u.next = Math.min(u.next, d + 1); }
-  if (h === 11) { waitDay(g); bizOffers(g); } if (h === 12) director(g); if (h === 18) socialDay(g); if (h === 20) { moods(g); for (const x of GOALSET) if (!g.goals[x.id] && x.ok(g)) { g.goals[x.id] = d; const gift = GIFTS.find((k) => !g.b.dec.includes(k)); if (gift) { g.b.dec.push(gift); bust(); } info(g, x.n, `${x.d}${gift ? ` Cả xóm góp tặng: ${DEC[gift].n.toLowerCase()}.` : ''}`); } }
-  if (h === 22) dailyStalls(g, rainOn(g, d)); if (h === 23) expire(g); if (h > 5 && h < 24) ambient(g, h);
+  if (h === 11) { waitDay(g); bizOffers(g); } if (h === 12) director(g); if (h === 18) { socialDay(g); doiNgay(g, (x) => msg(g, { ...x, until: d + 12 })); } if (h === 20) { moods(g); if (!g.khu && g.b.floors >= 10 && !g.flags.mokhu) { g.flags.mokhu = d; info(g, 'Mười tầng rồi, tính chuyện xa hơn', 'Dì May nghe có mấy miếng đất rao bán. Bấm nút bản đồ ở góc phải để coi. Mua hay không tuỳ con, nhà này vẫn chạy bình thường.'); } if (!g.khu) for (const x of GOALSET) if (!g.goals[x.id] && x.ok(g)) { g.goals[x.id] = d; const gift = GIFTS.find((k) => !g.b.dec.includes(k)); if (gift) { g.b.dec.push(gift); bust(); } info(g, x.n, `${x.d}${gift ? ` Cả xóm góp tặng: ${DEC[gift].n.toLowerCase()}.` : ''}`); } }
+  if (h === 21) chup(g); if (h === 22) dailyStalls(g, rainOn(g, d)); if (h === 23) expire(g); if (h > 5 && h < 24) ambient(g, h);
 }
+/** Mua thêm một khu trọ, trả về lý do nếu chưa được */
+export const muaThem = (g: Game, id: string) => muaKhu(g, id, newGame);
+/** Qua khu khác, trả về ván của khu đó */
+export const sangKhu = (g: Game, id: string) => doiKhu(g, id, tick);
 export const nextStop = (g: Game) => { const a = ymd(today(g)); return dayOf(a.y, a.m, 1); };
 export function runDays(g: Game, n: number, each?: (g: Game) => void) { for (let i = 0; i < n * 144; i++) { tick(g); if (each && g.tick % 144 === 78) each(g); } }
 export { auto, collectReady, fmtDay, freshFin, post, raining, receive, U, ym };

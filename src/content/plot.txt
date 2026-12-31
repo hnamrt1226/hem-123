@@ -131,7 +131,7 @@
 >Chỗ buôn bán mở ra sát lề. Ngày đầu đã có người hỏi đường ghé mua.
 >Tiệc kéo tới khuya. Chú Kế kể chuyện dấu đỏ lần thứ chín.
 
-# catviec|Khu công nghiệp gần hẻm cắt nửa số ca. Nhiều người thuê mất việc, không đủ tiền phòng.|Giúp người thuê qua lúc khó mà nhà mình không sập theo.|Có 4 hộ đang ở
+# catviec|Khu công nghiệp gần hẻm cắt nửa số ca. Nhiều người thuê mất việc, không đủ tiền phòng.|Giúp người thuê qua lúc khó mà nhà mình không sập theo.|Có 5 hộ đang ở
 @a|Thùng giấy trống|Có dấu hiệu công ty sắp cho nghỉ nhiều người. Người thuê của bạn đang lo mà chưa dám nói.
 >Bạn đi hỏi từng phòng. Có người nói ổn, rồi rót cho bạn ly nước đầy tràn.
 >Bạn để dành một khoản. Chưa ai biết, kể cả người sắp cần tới nó.
@@ -158,7 +158,7 @@
 >Bạn lo vé xe cho người về quê. Họ để lại chìa khoá và một hũ dưa.
 >Thợ kho tới thuê. Họ hỏi mua cơm ở đâu, cả sân cùng chỉ.
 
-# doithu|Toà căn hộ Lá Mạ mở cuối đường, giá rẻ, sáng đẹp, và đang kéo khách của bạn. Tờ rơi của họ in số điện thoại đuôi 99.|Giữ được người thuê, và biết Lá Mạ thật sự muốn gì ở Hẻm 123.|Xong chương sốt đất, nhà có 8 phòng
+# doithu|Toà căn hộ Lá Mạ mở cuối đường, giá rẻ, sáng đẹp, và đang kéo khách của bạn. Tờ rơi của họ in số điện thoại đuôi 99.|Giữ được người thuê, và biết Lá Mạ thật sự muốn gì ở Hẻm 123.|Xong chương Cơn sốt đất, nhà có 10 phòng
 @a|Cây nhựa trong sảnh|Lá Mạ chính là người từng gom đất và hỏi mua hẻm. Giờ họ thành đối thủ. Bước đầu bạn làm gì?
 >Bạn đi coi thử. Đẹp thiệt, nhưng không ai trong thang máy chào nhau.
 >Người thuê kể thứ họ cần. Không ai nhắc tới sảnh.
@@ -212,7 +212,7 @@
 >Bạn dạy các nhà khác tập thoát hiểm. Tiếng chuông của bạn giờ cả phường thuộc.
 >Bạn lo cho nhà mình thật chắc. Đêm đó bạn ngủ ngon, đã lâu mới vậy.
 
-# metro|Thành phố làm tuyến metro sát hẻm. Sẽ có nhiều năm khoan đào ồn ào, đổi lại khi xong thì hẻm sẽ có giá.|Giữ người thuê qua mùa công trường, để kịp thấy đoàn tàu đầu tiên.|Nhà có 3 tầng
+# metro|Thành phố làm tuyến metro sát hẻm. Sẽ có nhiều năm khoan đào ồn ào, đổi lại khi xong thì hẻm sẽ có giá.|Giữ người thuê qua mùa công trường, để kịp thấy đoàn tàu đầu tiên.|Nhà có 4 tầng
 @a|Hàng rào giữa đường|Công trường bắt đầu. Bạn chuẩn bị cho mấy năm tới ra sao?
 >Bạn báo trước cho cả nhà là sẽ ồn. Ai cũng cảm ơn, rồi hỏi ồn cỡ nào.
 >Bạn bỏ tiền trước khi có ga. Người ta nói sớm quá, bạn nói cảm ơn.
@@ -239,7 +239,7 @@
 >Giá phòng mới lên theo ga. Người hỏi thuê vẫn đông.
 >Lối tắt mở thẳng vô sân. Khách xuống tàu, ba phút sau đã cầm ly nước.
 
-# daiket|Quỹ đứng sau Lá Mạ và số điện thoại đuôi 99 lộ mặt, trả giá rất cao để mua Hẻm 123. Cùng lúc, ai đó gửi tới bản vẽ con hẻm với một câu hỏi.|Trả lời câu Dì May hỏi từ chương đầu: Hẻm 123 sẽ thành gì, và thuộc về ai.|Xong cả chín chương trước, nhà có 4 tầng
+# daiket|Quỹ đứng sau Lá Mạ và số điện thoại đuôi 99 lộ mặt, trả giá rất cao để mua Hẻm 123. Cùng lúc, ai đó gửi tới bản vẽ con hẻm với một câu hỏi.|Trả lời câu Dì May hỏi từ chương đầu: Hẻm 123 sẽ thành gì, và thuộc về ai.|Xong chín chương trước, nhà có 6 tầng, 14 hộ, mở được bốn năm
 @a|Bưu phẩm không tên|Ai đó vẽ lại Hẻm 123 kỹ tới từng phòng rồi gửi cho bạn, không ghi tên. Bạn làm gì với bản vẽ?
 >Tiệm bán giấy nhớ người mua: một cô lớn tuổi, đeo sợi dây có chiếc chìa khoá cũ.
 >Cả nhà tìm phòng mình trong tranh. Ai cũng thấy mình được vẽ gầy hơn.

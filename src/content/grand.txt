@@ -96,7 +96,7 @@ Miếng đất chưa xây gì. Con nít đá banh ở đó, bà Tư đặt thùn
 =that|Cẩu tháp sau mái nhà|town.tower;mkp.cap+10;foot+4
 Hai toà cao mọc lên. Buổi chiều bóng của nó che mát sân nhà mình đúng bốn mươi phút.
 
-# moduong|Con đường mở rộng|dai|d>=150 fl>=2|A:any;B:any|giaitoa=.4
+# moduong|Con đường mở rộng|dai|d>=300 fl>=2|A:any;B:any|giaitoa=.4
 @a|3
 _: Sáng nay trên tường có một dấu sơn đỏ. Trưa có thêm dấu thứ hai, lệch dấu đầu nửa mét.
 to: Đường có thể mở. Mười hai mét hay tám mét thì mỗi người nói một kiểu.
@@ -141,7 +141,7 @@ Bức tường mới còn mùi vôi. Người ở cũ khắc chiều cao của m
 =ganhtay|Cách một gang tay|town.road;untown.plan;rep+4;sat*+4
 Dấu sơn đỏ được giữ lại, đóng khung. Con nít đo chân lên đó mỗi năm.
 
-# daihoc|Trường đại học dời về|dai|d>=120 fl>=2|A:any|that=.7
+# daihoc|Trường đại học dời về|dai|d>=180 fl>=2|A:any|that=.7
 @a|3
 ship: Em giao hai ngàn cái ghế nhựa cho khu đất ngoài bờ sông. Không ai mua hai ngàn cái ghế để ngắm sông.
 lai: Nghe nói trường đại học. Chị đang học cách pha ly mười hai ngàn.
@@ -179,7 +179,7 @@ Bảng tên gắn ở cổng. Con mèo hay ngủ trên đó nên không ai đọ
 =pho|Phố sinh viên|foot+6;mkp.ghep+10
 Hẻm có thêm bốn quán trà. Tối nào cũng có người đàn sai cùng một đoạn.
 
-# catviec|Khu công nghiệp cắt việc|dai|d>=180 hh>=4|A:any;B:any|laimo=.55
+# catviec|Khu công nghiệp cắt việc|dai|d>=360 hh>=5|A:any;B:any|laimo=.55
 @a|3
 ship: Dạo này em giao nhiều thùng giấy trống. Người ta mua thùng để dọn đồ.
 A: Công ty kêu tụi em họp. Họ chuẩn bị nước suối, em thấy lo.
@@ -223,7 +223,7 @@ Mọi người lại than thiếu ngủ. Ai cũng than với vẻ rất vui.
 =que|Chuyến xe về quê|rep+4
 Có người gửi lên một bao khoai. Trên bao ghi số phòng cũ, chữ nắn nót.
 
-# doithu|Chuỗi căn hộ Lá Mạ|dai|d>=200 units>=8 done:sotdat|A:any|noxau=.5
+# doithu|Chuỗi căn hộ Lá Mạ|dai|d>=400 units>=10 done:sotdat|A:any|noxau=.5
 @a|3
 _: Cuối đường mọc lên một toà sáng trưng. Bảng ghi: "Lá Mạ. Sống xanh, sống sang, từ 2,9 triệu". Số điện thoại đuôi 99.
 A: Con đi coi thử. Đẹp thiệt. Cây trong sảnh bằng nhựa, con tưới rồi mới biết.
@@ -268,7 +268,7 @@ Hai bên cãi nhau vui về việc ai có mèo mập hơn. Hẻm 123 thắng, c�
 =rieng|Chỗ có người quen|sat*+5;rep+5
 Khách tới xem hỏi điểm khác nhau. Con nít trong sân trả lời hộ: "Bên đây kêu tên con".
 
-# metro|Tuyến metro qua hẻm|dai|d>=240 fl>=3|A:any;B:any|tre=.6
+# metro|Tuyến metro qua hẻm|dai|d>=600 fl>=4|A:any;B:any|tre=.6
 @a|3
 _: Hai hàng rào tôn dựng lên giữa đường. Trên rào vẽ một đoàn tàu đang cười.
 to: Ga sẽ cách mình ba trăm mét. Hoàn thành khi nào thì bảng ghi "sắp".
@@ -357,7 +357,7 @@ Người lạ năm đó giờ quen mặt. Mỗi mùa triều họ gửi tin hỏ
 =vach|Vạch nước trên tường|rep+1
 Vạch nước còn trên tường, cao tới đầu gối. Bên cạnh có người ghi ngày và chữ "ướt".
 
-# antoan|Cuộc tổng kiểm tra|dai|d>=220 fl>=3|A:any;B:any|nghiem=.5
+# antoan|Cuộc tổng kiểm tra|dai|d>=400 fl>=3|A:any;B:any|nghiem=.5
 @a|3
 _: Quận khác vừa có một đám cháy. Tin nhắn từ quê gửi lên cả buổi sáng, ai cũng hỏi cùng một câu.
 to: Tháng tới tổng kiểm tra nhà trọ. Tôi nói trước để khỏi ai trách.
@@ -399,7 +399,7 @@ Mỗi quý chuông reo một lần. Kỷ lục xuống sân là hai phút mườ
 =chac|Bình đỏ ở mỗi tầng|sat*+4;rep+2
 Không có gì xảy ra. Đó là cái kết ai cũng muốn.
 
-# daiket|Con hẻm mười năm|dai|big>=9 fl>=4|A:any;B:any;X:alum|quy=.5
+# daiket|Con hẻm mười năm|dai|big>=9 chin|A:any;B:any;X:alum|quy=.5
 @a|4
 _: Một bưu phẩm không ghi người gửi. Trong đó là bản vẽ Hẻm 123, từng phòng, từng người, cả chỗ con mèo hay nằm.
 may: Dì không gửi. Dì mà vẽ thì con mèo ra con heo.

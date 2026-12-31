@@ -21,7 +21,7 @@
 
 - Mười chương nối thành một mạch quanh số điện thoại đuôi 99, cô Lành và câu hỏi của Dì May. Mỗi hồi có tên, nhắc hồi trước, nêu tình huống và kết quả lựa chọn.
 - Ba nhà thuê đầu tiên có truyện riêng: chú Bảy Khoá, Hân và Duy, Hạ Vy.
-- Màn Cốt truyện (trong Tin nhắn). Xây tầng mở khoá theo chương.
+- Màn Cốt truyện (trong Tin nhắn). Xây tầng không khoá theo chương, truyện chỉ giúp xây rẻ hơn.
 - Bảng Xây dựng chia ba nhóm lợi ích, có số tiền mỗi phòng, thu chung mỗi tháng, thời gian hoàn vốn và hình pixel.
 - Bỏ Nội quy chung. Khách mới thì chọn cọc và thời hạn lúc ký; hết hợp đồng hay trễ tiền thì game nhắn tin hỏi lúc xảy ra.
 - Mỗi món trong Xây dựng là một dãy 3 đến 4 bậc (`CHAINS` trong `src/content/house.ts`), 21 dãy, mỗi bậc một hình pixel.
@@ -41,3 +41,14 @@
 - Hồ sơ khách: điểm hài lòng tháng này tăng giảm bao nhiêu, lý do tăng, lý do giảm (`satMonth` trong `src/core/home.ts`), và Quan hệ trong xóm.
 - Game tự dừng và mở bảng khi có chuyện cần quyết, trả lời xong chạy tiếp. Tắt được trong Cài đặt.
 - Đo 6 năm, 3 kiểu chơi: khoảng 2 tới 3 chuyện lẻ mỗi tháng, chưa tính các hồi cốt truyện và tin nhắn. Chuyện tình cảm đang chiếm khoảng 20 tới 32%, cao hơn mức nhắm 15%.
+
+## V5
+
+- Đồ riêng của khách (`src/core/baytri.ts`): mới tới có vali, thùng đồ, rồi bày dần theo nghề, sở thích và thời gian ở. Dọn đi thì mang theo, không tính vào vốn của chủ trọ.
+- Thế giới bên ngoài (`src/render/canh.ts`): nền xa, dãy nhà, dây điện, cây, sân, người và xe qua lại theo giờ. Sáu khu có nền khác nhau.
+- Khách tự xin đổi phòng (`src/core/doiphong.ts`): 13 lý do, giới thiệu tối đa ba phòng, báo giá ba lượt, hứa nâng cấp, ghi nhận, từ chối. Tiền tháng, cọc, hợp đồng, đồ đạc tự chuyển.
+- Khu trọ thứ hai (`src/core/khu.ts`): đủ 10 tầng thì mua được năm nơi. Mỗi khu là một ván đầy đủ nằm trong `g.lo`, chung ví, chạy ngầm mỗi giờ game. Người trông coi lo thu tiền, cho thuê, sửa đồ.
+- Album và thành tựu (`src/core/album.ts`, `src/render/anh.ts`) trong Tin nhắn, mục Kỷ niệm.
+- Điện thoại: lớp đệm cho nền và toà nhà khi nhìn xa, người ngoài khung nhìn cập nhật 4 lần mỗi giây, tự giảm độ nét khi dưới 25 khung mỗi giây.
+
+Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi chơi lâu dài; 9 ván mô phỏng 10 năm chưa chạy lại sau V5.

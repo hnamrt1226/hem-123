@@ -21,7 +21,8 @@ Mở http://localhost:5190
 
 | Lệnh | Việc |
 | --- | --- |
-| `npm test` | Toàn bộ test, gồm 9 ván mô phỏng 10 năm (khoảng 1 phút) |
+| `npm test` | Toàn bộ test, gồm 9 ván mô phỏng 10 năm (vài phút, tuỳ máy) |
+| `npx vitest run --exclude 'tests/long-*'` | Chỉ test nhanh, bỏ qua các ván mô phỏng |
 | `npm run build` | Đóng gói vào thư mục `dist` |
 | `npm run preview` | Xem bản đóng gói tại http://localhost:5191 |
 | `npm run play -- 390 844 .` | Máy tự chơi thử bằng Microsoft Edge, cần `npm run dev` đang chạy |
@@ -49,4 +50,5 @@ Cũng có thể kéo thả thư mục `dist` lên bất kỳ nơi chứa web tĩ
 - Câu nói trên đầu khách: `src/content/talk.ts`
 - Hướng dẫn chơi: `src/ui/guide.tsx`
 - Giá, cấp, phòng, hàng quán: `src/content/house.ts`
+- Khu trọ thứ hai: giá, khách ở `src/core/khu.ts`, chuyện riêng ở `src/content/khu.txt`
 - Danh sách nâng cấp còn bán: `SHOWSYS`, `SHOWDEC`, `SHOWROOF` ở cuối `house.ts`

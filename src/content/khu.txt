@@ -1,0 +1,76 @@
+% lam
+# k_dat1|Bà con hỏi mượn sân|khu:dat hh>=2|
+_: Nhà bên cạnh làm đám cưới, xin dựng rạp lấn qua sân mình một ngày.
+*Cho mượn||rep+3;sat*+1|Rạp dựng từ sáng. Cả nhà trọ được mời ba bàn.
+*Cho mượn, lấy tiền điện||cash+400;rep-1|Họ trả đủ bốn trăm, cười hơi gượng.
+*Từ chối||rep-2|Họ dựng rạp ngoài hẻm. Xe cộ phải đi vòng cả ngày.
+# k_dat2|Chung vách với nhà cũ|khu:dat hh>=2|A:any
+A: Bên hẻm cũ đang tập hát. Em ở bên này nghe rõ từng chữ.
+*Trồng hàng cây chắn tiếng||cash-900;mod.quiet+5x240;sat.A+5|Hàng tre cao dần. Tiếng hát còn một nửa.
+*Rủ hai bên hát chung||sat*+2;mod.quiet-3x40|Tối thứ bảy hai dãy nhà hát đối nhau.
+*Nhắc họ nhỏ tiếng||rep-1;sat.A+2|Họ vặn nhỏ, rồi hôm sau quên.
+# k_dat3|Cây xoài rụng trái|khu:dat m:4,5,6|
+_: Cây xoài già sát hàng rào rụng trái đầy sân, con nít hàng xóm trèo qua nhặt.
+*Hái chia cả xóm||sat*+3;rep+2|Hai mươi ký xoài, ba hũ mắm ruốc, hết trong một buổi chiều.
+*Bán cho cô đầu hẻm||cash+650|Cô trả sáu trăm rưỡi, hẹn mùa sau quay lại.
+*Đốn bớt cành||cash-300;mod.light+4x300;mod.green-3x300|Sân sáng hơn, bớt mát hơn.
+# k_tro1|Đường ống ba mươi tuổi|khu:tro hh>=2|
+_: Ống nước dãy trọ cũ rên ư ử suốt đêm. Thợ nói thay một lần cho xong.
+*Thay ống mới||cash-3500;sat*+4;mod.clean+5x700|Đêm đó lần đầu dãy trọ yên lặng.
+*Vá tạm||cash-600;sat*-1|Hết rên, chuyển qua huýt sáo.
+*Để đó||sat*-4|Khách bắt đầu đặt tên cho tiếng ống nước.
+# k_tro2|Khách cũ quay về|khu:tro|
+_: Một người từng ở đây mười năm trước ghé coi lại phòng xưa. Họ hỏi còn chỗ cho đứa cháu không.
+*Mời vô uống nước, nhận giới thiệu||refer1;rep+2|Đứa cháu gọi lại ngay trong tuần.
+*Xin chụp tấm hình treo ở cổng||rep+3|Tấm hình cũ treo ở cổng, ai đi qua cũng dừng coi.
+*Nói đang bận||rep-1|Họ đứng thêm một lúc ngoài cổng rồi đi.
+# k_tro3|Nợ của chủ cũ|khu:tro d>20|
+_: Có người tới đòi tiền sơn mà chủ cũ còn thiếu. Giấy tờ có thật, tên không phải tên bạn.
+*Trả giúp một nửa||cash-1200;rep+4|Người thợ sơn cảm ơn, sơn tặng cánh cổng.
+*Chỉ chỗ tìm chủ cũ||rep+1|Họ ghi địa chỉ, bắt tay rồi đi.
+*Mời ra ngoài||rep-3|Họ kể chuyện này ở quán cà phê suốt một tuần.
+# k_mt1|Đoàn quay phim thuê mặt tiền|khu:matien d>15|
+_: Một đoàn quay quảng cáo muốn mượn mặt tiền hai ngày, có đèn, có mưa nhân tạo.
+*Cho thuê trọn gói||cash+6000;sat*-3|Hai ngày mưa giữa trời nắng. Tiền vào đủ, khách đi cửa sau.
+*Cho thuê ban ngày thôi||cash+3000;sat*-1|Họ quay từ tám giờ tới năm giờ, dọn sạch rồi mới về.
+*Từ chối||sat*+1|Đoàn qua nhà đối diện. Khách nhà mình đứng coi miễn phí.
+# k_mt2|Vỉa hè bị nhắc|khu:matien cart|
+_: Phường nhắc hàng quán trước nhà lấn vạch sơn vỉa hè.
+*Kẻ vạch, làm giá để xe||cash-1500;rep+3;foot+3|Vỉa hè gọn, người đi bộ dừng lại nhiều hơn.
+*Dời hàng vô trong sân||foot-3|Đúng luật, vắng khách hơn chút.
+*Đóng phạt cho qua||cash-2000;rep-1|Biên lai kẹp vào sổ. Tháng sau có khi gặp lại.
+# k_mt3|Thương hiệu xin treo biển|khu:matien d>10|
+_: Hai thương hiệu cùng hỏi một chỗ treo biển, ai cũng muốn lớn hơn người kia.
+*Mời đấu giá||foot+2;mk.mb+4;cash+2500|Họ trả giá qua lại tới tối. Tiền giữ chỗ vào quỹ.
+*Chọn bên có đèn đẹp||foot+5;sat*+1|Tối tối mặt tiền sáng dịu, khách đứng chụp hình.
+*Không treo gì||sat*+2|Mặt tiền giữ nguyên cửa sổ và chậu cây.
+# k_dh1|Mùa nhập học|khu:daihoc m:8,9,10|
+_: Tân sinh viên kéo vali đi hỏi phòng từ sáng tới tối, có em đi cùng cả ba má.
+*Dán bảng giá rõ ràng ở cổng||refer2;rep+2|Ba má đọc bảng giá, gật đầu với nhau.
+*Nhờ sinh viên cũ dẫn khách||cash-500;refer3|Ba bạn áo xanh dẫn ba khách tới liền.
+*Cứ để khách tự hỏi||mk.ghep+3|Điện thoại reo tới khuya.
+# k_dh2|Tuần thi cuối kỳ|khu:daihoc m:1,5,6,12 hh>=3|A:any
+A: Tuần này tụi em thi. Đêm nào hành lang cũng có người đọc bài thành tiếng.
+*Mở bàn học ngoài sân, thêm đèn||cash-700;sat*+4;mod.desk+5x60|Sân thành thư viện, có cả người ngủ gục.
+*Nấu nồi cháo khuya||cash-300;sat*+3|Mười một giờ đêm, cả nhà húp cháo rồi học tiếp.
+*Nhắc giữ yên lặng||mod.quiet+6x30;sat.A+2|Bảng "Xin nhỏ tiếng" viết bằng bút lông xoá được.
+# k_dh3|Lễ tốt nghiệp|khu:daihoc m:6,7 hh>=2|A:any
+A: Em tốt nghiệp rồi. Em muốn chụp một tấm ở đây, chỗ em học bài bốn năm.
+*Mua bó hoa tặng||cash-250;sat.A+8;rep+2;scene.chuphinh|Bó hoa to hơn cái nón. Tấm hình có đủ cả xóm.
+*Đứng chụp chung||sat.A+5;scene.chuphinh|Có bạn trong hình là tấm được phóng to nhất.
+*Chúc mừng qua tin nhắn||sat.A+2|Tin nhắn được chụp màn hình lại.
+# k_kc1|Ba ca đổi giờ|khu:khucn hh>=2|
+_: Nhà máy đổi giờ ca. Từ tuần này nửa đêm cũng có người về, dắt xe, tắm, nấu mì.
+*Lắp đèn cảm biến, trải thảm hành lang||cash-1800;mod.quiet+6x365;sat*+2|Người về khuya đi êm như mèo.
+*Xếp ca đêm ở cùng một đầu dãy||mod.quiet+3x200;sat*-1|Dọn đồ mất một buổi, ngủ ngon cả năm.
+*Để họ tự nhắc nhau||sat*-2|Nhóm chat có thêm mười tin lúc hai giờ sáng.
+# k_kc2|Nhà máy tuyển người|khu:khucn d>15|
+_: Nhà máy đầu đường tuyển hai trăm công nhân, phòng nhân sự hỏi chỗ ở cho người mới.
+*Ký làm chỗ ở giới thiệu||refer2;mk.dan+6;rep+1|Tên nhà trọ nằm trong thư nhận việc.
+*Nhận khách, xin phí giới thiệu||refer1;cash+1000|Họ trả một khoản nhỏ, giới thiệu ít hơn.
+*Không cần||rep+0|Họ ghi tên dãy trọ kế bên.
+# k_kc3|Khói bay qua đường|khu:khucn hh>=2|
+_: Chiều nay gió đổi hướng, mùi sơn từ xưởng bay thẳng vô hành lang.
+*Gửi đơn cùng cả xóm||rep+2;sat*+2|Xưởng gắn thêm ống lọc sau hai tuần.
+*Trồng dãy cây chắn khói||cash-1400;mod.clean+5x500;mod.green+5x500|Dãy cây còn nhỏ mà đã xanh mắt.
+*Phát khẩu trang||cash-200;sat*-1|Cả hành lang như phòng mổ, chờ gió đổi chiều.

@@ -1,0 +1,5 @@
+import { expect, it } from 'vitest';
+import { muaThem, newGame, runDays, sangKhu } from '../src/core/engine';
+import { album } from '../src/core/album';
+import { today } from '../src/core/money';
+it('cột mốc tự vào album, ghi đúng người có mặt, mua khu mới cũng có ảnh, qua khu khác vẫn xem đủ', () => { const g = newGame({ seed: 5 }); g.cash += 5e9; g.cash0 += 5e9; g.b.floors = 10; g.goals.tang2 = today(g) - 400; runDays(g, 3); const L = album(g), moi = L.filter((a) => a.d >= today(g) - 3 && a.k === 'moc'); expect(L.find((a) => a.key === 'gtang2')!.who).toEqual([]); expect(moi.length).toBeGreaterThan(0); for (const a of moi) { expect(a.who.length).toBeGreaterThan(0); expect(a.tang).toBe(10); } expect(muaThem(g, 'daihoc')).toBe(''); runDays(g, 2); expect(g.goals.khu2).toBeDefined(); const n = album(g).length, x = sangKhu(g, 'daihoc'); expect(album(x).length).toBe(n); expect(album(x).some((a) => a.k === 'khu' && a.khu === 'daihoc')).toBe(true); for (let i = 1; i < n; i++) expect(album(x)[i - 1].d).toBeGreaterThanOrEqual(album(x)[i].d); }, 30000);

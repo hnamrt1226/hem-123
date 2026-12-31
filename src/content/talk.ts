@@ -21,7 +21,7 @@ export const GOOD: Partial<Record<Attr, string[]>> = {
 export const TASTESAY: Record<string, string[]> = {
   gon: ['Bớt được một món nữa là phòng thở được.', 'Dọn phòng xong thấy đời dễ hơn.'], songao: ['Góc này lên hình đẹp nè.', 'Chụp ba trăm tấm, đăng một tấm.'], yentinh: ['Suỵt.', 'Nút tai mình để đâu rồi?'], nguoilam: ['Cho em xin năm phút, đang họp.', 'File cuối, bản cuối, cuối thật.'],
   bepnuc: ['Bữa nay kho cá, xin lỗi cả tầng trước.', 'Ai có chanh cho xin một trái!'], reben: ['Cái này sửa lại xài thêm hai năm.', 'Rẻ là được, đẹp tính sau.'], vuicheo: ['Tối nay ai rảnh ra sân không?', 'Có ai chơi bài không? Chơi vui thôi!'], vuoncay: ['Húng quế ơi, lớn lẹ nha.', 'Tưới cây trước, tưới mình sau.'],
-  nhieudo: ['Món này lỡ sau này cần thì sao.', 'Mình mới mua thêm một cái thùng để đựng thùng.'], matlanh: ['Hai mươi bốn độ là chân lý.', 'Mở tủ lạnh đứng chút cho mát.'], mexe: ['Để rửa xe cái, mai trời mưa cũng rửa.', 'Tiếng máy hôm nay ngọt ghê.'], giutre: ['Con ơi, xuống khỏi đó!', 'Ăn hết chén này rồi mẹ cho ra sân.'],
+  nhieudo: ['Món này lỡ sau này cần thì sao.', 'Mình mới mua thêm một cái thùng để đựng thùng.'], matlanh: ['Hai mươi bốn độ là chân lý.', 'Mở tủ lạnh đứng chút cho mát.'], mexe: ['Để rửa xe cái, mai trời mưa cũng rửa.', 'Tiếng máy hôm nay ngọt ghê.'], giutre: ['Con ơi, xuống khỏi đó!', 'Ăn hết chén này rồi mới được ra sân nha.'],
   giatdo: ['Nắng rồi, giặt lẹ!', 'Mùi áo mới phơi là nhất.'], riengtu: ['Hôm nay không tiếp khách.', 'Đóng cửa lại là xong một ngày.'], nghesi: ['Nốt này cao quá, thôi hạ xuống.', 'La la la… à khoan, sai lời.'],
 };
 export const TIME: Record<string, string[]> = {
