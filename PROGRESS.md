@@ -88,3 +88,4 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - Góc phải chỉ còn tốc độ, bánh răng và nút loa nhỏ. Nút lên xuống tầng hiện từ 4 tầng. Ngắm nhà nằm trong Cài đặt.
 - Hợp đồng hàng quán chỉ còn tiền cố định hoặc phần trăm doanh thu. Bản lưu cũ có "sàn cộng %" tự đổi thành tiền cố định, bằng mức trung bình họ đã trả (`chuan` trong `src/core/save.ts`).
 - Cài đặt có thêm "Tự bỏ qua cảnh dẫn khách xem phòng", mặc định tắt.
+- Danh hiệu sáu bậc từ Dãy trọ nhỏ tới Chung cư mini cao cấp (`src/core/danh.ts`), xét mỗi tối 20 giờ, lên bậc có popup, cộng 3 tiếng lành mỗi bậc và cho đổi bảng hiệu. Điều kiện xem ở đầu bảng Xây dựng.

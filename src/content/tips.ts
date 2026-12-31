@@ -19,6 +19,7 @@ export const TIPS: Record<string, [string, string]> = {
   nguoi: ['Người thuê', 'Mọi người đang ở và đang hỏi phòng. Mặt buồn là sắp muốn đi, nên xem họ cần gì.'],
   ho: ['Hồ sơ khách', 'Khung Hài lòng tháng này cho biết điểm sẽ tăng hay giảm bao nhiêu. Mỗi lý do cộng hoặc trừ từ mức thường là 60, sửa lý do trừ nhiều nhất trước. Thấp quá lâu thì họ bỏ đi và mất cọc. Sắp hết hợp đồng hay trễ tiền thì có tin nhắn hỏi con.'],
   tre: ['Khách trễ tiền', 'Nhắc nhẹ thì người hay quên trả sớm hơn. Nhắc gắt thì lấy ngay phần họ đang có nhưng họ buồn. Cho khất thì tháng sau họ đóng dồn hai tháng, mỗi hoá đơn chỉ khất một lần.'],
+  danh: ['Danh hiệu', 'Đủ số tầng, số hộ và mức hài lòng thì nhà mình lên bậc, tiếng lành tăng theo. Đã lên thì không bị tụt.'],
   minh: ['Bảng hiệu nhà mình', 'Tên nhà trọ treo trên nóc nhà. Tên của con thì Dì và khách sẽ gọi. Đổi xong bấm Lưu.'],
   saoluu: ['Lưu và sao lưu', 'Game tự lưu khi con chơi. Mỗi tháng máy còn cất riêng một bản, lỡ tay thì quay lại được. Muốn chắc nữa thì tải tệp về máy, đổi điện thoại vẫn chơi tiếp.'],
   vay: ['Vay ngân hàng', 'Đủ năm điều kiện mới vay được. Mùng 1 mỗi tháng trả một khoản cố định, có dư thì trả thêm bao nhiêu cũng được cho mau hết nợ. Thiếu tiền trả là bị phí và mất tiếng.'],

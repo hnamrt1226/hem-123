@@ -1,7 +1,7 @@
 import type { Game } from './types';
 /** Người chơi: tên, nam hay nữ. Ván cũ chưa có thì gọi chung chung như trước. */
 export interface Me { n: string; nu: boolean }
-export const MAXN = 14, MAXH = 20;
+export const MAXN = 14, MAXH = 30;
 /** Bỏ khoảng trắng thừa, cắt theo số chữ cho phép */
 export const clean = (s: string, max: number) => [...s.normalize('NFC').replace(/[\p{C}\s]+/gu, ' ').trim()].slice(0, max).join('').trim();
 export const NAMES = { nam: ['Khoa', 'Tùng', 'Nam', 'Bảo', 'Hiếu', 'Long', 'Thịnh', 'An'], nu: ['Mai', 'Thảo', 'Linh', 'Ngọc', 'Trúc', 'My', 'Uyên', 'An'] };
