@@ -3,7 +3,7 @@ import { DEC, GIFTS } from '../content/house';
 import type { Attr, Game, HH, Invoice, Market, Unit } from './types';
 import { CTX, TRAIT } from '../content/people';
 import { CFG } from './config';
-import { addMonths, dayOf, fmtDay, startTick, tetDay, tickDay, tickMin, ym, ymd } from './cal';
+import { namThu, addMonths, dayOf, fmtDay, startTick, tetDay, tickDay, tickMin, ym, ymd } from './cal';
 import { clamp, pick, rnd } from './rng';
 import { collectReady, nid, owed, post, receive, today } from './money';
 import { bust, conH, homes, living, residents, U, vacant } from './home';
@@ -42,7 +42,7 @@ function chase(g: Game) {
   const d = today(g); for (const v of g.inv) { if (v.st !== 'open' || v.ready || v.defer) continue; const late = d - v.due, h = g.hhs[v.who]; if (!h) continue; if (v.kind === 'thue' && late === 2 && !openH(g, h.id, ['late', 'quit', 'leave'])) msg(g, { kind: 'late', title: `${h.name} trễ tiền phòng`, ref: h.id, data: { inv: v.key }, until: d + 5 }); }
   for (const h of living(g)) { const c = conH(g, h.id)!, old = g.inv.filter((v) => v.con === c.id && v.st === 'open' && !v.ready && d - v.due > 40); if (old.length && old.reduce((s, v) => s + owed(v), 0) > c.rent * .8 && !openH(g, h.id, ['quit', 'leave']) && !c.leave && d - (g.flags['no' + h.id] ?? -99) > 75) { g.flags['no' + h.id] = d; msg(g, { kind: 'quit', title: `${h.name} nợ đã lâu`, ref: h.id, until: d + 6, urgent: true }); } }
 }
-function yearEnd(g: Game) { const d = today(g), y = ymd(d).y - 1; g.yearly.push({ y, in: g.ys.in, out: g.ys.out, come: g.ys.come, go: g.ys.go, story: g.ys.story.slice(-8), units: homes(g).length }); g.ys = { come: 0, go: 0, story: [], in: 0, out: 0 }; g.flags.nam = d; info(g, `Sổ xóm năm ${y}`, `Một năm nữa đã qua. ${residents(g)} người đang gọi nơi này là nhà.`); }
+function yearEnd(g: Game) { const d = today(g), y = ymd(d).y - 1; g.yearly.push({ y, in: g.ys.in, out: g.ys.out, come: g.ys.come, go: g.ys.go, story: g.ys.story.slice(-8), units: homes(g).length }); g.ys = { come: 0, go: 0, story: [], in: 0, out: 0 }; g.flags.nam = d; info(g, `Sổ xóm năm ${namThu(y)}`, `Một năm nữa đã qua. ${residents(g)} người đang gọi nơi này là nhà.`); }
 function festive(g: Game) { const d = today(g), a = ymd(d), t = tetDay(a.y).day; if (d === t) { for (const h of living(g)) h.mods.push({ a: 5, until: d + 25, why: 'không khí Tết' }); g.scene = { id: 'phaohoa', t: g.tick, who: living(g).slice(0, 6).map((h) => h.id) }; g.chat.push({ d, m: 5, who: 'Dì May', look: 87, t: 'Mùng một. Cả nhà ăn Tết vui, nhớ khoá bếp trước khi về quê nghe.' }); } if (a.m === 12 && a.d === 24) g.scene = { id: 'chuphinh', t: g.tick, who: living(g).slice(0, 5).map((h) => h.id) }; }
 /** Một nhịp 10 phút. Mọi việc xảy ra theo giờ cố định nên ×1 và ×2 cho kết quả như nhau. */
 export function tick(g: Game): void {

@@ -1,4 +1,5 @@
 /** Album kỷ niệm: lấy từ những cột mốc đã có ngày thật trong ván, nên bản lưu cũ cũng có album. Người trong ảnh được ghi lại đúng ngày xảy ra. */
+import { namThu } from './cal';
 import type { Game } from './types';
 import { GOALSET } from './goals';
 import { KHUM, goc, moiKhu, tenKhu } from './khu';
@@ -13,7 +14,7 @@ function tho(g: Game): Tho[] {
   for (const [id, x] of Object.entries(g.done)) if (x.end !== 'gone' && ARC[id] && ['dai', 'rieng', 'lon'].includes(ARC[id].kind)) o.push({ key: 'c' + id, d: x.d, t: x.name, s: ARC[id].n, k: 'chuyen' });
   for (const [id, p] of Object.entries(g.soc?.p ?? {})) if (p.cuoi) { const A = g.people[p.a], B = g.people[p.b]; if (A && B) o.push({ key: 'l' + id, d: p.cuoi, t: `Đám cưới ${A.n} và ${B.n}`, s: 'Cưới ngay tại nhà trọ, cả xóm đi dự.', k: 'cuoi', ai: [p.a, p.b] }); }
   for (const [id, d] of Object.entries(g.muaNgay ?? {})) o.push({ key: 'k' + id, d, t: `Mua ${KHUM[id].n.toLowerCase()}`, s: KHUM[id].co + '.', k: 'khu' });
-  for (const y of g.yearly) o.push({ key: 'n' + y.y, d: g.anh?.['n' + y.y]?.d ?? Math.round(Date.UTC(y.y + 1, 0, 1) / 864e5), t: `Hết năm ${y.y}`, s: `${y.units} phòng, ${y.come} hộ tới, ${y.go} hộ đi.`, k: 'nam' }); return o;
+  for (const y of g.yearly) o.push({ key: 'n' + y.y, d: g.anh?.['n' + y.y]?.d ?? Math.round(Date.UTC(y.y + 1, 0, 1) / 864e5), t: `Hết năm ${namThu(y.y)}`, s: `${y.units} phòng, ${y.come} hộ tới, ${y.go} hộ đi.`, k: 'nam' }); return o;
 }
 const chan = (g: Game, id: string): Nguoi | null => { const p = g.people[id]; return p ? { id, n: p.n, look: p.look, job: p.job, age: p.age } : null; };
 /** Mỗi tối ghi lại ai đang có mặt cho các cột mốc vừa xảy ra trong ngày */

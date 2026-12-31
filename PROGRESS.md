@@ -84,3 +84,5 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - `src/render/nho.ts`: 18 cảnh nhỏ ngoài phố chỉ để ngắm. Thêm bốn kiểu người đi đường, trời mưa thì mặc áo mưa.
 - Nâng cấp trong phòng có ngay khi mua, không cần thợ, không cần phòng trống. Bản lưu cũ đang chờ thợ thì qua một ngày là xong.
 - Màn hình dọc: mép dưới dừng ở mặt đường, phần dư để cho trời.
+- Lịch trong game bắt đầu 1/1 năm 1. Bên trong vẫn tính bằng năm 2026 để có Tết đúng ngày, chỉ đổi cách hiện (`namThu`, `fmtDay` trong `src/core/cal.ts`). Bản lưu cũ hiện theo năm 1 và giữ nguyên ngày tháng.
+- Góc phải chỉ còn tốc độ, bánh răng và nút loa nhỏ. Nút lên xuống tầng hiện từ 4 tầng. Ngắm nhà nằm trong Cài đặt.

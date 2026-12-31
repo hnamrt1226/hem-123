@@ -1,9 +1,8 @@
 /** Khách nói gì: gom hoàn cảnh thật của người đó, rồi chọn câu trong kho thoai.txt. Không câu nào bịa ra chuyện không có. */
 import THOAI from '../content/thoai.txt?raw';
 import type { Game, HH, Person } from './types';
-import { startTick } from './cal';
 import { bienLv, bienNow } from './bien';
-import { ymd, tetDay, season, tickDay } from './cal';
+import { ymd, tetDay, season } from './cal';
 import { conH, hasSys, lift, living, U } from './home';
 import { dungChung, hongO, CHUNG } from './hong';
 import { HONGM, slotHong } from '../content/hong';
@@ -20,7 +19,6 @@ export const LOI: Record<string, Cau[]> = {}, DOI: Record<string, string[][]> = 
 const VP = /văn phòng|kế toán|lập trình|thiết kế|marketing|ngân hàng|hành chính|nhân sự|kỹ sư|kiểm toán|biên tập|công ty|telesale|lễ tân/i, THO = /thợ|công nhân|xây|phụ hồ|cơ khí|bốc|may|kho/i;
 const TEN = { cool: 'hong_cool', wc: 'hong_wc', bed: 'hong_bed' } as Record<string, string>, RIENG: Record<string, string> = { dien: 'hong_den', odien: 'hong_den', cuaket: 'hong_cua', khoa: 'hong_cua', tham: 'hong_dot', nuoctren: 'hong_dot', router: 'hong_net' };
 export const gioBuoi = (h: number) => (h < 5 || h >= 23 ? 'khuya' : h < 10 ? 'sang' : h < 14 ? 'trua' : h < 18 ? 'chieu' : 'toi');
-const DAU = tickDay(startTick());
 const nam = (g: Game, h: HH) => Math.floor((today(g) - h.since) / 365);
 /** Hoàn cảnh của một nhà lúc này, mỗi mục có sức nặng. Chuyện vừa xảy ra nặng hơn chuyện ngày thường. */
 export function hoanCanh(g: Game, h: HH, p: Person, hour: number): [string, number][] {
@@ -34,7 +32,7 @@ export function hoanCanh(g: Game, h: HH, p: Person, hour: number): [string, numb
   if (h.pet && h.petName) them('pet', 3); const b = bienNow(g); if (b) { them('bien_' + b.partner, 2.5); if (bienLv(g) >= 4 && b.lit && (hour >= 19 || hour < 5) && u.f <= 3) them('bien_led', 3); }
   // trí nhớ: chuyện chủ trọ đã làm với họ, càng mới càng hay nhắc
   for (const [re, k, lau, sw] of NHO) if (h.memo.some((x) => d - x.d < lau && re.test(x.t))) them(k, sw);
-  const n = nam(g, h); if (n >= 3) them('lau3', 2); if (n >= 1) them('lau1', 1.5); if (!g.khu && h.since <= DAU + 40 && g.b.floors >= 4) them('dau', 3); if (d - h.since < 20) them('moivo', 6); if (c.leave) them('sapdi', 9);
+  const n = nam(g, h); if (n >= 3) them('lau3', 2); if (n >= 1) them('lau1', 1.5); if (!g.khu && h.since <= (g.flags.start ?? 0) + 40 && g.b.floors >= 4) them('dau', 3); if (d - h.since < 20) them('moivo', 6); if (c.leave) them('sapdi', 9);
   if (lift(g) && u.f >= 2) them('maychi', .8); if (g.jobs.some((j) => j.kind === 'floor' && j.began !== null)) them('xay', 3); if (d - (g.flags.tangmoi ?? -999) < 30) them('xayxong', 4); if (hasSys(g, 'baove')) them('baove', 1); else if (hasSys(g, 'camera')) them('antoan', 1);
   if (h.sat >= 74) them('vui', 3); if (h.sat < 42) them('buon', 6); if (h.mem.some((i) => g.people[i]?.age === 'kid')) them('con', 3);
   for (const { P, o } of known(g, h)) if (o.h !== h) { const k = quanHe(g, P); if (k === 'cu' && d - (P.ex ?? 0) < 150) them('chiatay', 5); else if (LOI[k]) O.push([k + ':' + o.p.n, k === 'ban' ? 1.5 : 3]); }

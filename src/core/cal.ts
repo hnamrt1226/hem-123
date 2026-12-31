@@ -27,8 +27,10 @@ export function addMonths(day: number, n: number): number {
   const a = ymd(day), k = a.y * 12 + a.m - 1 + n, y = Math.floor(k / 12), m = (k % 12) + 1;
   return dayOf(y, m, Math.min(a.d, dim(y, m)));
 }
-export const fmtDay = (day: number, year = false) => { const a = ymd(day); return `${String(a.d).padStart(2, '0')}/${String(a.m).padStart(2, '0')}${year ? '/' + a.y : ''}`; };
-export const fmtYm = (k: string) => `${+k.slice(5)}/${k.slice(0, 4)}`;
+/** Trong máy vẫn dùng năm dương để tính Tết và thứ. Người chơi chỉ thấy năm 1, năm 2… */
+export const namThu = (y: number) => y - CFG.start.y + 1;
+export const fmtDay = (day: number, year = false) => { const a = ymd(day); return `${a.d}/${a.m}${year ? ' năm ' + namThu(a.y) : ''}`; };
+export const fmtYm = (k: string) => `${+k.slice(5)} năm ${namThu(+k.slice(0, 4))}`;
 export const startTick = () => dayOf(CFG.start.y, CFG.start.m, CFG.start.d) * CFG.ticksPerDay + (CFG.start.h * 60 + CFG.start.min) / 10;
 export const tickDay = (t: number) => Math.floor(t / CFG.ticksPerDay);
 export const tickMin = (t: number) => (t % CFG.ticksPerDay) * 10;

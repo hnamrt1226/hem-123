@@ -3,7 +3,7 @@ export const CFG = {
   saveVersion: 4,
   secondsPerDay: { 1: 24, 2: 12 } as Record<1 | 2, number>,
   ticksPerDay: 144, // 1 nhịp = 10 phút trong game
-  start: { y: 2026, m: 4, d: 16, h: 6, min: 30 },
+  start: { y: 2026, m: 1, d: 1, h: 6, min: 30 },
   cash: 38_000_000,
   baseCost: 1_400_000,
   dueDay: 5,
