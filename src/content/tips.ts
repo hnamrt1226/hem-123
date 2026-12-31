@@ -13,7 +13,7 @@ export const TIPS: Record<string, [string, string]> = {
   mat: ['Làm mát', 'Từ cấp 3 mới là máy lạnh. Khách cần máy lạnh chỉ nhận phòng từ cấp 3 trở lên. Nhiều máy lạnh thì nhớ nâng tải điện.'],
   xay: ['Xây dựng', 'Mỗi món có 3 đến 4 bậc, hình xếp từ thấp tới cao. Chạm vào hình để xem bậc đó lợi gì, làm xong bậc trước mới tới bậc sau. Có đủ tiền là xây tầng được, giá đã gồm móng, điện và nước nếu còn thiếu.'],
   tro: ['Dãy trọ khác', 'Nhà mình đủ lớn để nhận thêm dãy trọ khác. Trả phí mỗi tháng, chọn mức giá, tiền lời tự về. Dư tiền thì mua đứt để khỏi trả phí.'],
-  hang: ['Người bán hàng tới hỏi', 'Cho bán trong sân thì có thêm tiền mỗi tháng. Bán đêm và nhiều khói có thể làm khách khó chịu. Chỉnh tiền cố định, mức sàn, phần trăm và thời hạn rồi bấm đề nghị. Họ chê thì sẽ ra giá lại, tối đa 3 lượt.'],
+  hang: ['Người bán hàng tới hỏi', 'Cho bán trong sân thì có thêm tiền mỗi tháng. Bán đêm và nhiều khói có thể làm khách khó chịu. Chọn tiền cố định hay chia phần trăm, chọn thời hạn rồi bấm đề nghị. Họ chê thì sẽ ra giá lại, tối đa 3 lượt.'],
   bien: ['Cho treo biển', 'Mỗi lúc một biển trước nhà. Khách ở trọ thích hay ghét tuỳ tấm biển, gỡ xuống là hết. Muốn giá cao hơn thì nâng Biển quảng cáo trong Xây dựng.'],
   quan: ['Quầy trong sân', 'Xem quầy bán được bao nhiêu và khi nào hết hạn. Muốn dừng sớm thì mình hoàn phần tiền chưa dùng. Quầy bị lỗ sẽ không ký tiếp.'],
   nguoi: ['Người thuê', 'Mọi người đang ở và đang hỏi phòng. Mặt buồn là sắp muốn đi, nên xem họ cần gì.'],

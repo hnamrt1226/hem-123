@@ -113,27 +113,26 @@ export function stallOffer(g: Game, k: string, model?: string, name?: { n: strin
 export const pctHint = (g: Game, o: Offer, small = false) => clamp(Math.round((o.price * 100) / Math.max(1, forecast(g, { ...o, small }))), 1, 30);
 /** Dự báo khách dùng chung cho mọi phương án thuê để so sánh công bằng */
 export function forecast(g: Game, o: { model: string; spot: string; small?: boolean }) { const m = SHOP[o.model], sp = PITCH.find((p) => p.id === o.spot); return Math.round(m.cust * (sp?.k ?? 1.05) * CTX[g.ctx].foot * (1 + g.foot / 130) * (g.mk.foot / 100) * (o.small ? .86 : 1) * m.bill * 30); }
-export const feeOf = (mode: string, fee: number, pct: number, rev: number, base: number) => Math.round(mode === 'fix' ? fee : mode === 'pct' ? (rev * pct) / 100 : fee * .6 + Math.max(0, rev - base) * (pct / 100));
+export const feeOf = (mode: string, fee: number, pct: number, rev: number) => Math.round(mode === 'pct' ? (rev * pct) / 100 : fee);
 export const STALLMAX = 3;
 export const monthsOf = (o: Offer) => (o.months === 1 ? [1] : [3, 6, 12]);
 /** Mức họ kham nổi một tháng. Chia phần trăm thì hai bên cùng chịu lúc ế nên họ dễ chịu hơn. Ký lệch thời hạn họ muốn thì họ chặt hơn. */
-const stallLim = (g: Game, o: Offer, mode: 'fix' | 'pct' | 'min', small: boolean, months: number) => { const L = monthsOf(o), lech = Math.abs(L.indexOf(months) - L.indexOf(o.months)); return o.price * (1.08 + (1 - o.v!.hag) * .22) * (small ? .9 : 1) * (mode === 'pct' ? 1.12 : mode === 'min' ? 1.05 : 1) * (1 - lech * .05); };
+const stallLim = (g: Game, o: Offer, mode: 'fix' | 'pct', small: boolean, months: number) => { const L = monthsOf(o), lech = Math.abs(L.indexOf(months) - L.indexOf(o.months)); return o.price * (1.08 + (1 - o.v!.hag) * .22) * (small ? .9 : 1) * (mode === 'pct' ? 1.12 : 1) * (1 - lech * .05); };
 const CHU = ['Cô', 'Chú', 'Dì', 'Bác'];
 /** Họ xưng gì và gọi chủ trọ là gì */
 const vxung = (n: string) => { const t = n.split(' ')[0]; return CHU.includes(t) ? [t.toLowerCase(), 'con'] : t === 'Anh' || t === 'Chị' ? [t.toLowerCase(), 'em'] : ['tui', 'mình']; };
-export function acceptStall(g: Game, o: Offer, mode: 'fix' | 'pct' | 'min', price: number, small: boolean, pct = o.pct, months = o.months): 'ok' | 'no' | 'ban' {
-  if (!spotFree(g, o.spot, o)) return 'ban'; if (!monthsOf(o).includes(months)) months = o.months; pct = clamp(Math.round(pct), 1, 50); const f = forecast(g, { ...o, small }), cost = (k: number, p: number) => feeOf(mode, p, k, f, f * .8), lim = stallLim(g, o, mode, small, months);
+export function acceptStall(g: Game, o: Offer, mode: 'fix' | 'pct', price: number, small: boolean, pct = o.pct, months = o.months): 'ok' | 'no' | 'ban' {
+  if (!spotFree(g, o.spot, o)) return 'ban'; if (!monthsOf(o).includes(months)) months = o.months; pct = clamp(Math.round(pct), 1, 50); const f = forecast(g, { ...o, small }), cost = (k: number, p: number) => feeOf(mode, p, k, f), lim = stallLim(g, o, mode, small, months);
   if (cost(pct, price) > lim) {
     o.tries++; const [t, b] = vxung(o.v!.n), T = t[0].toUpperCase() + t.slice(1), K = [g.seed, o.id, o.tries, 'tra'] as const, r5 = (x: number) => Math.max(1e5, Math.floor(x / 5e4) * 5e4), giam = .9 + .04 * o.tries + rnd(...K) * .03;
     if (o.tries >= STALLMAX) { g.offers = g.offers.filter((x) => x !== o); o.back = undefined; o.note = pick([`Thôi ${t} đi hỏi chỗ khác. Cảm ơn ${b} nghen.`, `Tính hoài không ra, ${t} xin phép đi ${b} ơi.`], ...K, 'di'); return 'no'; }
     if (months !== o.months && cost(pct, price) <= stallLim(g, o, mode, small, o.months)) { o.back = { mode, price, pct, months: o.months }; o.note = `Ký ${months} tháng thì ${t} chưa dám. ${o.months} tháng được không ${b}?`; return 'no'; }
     if (mode === 'pct') { const k = Math.max(1, Math.min(pct - 1, Math.floor((lim * giam * 100) / f))); o.back = { mode, price, pct: k, months }; o.note = pick([`${pct}% thì ${t} bán không còn lời. ${k}% được không ${b}?`, `Trừ vốn, trừ gas, còn đâu ${pct}% nữa ${b}. ${k}% nha?`, `${T} tính rồi, ${k}% là vừa hai bên.`], ...K, 'p'); }
-    else if (mode === 'min') { let k = pct, p = price; const tran = lim * giam; while (k > 1 && cost(k, p) > tran && p * .6 <= tran * .75) k--; if (cost(k, p) > tran) p = r5(Math.max(1e5, tran - f * .2 * (k / 100))) / .6; o.back = { mode, price: p, pct: k, months }; o.note = p < price ? `Sàn ${short(price * .6)} nặng quá, tháng mưa ${t} lấy đâu ra. Sàn ${short(p * .6)}${k < pct ? `, chia ${k}%` : ''} nha ${b}?` : `Sàn vậy ${t} chịu, mà chia ${pct}% thì nhiều quá. ${k}% nha ${b}?`; }
     else { const p = Math.min(r5(lim * giam), price - 5e4); o.back = { mode, price: p, pct, months }; o.note = pick([`${short(price)} thì ${t} kham không nổi. ${short(p)} được không ${b}?`, `Bán cả tháng mới dư chút đỉnh. ${T} trả ${short(p)} nha ${b}?`, `Bớt cho ${t} còn ${short(p)}, ${t} dọn sạch mỗi tối.`], ...K, 'f'); }
     return 'no';
   }
   const d = today(g), c: StallCon = { id: nid(g, 's'), spot: o.spot, model: o.model, v: o.v!, from: o.from, to: o.to, days: 127, small, mode, fee: price, pct, start: d, end: addMonths(d, months), st: 'active', rev: 0, profit: 0, lossM: 0, blocked: 0, boom: [], hist: [] };
-  g.stalls.push(c); g.offers = g.offers.filter((x) => x !== o); if (mode !== 'pct') { const amt = prorate(mode === 'min' ? Math.round(price * .6) : price, d), v = issue(g, { con: c.id, who: c.v.id, at: c.spot, ym: ym(d), kind: 'san', label: `${SHOP[c.model].n} · ${fmtDay(d)}`, amt, due: d, meter: 'co' }); if (v) receive(g, v, amt, 'ký hợp đồng'); } bust(); return 'ok';
+  g.stalls.push(c); g.offers = g.offers.filter((x) => x !== o); if (mode !== 'pct') { const amt = prorate(price, d), v = issue(g, { con: c.id, who: c.v.id, at: c.spot, ym: ym(d), kind: 'san', label: `${SHOP[c.model].n} · ${fmtDay(d)}`, amt, due: d, meter: 'co' }); if (v) receive(g, v, amt, 'ký hợp đồng'); } bust(); return 'ok';
 }
 export function dailyStalls(g: Game, rain: number) {
   const d = today(g), w = d % 7; for (const s of g.stalls) { if (s.st !== 'active' || !(s.days & (1 << w))) continue; const m = SHOP[s.model], K = [g.seed, s.id, d] as const; const comp = g.stalls.filter((x) => x !== s && x.st === 'active' && (x.model === s.model || (SHOP[x.model].good === m.good && m.food))).length;
@@ -143,10 +142,9 @@ export function dailyStalls(g: Game, rain: number) {
 export function endStall(g: Game, s: StallCon, why: string) { if (s.st !== 'active') return; s.st = 'ended'; const d = today(g), v = g.inv.find((i) => i.con === s.id && i.ym === ym(d) && i.kind === 'san' && i.st === 'paid'); if (v && s.mode !== 'pct') { const a = ymd(d), n = dim(a.y, a.m), b = Math.round((v.amt * (n - a.d + 1)) / n); if (a.d > 1 && b > 0) post(g, 'san', -b, `Hoàn tiền sân ${SHOP[s.model].n} (${why})`, { at: s.spot }); } bust(); }
 /** Đầu tháng: chốt doanh thu tháng trước, phát hoá đơn tháng này */
 export function monthStalls(g: Game, prev: string, cur: string, due: number): StallCon[] {
-  const loss: StallCon[] = []; for (const s of g.stalls) { if (s.st !== 'active') continue; const f = forecast(g, s), nm = SHOP[s.model].n; let fee = s.mode === 'fix' ? s.fee : 0;
+  const loss: StallCon[] = []; for (const s of g.stalls) { if (s.st !== 'active') continue; const nm = SHOP[s.model].n; let fee = s.mode === 'fix' ? s.fee : 0;
     if (s.mode === 'pct') { fee = Math.round((s.rev * s.pct) / 100); issue(g, { con: s.id, who: s.v.id, at: s.spot, ym: prev, kind: 'san', label: `${nm} · ${s.pct}% doanh thu tháng ${+prev.slice(5)}`, amt: fee, due, meter: 'pt' }); }
-    if (s.mode === 'min') { const ex = Math.round(Math.max(0, s.rev - f * .8) * (s.pct / 100)); fee = Math.round(s.fee * .6) + ex; issue(g, { con: s.id, who: s.v.id, at: s.spot, ym: prev, kind: 'san', label: `${nm} · phần vượt tháng ${+prev.slice(5)}`, amt: ex, due, meter: 'pt' }); }
-    if (s.mode !== 'pct') issue(g, { con: s.id, who: s.v.id, at: s.spot, ym: cur, kind: 'san', label: `${nm} · tháng ${+cur.slice(5)}`, amt: s.mode === 'min' ? Math.round(s.fee * .6) : s.fee, due, meter: 'co' });
+    if (s.mode !== 'pct') issue(g, { con: s.id, who: s.v.id, at: s.spot, ym: cur, kind: 'san', label: `${nm} · tháng ${+cur.slice(5)}`, amt: s.fee, due, meter: 'co' });
     const pr = Math.round(s.profit - fee); s.v.cap = clamp(s.v.cap + pr * .4, -2e7, 2e8); s.hist.push({ m: prev, rev: Math.round(s.rev), profit: pr, fee }); if (s.hist.length > 12) s.hist.shift(); s.lossM = pr < 0 ? s.lossM + 1 : 0; if (s.lossM >= 2) loss.push(s); s.rev = 0; s.profit = 0; } return loss;
 }
 

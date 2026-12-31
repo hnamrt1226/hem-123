@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest';
-import { exportText, importText, KEEP, prune } from '../src/core/save';
+import { chuan, exportText, importText, KEEP, prune } from '../src/core/save';
 import { newGame, runDays } from '../src/core/engine';
+import { acceptStall, stallOffer } from '../src/core/estate';
 it('sao lưu: mỗi loại giữ đúng số bản, bỏ bản cũ nhất trước', () => { const K: string[] = []; for (let i = 1; i <= 9; i++) K.push(`k1:${1e12 + i}:auto:2026-0${i}`, `k1:${1e12 + i}:tay:`, `k1:${1e12 + i}:truoc:`); const del = prune(K), left = K.filter((k) => !del.includes(k)); for (const w of ['auto', 'tay', 'truoc'] as const) { const L = left.filter((k) => k.includes(`:${w}:`)); expect(L.length).toBe(KEEP[w]); expect(L.at(-1)).toContain(String(1e12 + 9)); } expect(prune(K.slice(0, 6))).toEqual([]); });
 it('tải về rồi mở lại thì y nguyên; tệp hỏng thì báo lỗi', () => { const g = newGame({ seed: 5 }); runDays(g, 40); expect(JSON.stringify(importText(exportText(g)))).toBe(JSON.stringify(g)); expect(() => importText('abc')).toThrow('Tệp hỏng'); expect(() => importText('{"a":1}')).toThrow(); expect(() => importText('null')).toThrow(); });
+it('bản lưu cũ có hợp đồng sàn cộng % thì đổi thành tiền cố định', () => { const g: any = newGame({ seed: 5 }); g.offers = []; const o = stallOffer(g, 'cu')!; acceptStall(g, o, 'fix', o.price, false); g.stalls[0].mode = 'min'; g.stalls.push({ ...g.stalls[0], id: 'zz', hist: [{ m: '2026-01', rev: 1, profit: 1, fee: 700_000 }, { m: '2026-02', rev: 1, profit: 1, fee: 900_000 }] }); chuan(g); expect(g.stalls.map((s: any) => s.mode)).toEqual(['fix', 'fix']); expect(g.stalls[1].fee).toBe(800_000); expect(g.stalls[0].fee).toBeLessThan(o.price); });

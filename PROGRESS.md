@@ -86,3 +86,5 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - Màn hình dọc: mép dưới dừng ở mặt đường, phần dư để cho trời.
 - Lịch trong game bắt đầu 1/1 năm 1. Bên trong vẫn tính bằng năm 2026 để có Tết đúng ngày, chỉ đổi cách hiện (`namThu`, `fmtDay` trong `src/core/cal.ts`). Bản lưu cũ hiện theo năm 1 và giữ nguyên ngày tháng.
 - Góc phải chỉ còn tốc độ, bánh răng và nút loa nhỏ. Nút lên xuống tầng hiện từ 4 tầng. Ngắm nhà nằm trong Cài đặt.
+- Hợp đồng hàng quán chỉ còn tiền cố định hoặc phần trăm doanh thu. Bản lưu cũ có "sàn cộng %" tự đổi thành tiền cố định, bằng mức trung bình họ đã trả (`chuan` trong `src/core/save.ts`).
+- Cài đặt có thêm "Tự bỏ qua cảnh dẫn khách xem phòng", mặc định tắt.

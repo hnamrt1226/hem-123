@@ -22,6 +22,9 @@ export function toV4(x: any): Game { if (x.v >= 4) return x; for (const u of x.b
 export function migrate(x: any): Game { if (x?.v >= 3) return toV4(x); if (!x || !Number.isFinite(x.cash)) throw Error('Không đọc được bản lưu cũ.'); const g = newGame({ seed: Number(x.seed) || 123, name: x.name }); const c = Math.max(0, Math.round(x.cash)); g.cash = g.cash0 = c; if (Array.isArray(x.rooms)) x.rooms.slice(0, 2).forEach((r: any, i: number) => { if (Number.isFinite(r?.rent)) g.con[i].rent = r.rent; }); g.flags.migrated = 1; g.flags.oldTurn = Number(x.turn ?? x.month ?? 0); return g; }
 /** Bổ sung cho bản lưu của các đợt trước: biển trên mái đổi sang biển trước nhà, đồ hư cũ thành phiếu sửa */
 export function chuan(x: any): Game {
+  // Kiểu "sàn cộng %" đã bỏ: hợp đồng cũ thành tiền cố định, bằng mức họ trả trung bình trước giờ
+  for (const s of x.stalls ?? []) if (s.mode === 'min') { const H = s.hist ?? [], tb = H.length ? H.reduce((a: number, h: any) => a + h.fee, 0) / H.length : s.fee * .8; s.mode = 'fix'; s.fee = Math.max(1e5, Math.round(tb / 5e4) * 5e4); }
+  for (const o of x.offers ?? []) if (o.back?.mode === 'min') { o.back = undefined; o.note = ''; }
   if (x.pol) x.pol.pet = true; const B = x.b, d = Math.floor(x.tick / 144), S = B.sys, bac: Record<string, string> = { bienlon2: 'bien4', bienlon3: 'bien5' };
   if (B.roof?.some((r: any) => r.id === 'bienlon')) { S.khungbien ??= { d }; S.bien3 ??= { d }; B.roof = B.roof.filter((r: any) => r.id !== 'bienlon'); } for (const k in bac) if (S[k]) { S.bien3 ??= { d }; S.bien4 ??= { d }; S[bac[k]] ??= S[k]; delete S[k]; }
   for (const j of x.jobs) if (j.k === 'bienlon') Object.assign(j, { kind: 'sys', k: 'bien3' }); else if (bac[j.k]) j.k = bac[j.k];
