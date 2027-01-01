@@ -9,7 +9,7 @@ import { clamp, pick, rnd } from './rng';
 import { collectReady, nid, owed, post, receive, today } from './money';
 import { bust, conH, homes, living, residents, U, vacant } from './home';
 import { appraise, makeHH, newGuest } from './guest';
-import { dailyStalls, freshFin, mkUnit, tienQuay, workDay } from './estate';
+import { dailyStalls, freshFin, mkUnit, tienCho, workDay } from './estate';
 import { dvTick } from './sanh';
 import { leTick } from './guixe';
 import { arrivals, auto, bizOffers, endings, info, thuNgay, tienMai, monthStart, moods, msg, openH, payments } from './life';
@@ -60,7 +60,7 @@ export function tick(g: Game, ngam = false): void {
   if (h === 8) { arrivals(g); if (!g.flags.tiem && d >= g.flags.start + 4) { g.flags.tiem = d; info(g, 'Mấy tiệm trong hẻm', 'Dì May dặn: kéo qua hai bên nhà, chạm vào tiệm để làm quen. Thân với người ta thì có ngày nhờ được việc.'); } } if (h === 9) { payments(g); chase(g); }
   if (h === 10) for (const j of workDay(g)) { info(g, `Xong: ${j.n}`, 'Đội thợ dọn đồ, để lại mùi sơn mới.'); g.flags.xong = d; }
   if (h === 11) { waitDay(g); bizOffers(g); } if (h === 12) director(g); if (h === 18) { socialDay(g); doiNgay(g, (x) => msg(g, { ...x, until: d + 12 })); } if (h === 20) { moods(g); xetDanh(g); if (!g.khu && g.b.floors >= 10 && !g.flags.mokhu) { g.flags.mokhu = d; info(g, 'Mười tầng rồi, tính chuyện xa hơn', 'Dì May nghe có mấy miếng đất rao bán. Bấm nút bản đồ ở góc phải để coi. Mua hay không tuỳ con, nhà này vẫn chạy bình thường.'); } if (!g.khu) for (const x of GOALSET) if (!g.goals[x.id] && x.ok(g)) { g.goals[x.id] = d; const gift = GIFTS.find((k) => !g.b.dec.includes(k)); if (gift) { g.b.dec.push(gift); bust(); } info(g, x.n, `${x.d}${gift ? ` Cả xóm góp tặng: ${DEC[gift].n.toLowerCase()}.` : ''}`); } }
-  if (h === 21) chup(g); tienQuay(g, h, rainOn(g, d)); tienMai(g, h); if (h === 22) { dailyStalls(g, rainOn(g, d)); thuNgay(g); } if (h === 23) expire(g); if (h > 5 && h < 24) ambient(g, h);
+  if (h === 21) chup(g); tienMai(g, h); if (h === 22) { dailyStalls(g, rainOn(g, d)); tienCho(g, rainOn(g, d)); thuNgay(g); } if (h === 23) expire(g); if (h > 5 && h < 24) ambient(g, h);
 }
 /** Mua thêm một khu trọ, trả về lý do nếu chưa được */
 export const muaThem = (g: Game, id: string) => muaKhu(g, id, newGame);

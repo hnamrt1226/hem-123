@@ -8,7 +8,7 @@ import { clamp, pick, rint, rnd, weighted } from './rng';
 import { addMonths, dim, fmtDay, nextFirst, season, ym, ymd } from './cal';
 import { CFG } from './config';
 import { bay } from './sanh';
-import { fmt, gop, invKey, issue, nid, owed, post, readyList, receive, today, collectReady, revOf, taxOf } from './money';
+import { fmt, gop, invKey, issue, nid, owed, post, readyList, receive, today, collectReady, revOf, taxOf, traDon } from './money';
 import { guiNgay, hetBac, muaBan } from './guixe';
 import { attrs, bikeCap, bikesNow, bust, conH, conOf, finish, hasSys, homes, incOf, tienIchThang, interest, living, lift, market, mood, rentNow, residents, U, vacant, capO } from './home';
 import { makeHH, newGuest, purge } from './guest';
@@ -55,14 +55,14 @@ export const GIOMAI: Record<string, number[]> = { cafe: [8, 15, 19], rap: [19, 2
 function mai(g: Game, id: string) { const ftf = CTX[g.ctx].foot * (1 + g.foot / 150); return ROOF[id].inc * (id === 'dienmt' ? 1 : (.5 + ftf * .5) * (id === 'cafe' && !lift(g) ? .5 : 1)) + incOf(g, id + '2') + incOf(g, id + '3'); }
 /** Khách lên sân thượng dùng thì quán mới có tiền */
 export function tienMai(g: Game, h: number) { for (const r of g.b.roof) if (GIOMAI[r.id]?.includes(h)) { const a = ymd(today(g)), x = Math.round(mai(g, r.id) / dim(a.y, a.m) / 3); gop(g, 'maymoc', x, 'Sân thượng', 'nha'); bay(g, r.id, x); } }
-/** 22 giờ mỗi ngày: sân thượng, tiện ích và tiền biển vào quỹ một phần tháng. Ván cũ vốn thu theo tháng thì lần đầu nhận bù các ngày đã qua. */
+/** 22 giờ mỗi ngày: sân thượng, tiện ích vào quỹ một phần tháng. Tiền biển dồn lại, tối cuối tháng mới vào. Ván cũ vốn thu theo tháng thì lần đầu nhận bù các ngày đã qua. */
 export function thuNgay(g: Game) {
   const d = today(g), a = ymd(d), n = dim(a.y, a.m), bu = g.flags.ngayThu === undefined ? a.d - 1 : 0; g.flags.ngayThu ??= d;
   let dv = tienIchThang(g), may = 0, quan = 0; for (const u of g.b.units) if (u.st === 'fac' && u.paid) { const f = FAC[u.k]; dv += Math.round((living(g).filter((h) => f.like.includes(h.taste)).length * .8 + living(g).length * .22) * f.fee); }
   for (const r of g.b.roof) if (GIOMAI[r.id]) quan += mai(g, r.id); else may += mai(g, r.id);
   const t = Math.round((may * (1 + bu) + quan * bu) / n); gop(g, 'dv', (dv * (1 + bu)) / n, 'Tiện ích', 'nha'); gop(g, 'maymoc', t, 'Sân thượng', 'nha'); if (t > 0 && g.b.roof.some((r) => r.id === 'dienmt')) bay(g, 'dienmt', t);
   guiNgay(g, n);
-  for (const s of g.signs) if (s.st === 'active' && s.ng !== undefined && d >= s.ng) { const x = Math.floor(s.price / n) + (a.d === 1 ? s.price % n : 0); gop(g, 'bien', x, `Biển ${partnerName(s.partner)}`, 'bien-' + s.spot); bay(g, s.id, x); }
+  for (const s of g.signs) if (s.st === 'active' && s.ng !== undefined && d >= s.ng) { const x = Math.floor(s.price / n) + (a.d === 1 ? s.price % n : 0); s.cho = (s.cho ?? 0) + x; if (a.d === n) { const t = traDon(g, s, 'bien', `Biển ${partnerName(s.partner)}`, 'bien-' + s.spot); if (t > 0) bay(g, s.id, t); } }
 }
 export function monthStart(g: Game) {
   const d = today(g), cur = ym(d), prev = ym(d - 1), due = d + CFG.dueDay - 1, pdim = ymd(d - 1).d;
@@ -120,7 +120,7 @@ export function splitHH(g: Game, h: HH) { const id = h.mem.pop()!, p = g.people[
 export function couple(g: Game, a: HH, b: HH) { if (join(g, a, b)) return; const P = meet(g, a.mem[0], b.mem[0]); if (P && !P.tinh) yeu(g, P); }
 export function refer(g: Game, n: number, k: string) { for (let i = 0; i < n; i++) { const v = vacant(g); if (!v.length) { g.flags.cho = (g.flags.cho ?? 0) + 1; continue; } newGuest(g, pick(v, g.seed, k, g.nid, i), `ref${g.nid}-${i}`); } }
 /* ---------- MỖI NGÀY ---------- */
-export function endings(g: Game) { const d = today(g); for (const c of [...g.con]) { if (c.st !== 'active') continue; if (c.leave && c.leave.day <= d) moveOut(g, c, c.leave); else if (c.end !== null && c.end <= d) { const h = g.hhs[c.h]; if (h.sat < 44) moveOut(g, c, { early: false, why: 'hết hợp đồng', refund: true }); else { c.term = g.pol.term || c.term; c.end = addMonths(d, c.term); c.asked = false; } } }
+export function endings(g: Game) { const d = today(g); for (const c of [...g.con]) { if (c.st !== 'active') continue; if (c.leave && c.leave.day <= d) moveOut(g, c, c.leave); else if (!c.leave && c.end !== null && c.end <= d) { const h = g.hhs[c.h]; if (h.sat < 44) moveOut(g, c, { early: false, why: 'hết hợp đồng', refund: true }); else { c.term = g.pol.term || c.term; c.end = addMonths(d, c.term); c.asked = false; } } }
   for (const s of g.stalls) if (s.st === 'active' && s.end <= d) { if (s.lossM > 0 || rnd(g.seed, s.id, d) < .22) { endStall(g, s, 'hết hợp đồng'); info(g, `${SHOP[s.model].n} trả chỗ`, `${s.v.n} hết hợp đồng, cảm ơn rồi dọn đi.`); } else s.end = addMonths(d, 6); } for (const s of g.signs) if (s.st === 'active' && s.end <= d) { if (s.spot !== 'bien' || rnd(g.seed, s.id, d) < .4) { endSign(g, s, 'hết hạn'); info(g, 'Gỡ biển ' + partnerName(s.partner), 'Hết hạn, bên họ không gia hạn.'); } else s.end = addMonths(d, 6); } }
 export function payments(g: Game) {
   const d = today(g), a = ymd(d); for (const h of living(g)) { if (h.payday === a.d || (h.payday > dim(a.y, a.m) && a.d === dim(a.y, a.m))) h.buf = Math.min(h.inc * 6, h.buf + h.inc * (.4 + rnd(g.seed, h.id, d) * .06)); }

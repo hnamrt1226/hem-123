@@ -1,8 +1,9 @@
+import { ymd } from '../src/core/cal';
 import { expect, it } from 'vitest';
 import { newGame, runDays } from '../src/core/engine';
 import { bust, conH, homes, living } from '../src/core/home';
 import { reconcile, today } from '../src/core/money';
-import { chinhGia, deNghiChuyen, giuLai, khongGiaHan, moiCuoiThang, moiNgay, phongChuyen, raoTruoc, tinhMoi } from '../src/core/hopdong';
+import { chinhGia, deNghiChuyen, giuLai, khongGiaHan, moiCuoiThang, moiDen, tronThang, phongChuyen, raoTruoc, tinhMoi } from '../src/core/hopdong';
 import { acceptSign, bienLv, bienNow, dotBien, endSign, signOffer, treo } from '../src/core/bien';
 import { BIENLV, PARTNER } from '../src/content/bien';
 import { TROM } from '../src/content/trom';
@@ -16,7 +17,7 @@ const Z = { cash: 0, esc: 0 }, G = (s = 3) => { const g = newGame({ seed: s }); 
 
 it('mời dọn đi: tính đúng tiền, báo trước thì đổi ý được, sổ vẫn khớp', () => {
   const g = G(), h = living(g)[0], c = conH(g, h.id)!; g.arcs = []; c.end = today(g) + 100; const T = tinhMoi(g, h); expect(T.hd).toBe(true); expect(T.con).toBe(100); expect(T.coc).toBe(c.dep); expect(T.boi).toBeGreaterThan(0);
-  expect(khongGiaHan(g, h)).toBeTruthy(); expect(c.leave!.day).toBe(c.end); h.sat = 90; giuLai(g, h); c.leave = null; expect(moiNgay(g, h)).toBeTruthy(); expect(c.leave!.day - today(g)).toBeLessThanOrEqual(3); raoTruoc(g, c.u); runDays(g, 5); expect(c.st).not.toBe('active'); expect(reconcile(g)).toEqual(Z); });
+  expect(khongGiaHan(g, h)).toBeTruthy(); expect(c.leave!.day).toBe(tronThang(c.end)); h.sat = 90; giuLai(g, h); c.leave = null; const k = g.cash; expect(moiDen(g, h)).toContain('Đã đền'); expect(k - g.cash).toBe(T.boi); expect(ymd(c.leave!.day).d).toBe(1); expect(c.leave!.day - today(g)).toBeGreaterThanOrEqual(7); raoTruoc(g, c.u); runDays(g, c.leave!.day - today(g) - 1); expect(c.st).toBe('active'); runDays(g, 1); expect(c.st).not.toBe('active'); expect(reconcile(g)).toEqual(Z); });
 it('hỏi khách ở hết tháng: không ép, có thể xin hỗ trợ', () => { const kq = new Set<string>(); for (let s = 1; s < 40; s++) { const g = G(s), h = living(g)[0]; if (!h) continue; const c = conH(g, h.id)!; g.arcs = []; c.end = today(g) + 200; const r = moiCuoiThang(g, h); kq.add(r.ok ? 'ok' : r.xin ? 'xin' : 'ko'); if (r.xin) { moiCuoiThang(g, h, r.xin); expect(reconcile(g)).toEqual(Z); } } expect(kq.size).toBeGreaterThan(1); });
 it('chỉnh giá: giảm thì được liền, tăng quá thì khách từ chối, tiền đã đóng không đổi', () => { const g = G(), h = living(g)[0], c = conH(g, h.id)!, r = c.rent, paid = g.inv.filter((v) => v.st === 'paid').map((v) => v.amt); const a = chinhGia(g, h, r - 1e5, 3); expect(a.ok).toBe(true); expect(g.inv.filter((v) => v.st === 'paid').map((v) => v.amt)).toEqual(paid); const g2 = G(4), h2 = living(g2)[0], c2 = conH(g2, h2.id)!; expect(chinhGia(g2, h2, c2.rent * 3).ok).toBe(false); expect(c2.rent).toBeLessThan(c2.rent * 3); });
 it('đề nghị đổi phòng thì cọc và sổ vẫn khớp', () => { for (let s = 1; s < 12; s++) { const g = G(s), h = living(g)[0], L = h ? phongChuyen(g, h) : []; if (!L.length) continue; const r = deNghiChuyen(g, h, L[0].u.id, 9e5, true, true); expect(r.say).toBeTruthy(); if (r.ok) expect(conH(g, h.id)!.u).toBe(L[0].u.id); expect(reconcile(g)).toEqual(Z); } });

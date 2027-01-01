@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import { CHAINS, SYS } from '../src/content/house';
 import { newGame, runDays } from '../src/core/engine';
-import { bust, conOf, homes, market, nhaO, tienIchThang, tiMon, tiNha } from '../src/core/home';
+import { bust, conOf, homes, living, market, nhaO, residents, tienIchThang, tiMon, tiNha } from '../src/core/home';
 import { buyUp, chuTi, sysGain, upOf } from '../src/core/estate';
 import { chuan } from '../src/core/save';
 import { reconcile, today } from '../src/core/money';
@@ -17,9 +17,15 @@ it('tiện ích tự vào quỹ mỗi tối, đủ một tháng đúng bằng s�
 });
 it('ván cũ: tách đồ dùng chung khỏi tiền phòng đúng một lần, tổng thu gần như cũ', () => {
   const g = newGame({ seed: 5 }); for (const c of CHAINS) for (const id of c.ids.slice(0, 2)) if (SYS.some((s) => s.id === id)) g.b.sys[id] = { d: 1 }; bust(); delete (g.flags as Record<string, number>).tienich; for (const c of g.con) c.rent = 45e5; const cu = g.con.reduce((s, c) => s + c.rent, 0), x = chuan(structuredClone(g)), moi = x.con.reduce((s, c) => s + c.rent, 0);
-  expect(moi).toBeLessThan(cu); const tong = (moi + tienIchThang(x)) / cu; expect(tong).toBeGreaterThan(.85); expect(tong).toBeLessThan(1.15); expect(reconcile(x)).toEqual(reconcile(g)); const y = chuan(structuredClone(x)); expect(y.con.map((c) => c.rent)).toEqual(x.con.map((c) => c.rent));
+  expect(moi).toBeLessThan(cu); /* máy giặt trước giờ vẫn thu riêng, không nằm trong tiền phòng */ const giat = ['maygiat', 'maygiat2', 'maygiat3'].reduce((s, k) => s + (x.b.sys[k] ? sysGain(x, k) : 0), 0), tong = (moi + tienIchThang(x) - giat) / cu; expect(tong).toBeGreaterThan(.85); expect(tong).toBeLessThan(1.15); expect(reconcile(x)).toEqual(reconcile(g)); const y = chuan(structuredClone(x)); expect(y.con.map((c) => c.rent)).toEqual(x.con.map((c) => c.rent));
 });
-it('mọi món tiện ích đều là tiền mỗi nhà nhân số nhà đang ở; thêm khách thì tăng, trống phòng thì giảm', () => {
-  const g = newGame({ seed: 5 }); g.cash = 9e9; for (const id of ['router', 'bep1', 'maygiat', 'maicach', 'hang1', 'sanphoi', 'sanhdep']) { const c = CHAINS.find((q) => q.ids.includes(id))!, a = tienIchThang(g), x = sysGain(g, id); expect(x, id).toBe(tiMon(g, id) * nhaO(g)); expect(chuTi(g, id)).toContain(`×\u00a0${nhaO(g)}\u00a0nhà`); expect(buyUp(g, upOf(g, c, id)), id).toBe(true); if (g.b.sys[id]) expect(tienIchThang(g) - a, id).toBe(x); }
-  const n = nhaO(g), t = tienIchThang(g); expect(t).toBe(tiNha(g) * n); g.con.find((c) => c.st === 'active')!.st = 'ended'; bust(); expect(nhaO(g)).toBe(n - 1); expect(tienIchThang(g)).toBe(tiNha(g) * (n - 1));
+it('món chung nhân theo nhà đang ở, căn hộ 1,4 lần; mái chỉ tầng trên cùng, thang máy từ tầng 3; máy giặt theo người và có trần', () => {
+  const g = newGame({ seed: 5 }), n = nhaO(g); expect(n).toBe(2); expect(sysGain(g, 'router')).toBe(tiMon(g, 'router') * n); expect(chuTi(g, 'router')).toContain(`×\u00a0${n}\u00a0nhà`);
+  expect(sysGain(g, 'maicach')).toBe(tiMon(g, 'maicach') * n); expect(sysGain(g, 'thangmay1')).toBe(0); g.b.floors = 3; bust(); expect(sysGain(g, 'maicach')).toBe(0);
+  const u = homes(g).find((x) => conOf(g, x.id))!; u.f = 2; bust(); expect(sysGain(g, 'maicach')).toBe(tiMon(g, 'maicach')); expect(sysGain(g, 'thangmay1')).toBe(tiMon(g, 'thangmay1')); u.w = 2; bust(); expect(sysGain(g, 'thangmay1')).toBe(Math.round(tiMon(g, 'thangmay1') * 1.4)); expect(sysGain(g, 'router')).toBe(Math.round(tiMon(g, 'router') * 2.4)); expect(chuTi(g, 'router')).toContain('1 căn hộ tính 1,4');
+  const r = residents(g); expect(sysGain(g, 'maygiat')).toBe(Math.round((650e3 * (.35 + r / 22)) / 1e4) * 1e4); for (let i = 0; i < 60; i++) living(g)[0].mem.push(living(g)[0].mem[0]); bust(); expect(sysGain(g, 'maygiat')).toBe(1_040_000); expect(chuTi(g, 'maygiat')).toContain('mức trần');
+});
+it('thêm món thì tổng tăng đúng số đã ghi, trống phòng thì giảm', () => {
+  const g = newGame({ seed: 5 }); g.cash = 9e9; for (const id of ['router', 'bep1', 'maygiat', 'maicach', 'hang1', 'sanphoi', 'sanhdep']) { const c = CHAINS.find((q) => q.ids.includes(id))!, a = tienIchThang(g), x = sysGain(g, id); expect(buyUp(g, upOf(g, c, id)), id).toBe(true); if (g.b.sys[id]) expect(tienIchThang(g) - a, id).toBe(x); }
+  const t = tienIchThang(g), m = sysGain(g, 'maygiat'), o = homes(g).filter((u) => conOf(g, u.id)); expect(t).toBe(o.reduce((s, u) => s + tiNha(g, u), 0) + m); g.con.find((c) => c.st === 'active')!.st = 'ended'; bust(); expect(tienIchThang(g)).toBeLessThan(t);
 });

@@ -23,7 +23,7 @@ export const owns = (g: Game, id: string) => hasSys(g, id) || g.b.dec.includes(i
 /** Bậc đang có của một dãy, 0 là chưa có gì */
 export const rank = (g: Game, ids: string[]) => { for (let i = ids.length; i > 0; i--) if (owns(g, ids[i - 1])) return i; return 0; };
 /** Tiền thu thêm mỗi tháng của một bậc trên */
-export const incOf = (g: Game, id: string) => { const x = INC[id]; return !x ? 0 : x[0] * (x[1] === 'deu' ? 1 : .5 + CTX[g.ctx].foot * (1 + g.foot / 150) * .5); };
+export const incOf = (g: Game, id: string) => { const x = INC[id]; return !x ? 0 : x[0] * (x[1] === 'deu' ? 1 : x[1] === 'nguoi' ? Math.min(1.6, .35 + residents(g) / 22) : .5 + CTX[g.ctx].foot * (1 + g.foot / 150) * .5); };
 export const lift = (g: Game) => (hasSys(g, 'thangmay2') ? 2 : hasSys(g, 'thangmay1') ? 1 : 0);
 /** ô (tầng, cột) thuộc căn nào */
 export const cellUnit = (g: Game, f: number, c: number) => g.b.units.find((u) => f >= u.f && f < u.f + u.h && c >= u.c && c < u.c + u.w);
@@ -114,10 +114,18 @@ const r10 = (x: number) => Math.round(x / 1e4) * 1e4;
 export const tiMon = (g: Game, id: string) => (SYSV[id] ? Math.max(1e4, r10(SYSV[id] * CTX[g.ctx].price * 1.8)) : DEC[id] ? r10(DEC[id].inc / 10) : 0);
 /** Số nhà đang ở, tiện ích nhân theo số này */
 export const nhaO = (g: Game) => homes(g).filter((u) => conOf(g, u.id)).length;
-/** Mỗi nhà đang ở đóng tiện ích bao nhiêu một tháng, cộng mọi món đã có */
-export const tiNha = (g: Game) => Object.keys(g.b.sys).reduce((s, k) => s + tiMon(g, k), 0) + g.b.dec.reduce((s, k) => s + tiMon(g, k), 0) + g.b.units.reduce((s, x) => s + (x.st === 'fac' ? r10((FACV[x.k] ?? 20e3) * 1.8) : 0), 0);
-/** Cả mục Tiện ích mỗi tháng = tiền mỗi nhà × số nhà đang ở */
-export const tienIchThang = (g: Game) => Math.max(0, tiNha(g)) * nhaO(g);
+/** Món này có ích cho phòng nào: mái chỉ tầng trên cùng, thang máy từ tầng 3 trở lên, còn lại là cả nhà */
+export const tiCho = (g: Game, id: string, u: Unit) => (MAI.includes(id) ? u.f === g.b.floors - 1 : !id.startsWith('thangmay') || u.f >= 2);
+export const MAI = ['maicach', 'mai2', 'mai3'];
+/** Căn hộ đóng gấp 1,4 lần phòng thường */
+const heO = (u: Unit) => (u.w > 1 ? 1.4 : 1), coO = (g: Game) => homes(g).filter((u) => conOf(g, u.id)), tong = (L: Unit[]) => L.reduce((s, u) => s + heO(u), 0);
+/** Một món thu mỗi tháng bao nhiêu: máy giặt theo số người ở và có mức trần, món khác theo từng nhà dùng được */
+export const tiThang = (g: Game, id: string) => (INC[id]?.[1] === 'nguoi' ? r10(incOf(g, id)) : tiMon(g, id) * tong(coO(g).filter((u) => tiCho(g, id, u))));
+const facTi = (g: Game) => g.b.units.reduce((s, x) => s + (x.st === 'fac' ? r10((FACV[x.k] ?? 20e3) * 1.8) : 0), 0);
+/** Tiện ích một phòng đóng mỗi tháng, chưa kể máy giặt */
+export const tiNha = (g: Game, u: Unit) => ([...Object.keys(g.b.sys), ...g.b.dec].reduce((s, k) => s + (tiCho(g, k, u) ? tiMon(g, k) : 0), 0) + facTi(g)) * heO(u);
+/** Cả mục Tiện ích mỗi tháng */
+export const tienIchThang = (g: Game) => Math.max(0, Math.round([...Object.keys(g.b.sys), ...g.b.dec].reduce((s, k) => s + tiThang(g, k), 0) + facTi(g) * tong(coO(g))));
 /** Tính thử với hạng mục khác mà không đụng vào phòng thật */
 export function withFin<T>(u: Unit, fin: Unit['fin'], fn: () => T): T { const old = u.fin; u.fin = fin; bust(); try { return fn(); } finally { u.fin = old; bust(); } }
 /** mức hút khách theo giá: 1 là đúng giá */

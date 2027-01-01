@@ -15,36 +15,40 @@ const loi = (g: Game, h: HH, L: string[], k: string) => noi(g, pick(L, g.seed, h
 const mod = (g: Game, h: HH, a: number, n: number, why: string) => { h.mods = h.mods.filter((x) => x.why !== why); h.mods.push({ a, until: today(g) + n, why }); };
 
 /* ---------- MỜI DỌN ĐI ---------- */
-export interface Moi { hd: boolean; con: number; coc: number; boi: number; hoan: number; no: number; chi: number; du: boolean; ngay: number }
-/** Tiền nong nếu mời dọn ngay. Cọc, đền và tiền chưa ở đều lấy từ ví, no là khoản khách còn thiếu được trừ vào cọc. */
+export interface Moi { hd: boolean; con: number; coc: number; boi: number; no: number; du: boolean; ngay: number }
+/** Tiền nong nếu đền hợp đồng để khách dọn cuối tháng. Tiền đền trả liền, cọc trả lúc họ giao chìa khoá. */
 export function tinhMoi(g: Game, h: HH): Moi {
-  const c = conH(g, h.id)!, d = today(g), hd = !!c.end && c.end > d, ngay = d + 2, a = ymd(ngay), k = ym(ngay), n = dim(a.y, a.m); let hoan = 0;
-  for (const v of g.inv) if (v.con === c.id && v.kind === 'thue' && v.paid > 0 && v.ym >= k) hoan += v.ym === k ? Math.min(v.paid, Math.round((rentNow(g, c) * (n - a.d + 1)) / n)) : v.paid;
-  const boi = hd ? c.dep || c.rent : 0, no = g.inv.reduce((s, v) => s + (v.con === c.id && v.st === 'open' ? owed(v) : 0), 0); const chi = boi + hoan + Math.max(0, c.dep - no); return { hd, con: hd ? c.end! - d : 0, coc: c.dep, boi, hoan, no, chi, du: g.cash >= chi, ngay };
+  const c = conH(g, h.id)!, d = today(g), ngay = cuoiThang(g), hd = !!c.end && c.end > ngay, boi = hd ? c.dep || c.rent : 0, no = g.inv.reduce((s, v) => s + (v.con === c.id && v.st === 'open' ? owed(v) : 0), 0);
+  return { hd, con: c.end ? Math.max(0, c.end - d) : 0, coc: c.dep, boi, no, du: g.cash >= boi, ngay };
 }
 /** Cuối tháng gần nhất còn đủ một tuần để khách thu xếp */
 export const cuoiThang = (g: Game) => { const d = today(g), n = nextFirst(d); return n - d >= 7 ? n : nextFirst(n); };
+/** Hết hạn giữa tháng thì khách ở thêm cho trọn tháng rồi mới giao phòng */
+export const tronThang = (day: number) => (ymd(day).d === 1 ? day : nextFirst(day));
+/** Ngày dọn tính là 0 giờ mùng 1, nói với người chơi là ngày cuối của tháng trước */
+export const ngayDi = (day: number, nam = false) => fmtDay(ymd(day).d === 1 ? day - 1 : day, nam);
 const buon = (g: Game, h: HH, a: number) => { mod(g, h, -a, 60, 'bị mời dọn đi'); for (const x of living(g)) if (x !== h && (x.rel[h.id] ?? 0) > 20) mod(g, x, -3, 45, 'hàng xóm bị mời dọn đi'); };
 /** Người ở sẵn từ trước khi mình về trông nhà */
 export const nguoiCu = (g: Game, h: HH) => { const c = conH(g, h.id); return !!c && c.start < g.flags.start; };
 /** Người ở sẵn mà chuyện riêng còn dang dở thì chưa mời đi được, xong chuyện là mời thoải mái */
 export const dangChuyen = (g: Game, h: HH) => nguoiCu(g, h) && !!h.cast && g.arcs.some((a) => a.id === h.cast);
-export function moiNgay(g: Game, h: HH): string {
-  const c = conH(g, h.id); if (!c || c.leave || dangChuyen(g, h)) return ''; const T = tinhMoi(g, h); if (!T.du) return ''; const d = today(g); if (T.boi) { post(g, 'chuyen', -T.boi, `Bồi thường mời dọn sớm · ${h.name}`, { at: c.u }); h.buf += T.boi; }
-  c.leave = { day: d + 1 + Math.floor(rnd(g.seed, h.id, d, 'moi') * 3), early: false, why: 'chủ trọ mời dọn', refund: true, moi: 'a' }; buon(g, h, T.hd ? 12 : 7); g.rep = clamp(g.rep - (h.sat > 60 ? 2 : 1)); nho(g, h, 'Bị mời dọn đi'); bust();
-  return `${loi(g, h, ['Dạ… để em gom đồ. Hơi bất ngờ chút.', 'Em hiểu rồi. Em xin vài bữa kiếm chỗ.', 'Vậy là em phải đi thiệt hả?'], 'a')}\n\n${h.name} dọn đi ngày ${fmtDay(c.leave.day)}. ${T.boi ? `Đã đền ${fmt(T.boi)} vì hợp đồng còn hạn. ` : ''}${c.dep ? 'Cọc và tiền' : 'Tiền'} phòng dư tính khi trả chìa khoá.`;
+/** Đền hợp đồng thì khách chắc chắn dọn, cũng vào cuối tháng */
+export function moiDen(g: Game, h: HH): string {
+  const c = conH(g, h.id); if (!c || c.leave || dangChuyen(g, h)) return ''; const T = tinhMoi(g, h); if (!T.hd || !T.du) return ''; post(g, 'chuyen', -T.boi, `Đền hợp đồng mời dọn sớm · ${h.name}`, { at: c.u }); h.buf += T.boi;
+  c.leave = { day: T.ngay, early: false, why: 'chủ trọ mời dọn', refund: true, moi: 'a' }; buon(g, h, 12); g.rep = clamp(g.rep - (h.sat > 60 ? 2 : 1)); nho(g, h, 'Bị mời dọn đi'); bust();
+  return `${loi(g, h, ['Dạ… để em gom đồ. Hơi bất ngờ chút.', 'Em hiểu rồi. Em tranh thủ kiếm chỗ.', 'Vậy là em phải đi thiệt hả?'], 'a')}\n\nĐã đền ${fmt(T.boi)}. ${h.name} ở tới hết ngày ${ngayDi(T.ngay)}.${c.dep ? ' Cọc trả lại lúc họ giao chìa khoá.' : ''}`;
 }
 /** Khách có chịu kết thúc sớm vào cuối tháng không. 0 là chịu, số dương là xin hỗ trợ, -1 là không chịu. */
 export function yCuoiThang(g: Game, h: HH): number { const c = conH(g, h.id)!, T = TRAIT[dau(g, h).trait], x = rnd(g.seed, h.id, ym(today(g)), 'yct') + (T.flake - .8) * .25 + (h.sat < 45 ? .25 : 0) - (h.sat > 70 ? .15 : 0); return x > .62 ? 0 : x > .22 ? r5(c.rent * (.4 + T.hag * .5)) : -1; }
 export function moiCuoiThang(g: Game, h: HH, tra = 0): { ok: boolean; say: string; xin?: number } {
-  const c = conH(g, h.id); if (!c || c.leave || dangChuyen(g, h)) return { ok: false, say: '' }; const d = today(g), day = cuoiThang(g), hd = !!c.end && c.end > day, chot = (s: string) => { c.leave = { day, early: false, why: 'chủ trọ mời dọn', refund: true, moi: 'b' }; mod(g, h, -4, 40, 'bị mời dọn đi'); nho(g, h, 'Được báo trước là sẽ trả phòng'); bust(); return { ok: true, say: `${s}\n\n${h.name} ở tới ${fmtDay(day)}.${c.dep ? ' Cọc trả lại sau khi tính xong tiền phòng và điện nước.' : ''}` }; };
+  const c = conH(g, h.id); if (!c || c.leave || dangChuyen(g, h)) return { ok: false, say: '' }; const d = today(g), day = cuoiThang(g), hd = !!c.end && c.end > day, chot = (s: string) => { c.leave = { day, early: false, why: 'chủ trọ mời dọn', refund: true, moi: 'b' }; mod(g, h, -4, 40, 'bị mời dọn đi'); nho(g, h, 'Được báo trước là sẽ trả phòng'); bust(); return { ok: true, say: `${s}\n\n${h.name} ở tới hết ngày ${ngayDi(day)}.${c.dep ? ' Cọc trả lại sau khi tính xong tiền phòng và điện nước.' : ''}` }; };
   if (!hd) return chot(loi(g, h, ['Dạ, báo trước vậy là em cảm ơn rồi.', 'Để em tranh thủ kiếm phòng mới.'], 'b')); const y = yCuoiThang(g, h);
   if (y === 0) return chot(loi(g, h, ['Dạ được. Em cũng đang tính đổi chỗ.', 'Cuối tháng thì em kịp thu xếp.'], 'b0')); if (y > 0 && tra >= y) { if (g.cash < y) return { ok: false, say: 'Chưa đủ tiền.' }; post(g, 'chuyen', -y, `Hỗ trợ dọn đi · ${h.name}`, { at: c.u }); h.buf += y; return chot(loi(g, h, ['Dạ vậy thì được, em cảm ơn.', 'Có tiền thuê xe là em đi được rồi.'], 'b1')); }
   g.flags['moi' + h.id] = d; if (y > 0) return { ok: false, xin: y, say: loi(g, h, [`Hợp đồng em còn dài. Hỗ trợ em ${short(y)} tiền dọn thì em đồng ý.`, `Dọn giữa chừng tốn lắm. Em xin ${short(y)} được không ạ?`], 'b2') };
   return { ok: false, say: loi(g, h, ['Em ký hợp đồng rồi mà. Em xin ở cho hết hạn.', 'Chỗ này gần chỗ làm, em chưa đi được đâu.'], 'b3') + ' Tháng sau hỏi lại được.' };
 }
-export function khongGiaHan(g: Game, h: HH): string { const c = conH(g, h.id); if (!c || !c.end || c.leave) return ''; c.leave = { day: c.end, early: false, why: 'chủ trọ không gia hạn', refund: true, moi: 'c' }; c.asked = true; mod(g, h, -3, 60, 'sắp hết chỗ ở'); g.msgs = g.msgs.filter((m) => m.done || m.kind !== 'renew' || m.ref !== h.id); bust(); return `${h.name} ở hết hợp đồng, tới ${fmtDay(c.end, true)} thì trả phòng. Đổi ý thì mở lại bảng này.`; }
-/** Đổi ý. Dọn ngay thì đã đền tiền và khách đã tìm chỗ nên không rút lại được. */
+export function khongGiaHan(g: Game, h: HH): string { const c = conH(g, h.id); if (!c || !c.end || c.leave) return ''; c.leave = { day: tronThang(c.end), early: false, why: 'chủ trọ không gia hạn', refund: true, moi: 'c' }; c.asked = true; mod(g, h, -3, 60, 'sắp hết chỗ ở'); g.msgs = g.msgs.filter((m) => m.done || m.kind !== 'renew' || m.ref !== h.id); bust(); return `${h.name} ở hết hợp đồng, tới hết ngày ${ngayDi(c.leave.day, true)} thì trả phòng. Đổi ý thì mở lại bảng này.`; }
+/** Đổi ý. Đã đền tiền thì khách tìm chỗ rồi nên không rút lại được. */
 export function giuLai(g: Game, h: HH): string { const c = conH(g, h.id); if (!c?.leave?.moi || c.leave.moi === 'a') return ''; if (h.sat < 42 || rnd(g.seed, h.id, c.leave.day, 'giu') < .15) return loi(g, h, ['Em lỡ đặt cọc phòng khác rồi ạ.', 'Thôi, em quyết đi rồi.'], 'g0'); c.leave = null; c.asked = false; if (c.end && c.end <= today(g)) c.end = null; h.mods = h.mods.filter((x) => !['bị mời dọn đi', 'sắp hết chỗ ở'].includes(x.why)); delete g.flags['rao' + c.u]; bust(); return loi(g, h, ['Vậy em ở lại nha. May chưa gói đồ.', 'Dạ, em cũng chưa muốn đi.'], 'g1'); }
 /** Rao phòng trước khi trống: người quan tâm hẹn dần, chỉ được xem và vào ở sau khi khách cũ trả chìa khoá */
 export function raoTruoc(g: Game, u: string) { g.flags['rao' + u] ??= 1; }

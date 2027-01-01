@@ -30,6 +30,8 @@ export function post(g: Game, k: string, a: number, note: string, o: { e?: numbe
 /** Khoản nhỏ vào nhiều lần: cộng dồn vào một dòng sổ của tháng cho gọn, tiền và sổ tháng vẫn đúng từng đồng */
 /** Tiền nhỏ vừa vào qua khách dùng, màn hình đã hiện cạnh món đồ nên số lớn giữa màn không đếm nữa */
 export const LE = { g: '', a: 0 };
+/** Trả tiền biển hoặc tiền chỗ đã dồn: tối cuối tháng, hoặc ngay khi dừng hợp đồng. Trả về số vừa vào quỹ. */
+export function traDon(g: Game, s: { cho?: number }, k: 'san' | 'bien', n: string, at: string): number { const a = Math.round(s.cho ?? 0); s.cho = 0; gop(g, k, a, n, at); return a; }
 export function gop(g: Game, k: string, a: number, n: string, at: string) {
   a = Math.round(a); if (a <= 0) return; if (LE.g === g.id) LE.a += a; const d = today(g), m = ym(d), note = `${n} tháng ${+m.slice(5)}`; let r: Game['led'][number] | undefined; for (let i = g.led.length - 1; i >= 0 && ym(g.led[i].d) === m; i--) { const t = g.led[i]; if (t.k === k && t.at === at && t.ref === 'gop' && t.note === note) { r = t; break; } }
   if (!r) { post(g, k, a, note, { at, ref: 'gop' }); return; } r.a += a; g.cash += a; const b = (g.books[m] ??= {}); b[k] = (b[k] ?? 0) + a; const s = (g.pl[at] ??= {}); s[m] = (s[m] ?? 0) + a; g.ys.in += a;
