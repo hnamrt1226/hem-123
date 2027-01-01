@@ -14,8 +14,8 @@ import { bump, clock, closeAll, persist, S, setOpt } from './store';
 export const guiding = (g: Game) => S.opt.tips && (g.flags.hd ?? (g.stats.signed > 0 || today(g) > g.flags.start + 3 ? 99 : 0)) < 99;
 /** t: một câu ngắn. u: phòng cần chạm. css: nút duy nhất cần bấm lúc này, được khoét sáng còn chỗ khác tối đi. */
 interface Say { t: string; u?: string; css?: string }
-const DONG = '.sheet .hd button[aria-label="Đóng"]', X1 = '.spd button:nth-child(2)';
-const cho = (): Say => (clock.speed ? { t: 'Đợi chút, sẽ có người tới hỏi thuê.' } : { t: 'Chưa có khách. Bấm ×1 cho thời gian chạy.', css: X1 });
+const DONG = '.sheet .hd button[aria-label="Đóng"]', X1 = '.spd button:nth-child(1)';
+const cho = (): Say => (clock.speed ? { t: 'Đợi chút, sẽ có người tới hỏi thuê.' } : { t: 'Chưa có khách. Bấm nút ▶ cho thời gian chạy.', css: X1 });
 /** Chỉ ba việc bắt buộc. Nâng cấp, xây dựng và các mục khác có mẹo riêng ở lần đầu mở. */
 const LESSONS: { n: string; say: (g: Game, top: string) => Say; done: (g: Game) => boolean }[] = [
   { n: 'Cho thuê phòng', done: (g) => g.stats.signed > 0, say: (g, top) => { const hoi = (id: string) => g.guests.some((x) => x.unit === id && !x.hold && x.neg.st !== 'thoi'), v = vacant(g).find((u) => hoi(u.id)), id = S.stack[S.stack.length - 1]?.id ?? '', k = g.guests.find((x) => x.h === id);
@@ -26,19 +26,19 @@ const LESSONS: { n: string; say: (g: Game, top: string) => Say; done: (g: Game) 
     return v ? { t: `Phòng ${v.id} có khách hỏi. Chạm vào phòng.`, u: v.id } : cho(); } },
   { n: 'Sửa phòng dột', done: (g) => { const u = g.b.units.find((x) => x.st === 'leak'); return !u || g.jobs.some((j) => j.units.includes(u.id)) || g.cash < LEAK.cost; }, say: (g, top) => { const u = g.b.units.find((x) => x.st === 'leak')?.id ?? '104';
     return top === 'room' && S.stack[S.stack.length - 1].id === u ? { t: `Sửa xong là có thêm phòng cho thuê.`, css: '.sheet .sec .btn.main' } : top ? { t: 'Đóng bảng này lại đã.', css: DONG } : { t: `Phòng ${u} đang dột. Chạm vào phòng.`, u }; } },
-  { n: 'Cho thời gian chạy', done: () => clock.speed > 0 && !S.stack.length, say: (_g, top) => (top ? { t: 'Đóng bảng này lại đã.', css: DONG } : { t: 'Bấm ×1. Mùng 1 nhớ đi gõ cửa thu tiền.', css: X1 }) },
+  { n: 'Cho thời gian chạy', done: () => clock.speed > 0 && !S.stack.length, say: (_g, top) => (top ? { t: 'Đóng bảng này lại đã.', css: DONG } : { t: 'Bấm nút ▶. Mùng 1 nhớ đi gõ cửa thu tiền.', css: X1 }) },
 ];
 /** Bài kế tiếp. Việc nào người chơi đã tự làm trước thì coi như xong, bỏ qua luôn. */
 export const baiKe = (g: Game, i: number) => { let j = i + 1; while (j < LESSONS.length - 1 && LESSONS[j].done(g)) j++; return j; };
 /** Tính năng nào ứng với bảng đang mở. Bảng nhiều tính năng thì trả nhiều mã, hiện lần lượt từng mẹo chưa xem. */
 export function tipKeys(g: Game, s: Sh | undefined): string[] {
-  if (!s) return []; const id = s.id ?? '', u = U(g, id);
+  if (!s) return ['tocdo']; const id = s.id ?? '', u = U(g, id);
   switch (s.t) {
     case 'room': return u && u.st === 'home' ? ['phong', 'oduoc', ...(u.k === 'tro' && !conOf(g, id) && mergeWith(g, u).length ? ['gop'] : [])] : [];
     case 'up': return ['nangcap', ...(u?.k === 'canho' ? ['canho'] : [])]; case 'slot': return s.s === 'cool' ? ['mat'] : []; case 'use': return ['congdung']; case 'gac': return ['gac']; case 'nego': return ['nego']; case 'guest': return ['khach', ...(g.hhs[id] && natOf(g, g.hhs[id]) ? ['nuocngoai'] : [])];
-    case 'build': return [...(s.s === 'sanh' ? ['sanh'] : ['xay', 'thicong']), ...(g.b.floors >= 4 ? ['tro'] : [])]; case 'offer': { const o = g.offers.find((x) => x.id === id); return o ? [o.kind === 'stall' ? 'hang' : 'bien'] : []; } case 'stall': return ['quan']; case 'moi': return ['moi']; case 'gia': return ['gia']; case 'chuyen': return ['chuyen2'];
-    case 'danh': return s.s === 'moi' ? [] : ['danh']; case 'khu': return ['khutro']; case 'tiem': return ['tiem']; case 'may': return ['sanh']; case 'bai': return ['baixe']; case 'people': return ['nguoi', 'chiso']; case 'hh': return ['ho', 'loi', 'quanhe']; case 'rel': return ['quanhe']; case 'story': return []; case 'loan': return ['vay']; case 'me': return ['minh']; case 'save': return ['saoluu']; case 'money': return ['tien']; case 'inbox': return ['tin'];
-    case 'msg': { const m = g.msgs.find((x) => x.id === id); return !m ? [] : m.kind === 'defer' ? ['khat'] : m.kind === 'hong' && g.hong?.some((q) => q.id === m.data.id && q.k === 'c_ngap') ? ['ngap'] : m.kind === 'hong' || m.kind === 'xingiam' ? ['hong'] : m.kind === 'trom' ? ['trom'] : m.kind === 'bung' ? ['bung'] : m.kind === 'late' ? ['tre'] : m.kind === 'renew' ? ['giahan'] : m.kind === 'doi' ? ['doiphong'] : m.kind === 'arc' ? ['chuyen'] : m.kind === 'event' ? ['sukien'] : ['chung', 'ghep', 'tach'].includes(m.kind) ? ['vechung'] : []; }
+    case 'build': return [...(s.s === 'nv' ? ['nhanvien'] : s.s === 'sanh' ? ['sanh'] : ['xay', 'thicong']), ...(g.b.floors >= 4 ? ['tro'] : [])]; case 'offer': { const o = g.offers.find((x) => x.id === id); return o ? [o.kind === 'stall' ? 'hang' : 'bien'] : []; } case 'stall': return ['quan']; case 'moi': return ['moi']; case 'gia': return ['gia']; case 'chuyen': return ['chuyen2'];
+    case 'danh': return s.s === 'moi' ? [] : ['danh']; case 'khu': return ['khutro']; case 'tiem': return ['tiem']; case 'may': return ['sanh']; case 'bai': return ['baixe']; case 'tua': return []; case 'people': return ['nguoi', 'chiso']; case 'hh': return ['ho', 'loi', 'quanhe']; case 'rel': return ['quanhe']; case 'story': return []; case 'loan': return ['vay']; case 'me': return ['minh']; case 'save': return ['saoluu']; case 'money': return ['tien']; case 'inbox': return ['tin'];
+    case 'msg': { const m = g.msgs.find((x) => x.id === id); return !m ? [] : m.kind === 'am' || m.kind === 'phasan' ? ['phasan'] : m.kind === 'defer' ? ['khat'] : m.kind === 'hong' && g.hong?.some((q) => q.id === m.data.id && q.k === 'c_ngap') ? ['ngap'] : m.kind === 'hong' || m.kind === 'xingiam' ? ['hong'] : m.kind === 'trom' ? ['trom'] : m.kind === 'bung' ? ['bung'] : m.kind === 'late' ? ['tre'] : m.kind === 'renew' ? ['giahan'] : m.kind === 'doi' ? ['doiphong'] : m.kind === 'arc' ? ['chuyen'] : m.kind === 'event' ? ['sukien'] : ['chung', 'ghep', 'tach'].includes(m.kind) ? ['vechung'] : []; }
   } return [];
 }
 const seen = (g: Game, k: string) => !!g.flags['tip_' + k], mark = (g: Game, k: string) => { g.flags['tip_' + k] = 1; void persist(); bump(); };
@@ -89,7 +89,7 @@ const HELP: [string, string][] = [
   ['Danh hiệu', 'Nhà trọ có sáu danh hiệu, từ Dãy trọ nhỏ tới Chung cư mini cao cấp. Mỗi bậc cần đủ số tầng, số hộ đang ở và mức hài lòng chung. Mỗi tối 20 giờ game xét một lần, lên bậc thì được cộng uy tín và chọn đổi tên bảng hiệu. Đã lên thì không bị tụt. Xem còn thiếu gì ở đầu bảng Xây dựng.'],
   ['Tên bạn và tên nhà trọ', 'Chọn lúc bắt đầu ván mới. Tên nhà trọ hiện trên bảng hiệu nóc nhà, khách gọi con là anh hay chị theo nhân vật đã chọn. Đổi lại lúc nào cũng được trong Cài đặt.'],
   ['Lưu và sao lưu', 'Game tự lưu trong trình duyệt. Mỗi tháng có thêm một bản sao lưu tự động, giữ bốn tháng gần nhất. Vào Cài đặt, Lưu và sao lưu để cất bản riêng, quay lại bản cũ, hoặc tải tệp về máy. Xoá dữ liệu trình duyệt là mất hết, chỉ tệp trong máy là còn.'],
-  ['Vay ngân hàng', 'Vào Tài chính, bấm Vay ngân hàng. Được vay bao nhiêu tuỳ mức lời ba tháng gần nhất. Lãi 1,2% mỗi tháng trên số còn nợ, trả cố định vào mùng 1. Muốn trả thêm lúc nào cũng được, phần trả thêm trừ thẳng vào nợ nên bớt lãi.'],
+  ['Vay ngân hàng', 'Vào Tài chính, bấm Vay ngân hàng. Lúc nào cũng vay được, số tiền tuỳ số phòng và mức lời. Lãi 1,2% mỗi tháng trên số còn nợ, trả cố định vào mùng 1. Muốn trả thêm lúc nào cũng được, phần trả thêm trừ thẳng vào nợ nên bớt lãi.'],
   ['Thuế và chi phí', 'Tháng nào thu hơn 50 tr thì mùng 1 tháng sau đóng thuế trên phần vượt: 15%, qua 120 tr là 30%, qua 250 tr là 45%, qua 500 tr là 60%. Nhà càng nhiều phòng thì tiền người phụ việc và giá lắp thiết bị cũng tăng.'],
   ['Khu vực lên xuống', 'Cứ vài năm quanh đây lại có lúc sôi động, lúc ế ẩm. Lúc sôi động khách đông, giá nhích lên. Lúc ế thì phòng trống lâu hơn, nên giữ người đang ở và đừng đòi giá cao. Tin nhắn sẽ báo khi đổi mùa.'],
   ['Khách không ở tiếp', 'Hết hợp đồng, có khách sẽ dọn đi. Giá cao hơn quanh đây hoặc khách không vui thì dễ đi hơn. Người trẻ hay đổi chỗ, nhà có con nhỏ thường ở lâu.'],
@@ -99,6 +99,6 @@ const HELP: [string, string][] = [
   ['Bãi xe', 'Bãi có năm bậc, từ 6 tới 60 chỗ. Người ở đăng ký chỗ nào được giữ chỗ đó, dù xe đang đi vắng. Chỗ dư thì khách ngoài gửi theo lượt. Chạm vào bãi để chỉnh phí tháng và phí lượt. Khách có thể mua thêm hoặc bán bớt xe, bãi đầy thì họ xin mở rộng.'],
   ['Uy tín và hài lòng', 'Hai số này nằm đầu bảng Người thuê, kèm tác dụng đang có: thêm bớt bao nhiêu phần trăm khách hỏi phòng và giá thuê, mấy phòng dễ dọn đi.'],
   ['Hàng quán, biển quảng cáo', 'Lâu lâu có người tới hỏi thuê sân hoặc treo biển. Chọn tiền cố định hoặc chia phần trăm doanh thu rồi đề nghị, tối đa 3 lượt. Họ chê thì sẽ ra giá lại. Bán đêm hay đèn sáng khuya có thể làm khách khó ngủ.'],
-  ['Điều khiển', 'Kéo để xem, chụm hai ngón để phóng to hoặc thu nhỏ xem cả toà, chạm vào người hoặc phòng để mở. Bấm Toà nhà để về góc nhìn cũ. Muốn ẩn hết nút để ngắm thì vào Cài đặt. Trên máy tính: phím cách dừng hoặc chạy, 1 và 2 đổi tốc độ, Esc quay lại.'],
+  ['Điều khiển', 'Một ngày dài 1 phút ở ×1, 30 giây ở ×2, 15 giây ở ×3. Nút tua chạy thẳng tới mùng 1, có việc gấp thì tự dừng. Kéo để xem, chụm hai ngón để phóng to hoặc thu nhỏ xem cả toà, chạm vào người hoặc phòng để mở. Bấm Toà nhà để về góc nhìn cũ. Muốn ẩn hết nút để ngắm thì vào Cài đặt. Trên máy tính: phím cách dừng hoặc chạy, 1 và 2 đổi tốc độ, Esc quay lại.'],
 ];
 export function HelpSheet() { const g = S.g!, [v, setV] = useState<'chung' | 'meo'>('chung'); return <Sheet title="Cách chơi" foot={<button className="btn full" onClick={() => { for (const k in TIPS) delete g.flags['tip_' + k]; g.flags.hd = 0; for (const k of ['slot', 'build']) delete g.flags['mo_' + k]; setOpt({ tips: true }); closeAll(); }}>Xem lại toàn bộ hướng dẫn</button>}><Seg label="Mục" v={v} on={setV} o={[['chung', 'Cách chơi'], ['meo', 'Từng tính năng']]} /><div>{(v === 'chung' ? HELP : Object.values(TIPS)).map(([n, t]) => <details key={v + n} name="cachchoi"><summary>{n}</summary><p>{t}</p></details>)}</div></Sheet>; }

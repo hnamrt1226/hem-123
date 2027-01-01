@@ -10,6 +10,7 @@ export const KIND: Record<string, { n: string; g: 'op' | 'cap' | 'pass' | 'dep' 
   nop: { n: 'Thuế doanh thu', g: 'op' },
   thue: { n: 'Tiền phòng', g: 'op' }, san: { n: 'Tiền sân', g: 'op' }, bien: { n: 'Tiền biển', g: 'op' }, dv: { n: 'Phí tiện ích', g: 'op' }, maymoc: { n: 'Sân thượng, điện mặt trời', g: 'op' }, sanh: { n: 'Sảnh dịch vụ', g: 'op' }, xe: { n: 'Gửi xe', g: 'op' }, coso: { n: 'Cơ sở khác', g: 'op' }, lienkhu: { n: 'Từ các khu trọ khác', g: 'fin' }, khac: { n: 'Thu khác', g: 'op' },
   matcoc: { n: 'Cọc khách bỏ', g: 'op' }, chung: { n: 'Chi chung', g: 'op' }, vanhanh: { n: 'Chi chạy thiết bị', g: 'op' }, sua: { n: 'Sửa chữa', g: 'op' }, baotri: { n: 'Bảo trì', g: 'op' },
+  luong: { n: 'Lương nhân viên', g: 'op' }, phasan: { n: 'Xoá nợ khi phá sản', g: 'fin' },
   dangtin: { n: 'Đăng tin', g: 'op' }, chuyen: { n: 'Chuyện trong hẻm', g: 'op' }, hoantien: { n: 'Hoàn tiền phòng chưa ở', g: 'op' },
   dien: { n: 'Thu hộ điện nước', g: 'pass' }, chidien: { n: 'Chi hộ điện nước', g: 'pass' }, xay: { n: 'Vốn xây, mua sắm', g: 'cap' }, huyxay: { n: 'Hoàn tiền huỷ thi công', g: 'cap' },
   coc: { n: 'Nhận cọc', g: 'dep' }, tracoc: { n: 'Trả cọc', g: 'dep' }, cantru: { n: 'Cọc cấn trừ nợ', g: 'dep' }, ung: { n: 'Dì May ứng', g: 'fin' }, traung: { n: 'Trả tiền ứng', g: 'fin' },
@@ -20,7 +21,6 @@ export function post(g: Game, k: string, a: number, note: string, o: { e?: numbe
   a = Math.round(a); const e = Math.round(o.e ?? 0);
   if (!a && !e) return;
   const d = today(g), at = o.at ?? 'chung';
-  if (a < 0 && g.cash + a < 0) advanceLoan(g, -(g.cash + a));
   g.cash += a; g.esc += e;
   g.led.push({ id: nid(g, 't'), d, k, a, e, at, note, ref: o.ref });
   const b = (g.books[ym(d)] ??= {}); b[k] = (b[k] ?? 0) + a; if (e) b.esc = (b.esc ?? 0) + e;
@@ -34,12 +34,12 @@ export function gop(g: Game, k: string, a: number, n: string, at: string) {
   a = Math.round(a); if (a <= 0) return; if (LE.g === g.id) LE.a += a; const d = today(g), m = ym(d), note = `${n} tháng ${+m.slice(5)}`; let r: Game['led'][number] | undefined; for (let i = g.led.length - 1; i >= 0 && ym(g.led[i].d) === m; i--) { const t = g.led[i]; if (t.k === k && t.at === at && t.ref === 'gop' && t.note === note) { r = t; break; } }
   if (!r) { post(g, k, a, note, { at, ref: 'gop' }); return; } r.a += a; g.cash += a; const b = (g.books[m] ??= {}); b[k] = (b[k] ?? 0) + a; const s = (g.pl[at] ??= {}); s[m] = (s[m] ?? 0) + a; g.ys.in += a;
 }
-/** Thiếu tiền cho khoản bắt buộc: Dì May ứng, ghi rõ lịch trả. */
+/** Dì May cho mượn khi người chơi nhận lời, ghi rõ lịch trả. */
 export function advanceLoan(g: Game, need: number) {
   const amt = Math.ceil(need / 1_000_000) * 1_000_000;
   g.loan = { left: (g.loan?.left ?? 0) + amt, per: Math.max(500_000, Math.min(2_000_000, Math.ceil(((g.loan?.left ?? 0) + amt) / 12 / 100_000) * 100_000)) };
   g.cash += amt; const d = today(g);
-  g.led.push({ id: nid(g, 't'), d, k: 'ung', a: amt, e: 0, at: 'chung', note: 'Dì May ứng cho khoản đang thiếu' });
+  g.led.push({ id: nid(g, 't'), d, k: 'ung', a: amt, e: 0, at: 'chung', note: 'Dì May cho mượn' });
   const b = (g.books[ym(d)] ??= {}); b.ung = (b.ung ?? 0) + amt;
 }
 export const invKey = (con: string, m: string, kind: string, meter = '') => [con, m, kind, meter].filter(Boolean).join('|');

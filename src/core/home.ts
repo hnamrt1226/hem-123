@@ -1,5 +1,6 @@
 import { bienCau, bienSat } from './bien';
 import { phiCau, phiSat } from './guixe';
+import { coNv } from './nv';
 import { hongSat } from './hong';
 import { songGia, songSat } from './song';
 import type { Attr, Attrs, Game, HH, RoomCon, Unit } from './types';
@@ -34,7 +35,7 @@ export const BAI = ['baixe1', 'baixe2', 'baixe3', 'baixe4'], CHOXE = [6, 12, 20,
 export const baiLv = (g: Game) => rank(g, BAI) + 1;
 export const bikeCap = (g: Game) => CHOXE[baiLv(g) - 1];
 export const kwUse = (g: Game) => { let k = 0; for (const u of g.b.units) for (const [s, f] of Object.entries(u.fin)) k += SLOT[s]?.t[f.t - 1]?.kw ?? 0; for (const s of Object.keys(g.b.sys)) k += Math.max(0, SYSM[s].kw); return k * .55; };
-export const kwCap = (g: Game) => 8 + Object.keys(g.b.sys).reduce((s, k) => s + Math.max(0, -SYSM[k].kw), 0);
+export const kwCap = (g: Game) => 8 + Object.keys(g.b.sys).reduce((s, k) => s + Math.max(0, -SYSM[k].kw), 0) + (g.b.roof.some((r) => r.id === 'dienmt') ? 30 : 0);
 
 type Fx = Partial<Record<Attr, number>>;
 export interface Tag { id: string; n: string; fx: Fx; good: boolean }
@@ -132,6 +133,7 @@ export function mood(g: Game, h: HH, c: RoomCon) {
   const bi = bienSat(g, h), ho = hongSat(g, h); if (bi) { s += bi; parts.push([bi < 0 ? 'bien' : '+bien', bi]); if (Math.abs(bi) > 3) why.push([bi * 5, bi < 0 ? 'bien' : '+bien']); } if (ho) { s += ho; parts.push(['hong', ho]); why.push([ho * 6, 'hong']); }
   for (const [k, v] of songSat(g, h)) { s += v; parts.push([(v < 0 ? 'd_' : '+d_') + k, v]); if (Math.abs(v) >= 2) why.push([v * 6, (v < 0 ? 'd_' : '+d_') + k]); }
   if (g.pol.dienCao || d - (g.flags.dienD ?? -99) < 30) { s -= 5; parts.push(['dien', -5]); why.push([-24, 'dien']); }
+  if (coNv(g, 'don')) { s += 5; parts.push(['+~nhà sạch, có người lau dọn', 5]); }
   const px = phiSat(g, h); if (px) { s += px; parts.push([px > 0 ? '+~gửi xe miễn phí' : 'phixe', px]); if (px < -2) why.push([px * 5, 'phixe']); }
   const fr = Object.values(h.rel).reduce((q, v) => q + (v > 40 ? 2 : v < -20 ? -2 : 0), 0); s += clamp(fr, -8, 9); parts.push([fr < 0 ? 'ghet' : '+than', clamp(fr, -8, 9)]);
   if (h.mem.length > 1 && u.gac) { s += 4; parts.push(['+~có gác rộng rãi', 4]); } if (h.mem.length > capO(u)) { s -= 9; parts.push(['chat', -9]); why.push([-60, 'chat']); } if (h.pet && !g.pol.pet) { s -= 7; parts.push(['thu', -7]); why.push([-50, 'thu']); }

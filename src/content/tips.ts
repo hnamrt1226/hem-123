@@ -1,5 +1,6 @@
 /** Mẹo hiện một lần, đúng lúc người chơi gặp tính năng đó lần đầu. THÊM TÍNH NĂNG MỚI THÌ THÊM MẸO Ở ĐÂY. */
 export const TIPS: Record<string, [string, string]> = {
+  tocdo: ['Chỉnh tốc độ', 'Chạm ×1 để đổi sang ×2, ×3. Nút cuối tua thẳng tới mùng 1, có việc gấp thì tự dừng.'],
   cua: ['Gõ cửa thu tiền', 'Tiền phòng và tiền điện nước ghi riêng từng dòng. Ai chưa đủ sẽ hẹn ngày, tới lúc đó tiền tự vào quỹ. Muốn nhanh thì bấm Thu nhanh.'],
   tongket: ['Tổng kết tháng', 'Đây là thu và chi của tháng vừa rồi. Số xanh là tiền vào, số đỏ là tiền ra. Tiền xây sửa tính riêng vì là đầu tư.'],
   khat: ['Khách xin khất', 'Cho khất thì khách quý mình hơn, tháng sau họ đóng dồn. Ở giữa thì cho đóng trước một nửa. Từ chối thì khách buồn.'],
@@ -14,8 +15,9 @@ export const TIPS: Record<string, [string, string]> = {
   congdung: ['Đổi công dụng', 'Phòng trống có thể thành phòng giặt, phòng gym… Mất tiền thuê ô đó, đổi lại các phòng khác đáng giá hơn. Xem số lợi rồi hẵng đổi.'],
   mat: ['Làm mát', 'Từ cấp 3 mới là máy lạnh. Khách cần máy lạnh chỉ nhận phòng từ cấp 3 trở lên. Nhiều máy lạnh thì nhớ nâng tải điện.'],
   xay: ['Xây dựng', 'Món chưa làm nằm trên, món đã nâng nằm dưới. Dòng xanh ghi rõ phòng nào đổi gì và mấy nhà vui hơn. Chạm vào tên món để xem các bậc.'],
-  sanh: ['Sảnh dịch vụ', 'Chạm dấu cộng dưới tầng trệt để đặt máy. Người ở xuống dùng xong thì tiền mới vào, số xanh bay lên là tiền thật. Chạm vào máy để xem doanh thu và nâng cấp.'],
+  sanh: ['Sảnh dịch vụ', 'Chạm dấu cộng dưới tầng trệt để đặt máy. Người ở xuống dùng xong thì tiền mới vào, số xanh bay lên là tiền thật. Chạm vào máy để xem doanh thu và nâng cấp. Trang trí sảnh thì cả nhà vui hơn và khách mới chịu chi hơn.'],
   baixe: ['Bãi xe', 'Mỗi xe của người ở được giữ riêng một chỗ, kể cả lúc họ đi làm. Khách ngoài chỉ gửi ở chỗ còn dư. Miễn phí thì người ta thích, lấy trên 80 nghìn một tháng là bắt đầu có người than.'],
+  suchut: ['Đông khách và chịu chi', 'Đông khách càng cao thì càng nhiều người tới hỏi phòng. Chịu chi càng cao thì họ trả tiền phòng càng nhiều. Dưới mỗi số là nguồn điểm và cách tăng nhanh nhất.'],
   chiso: ['Uy tín và hài lòng', 'Uy tín cao thì nhiều khách hỏi phòng và giá thuê nhích lên. Hài lòng là điểm trung bình của người đang ở. Ai dưới 44 dễ dọn đi khi hết hợp đồng. Mỗi tháng uy tín nhích dần theo điểm hài lòng.'],
   thicong: ['Thi công', 'Xây tầng mất 2 tháng, gộp căn hộ mất 1 tháng. Mấy món khác mua là có ngay. Giờ vẫn chạy khi mở bảng, muốn dừng thì bấm nút dừng.'],
   tro: ['Dãy trọ khác', 'Nhà mình đủ lớn để nhận thêm dãy trọ khác. Trả phí mỗi tháng, chọn mức giá, tiền lời tự về. Dư tiền thì mua đứt để khỏi trả phí.'],
@@ -28,7 +30,9 @@ export const TIPS: Record<string, [string, string]> = {
   danh: ['Danh hiệu', 'Đủ số tầng, số hộ và mức hài lòng thì nhà mình lên bậc, uy tín tăng theo. Đã lên thì không bị tụt.'],
   minh: ['Bảng hiệu nhà mình', 'Tên nhà trọ treo trên nóc nhà. Tên của con thì Dì và khách sẽ gọi. Đổi xong bấm Lưu.'],
   saoluu: ['Lưu và sao lưu', 'Game tự lưu khi con chơi. Mỗi tháng máy còn cất riêng một bản, lỡ tay thì quay lại được. Muốn chắc nữa thì tải tệp về máy, đổi điện thoại vẫn chơi tiếp.'],
-  vay: ['Vay ngân hàng', 'Đủ năm điều kiện mới vay được. Mùng 1 mỗi tháng trả một khoản cố định, có dư thì trả thêm bao nhiêu cũng được cho mau hết nợ. Thiếu tiền trả là bị phí và giảm uy tín.'],
+  vay: ['Vay ngân hàng', 'Lúc nào cũng vay được, mỗi lần một khoản. Số tiền tuỳ số phòng và mức lời. Mùng 1 trả cố định, có dư thì trả thêm. Trễ thì bị phí và giảm uy tín.'],
+  nhanvien: ['Thuê người làm', 'Quản lý tự cho thuê và thu tiền. Thợ sửa lo đồ hỏng. Người lau dọn giúp cả nhà hài lòng hơn. Lương trả mùng 5 mỗi tháng, cho nghỉ lúc nào cũng được.'],
+  phasan: ['Hết tiền', 'Két âm liền 2 tháng là phá sản: mất máy ở sảnh, người làm và uy tín. Được làm lại 3 lần, lần thứ tư là thua. Mượn Dì May, vay ngân hàng hoặc bán bớt máy để thoát.'],
   tien: ['Tài chính', 'Tiền hàng quán, biển và người đóng sau đều tự vào quỹ. Con chọn giá điện nước: đúng giá thì khách vui, giá cao thì lời gấp đôi mà họ khó chịu.'],
   tin: ['Tin nhắn', 'Chuyện cần con trả lời nằm ở đây, có hạn ngày. Tin quanh đây cho biết hẻm sắp có gì.'],
   chuyen: ['Chuyện trong hẻm', 'Khung trên cùng nhắc hồi trước, dòng đậm nói chuyện đang cần quyết. Mỗi lựa chọn đổi tiền, độ hài lòng hoặc đường đi của truyện. Quá hạn thì chuyện tự ngả theo cách ít thiệt nhất.'],

@@ -5,6 +5,7 @@ import { CHAINS, SLOT, SYSM } from '../content/house';
 import { clamp, pick, rnd, weighted } from './rng';
 import { addMonths, fmtDay, season, ym } from './cal';
 import { rainHours, rainOn } from './weather';
+import { coNv } from './nv';
 import { NGAP, ngapPc, RUT } from './ngap';
 import { fmt, nid, post, today } from './money';
 import { bust, conH, conOf, hasSys, homes, living, rank, U } from './home';
@@ -28,7 +29,7 @@ export function xsPhong(g: Game, u: Unit): number { const c = conOf(g, u.id), h 
 /** Ghi một món hỏng. Không nói rõ món nào thì chọn món hợp với phòng. slot: chỉ chọn trong hạng mục đó. */
 export function baoHong(g: Game, uid: string, slot?: string, im = false, k?: string): Hong | null {
   const d = today(g), u = U(g, uid), co = new Set(hongO(g, uid).map((x) => x.k)); const L = HONG.filter((x) => (k ? x.id === k : uid === CHUNG ? x.o === 'c' && coMon(g, x.dk) : !!u && hop(g, u, x) && (!slot || x.slot === slot) && !(u.fin[x.slot]?.d !== undefined && d - u.fin[x.slot].d! < 60 && !slot)) && !co.has(x.id)); const x = weighted(L, (q) => he(g, q), g.seed, 'hg', uid, d, slot ?? ''); if (!x) return null;
-  const o: Hong = { id: nid(g, 'z'), k: x.id, u: uid, d }; (g.hong ??= []).push(o); bust(); if (!im) moHong(g, o.id); return o;
+  const o: Hong = { id: nid(g, 'z'), k: x.id, u: uid, d }; (g.hong ??= []).push(o); bust(); if (!im && !coNv(g, 'tho')) moHong(g, o.id); return o;
 }
 /** Mở phiếu sửa cho món này. Đang có phiếu thì dùng lại. */
 export function moHong(g: Game, id: string): Msg | null { const x = g.hong?.find((q) => q.id === id); if (!x) return null; const cu = g.msgs.find((m) => !m.done && m.kind === 'hong' && m.data.id === id); if (cu) return cu; const D = HONGM[x.k], c = conOf(g, x.u); return msg(g, { kind: 'hong', title: x.u === CHUNG ? D.n : `Phòng ${x.u}: ${D.n.toLowerCase()}`, ref: c?.h ?? '', data: { id }, until: today(g) + 9 }); }
@@ -51,13 +52,15 @@ export function ngapGio(g: Game, h: number) {
   const r = rainHours(g, d); if (!r || rainOn(g, d) < 2 || h !== r[0] + 1 || d - g.flags.start < 12 || d - (g.flags.ngapD ?? -999) < 15) return;
   if (rnd(g.seed, 'ngap', d) * 100 < ngapPc(g) && baoHong(g, CHUNG, undefined, false, 'c_ngap')) g.flags.ngapD = d;
 }
+/** Thợ thuê tháng sửa hết đồ đang hỏng, không tốn thêm tiền */
+export const nvSua = (g: Game) => { const L = [...(g.hong ?? [])]; for (const x of L) xong(g, x, tuoiHong(g, x) <= 3 ? 2 : 0); return L.length; };
 /** Vừa lắp thêm cống thì nước rút liền */
 export const hetNgap = (g: Game) => { const x = g.hong?.find((q) => q.k === 'c_ngap'); if (x) xong(g, x, 2); };
 export function hongNgay(g: Game) {
   const d = today(g); g.hong = (g.hong ?? []).filter((x) => HONGM[x.k] && (x.u === CHUNG || U(g, x.u))); if (!g.hong.length) delete g.hong; for (const x of [...(g.hong ?? [])]) { if (x.hen !== undefined && x.hen <= d) { xong(g, x, 0); continue; }
     const c = conOf(g, x.u), h = c && g.hhs[c.h], n = tuoiHong(g, x); if (h && n === 11 && x.hen === undefined && !x.bac) { x.bac = 1; msg(g, { kind: 'xingiam', title: `${h.name} xin bớt tiền phòng`, ref: h.id, data: { id: x.id }, until: d + 5 }); } }
   const K = +ym(d).replace('-', ''); if (g.flags.hongM !== K) { g.flags.hongM = K; g.flags.hongN = 0; } if (d - g.flags.start < 12 || (g.flags.hongN ?? 0) >= MAXTHANG) return;
-  const H = homes(g).map((u) => [u, xsPhong(g, u)] as const), s = H.reduce((q, x) => q + x[1], 0), pc = .1 + g.b.floors * .03, lam = Math.min(1.7, s + pc); if (rnd(g.seed, 'hgn', d) >= lam / 30) return;
+  const H = homes(g).map((u) => [u, xsPhong(g, u)] as const), s = H.reduce((q, x) => q + x[1], 0), pc = .1 + g.b.floors * .03, lam = Math.min(1.7, s + pc) * (coNv(g, 'tho') ? .5 : 1); if (rnd(g.seed, 'hgn', d) >= lam / 30) return;
   const chung = rnd(g.seed, 'hgc', d) < pc / (s + pc), u = weighted(H, (x) => x[1] * (hongO(g, x[0].id).length ? .15 : 1) * (d - (g.flags['hu' + x[0].id] ?? -999) < 45 ? .2 : 1), g.seed, 'hgu', d)?.[0]; if (chung ? baoHong(g, CHUNG) : u && baoHong(g, u.id)) { g.flags.hongN = (g.flags.hongN ?? 0) + 1; if (!chung && u) g.flags['hu' + u.id] = d; }
 }
 interface Lua { t: string; hint?: string; cost?: number; ok?: boolean; why?: string; run: () => string }

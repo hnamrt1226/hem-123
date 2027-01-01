@@ -15,7 +15,7 @@ export const DAY: Record<DK, { n: string; ids: string[]; te: string; tot: string
   nong: { n: 'Nhiệt độ', ids: ['maicach', 'mai2', 'mai3'], te: 'Phòng nóng hầm hập', tot: 'Phòng mát' },
   mang: { n: 'Mạng', ids: ['router', 'mangtang', 'mangdoi', 'mang4'], te: 'Mạng chậm, hay lag', tot: 'Mạng nhanh' },
   nuoc: { n: 'Nước', ids: ['bonnuoc', 'bomtang', 'nuoc3', 'nuoc4'], te: 'Nước yếu, hay hết', tot: 'Nước sạch, có nước nóng' },
-  dien: { n: 'Điện', ids: ['dien2', 'dien3', 'dien4'], te: 'Hay nhảy cầu dao', tot: 'Cúp điện vẫn sáng' },
+  dien: { n: 'Điện', ids: ['dien2', 'dienmt', 'dienmt2', 'dienmt3'], te: 'Hay nhảy cầu dao', tot: 'Cúp điện vẫn sáng' },
   canhan: { n: 'Nhu cầu cá nhân', ids: [], te: 'Phòng thiếu món mình cần', tot: 'Phòng đủ hết món mình cần' },
   trom: { n: 'An ninh', ids: ['cong1', 'camera', 'cong2', 'baove', 'cong3'], te: 'Lo mất trộm', tot: 'Ra vô yên tâm' },
   toi: { n: 'Hành lang', ids: ['hanhlang', 'hall2', 'hall3'], te: 'Hành lang tối', tot: 'Hành lang sáng đẹp' },
@@ -48,7 +48,7 @@ export function song(g: Game, u: Unit): Song[] {
   const T = Math.round(nhiet(g, u)); add('nong', T >= 34 ? -2 : T >= 32 ? -1 : T <= 27 ? 1 : 0, `${T}°C`, T >= 34 ? 'hầm hập' : T >= 32 ? 'hơi nóng' : T <= 27 ? 'mát' : 'dễ chịu'); if (o[0].fix && f + u.h < g.b.floors) o[0].fix = 'cool';
   const m = mbNguoi(g, u); add('mang', m < 1.6 ? -2 : m < 3.4 ? -1 : m >= 9 ? 1 : 0, `${m < 10 ? m.toFixed(1).replace('.', ',') : Math.round(m)} Mb/người`, m < 1.6 ? 'lag, giật' : m < 3.4 ? 'hơi chậm' : m >= 9 ? 'rất nhanh' : 'đủ xài');
   const w = rank(g, DAY.nuoc.ids), yeu = f >= 3 && w < 2, het = residents(g) > 12 && w < 1; add('nuoc', yeu && (het || f >= 5) ? -2 : yeu || het ? -1 : w >= 4 ? 2 : w >= 3 ? 1 : 0, yeu ? 'Vòi chảy yếu' : het ? 'Hay hết nước' : w >= 4 ? 'Có nước nóng' : w >= 3 ? 'Uống từ vòi' : 'Đủ nước', '');
-  const k = kwUse(g) / kwCap(g); add('dien', k > 1 ? -2 : k > .93 ? -1 : g.b.sys.dien4 ? 1 : 0, `Tải ${Math.round(k * 100)}%`, k > 1 ? 'nhảy cầu dao' : k > .93 ? 'chập chờn' : g.b.sys.dien4 ? 'có máy phát' : 'ổn');
+  const k = kwUse(g) / kwCap(g); add('dien', k > 1 ? -2 : k > .93 ? -1 : g.b.sys.dien4 || g.b.sys.dienmt3 ? 1 : 0, `Tải ${Math.round(k * 100)}%`, k > 1 ? 'nhảy cầu dao' : k > .93 ? 'chập chờn' : g.b.sys.dien4 || g.b.sys.dienmt3 ? 'có máy phát' : 'ổn');
   { const N = nhuCau(g, u), tb = N.reduce((q, x) => q + x.pt, 0) / N.length, it = N.reduce((q, x) => (x.pt < q.pt ? x : q)); add('canhan', tb < 40 ? -1 : tb >= 95 ? 2 : tb >= 80 ? 1 : 0, `${Math.round(tb)}%`, it.pt < 100 ? `thiếu nhất: ${it.n.toLowerCase()}` : 'đủ hết'); o[o.length - 1].fix = tb < 40 ? it.fix : ''; }
   const a = rank(g, DAY.trom.ids), moi = today(g) - (g.flags.trom ?? -999) < 60; add('trom', a < 3 && moi ? -2 : !a ? -1 : a >= 5 ? 2 : a >= 3 ? 1 : 0, a < 3 && moi ? 'Mới có trộm' : !a ? 'Cổng chưa khoá' : a >= 4 ? 'Có bảo vệ' : a >= 2 ? 'Có camera' : 'Cổng có khoá', '');
   if (f > 0) { const r = rank(g, DAY.toi.ids); add('toi', !r ? -1 : r - 1, !r ? 'Hành lang tối' : r > 1 ? 'Hành lang đẹp' : 'Hành lang có đèn', ''); }

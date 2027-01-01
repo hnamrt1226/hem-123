@@ -18,7 +18,7 @@ export const resetTrack = () => { cashWas = S.g?.cash ?? 0; };
 export const pop = (s: string) => { S.pop = s; S.popN++; bump(); };
 export const bill = (t: string, rows: Bill['rows'], net: string, up: boolean) => { S.bill = { t, rows, net, up, n: Date.now() }; bump(); };
 /** Bảng quản lý không làm đứng giờ. Chỉ chuyện phải chọn, buổi thu tiền và truyện mở đầu mới giữ giờ. */
-let dangGiu = false; const phaiChon = (s: Sheet) => ['msg', 'rent', 'intro'].includes(s.t) || (s.t === 'danh' && s.s === 'moi');
+let dangGiu = false; const phaiChon = (s: Sheet) => ['msg', 'rent', 'intro', 'tua'].includes(s.t) || (s.t === 'danh' && s.s === 'moi');
 export function giu() { const k = S.stack.some(phaiChon); if (k !== dangGiu) { dangGiu = k; if (k) clock.hold('sheet'); else clock.release('sheet'); } }
 export function open(s: Sheet, reset = false) { S.bill = null; if (S.g && !S.g.flags['mo_' + s.t]) S.g.flags['mo_' + s.t] = 1; if (!S.stack.length && s.t !== 'intro') S.scene?.keep(); if (reset) S.stack = [s]; else S.stack.push(s); giu(); bump(); }
 /** Bảng tự bật: xong là chạy lại tốc độ cũ, và để game chạy ít nhất NGHIB mili giây rồi mới bật bảng kế tiếp */

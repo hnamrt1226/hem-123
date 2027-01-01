@@ -149,11 +149,14 @@ dvghe3|Ghế massage không trọng lực|Buôn bán|20000|0|social+2|0|72|0|qua
 dvsac|Trạm sạc xe điện|Buôn bán|3000|0|park+2|0|72|0|quay|x|Cắm qua đêm, sáng đầy pin.||1
 dvsac2|Trạm sạc hai cổng|Buôn bán|9000|0|park+2|0|72|0|quay|x|Hai xe sạc cùng lúc.|dvsac|1
 dvsac3|Trạm sạc nhanh|Buôn bán|22000|0|park+2|0|72|0|quay|x|Uống ly nước là xe đầy pin.|dvsac2|1
+sanhdep|Sơn mới, lát gạch sáng|Sảnh|6000|2|social+2 light+1|20|240|0|quay|x|Bước vô là thấy sáng sủa.||1
+sanhdep2|Sảnh gỗ ấm, đèn thả|Sảnh|18000|3|social+3 clean+2|40|240|0|quay|x|Có sofa, có tranh, có chỗ hẹn nhau.|sanhdep|1
+sanhdep3|Sảnh khách sạn|Sảnh|45000|5|social+4 clean+3|80|240|0|quay|x|Khách tới tưởng vô nhầm chỗ.|sanhdep2|1
 sanphoi|Dây phơi ngoài sân|Vận hành|2500|0|clean+3|0|72|0|quay|x|Hai cọc một dây, nắng lo phần còn lại.||1
 sanphoi2|Sân phơi có mái che|Vận hành|6000|0|clean+4|0|72|0|quay|x|Mưa bất chợt khỏi chạy lấy đồ.|sanphoi|1
 sanphoi3|Sân phơi mái kính, có bàn ủi|Vận hành|13000|0|clean+4|0|72|0|quay|x|Áo thẳng thớm trước giờ đi làm.|sanphoi2|1
-dienmt2|Hai hàng pin mặt trời|Mái|40000|6||0|240|0|mai|x|Mái nhà thành đồng lúa xanh.|dienmt|1
-dienmt3|Pin mặt trời có bộ trữ|Mái|58000|6|safe+2|0|240|0|mai|x|Tối vẫn xài nắng ban ngày.|dienmt2|1
+dienmt2|Hai hàng pin mặt trời|Mái|40000|6||0|240|-50|mai|x|Mái nhà thành đồng lúa xanh.|dienmt|1
+dienmt3|Pin mặt trời có bộ trữ|Mái|58000|6|safe+2|0|240|-80|mai|x|Tối vẫn xài nắng ban ngày.|dienmt2|1
 cafe2|Cà phê có đèn dây, thêm bàn|Mái|52000|6|social+3|0|120|0|mai|x|Tối cuối tuần phải đặt chỗ.|cafe|3
 cafe3|Nhà kính cà phê|Mái|90000|9|social+4|0|120|0|mai|x|Mưa cũng ngồi được.|cafe2|3
 rap2|Màn hình lớn, ghế nệm|Mái|18000|5|social+3|0|120|0|mai|x|Hết đau lưng khi coi phim dài.|rap|3
@@ -317,7 +320,7 @@ export const HOBBY: Record<string, { n: string; items: [string, string][]; act: 
 export const SYSV: Record<string, number> = { sanphoi: 40e3, sanphoi2: 60e3, sanphoi3: 80e3, router: 40e3, mangtang: 60e3, mangdoi: 60e3, bonnuoc: 40e3, bomtang: 60e3, thoatnuoc: 50e3, cong1: 50e3, camera: 40e3, hanhlang: 60e3, maicach: 200e3, thangmay1: 250e3, thangmay2: 100e3, pccc: 50e3, baixe2: 40e3, mang4: 80e3, nuoc3: 70e3, nuoc4: 120e3, thoat2: 50e3, thoat3: 70e3, cong2: 60e3, baove: 110e3, cong3: 150e3, hall2: 60e3, hall3: 100e3, mai2: 150e3, mai3: 200e3, pccc2: 60e3, pccc3: 90e3, thangmay3: 120e3, baixe4: 60e3 };
 export const FACV: Record<string, number> = { giat: 60e3, bepchung: 50e3, gym: 70e3, lamchung: 60e3, sinhhoat: 40e3, quanly: 30e3 };
 /** Mỗi món trong Xây dựng là một dãy bậc từ thấp tới cao. nhóm: gia = cộng giá thuê, thu = thu chung mỗi tháng, cho = thêm chỗ và sức chứa */
-export interface Chain { n: string; g: 'gia' | 'thu' | 'cho' | 'sanh'; ids: string[]; ico: string[] }
+export interface Chain { n: string; g: 'gia' | 'thu' | 'cho' | 'sanh' | 'dep'; ids: string[]; ico: string[] }
 export const CHAINS: Chain[] = rows(`Mạng wifi|gia|router i_router,mangtang i_mangtang,mangdoi i_mangdoi,mang4 i_mang4
 Nước sinh hoạt|gia|bonnuoc tank1,bomtang tank2,nuoc3 i_nuoc3,nuoc4 i_nuoc4
 Thoát nước|gia|thoatnuoc i_cong,thoat2 i_thoat2,thoat3 i_thoat3
@@ -327,18 +330,18 @@ Mái nhà|gia|maicach i_mai,mai2 i_mai2,mai3 i_mai3
 Chữa cháy|gia|pccc i_pccc,pccc2 i_pccc2,pccc3 i_pccc3
 Sân phơi|gia|sanphoi i_phoi1,sanphoi2 i_phoi2,sanphoi3 i_phoi3
 Thang máy|gia|thangmay1 i_thang,thangmay2 i_thang2,thangmay3 i_thang3
+Trang trí sảnh|dep|sanhdep i_sanh1,sanhdep2 i_sanh2,sanhdep3 i_sanh3
 Máy bán nước|sanh|dvnuoc s_nuoc1,dvnuoc2 s_nuoc2,dvnuoc3 s_nuoc3
 Máy bán mì|sanh|dvmi s_mi1,dvmi2 s_mi2,dvmi3 s_mi3
 Máy giặt|thu|maygiat i_giat1,maygiat2 i_giat2,maygiat3 i_giat3
 Máy gắp thú|sanh|dvgap s_gap1,dvgap2 s_gap2,dvgap3 s_gap3
 Ghế massage|sanh|dvghe s_ghe1,dvghe2 s_ghe2,dvghe3 s_ghe3
 Trạm sạc xe điện|sanh|dvsac s_sac1,dvsac2 s_sac2,dvsac3 s_sac3
-Điện mặt trời|thu|dienmt solar,dienmt2 i_dienmt2,dienmt3 i_dienmt3
 Cà phê sân thượng|thu|cafe i_cafe,cafe2 i_cafe2,cafe3 i_cafe3
 Rạp phim sân thượng|thu|rap i_rap,rap2 i_rap2,rap3 i_rap3
 Hồ bơi|thu|hoboi i_hoboi,hoboi2 i_hoboi2,hoboi3 i_hoboi3
 Bãi xe|cho|baixe1 i_xe1,baixe2 i_xe2,baixe3 i_xe3,baixe4 i_xe4
-Tải điện|cho|dien2 i_dien,dien3 i_dien3,dien4 i_dien4
+Điện|cho|dien2 i_dien,dienmt solar,dienmt2 i_dienmt2,dienmt3 i_dienmt3
 Sân trước|cho|sanrong i_san,sanrong2 i_san2,sanrong3 i_san3
 Thu tiền phòng|cho|sotudong i_so,so2 i_so2,so3 i_so3
 Biển quảng cáo|cho|bat i_bat,khungbien i_bien,bien3 i_hopden,bien4 i_bien2,bien5 i_bien3`).map(([n, g, t]) => { const L = t.split(',').map((x) => x.split(' ')); return { n, g: g as Chain['g'], ids: L.map((x) => x[0]), ico: L.map((x) => x[1]) }; });

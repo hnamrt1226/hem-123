@@ -16,6 +16,8 @@ import { join } from './don';
 import { viecLam } from './doiphong';
 import { bienNow, bienThang, dotBien } from './bien';
 import { deLau } from './hong';
+import { coNv } from './nv';
+import { heDong } from './suchut';
 import { henXem, raoNgay } from './hopdong';
 import { ask, loverOf, meet, yeu } from './soc';
 import { endSign, endStall, monthStalls, mkVendor, partnerName, stallOffer } from './estate';
@@ -23,7 +25,7 @@ import { endSign, endStall, monthStalls, mkVendor, partnerName, stallOffer } fro
 export function msg(g: Game, m: Partial<Msg> & { kind: string; title: string }): Msg { const x: Msg = { id: nid(g, 'm'), d: today(g), ref: '', until: today(g) + CFG.replyDays + 1, done: false, read: false, ...m }; g.msgs.push(x); return x; }
 export const info = (g: Game, title: string, text: string, h = '') => msg(g, { kind: 'info', title, res: text, done: true, ref: h, until: today(g) });
 export const openH = (g: Game, h: string, kinds = ['leave', 'defer', 'renew']) => g.msgs.some((m) => !m.done && m.ref === h && kinds.includes(m.kind));
-export const auto = (g: Game) => hasSys(g, 'sotudong') || g.b.units.some((u) => u.st === 'fac' && u.k === 'quanly');
+export const auto = (g: Game) => coNv(g, 'quanly') || hasSys(g, 'sotudong') || g.b.units.some((u) => u.st === 'fac' && u.k === 'quanly');
 export const DEFER = (g: Game, h: HH, amt: number) => clamp(TRAIT[g.people[h.mem[0]].trait].defer * (h.buf < amt ? 4 : 1) * (g.mk.job < 85 ? 2 : 1), 0, .4);
 
 /* ---------- TIỀN NHÀ ---------- */
@@ -83,8 +85,7 @@ function extIncome(g: Game, prev: string) { for (const e of g.ext) { const x = E
 export const extCost = (g: Game, i: number) => Math.round((EXT[i].buy * g.mk.dat) / 100 / 1e6) * 1e6;
 export function takeExt(g: Game, i: number, own: boolean) { const x = EXT[i], e = g.ext.find((z) => z.id === String(i)), c = own ? extCost(g, i) : x.up; if ((e && (!own || e.own)) || g.cash < c) return false; post(g, 'xay', -c, own ? `Mua ${x.n}` : `Nhận quản lý ${x.n}`, { at: 'coso-' + i }); if (e) e.own = true; else g.ext.push({ id: String(i), n: x.n, mode: 1, own, since: today(g), last: 0 }); return true; }
 function wearMonth(g: Game) {
-  const slow = (hasSys(g, 'dungcu') ? .7 : 1) * (g.pol.maint ? .35 : 1); let cost = 0; for (const u of g.b.units) { if (u.st !== 'home') continue; const c = conOf(g, u.id); for (const s in u.fin) { const f = u.fin[s]; if (!f.t) continue; const x = SLOT[s]; f.w = Math.min(100, f.w + (c ? .75 + g.hhs[c.h].mem.length * .3 : .25) * slow * (['cool', 'wc', 'kit'].includes(s) ? 1.5 : 1)); if (g.pol.maint) cost += x.t[f.t - 1].cost * .0028; } }
-  if (cost) post(g, 'baotri', -cost, 'Bảo trì định kỳ', { at: 'nha' });
+  const slow = (hasSys(g, 'dungcu') ? .7 : 1) * (coNv(g, 'tho') ? .5 : 1); for (const u of g.b.units) { if (u.st !== 'home') continue; const c = conOf(g, u.id); for (const s in u.fin) { const f = u.fin[s]; if (!f.t) continue; f.w = Math.min(100, f.w + (c ? .75 + g.hhs[c.h].mem.length * .3 : .25) * slow * (['cool', 'wc', 'kit'].includes(s) ? 1.5 : 1)); } }
 }
 /** Thị trường ngầm: trôi về mức nền, dao động nhẹ theo seed. Người chơi chỉ thấy tin đồn và giá. */
 /** Vùng này lên xuống theo chu kỳ 3 tới 5 năm, mỗi ván một nhịp, kéo dài mãi cả khi đã xong cốt truyện. Trả về từ -1 (ế ẩm) tới 1 (sôi động). */
@@ -144,7 +145,7 @@ export function moods(g: Game) {
 /** Khách tới theo đợt. Giá, danh tiếng, mùa và thị trường quyết định đông hay thưa. */
 export function arrivals(g: Game) {
   const d = today(g); for (const x of [...g.guests]) if (x.until < d) { g.guests = g.guests.filter((y) => y !== x); purge(g, x.h); }
-  raoNgay(g); for (const u of vacant(g)) { const hx = Math.min(3, henXem(g, u.id)); if (u.next <= d && g.flags['rao' + u.id]) { delete g.flags['rao' + u.id]; for (let i = 0; i < hx; i++) newGuest(g, u, `rao${u.id}-${d}-${i}`); if (hx) { u.next = d + 6; continue; } } if (u.next > d || g.guests.filter((x) => x.unit === u.id).length >= 4 || g.jobs.some((j) => j.units.includes(u.id))) continue; const dong = homes(g).length, I = interest(g, u) * clamp(1.08 - dong * .009, .72, 1) / (1 + (vacant(g).length - 1) * .05), K = `b${g.batch++}`, wait = d - u.vac, r = rnd(g.seed, K, 'n'); let n = Math.floor((I * 1.35 + r * 1.4) / Math.sqrt(Math.max(1, vacant(g).length / 2))); if (n > 5) n = 5; if (!n && r < I) n = 1; for (let i = 0; i < n; i++) { const c = i === 0 ? castPick(g, u.id, K) : undefined, first = !c && !g.flags.nn && d - g.flags.start > 20; if (first) g.flags.nn = 1; newGuest(g, u, `${first ? 'nn' : ''}${K}-${i}`, c); } u.next = d + Math.max(3, Math.round((6 + rnd(g.seed, K, 'w') * 8) / clamp(I, .3, 1.4))); if (wait > 45 && I < .5 && !g.flags['ephong' + u.id]) { g.flags['ephong' + u.id] = d; info(g, `Phòng ${u.id} trống lâu`, 'Giá đang cao hơn chỗ khác quanh đây. Thử mức cho thuê nhanh, hoặc sắm thêm một món.'); } }
+  raoNgay(g); for (const u of vacant(g)) { const hx = Math.min(3, henXem(g, u.id)); if (u.next <= d && g.flags['rao' + u.id]) { delete g.flags['rao' + u.id]; for (let i = 0; i < hx; i++) newGuest(g, u, `rao${u.id}-${d}-${i}`); if (hx) { u.next = d + 6; continue; } } if (u.next > d || g.guests.filter((x) => x.unit === u.id).length >= 4 || g.jobs.some((j) => j.units.includes(u.id))) continue; const dong = homes(g).length, I = interest(g, u) * heDong(g) * clamp(1.08 - dong * .009, .72, 1) / (1 + (vacant(g).length - 1) * .05), K = `b${g.batch++}`, wait = d - u.vac, r = rnd(g.seed, K, 'n'); let n = Math.floor((I * 1.35 + r * 1.4) / Math.sqrt(Math.max(1, vacant(g).length / 2))); if (n > 5) n = 5; if (!n && r < I) n = 1; for (let i = 0; i < n; i++) { const c = i === 0 ? castPick(g, u.id, K) : undefined, first = !c && !g.flags.nn && d - g.flags.start > 20; if (first) g.flags.nn = 1; newGuest(g, u, `${first ? 'nn' : ''}${K}-${i}`, c); } u.next = d + Math.max(3, Math.round((6 + rnd(g.seed, K, 'w') * 8) / clamp(I, .3, 1.4))); if (wait > 45 && I < .5 && !g.flags['ephong' + u.id]) { g.flags['ephong' + u.id] = d; info(g, `Phòng ${u.id} trống lâu`, 'Giá đang cao hơn chỗ khác quanh đây. Thử mức cho thuê nhanh, hoặc sắm thêm một món.'); } }
   if (g.flags.cho > 0 && vacant(g).length) { g.flags.cho--; newGuest(g, vacant(g)[0], 'cho' + d); }
 }
 /** Nhân vật riêng: tối đa một người mỗi 38 ngày, chỉ khi phòng vừa tầm tiền */

@@ -28,6 +28,8 @@ export function chuan(x: any): Game {
   // tủ nước thành máy giặt, đồ ăn vặt thành sân phơi, trò chơi trả lại tiền
   { const B = x.b, d = Math.floor(x.tick / 144), S = B.sys, MOI: Record<string, string> = { maynuoc: 'maygiat', anvat: 'sanphoi' }; let hoan = 0; for (const [k, v] of [['gapthu', 12e6], ['gapthu2', 16e6], ['gapthu3', 28e6]] as const) { if (S[k] || B.dec.includes(k)) hoan += v; delete S[k]; } x.jobs = x.jobs.filter((j: any) => { if (/^gapthu/.test(j.k)) { hoan += j.cost; return false; } j.k = j.k?.replace(/^(maynuoc|anvat)(?=[23]?$)/, (q: string) => MOI[q]); return true; });
     for (const k in MOI) for (const n of ['', '2', '3']) if (S[k + n] || (!n && B.dec.includes(k))) { S[MOI[k] + n] ??= S[k + n] ?? { d }; delete S[k + n]; } B.dec = B.dec.filter((k: string) => DEC[k]); if (hoan) post(x, 'xay', hoan, 'Trả lại tiền góc trò chơi', { at: 'nha' }); }
+  // người bảo trì cũ thành thợ sửa thuê tháng
+  if (x.pol?.maint) { x.pol.maint = false; if ((x.flags.danh ?? 0) >= 2) (x.nv ??= {}).tho ??= { d: Math.floor(x.tick / 144), m: '', n: 0, a: 0 }; }
   // chuyện phòng ẩm đã bỏ
   for (const k in x.hhs ?? {}) x.hhs[k].why = (x.hhs[k].why ?? []).filter((w: string) => w !== 'dry' && w !== '+dry' && !w.endsWith('d_ngap')); for (const q of x.guests ?? []) { if (q.must === 'kho') q.must = ''; if (q.hate === 'am') q.hate = 'nong'; } for (const m of x.msgs ?? []) if (m.kind === 'gen' && m.data?.attr === 'dry') m.done = true;
   if (x.pol) x.pol.pet = true; const B = x.b, d = Math.floor(x.tick / 144), S = B.sys, bac: Record<string, string> = { bienlon2: 'bien4', bienlon3: 'bien5' };

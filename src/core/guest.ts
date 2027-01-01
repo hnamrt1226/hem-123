@@ -11,6 +11,7 @@ import { addMonths, firstOf, fmtDay, nextFirst, season, ym } from './cal';
 import { fmt, issue, nid, post, prorate, receive, today } from './money';
 import { slotCost } from './estate';
 import { noi, xung } from './xung';
+import { heChi } from './suchut';
 import { bikesNow, bikeCap, baiLv, attrs, bust, withFin, conOf, finish, fit, interest, market, segment, U, vacant, capO, thieuGac } from './home';
 
 export interface Style { id: string; n: string; me: string; l: Record<string, string[]> }
@@ -64,7 +65,7 @@ export function makeHH(g: Game, key: string, u: Unit | null, castId?: string): {
     if (i === 0 && !cast) lead = sex(p.n); g.people[p.id] = p; mem.push(p.id);
   }
   // ngân sách theo hộ: thu nhập × tỉ lệ dành cho nhà, có ngoại lệ hợp lý
-  const odd = rnd(K, 'odd'); let ok = cast ? Math.max(cast.budget, 0) : m * (.8 + rnd(K, 'bud') * .46) * (.97 + (g.mk.job - 100) / 500);
+  const odd = rnd(K, 'odd'); let ok = cast ? Math.max(cast.budget, 0) : m * heChi(g) * (.8 + rnd(K, 'bud') * .46) * (.97 + (g.mk.job - 100) / 500);
   if (cast && u && ok < m * .82) ok = m * (.86 + rnd(K, 'bud') * .12); if (!cast && odd < .05) ok *= .78; if (!cast && odd > .95) ok *= 1.35; if (from) ok *= 1.12; if (!cast) ok *= clamp(1 + ((F0?.k ?? job0.k) - 1) * .22, .92, 1.12);
   ok = Math.round(ok / 50_000) * 50_000; const share = .24 + rnd(K, 'share') * .18, inc = Math.round(ok / share / 100_000) * 100_000, max = Math.round(Math.min(ok * (1.08 + rnd(K, 'mx') * .22), inc * .5) / 50_000) * 50_000;
   const lo = Math.round((ok * (.8 + rnd(K, 'lo') * .08)) / 100_000) * 100_000, hi = Math.round((ok * (.95 + rnd(K, 'hi') * .07)) / 100_000) * 100_000;

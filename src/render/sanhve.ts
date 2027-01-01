@@ -7,6 +7,7 @@ import { CHAINS, ROOF, SHOP } from '../content/house';
 import { tickDay, tickMin } from '../core/cal';
 import { rank, residents } from '../core/home';
 import { dangNgap } from '../core/ngap';
+import { NVM, type NvId } from '../core/nv';
 import { hash, rnd } from '../core/rng';
 import { ACT, AX, AY, lookOf, person, type Look } from './people';
 import { box, mk, put, R, round, spr, type Cv, type Cx } from './px';
@@ -17,13 +18,24 @@ export const LH = 112;
 export const GIATX = 248;
 let nen: { k: string; c: Cv } | null = null;
 /** Nền sảnh không đổi nên vẽ một lần rồi dán lại */
-function nenSanh(W: number): Cv {
-  const k = String(W); if (nen?.k === k) return nen.c; const [c, x] = mk(W, LH); R(x, 0, 0, W, LH, '#f8dc97'); R(x, 0, 0, W, 9, '#fff0c9'); R(x, 0, 9, W, 1, '#d9b06c'); for (let i = 0; i < W; i += 46) R(x, i, 10, 1, 52, '#f1cf84');
-  R(x, 0, 62, W, 34, '#79b7a5'); R(x, 0, 60, W, 3, '#fff5d9'); for (let i = 0; i < W; i += 15) { R(x, i, 63, 1, 33, '#69a594'); R(x, i + 3, 67, 9, 1, '#8cc6b5'); } for (const j of [74, 85]) R(x, 0, j, W, 1, '#69a594');
-  R(x, 0, 96, W, 16, '#efe0c0'); R(x, 0, 96, W, 1, '#8b6a52'); for (let i = 0, n = 0; i < W; i += 14, n++) for (const j of [0, 1]) { const a = (n + j) % 2; R(x, i, 97 + j * 8, 14, 7, a ? '#cf7f63' : '#f4e7cb'); R(x, i + 5, 99 + j * 8, 4, 3, a ? '#f4e7cb' : '#4f9a88'); R(x, i + 6, 98 + j * 8, 2, 5, a ? '#f4e7cb' : '#4f9a88'); }
+/** Bốn kiểu sảnh: tường, trần, viền, ốp chân tường, gạch. Bậc cao thêm đèn thả, đèn chùm, tranh */
+const KIEU = [
+  { t: '#f8dc97', tr: '#fff0c9', v: '#d9b06c', s: '#f1cf84', o: '#79b7a5', od: '#69a594', os: '#8cc6b5', g: ['#f4e7cb', '#cf7f63', '#4f9a88'] },
+  { t: '#fbe3d6', tr: '#fff9eb', v: '#e0a594', s: '#f6d5c5', o: '#8ecad6', od: '#72b3c1', os: '#b2e0e6', g: ['#fff9eb', '#b9d6dc', '#f5b942'] },
+  { t: '#f3d9b0', tr: '#fff0c9', v: '#a65b48', s: '#ebcb9a', o: '#b9764d', od: '#99583a', os: '#d09366', g: ['#e9cfa6', '#d9b384', '#a65b48'] },
+  { t: '#f4f0e6', tr: '#ffffff', v: '#d9a441', s: '#e6e0d2', o: '#48506d', od: '#3a4059', os: '#6a7396', g: ['#fbfaf4', '#d5dbe0', '#d9a441'] },
+];
+const dep = (g: Game) => rank(g, chainOf('sanhdep').ids);
+function nenSanh(W: number, lv: number): Cv {
+  const k = W + '|' + lv, Q = KIEU[lv]; if (nen?.k === k) return nen.c; const [c, x] = mk(W, LH); R(x, 0, 0, W, LH, Q.t); R(x, 0, 0, W, 9, Q.tr); R(x, 0, 9, W, 1, Q.v); for (let i = 0; i < W; i += 46) R(x, i, 10, 1, 52, Q.s);
+  R(x, 0, 62, W, 34, Q.o); R(x, 0, 60, W, 3, lv === 3 ? Q.v : '#fff5d9'); for (let i = 0; i < W; i += lv === 2 ? 9 : 15) { R(x, i, 63, 1, 33, Q.od); if (lv !== 2) R(x, i + 3, 67, 9, 1, Q.os); } if (lv < 2) for (const j of [74, 85]) R(x, 0, j, W, 1, Q.od);
+  R(x, 0, 96, W, 16, Q.g[0]); R(x, 0, 96, W, 1, lv === 3 ? Q.v : '#8b6a52');
+  if (lv === 3) for (let i = 0; i < W; i += 28) { R(x, i, 97, 1, 15, Q.g[1]); R(x, i + 5, 101, 12, 1, Q.g[1]); R(x, i + 16, 104, 7, 1, Q.g[1]); } else if (lv === 2) for (let j = 0; j < 3; j++) { R(x, 0, 101 + j * 5, W, 1, Q.g[1]); for (let i = j * 13; i < W; i += 40) R(x, i, 97 + j * 5, 1, 5, Q.g[1]); } else for (let i = 0, n = 0; i < W; i += 14, n++) for (const j of [0, 1]) { const a = (n + j) % 2; R(x, i, 97 + j * 8, 14, 7, Q.g[a]); if (!lv) { R(x, i + 5, 99 + j * 8, 4, 3, a ? Q.g[0] : Q.g[2]); R(x, i + 6, 98 + j * 8, 2, 5, a ? Q.g[0] : Q.g[2]); } }
+  if (lv > 1) for (const [a, q] of [[236, 'c'], [318, 'P'], [520, 'g'], [668, 'Y']] as const) if (a < W - 30) { box(x, a, 28, 16, 20, lv === 3 ? 'Y' : 'n'); R(x, a + 3, 31, 10, 14, q); R(x, a + 3, 39, 10, 6, 'W'); R(x, a + 6, 34, 4, 4, 'W'); }
+  if (lv > 1) { R(x, 328, 99, 76, 10, lv === 3 ? '#8e4a5d' : '#cf7f63'); R(x, 331, 101, 70, 1, '#ffdb99'); R(x, 331, 106, 70, 1, '#ffdb99'); }
   // hộp thư, bảng tin, tranh treo tường
   for (let i = 0; i < 6; i++) { box(x, 8 + (i % 3) * 13, 24 + Math.floor(i / 3) * 12, 12, 11, i % 2 ? 's' : 'S'); R(x, 11 + (i % 3) * 13, 28 + Math.floor(i / 3) * 12, 6, 1, 'I'); } box(x, 338, 24, 46, 30, 'n'); R(x, 341, 27, 40, 24, '#e9cf9a'); for (const [a, b, q] of [[343, 29, 'W'], [356, 30, 'Y'], [368, 28, 'P'], [345, 40, 'c'], [360, 41, 'W']] as const) R(x, a, b, 10, 8, q);
-  for (const a of [46, 196, 356, 486, 626]) { if (a > W - 50) break; R(x, a, 3, 46, 4, 'I'); R(x, a + 1, 4, 44, 2, 'W'); } nen = { k, c }; return c;
+  for (const a of [46, 196, 356, 486, 626]) { if (a > W - 50) break; if (lv < 2) { R(x, a, 3, 46, 4, 'I'); R(x, a + 1, 4, 44, 2, 'W'); } else if (lv === 2) for (const e of [4, 32]) { R(x, a + e + 4, 0, 1, 9, 'I'); round(x, a + e, 8, 10, 8, 'Y'); R(x, a + e + 3, 13, 4, 2, 'W'); } else { R(x, a + 22, 0, 2, 6, 'Y'); round(x, a + 8, 5, 30, 7, 'Y'); for (let i = 0; i < 5; i++) { R(x, a + 10 + i * 6, 12, 2, 4, 'W'); R(x, a + 10 + i * 6, 16, 2, 1, 'c'); } } } nen = { k, c }; return c;
 }
 const GHE = [[394, 'chairp'], [412, 'chairp'], [430, 'chairp'], [450, 'bigplant']] as const;
 /** Chân máy đứng trên nền */
@@ -32,8 +44,8 @@ export const mayH = (g: Game, id: string) => chieuCao(id, Math.max(1, dvLv(g, id
 /** Ô bấm của từng máy, có cả chỗ còn trống */
 export const oMay = (g: Game) => DV.map((d) => { const lv = dvLv(g, d.id), w = Math.max(44, lv ? spr(chainOf(d.id).ico[lv - 1])?.width ?? 44 : 44); return { id: d.id, lv, x: d.x - w / 2, w, y: BASE - 74, h: 80 }; });
 export function veSanh(x: Cx, g: Game, bw: number, t: number, dung: Set<string>, xay: boolean, dark: number, txt: (s: string, a: number, b: number, px: number, c: string) => void) {
-  const W = bw - SHAFT - 4; x.drawImage(nenSanh(W), SHAFT, -LH); R(x, SHAFT - 3, -LH, 3, LH, 'I'); if (dark > .3) { x.globalAlpha = .16; for (const a of [46, 196, 356, 486, 626]) for (let i = 0; i < 4; i++) R(x, SHAFT + a - 4 - i * 9, -LH + 8 + i * 13, 54 + i * 18, 13, '#fff3c0'); x.globalAlpha = 1; }
-  for (const [a, k] of GHE) put(x, k, a, BASE + 3); if (!g.b.dec.length || bw > 700) put(x, 'plants', 630, BASE + 2);
+  const W = bw - SHAFT - 4; const ld = dep(g); x.drawImage(nenSanh(W, ld), SHAFT, -LH); R(x, SHAFT - 3, -LH, 3, LH, 'I'); if (dark > .3) { x.globalAlpha = .16; for (const a of [46, 196, 356, 486, 626]) for (let i = 0; i < 4; i++) R(x, SHAFT + a - 4 - i * 9, -LH + 8 + i * 13, 54 + i * 18, 13, '#fff3c0'); x.globalAlpha = 1; }
+  if (ld < 2) for (const [a, k] of GHE) put(x, k, a, BASE + 3); else { put(x, ld === 3 ? 'sofa3' : 'sofa2', 391, BASE + 3); put(x, 'bigplant', 452, BASE + 3); put(x, 'bigplant', 326, BASE + 3); } if (!g.b.dec.length || bw > 700) put(x, 'plants', 630, BASE + 2);
   { const c = CHAINS.find((q) => q.ids[0] === 'maygiat')!, n = rank(g, c.ids), v = n ? spr(c.ico[n - 1]) : null; if (v) { const q = dung.has('maygiat'), lac = q && Math.floor(t * 12) % 2 ? 1 : 0; put(x, c.ico[n - 1], GIATX + lac, BASE); if (q) for (let i = 0; i < 4; i++) { const k = (t * .7 + i / 4) % 1; x.globalAlpha = .9 * (1 - k); round(x, GIATX + 6 + i * 9 + Math.sin(t * 2 + i) * 3, BASE - v.height - 2 - k * 18, 5, 5, 'W'); R(x, GIATX + 8 + i * 9 + Math.sin(t * 2 + i) * 3, BASE - v.height - 1 - k * 18, 2, 2, 'c'); } x.globalAlpha = 1; } }
   for (const o of oMay(g)) {
     const cx = o.x + o.w / 2; if (!o.lv) { if (xay) { const k = Math.sin(t * 4) > 0 ? 1 : 0; x.globalAlpha = .75; round(x, cx - 17, BASE - 44 - k, 34, 34, 'W'); x.globalAlpha = 1; R(x, cx - 2, BASE - 37 - k, 4, 20, 'G'); R(x, cx - 10, BASE - 29 - k, 20, 4, 'G'); } for (const a of [-20, 12]) R(x, cx + a, BASE + 1, 8, 1, '#8b6a52'); continue; }
@@ -79,7 +91,7 @@ export class KhachDung {
     // đi quá xa thì hiện ra ở giữa đường, để ai cũng tới kịp
     let bo = dai(P) - 230; while (bo > 1 && P.length > 2 && Math.hypot(P[1][0] - P[0][0], P[1][1] - P[0][1]) <= bo) { bo -= Math.hypot(P[1][0] - P[0][0], P[1][1] - P[0][1]); P.shift(); }
     if (bo > 1) { const d = Math.hypot(P[1][0] - P[0][0], P[1][1] - P[0][1]), k = Math.min(.95, bo / d); P[0] = [P[0][0] + (P[1][0] - P[0][0]) * k, P[0][1] + (P[1][1] - P[0][1]) * k]; } const D = dai(P);
-    this.L.push({ k, T, U: nghi, N: Math.max(7, D / 9), P, L: a?.L ?? lookOf('kh' + so, so % 90, { fit: 'out' }), pid: a?.id ?? '', act, ngoi: ngoi && !truoc, sac: k === 'dvsac' });
+    this.L.push({ k, T, U: nghi, N: Math.max(5, D / 12.5), P, L: a?.L ?? lookOf('kh' + so, so % 90, { fit: 'out' }), pid: a?.id ?? '', act, ngoi: ngoi && !truoc, sac: k === 'dvsac' });
   }
   /** Món đang có người dùng ở nhịp F */
   dung(F: number) { const o = new Set<string>(); for (const v of this.L) if (F >= v.T - v.U && F <= v.T) o.add(v.k); return o; }
@@ -87,11 +99,17 @@ export class KhachDung {
   ve(x: Cx, F: number, t: number, vis: (a: number, b: number, w: number, h: number) => boolean) {
     const o: { a: number; b: number; d: number; c: Cv; al: number; ng: boolean }[] = []; for (const v of this.L) {
       const t0 = v.T - v.U, e = v.P[v.P.length - 1]; if (F < t0 - v.N || F >= v.T + RA) continue; let a = e[0], b = e[1], d = 1, buoc = -1, al = 1, pose = 'dung';
-      if (F < t0) { let q = ((F - t0 + v.N) / v.N) * dai(v.P); al = Math.min(1, (F - t0 + v.N) / 5); for (let i = 1; i < v.P.length; i++) { const p = v.P[i - 1], n = v.P[i], l = Math.hypot(n[0] - p[0], n[1] - p[1]); if (q <= l || i === v.P.length - 1) { const k = l ? Math.min(1, q / l) : 1; a = p[0] + (n[0] - p[0]) * k; b = p[1] + (n[1] - p[1]) * k; d = n[0] < p[0] ? -1 : 1; break; } q -= l; } buoc = Math.floor(F / 2.2) % 4; }
+      if (F < t0) { let q = ((F - t0 + v.N) / v.N) * dai(v.P); al = Math.min(1, (F - t0 + v.N) / 5); for (let i = 1; i < v.P.length; i++) { const p = v.P[i - 1], n = v.P[i], l = Math.hypot(n[0] - p[0], n[1] - p[1]); if (q <= l || i === v.P.length - 1) { const k = l ? Math.min(1, q / l) : 1; a = p[0] + (n[0] - p[0]) * k; b = p[1] + (n[1] - p[1]) * k; d = n[0] < p[0] ? -1 : 1; break; } q -= l; } buoc = Math.floor(F * 2.5) % 4; }
       else if (F <= v.T) { pose = ACT[v.act]?.p ?? v.act; d = v.ngoi || v.act === 'an' ? 1 : -1; if (v.ngoi) { pose = 'ngugat'; b -= 9 + (Math.floor(t * 9) % 2); } }
-      else { const p = v.P[v.P.length - 2] ?? [28, e[1]], q = Math.hypot(e[0] - p[0], e[1] - p[1]) || 1, k = Math.min(1, ((F - v.T) * 8) / q); a = e[0] + (p[0] - e[0]) * k; b = e[1] + (p[1] - e[1]) * k; d = p[0] < e[0] ? -1 : 1; buoc = Math.floor(F / 2.2) % 4; al = 1 - (F - v.T) / RA; }
+      else { const p = v.P[v.P.length - 2] ?? [28, e[1]], q = Math.hypot(e[0] - p[0], e[1] - p[1]) || 1, k = Math.min(1, ((F - v.T) * 12.5) / q); a = e[0] + (p[0] - e[0]) * k; b = e[1] + (p[1] - e[1]) * k; d = p[0] < e[0] ? -1 : 1; buoc = Math.floor(F * 2.5) % 4; al = 1 - (F - v.T) / RA; }
       if (!vis(a - 40, b - 70, 80, 80)) continue; o.push({ a, b, d, al, ng: v.ngoi, c: person(v.L, pose, Math.floor(t * 2) % 2, buoc) });
     }
     o.sort((p, q) => p.b - q.b); for (const q of o) { x.globalAlpha = Math.max(0, q.al); x.save(); x.translate(Math.round(q.a), 0); if (q.d < 0) x.scale(-1, 1); x.drawImage(q.c, -AX, Math.round(q.b) - AY); x.restore(); } x.globalAlpha = 1;
   }
+}
+/** Người làm thuê có mặt ở sảnh giờ hành chính: quản lý ghi sổ, thợ sửa, người lau sàn */
+export function veNv(x: Cx, g: Game, t: number, h: number, vis: (a: number, b: number, w: number, h: number) => boolean) {
+  if (!g.nv || h < 7 || h >= 19) return; const f = Math.floor(t * 2) % 2, W = SHAFT + g.b.cols * RW - 90, D = (id: NvId, X: number, pose: string, d = 1, walk = -1) => { if (!vis(X - 40, -70, 80, 80)) return; const n = NVM[id]; x.save(); x.translate(Math.round(X), 0); if (d < 0) x.scale(-1, 1); x.drawImage(person(lookOf('nv' + id, n.look, { name: n.ten, job: n.job, fit: 'work' }), pose, f, walk), -AX, -3 - AY); x.restore(); };
+  if (g.nv.quanly) D('quanly', 112, 'ban'); if (g.nv.tho) D('tho', 608, 'sua');
+  if (g.nv.don) { const k = (t / 26) % 1, q = k < .5 ? k * 2 : 2 - k * 2, nghi = Math.floor(t / 2.6) % 3; D('don', 130 + q * (W - 130), nghi ? 'quet' : 'dung', k < .5 ? 1 : -1, nghi ? -1 : Math.floor(t * 6) % 4); }
 }

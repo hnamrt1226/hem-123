@@ -37,6 +37,7 @@ export interface Soc { p: Record<string, Pair>; ym: string; hap: number; big: nu
 /** Một món đang hỏng. u là phòng hoặc 'chung', k là mã trong bảng, hen là ngày thợ tới, them là phần tiền tăng vì tự sửa hụt */
 export interface Hong { id: string; k: string; u: string; d: number; hen?: number; them?: number; bac?: number }
 export interface Game {
+  /** người làm thuê: ngày nhận việc, tháng đã trả lương, số việc và tiền thu trong tháng */ nv?: Partial<Record<'quanly' | 'tho' | 'don', { d: number; m: string; n: number; a: number }>>;
   hong?: Hong[];
   /** khách đang chờ phòng hợp để đổi */ cho?: { h: string; why: string; d: number }[];
   /** thân với chủ tiệm nào: điểm, ngày hỏi thăm, mua, nhờ gần nhất */ ban?: Record<string, { p: number; hoi: number; mua: number; nho: number }>;

@@ -16,6 +16,8 @@ import { arrivals, auto, bizOffers, endings, info, thuNgay, tienMai, monthStart,
 import { waitDay } from './don';
 import { doiNgay } from './doiphong';
 import { bungNgay, tromNgay } from './anninh';
+import { nvGio } from './nhanvien';
+import { xetAm } from './phasan';
 import { hongNgay, ngapGio } from './hong';
 import { chup } from './album';
 import { chayNgam, doiKhu, muaKhu } from './khu';
@@ -48,10 +50,11 @@ function chase(g: Game) {
 function yearEnd(g: Game) { const d = today(g), y = ymd(d).y - 1; g.yearly.push({ y, in: g.ys.in, out: g.ys.out, come: g.ys.come, go: g.ys.go, story: g.ys.story.slice(-8), units: homes(g).length }); g.ys = { come: 0, go: 0, story: [], in: 0, out: 0 }; g.flags.nam = d; info(g, `Sổ xóm năm ${namThu(y)}`, `Một năm nữa đã qua. ${residents(g)} người đang gọi nơi này là nhà.`); }
 function festive(g: Game) { const d = today(g), a = ymd(d), t = tetDay(a.y).day; if (d === t) { for (const h of living(g)) h.mods.push({ a: 5, until: d + 25, why: 'không khí Tết' }); g.scene = { id: 'phaohoa', t: g.tick, who: living(g).slice(0, 6).map((h) => h.id) }; g.chat.push({ d, m: 5, who: 'Dì May', look: 87, t: 'Mùng một. Cả nhà ăn Tết vui, nhớ khoá bếp trước khi về quê nghe.' }); } if (a.m === 12 && a.d === 24) g.scene = { id: 'chuphinh', t: g.tick, who: living(g).slice(0, 5).map((h) => h.id) }; }
 /** Một nhịp 10 phút. Mọi việc xảy ra theo giờ cố định nên ×1 và ×2 cho kết quả như nhau. */
-export function tick(g: Game): void {
-  g.tick++; dvTick(g); leTick(g); if (g.lo?.length) chayNgam(g, tick); const m = tickMin(g.tick), d = today(g); if (m % 60) return; const h = m / 60;
+export const tickNgam = (x: Game) => tick(x, true);
+export function tick(g: Game, ngam = false): void {
+  if (g.flags.hetvan) return; g.tick++; dvTick(g); leTick(g); if (g.lo?.length) chayNgam(g, tickNgam); const m = tickMin(g.tick), d = today(g); if (m % 60) return; const h = m / 60;
   if (h === 0) { bust(); endings(g); const a = ymd(d); if (a.d === 1) monthStart(g); if (a.d === 1 && a.m === 1) yearEnd(g); festive(g); }
-  if (h === 4) { bungNgay(g); tromNgay(g); } if (h === 7) hongNgay(g); ngapGio(g, h);
+  if (h === 4) { bungNgay(g); tromNgay(g); } if (h === 7) hongNgay(g); ngapGio(g, h); nvGio(g, h); if (h === 23 && !ngam) xetAm(g);
   if (h === 8) { arrivals(g); if (!g.flags.tiem && d >= g.flags.start + 4) { g.flags.tiem = d; info(g, 'Mấy tiệm trong hẻm', 'Dì May dặn: kéo qua hai bên nhà, chạm vào tiệm để làm quen. Thân với người ta thì có ngày nhờ được việc.'); } } if (h === 9) { payments(g); chase(g); }
   if (h === 10) for (const j of workDay(g)) { info(g, `Xong: ${j.n}`, 'Đội thợ dọn đồ, để lại mùi sơn mới.'); g.flags.xong = d; }
   if (h === 11) { waitDay(g); bizOffers(g); } if (h === 12) director(g); if (h === 18) { socialDay(g); doiNgay(g, (x) => msg(g, { ...x, until: d + 12 })); } if (h === 20) { moods(g); xetDanh(g); if (!g.khu && g.b.floors >= 10 && !g.flags.mokhu) { g.flags.mokhu = d; info(g, 'Mười tầng rồi, tính chuyện xa hơn', 'Dì May nghe có mấy miếng đất rao bán. Bấm nút bản đồ ở góc phải để coi. Mua hay không tuỳ con, nhà này vẫn chạy bình thường.'); } if (!g.khu) for (const x of GOALSET) if (!g.goals[x.id] && x.ok(g)) { g.goals[x.id] = d; const gift = GIFTS.find((k) => !g.b.dec.includes(k)); if (gift) { g.b.dec.push(gift); bust(); } info(g, x.n, `${x.d}${gift ? ` Cả xóm góp tặng: ${DEC[gift].n.toLowerCase()}.` : ''}`); } }

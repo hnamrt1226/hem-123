@@ -1,8 +1,8 @@
 import { CFG } from './config';
 /** Đồng hồ mô phỏng: tích luỹ delta theo tốc độ, bắn đúng thứ tự từng nhịp 10 phút. */
 export class Clock {
-  speed: 0 | 1 | 2 = 0;
-  last: 1 | 2 = 1;
+  speed: 0 | 1 | 2 | 3 = 0;
+  last: 1 | 2 | 3 = 1;
   acc = 0;
   private holds = new Map<string, number>();
   constructor(private onTick: () => void, private stop: () => boolean = () => false) {}
@@ -11,11 +11,13 @@ export class Clock {
   /** phần lẻ của nhịp hiện tại, chỉ để vẽ mượt */
   get frac() { return Math.min(1, this.acc / this.need()); }
   private need() { return (CFG.secondsPerDay[this.speed || this.last] / CFG.ticksPerDay) * 1000; }
-  set(s: 0 | 1 | 2) {
+  set(s: 0 | 1 | 2 | 3) {
     const f = this.acc / this.need();
     this.speed = s; if (s) this.last = s;
     this.acc = f * this.need();
   }
+  /** So với ×1 thì đang nhanh gấp mấy lần, đang dừng là 0 */
+  get toc() { return this.running ? CFG.secondsPerDay[1] / CFG.secondsPerDay[this.speed as 1] : 0; }
   toggle() { this.set(this.speed ? 0 : this.last); }
   /** Bảng lồng nhau: mỗi bảng giữ một khoá, chỉ chạy lại khi mọi khoá đã nhả. */
   hold(k: string) { this.holds.set(k, (this.holds.get(k) ?? 0) + 1); }

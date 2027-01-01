@@ -30,7 +30,7 @@
 - Bỏ Nội quy chung. Khách mới thì chọn cọc và thời hạn lúc ký; hết hợp đồng hay trễ tiền thì game nhắn tin hỏi lúc xảy ra.
 - Mỗi món trong Xây dựng là một dãy 3 đến 4 bậc (`CHAINS` trong `src/content/house.ts`), 21 dãy, mỗi bậc một hình pixel.
 - Cuối game khó hơn: thuế doanh thu theo bậc (`CFG.tax`), món tăng giá thuê đắt theo số phòng (`sysCost`), tầng cao đắt hơn, nhà trên 12 phòng tốn thêm người phụ việc.
-- Vay ngân hàng trong Tài chính (`src/core/bank.ts`, thông số ở `CFG.bank`): năm điều kiện, trả cố định mùng 1, trả thêm tuỳ ý.
+- Vay ngân hàng trong Tài chính (`src/core/bank.ts`, thông số ở `CFG.bank`): vay lúc nào cũng được, số tiền theo số phòng và mức lời, trả cố định mùng 1, trả thêm tuỳ ý.
 - Truyện mở đầu 9 trang có tranh pixel (`src/content/intro.ts`, `src/render/intro.ts`, `src/ui/intro.tsx`), tự mở một lần mỗi ván, xem lại ở Cốt truyện.
 - Bỏ giá đăng: khách coi phòng xong tự ra giá (`guest.ts opening`), chốt hoặc đòi lại tối đa 3 lượt. Màn gặp khách và thương lượng làm lại.
 - Màn đầu game mới (`src/ui/title.tsx`), nền `public/art/nen-doc.webp` và `nen-ngang.webp`; tranh cũ cất ở `tools/art-cu`. Sao lưu tự động mỗi tháng, sao lưu tay, quay lại bản cũ, tải tệp (`core/save.ts`).
@@ -100,7 +100,7 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - Sân trước: mỗi bậc thêm một chỗ cho thuê, tối đa 5 chỗ.
 - Bảng trên điện thoại chia mục, món chưa nâng nằm trên. Bong bóng thoại co theo mức phóng. Sửa lỗi thừa tay khi cử động.
 - Chưa chạy lại mô phỏng 10 năm sau khi đổi Máy giặt, Sân phơi và chỗ thuê ở sân.
-- Tốc độ: một ngày trong game là 12 giây ở ×1 và 6 giây ở ×2 (`secondsPerDay` trong `src/core/config.ts`), nhanh gấp đôi trước.
+- Tốc độ: một ngày trong game là 60 giây ở ×1, 30 giây ở ×2, 15 giây ở ×3 (`secondsPerDay` trong `src/core/config.ts`).
 
 ## Sảnh, bãi xe, gác lửng, nhu cầu cá nhân
 
@@ -114,3 +114,14 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - Nâng món chung xong thì đóng bảng, khung nhìn bay tới món đó (`toi` trong `src/render/scene.ts`).
 - Mọi sự kiện ghi "Kết quả", thêm nhiều kết quả phụ khác nhau (`src/core/ketqua.ts`).
 - Chưa thử trên iPhone thật.
+
+## Nhân viên, phá sản, tua tháng
+
+- Nhân viên (`src/core/nv.ts`, `src/core/nhanvien.ts`): mở ở danh hiệu Nhà trọ khang trang. Quản lý tự cho thuê và thu tiền, thợ sửa đồ hỏng trong ngày và giảm nửa số lần hỏng, người lau dọn cộng 5 hài lòng. Lương mùng 5, thiếu tiền thì họ nghỉ. Thay cho ô bảo trì hằng tháng cũ; ván cũ đang bật ô đó thì đổi thành có sẵn thợ.
+- Két được phép âm (`src/core/phasan.ts`). Âm liền 2 tháng là phá sản, làm lại được 3 lần, lần thứ tư là thua. Dì May không tự ứng tiền nữa mà phải chọn mượn.
+- Điện còn một dãy: nâng tải, rồi ba bậc pin mặt trời. Pin vừa thêm tải vừa bán điện dư. Trạm điện lớn chỉ tự thêm khi xây cao.
+- Cảnh và người chạy theo tốc độ game: dừng thì đứng yên (`clock.toc`). Bong bóng lời nói vẫn theo giờ thật để kịp đọc.
+- Tua tới mùng 1 (`src/core/tua.ts`): hỏi lại trước khi chạy, việc gấp mới thì dừng, chuyện chưa trả lời được giữ lại.
+- Cho thuê chỗ bán hàng theo % hiện khoảng tiền thấp nhất tới cao nhất; bỏ ô bày gọn.
+- Hai chỉ số khách tìm phòng (`src/core/suchut.ts`), xem ở Người thuê, Khách hỏi. Đông khách nhân vào số người tới hỏi (0,85 tới 1,35), Chịu chi nhân vào ngân sách khách mới (0,955 tới 1,105). Ba mươi điểm là mức thường.
+- Trang trí sảnh ba bậc (`sanhdep`), đổi tường, sàn, đèn, ghế (`KIEU` trong `src/render/sanhve.ts`), song song với máy ở sảnh.
