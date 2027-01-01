@@ -13,15 +13,15 @@ export const KIND: Record<string, { n: string; g: 'op' | 'cap' | 'pass' | 'dep' 
   luong: { n: 'Lương nhân viên', g: 'op' }, phasan: { n: 'Xoá nợ khi phá sản', g: 'fin' },
   dangtin: { n: 'Đăng tin', g: 'op' }, chuyen: { n: 'Chuyện trong hẻm', g: 'op' }, hoantien: { n: 'Hoàn tiền phòng chưa ở', g: 'op' },
   dien: { n: 'Thu hộ điện nước', g: 'pass' }, chidien: { n: 'Chi hộ điện nước', g: 'pass' }, xay: { n: 'Vốn xây, mua sắm', g: 'cap' }, huyxay: { n: 'Hoàn tiền huỷ thi công', g: 'cap' },
-  coc: { n: 'Nhận cọc', g: 'dep' }, tracoc: { n: 'Trả cọc', g: 'dep' }, cantru: { n: 'Cọc cấn trừ nợ', g: 'dep' }, ung: { n: 'Dì May ứng', g: 'fin' }, traung: { n: 'Trả tiền ứng', g: 'fin' },
+  esc: { n: 'Cọc nhận trừ cọc trả', g: 'dep' }, coc: { n: 'Nhận cọc', g: 'dep' }, tracoc: { n: 'Trả cọc', g: 'dep' }, cantru: { n: 'Cọc cấn trừ nợ', g: 'dep' }, ung: { n: 'Dì May ứng', g: 'fin' }, traung: { n: 'Trả tiền ứng', g: 'fin' },
 };
 
-/** Cửa duy nhất làm thay đổi tiền. a = tiền khả dụng, e = tiền cọc giữ riêng. */
+/** Cửa duy nhất làm thay đổi tiền. a = thu chi của mình, e = tiền cọc nhận vào hoặc trả ra. Cọc xài được nên cũng vào cash, esc nhớ phần còn phải trả. */
 export function post(g: Game, k: string, a: number, note: string, o: { e?: number; at?: string; ref?: string } = {}) {
   a = Math.round(a); const e = Math.round(o.e ?? 0);
   if (!a && !e) return;
   const d = today(g), at = o.at ?? 'chung';
-  g.cash += a; g.esc += e;
+  g.cash += a + e; g.esc += e;
   g.led.push({ id: nid(g, 't'), d, k, a, e, at, note, ref: o.ref });
   const b = (g.books[ym(d)] ??= {}); b[k] = (b[k] ?? 0) + a; if (e) b.esc = (b.esc ?? 0) + e;
   if (KIND[k]?.g === 'op' || KIND[k]?.g === 'cap') { const s = (g.pl[at] ??= {}); const key = KIND[k].g === 'cap' ? 'cap' : ym(d); s[key] = (s[key] ?? 0) + a; }
@@ -73,7 +73,7 @@ export function short(n: number) {
 /** Tiền mặt phải bằng số dư mở sổ cộng mọi dòng đã ghi (kể cả tháng cũ đã gộp). */
 export function reconcile(g: Game) {
   let c = g.cash0, e = g.esc0;
-  for (const b of Object.values(g.books)) for (const [k, v] of Object.entries(b)) if (k === 'esc') e += v; else c += v;
+  for (const b of Object.values(g.books)) for (const [k, v] of Object.entries(b)) { c += v; if (k === 'esc') e += v; }
   return { cash: g.cash - c, esc: g.esc - e };
 }
 /** Thuế của một mức thu trong tháng */

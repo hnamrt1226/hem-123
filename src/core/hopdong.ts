@@ -16,11 +16,11 @@ const mod = (g: Game, h: HH, a: number, n: number, why: string) => { h.mods = h.
 
 /* ---------- MỜI DỌN ĐI ---------- */
 export interface Moi { hd: boolean; con: number; coc: number; boi: number; hoan: number; no: number; chi: number; du: boolean; ngay: number }
-/** Tiền nong nếu mời dọn ngay. coc trả từ quỹ cọc, boi và hoan lấy từ ví, no là khoản khách còn thiếu được trừ vào cọc. */
+/** Tiền nong nếu mời dọn ngay. Cọc, đền và tiền chưa ở đều lấy từ ví, no là khoản khách còn thiếu được trừ vào cọc. */
 export function tinhMoi(g: Game, h: HH): Moi {
   const c = conH(g, h.id)!, d = today(g), hd = !!c.end && c.end > d, ngay = d + 2, a = ymd(ngay), k = ym(ngay), n = dim(a.y, a.m); let hoan = 0;
   for (const v of g.inv) if (v.con === c.id && v.kind === 'thue' && v.paid > 0 && v.ym >= k) hoan += v.ym === k ? Math.min(v.paid, Math.round((rentNow(g, c) * (n - a.d + 1)) / n)) : v.paid;
-  const boi = hd ? c.dep || c.rent : 0, no = g.inv.reduce((s, v) => s + (v.con === c.id && v.st === 'open' ? owed(v) : 0), 0); return { hd, con: hd ? c.end! - d : 0, coc: c.dep, boi, hoan, no, chi: boi + hoan, du: g.cash >= boi + hoan, ngay };
+  const boi = hd ? c.dep || c.rent : 0, no = g.inv.reduce((s, v) => s + (v.con === c.id && v.st === 'open' ? owed(v) : 0), 0); const chi = boi + hoan + Math.max(0, c.dep - no); return { hd, con: hd ? c.end! - d : 0, coc: c.dep, boi, hoan, no, chi, du: g.cash >= chi, ngay };
 }
 /** Cuối tháng gần nhất còn đủ một tuần để khách thu xếp */
 export const cuoiThang = (g: Game) => { const d = today(g), n = nextFirst(d); return n - d >= 7 ? n : nextFirst(n); };

@@ -6,7 +6,7 @@
 - Biển quảng cáo một chỗ trước nhà, 5 cấp, 36 đối tác (`src/core/bien.ts`, `src/content/bien.ts`, vẽ ở `src/render/bien.ts`).
 - Đồ hỏng: hình cờ lê trên phòng, gọi thợ, đặt lịch, nhờ hàng xóm, tự sửa, thay mới (`src/core/hong.ts`, `src/content/hong.ts`). Tối đa 3 món một tháng.
 - Bảng tự bật cách nhau ít nhất 25 giây game chạy, đóng xong chạy tiếp tốc độ cũ, khoá máy mở lại cũng vậy.
-- Lõi: giờ thật, hoá đơn theo tháng, cọc giữ riêng, hợp đồng 0, 6, 12 tháng, xin khất, bỏ cọc, sổ khớp từng đồng.
+- Lõi: giờ thật, hoá đơn theo tháng, cọc xài được liền và trả lại khi khách ở đủ hạn, hợp đồng 0, 6, 12 tháng, xin khất, bỏ cọc, sổ khớp từng đồng.
 - Hướng dẫn 3 việc bắt buộc khi vào game (cho thuê phòng, sửa phòng dột, cho thời gian chạy), chỉ chỗ cần chạm sáng lên (`Den` trong `src/ui/guide.tsx`). Có thể bỏ qua, xem lại trong Cài đặt, Cách chơi.
 - Mỗi tính năng có mẹo riêng hiện lần đầu gặp (`src/content/tips.ts`). Thêm tính năng thì phải thêm mẹo.
 - Mùng 1: đi gõ cửa từng phòng thu tiền, rồi tổng kết tháng.
@@ -125,4 +125,5 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - Cho thuê chỗ bán hàng theo % hiện khoảng tiền thấp nhất tới cao nhất; bỏ ô bày gọn.
 - Hai chỉ số của khách mua ở hàng quán (`src/core/suchut.ts`), hiện trong bảng cho thuê chỗ bán và bảng quầy. Đông khách nhân vào số khách mỗi ngày (0,85 tới 1,35), Chịu chi nhân vào tiền mỗi khách mua (0,9 tới 1,23). Giá người bán đưa ra cũng theo hai số này.
 - Giá thuê phòng: `market()` là giá hợp lý, chỉ theo phòng và món đã nâng, không theo thị trường hay uy tín. Chủ trọ ra giá trước (điền sẵn giá hợp lý, gõ số nào cũng được). Khách quyết bằng `chiuTra()`: giá hợp lý nhân độ hợp nhu cầu (0,78 tới 1,12), dư ngân sách thì thêm tối đa 15%, không quá khả năng.
+- Tiền cọc: `post()` cộng cả `e` vào `cash`, `esc` chỉ nhớ phần còn phải trả. Trả cọc mà thiếu tiền thì két âm. Bản lưu cũ nhập quỹ cọc vào tiền xài một lần (`cx`).
 - Trang trí sảnh ba bậc (`sanhdep`), đổi tường, sàn, đèn, ghế (`KIEU` trong `src/render/sanhve.ts`), song song với máy ở sảnh.

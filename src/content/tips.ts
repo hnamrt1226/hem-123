@@ -39,7 +39,7 @@ export const TIPS: Record<string, [string, string]> = {
   sukien: ['Chuyện cần con quyết', 'Giờ đã tự dừng. Lựa chọn nào tốn tiền thì có ghi giá, bấm xong mới biết kết quả. Đắt nhất chưa chắc hay nhất, có lúc còn hên xui. Bận thì đóng lại, trả lời sau trong Tin nhắn.'],
   quanhe: ['Quan hệ trong xóm', 'Khách tự thân, tự yêu, tự ghét, mình không ghép đôi được. Ở đây chỉ hiện những gì cả xóm đã thấy. Chạm vào một người để xem chuyện của hai người.'],
   vechung: ['Đổi người trong phòng', 'Họ muốn về chung hoặc tách ra. Chọn phòng cho họ, giá thuê, tiền cọc và số người trong hợp đồng sẽ được tính lại. Phòng cũ trống thì cho người khác thuê.'],
-  giahan: ['Hết hợp đồng', 'Đây là lúc được đổi giá theo phòng đã nâng cấp. Tăng nhiều quá khách có thể đi. Họ ở đủ hạn thì mình trả cọc.'],
+  giahan: ['Hết hợp đồng', 'Đây là lúc được đổi giá theo phòng đã nâng cấp. Tăng nhiều quá khách có thể đi. Họ ở đủ hạn thì mình trả cọc, nhớ chừa tiền.'],
   cottruyen: ['Cốt truyện', 'Đây là nơi xem lại mọi chuyện: đang ở chương mấy, bạn đã chọn gì, bao giờ có hồi mới. Truyện mở đầu cũng xem lại được ở đây. Xong một chương thì có quà: xây tầng rẻ hơn, thêm đội thợ hoặc thêm khách.'],
   tiem: ['Tiệm trong hẻm', 'Hỏi thăm không tốn tiền, mua ủng hộ thì mau thân hơn. Quen mặt rồi là nhờ được việc ghi bên dưới.'],
   khutro: ['Các khu trọ', 'Mỗi nơi có khách, hàng quán và chuyện riêng. Tiền chung một ví. Khu không mở có người trông coi lo giùm.'],

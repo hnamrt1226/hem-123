@@ -19,9 +19,11 @@ export function toV4(x: any): Game { if (x.v >= 4) return x; for (const u of x.b
   for (const j of x.jobs.filter((j: any) => ['slot', 'unit', 'split'].includes(j.kind))) { x.cash += j.cost; const b = (x.books['chuyen-doi'] ??= {}); b.huyxay = (b.huyxay ?? 0) + j.cost; for (const i of j.units) { const u = x.b.units.find((q: any) => q.id === i); if (u?.st === 'build') u.st = u.k ? 'home' : 'frame'; } } x.jobs = x.jobs.filter((j: any) => !['slot', 'unit', 'split'].includes(j.kind));
   for (const q of x.guests) { q.need = q.need ?? { bed: 1 }; delete q.nice; q.neg.gift = []; } x.v = 4; return x as Game; }
 /** Bản cũ dạng lượt (v1/v2): 1 lượt = 1 tháng. Giữ tiền, cọc, giá phòng. Hoá đơn đã trả không phát lại vì ván mới bắt đầu sau kỳ đó. */
-export function migrate(x: any): Game { if (x?.v >= 3) return toV4(x); if (!x || !Number.isFinite(x.cash)) throw Error('Không đọc được bản lưu cũ.'); const g = newGame({ seed: Number(x.seed) || 123, name: x.name }); const c = Math.max(0, Math.round(x.cash)); g.cash = g.cash0 = c; if (Array.isArray(x.rooms)) x.rooms.slice(0, 2).forEach((r: any, i: number) => { if (Number.isFinite(r?.rent)) g.con[i].rent = r.rent; }); g.flags.migrated = 1; g.flags.oldTurn = Number(x.turn ?? x.month ?? 0); return g; }
+export function migrate(x: any): Game { if (x?.v >= 3) return toV4(x); if (!x || !Number.isFinite(x.cash)) throw Error('Không đọc được bản lưu cũ.'); const g = newGame({ seed: Number(x.seed) || 123, name: x.name }); const c = Math.max(0, Math.round(x.cash)); g.cash = g.cash0 = c + g.esc; if (Array.isArray(x.rooms)) x.rooms.slice(0, 2).forEach((r: any, i: number) => { if (Number.isFinite(r?.rent)) g.con[i].rent = r.rent; }); g.flags.migrated = 1; g.flags.oldTurn = Number(x.turn ?? x.month ?? 0); return g; }
 /** Bổ sung cho bản lưu của các đợt trước: biển trên mái đổi sang biển trước nhà, đồ hư cũ thành phiếu sửa */
 export function chuan(x: any): Game {
+  // tiền cọc trước đây giữ riêng, giờ nằm trong tiền xài
+  if (!x.cx) { x.cash += x.esc; x.cash0 += x.esc0; x.cx = 1; }
   // Kiểu "sàn cộng %" đã bỏ: hợp đồng cũ thành tiền cố định, bằng mức họ trả trung bình trước giờ
   for (const s of x.stalls ?? []) if (s.mode === 'min') { const H = s.hist ?? [], tb = H.length ? H.reduce((a: number, h: any) => a + h.fee, 0) / H.length : s.fee * .8; s.mode = 'fix'; s.fee = Math.max(1e5, Math.round(tb / 5e4) * 5e4); }
   for (const o of x.offers ?? []) if (o.back?.mode === 'min') { o.back = undefined; o.note = ''; }

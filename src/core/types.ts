@@ -43,7 +43,8 @@ export interface Game {
   /** thân với chủ tiệm nào: điểm, ngày hỏi thăm, mua, nhờ gần nhất */ ban?: Record<string, { p: number; hoi: number; mua: number; nho: number }>;
   soc?: Soc; /** khu phố của nhà trọ này, trống là hẻm cũ */ khu?: string; /** giờ cuối đã tính khi khu này chạy ngầm */ gioN?: number; /** các khu trọ khác, chạy ngầm; chỉ khu đang mở có danh sách này */ lo?: Game[]; /** ai có mặt trong từng tấm ảnh kỷ niệm */ anh?: Record<string, { d: number; tang: number; who: { id: string; n: string; look: number; job: string; age: string }[] }>; /** ngày mua từng khu */ muaNgay?: Record<string, number>;
   me?: { n: string; nu: boolean }; v: number; id: string; name: string; seed: number; ctx: string; tick: number; nid: number; bn: string;
-  cash: number; esc: number; cash0: number; esc0: number; b: Bld; pol: Policy;
+  /** cash gồm cả tiền cọc đã nhận; esc chỉ ghi nhớ phần cọc còn phải trả; cx: bản lưu đã tính theo cách này */
+  cash: number; esc: number; cash0: number; esc0: number; cx?: 1; b: Bld; pol: Policy;
   people: Record<string, Person>; hhs: Record<string, HH>; con: RoomCon[]; stalls: StallCon[]; signs: SignCon[]; ext: { id: string; n: string; mode: number; own: boolean; since: number; last: number }[];
   inv: Invoice[]; led: Tx[]; books: Record<string, Record<string, number>>; pl: Record<string, Record<string, number>>;
   jobs: Job[]; guests: Guest[]; offers: Offer[]; batch: number; recent: string[]; castSeen: Record<string, number>; lastCast: number;
