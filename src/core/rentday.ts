@@ -27,7 +27,7 @@ export function knock(g: Game, h: HH): Knock {
 export const answer = (g: Game, id: string, i: number) => { const c = g.cash, t = decide(g, id, i) ?? ''; return { t, paid: Math.max(0, g.cash - c) }; };
 /** Tổng kết một tháng theo tiền thật đã vào ra */
 export function monthSum(g: Game, k: string) {
-  const b = g.books[k] ?? {}, v = (...x: string[]) => x.reduce((s, y) => s + (b[y] ?? 0), 0), L: [string, number][] = [['Tiền phòng', v('thue', 'hoantien')], ['Hàng quán, biển', v('san', 'bien')], ['Tiện ích, máy giặt', v('dv', 'maymoc')], ['Sảnh, gửi xe', v('sanh', 'xe')], ['Điện nước thu trừ chi', v('dien', 'chidien')], ['Nhà khác, thu khác', v('coso', 'khac', 'matcoc')], ['Chi chung, thiết bị', v('chung', 'vanhanh', 'dangtin')], ['Thuế doanh thu', v('nop')], ['Lãi và phí vay', v('lai')], ['Sửa chữa, bảo trì', v('sua', 'baotri')], ['Lương nhân viên', v('luong')], ['Chuyện trong hẻm', v('chuyen')]];
+  const b = g.books[k] ?? {}, v = (...x: string[]) => x.reduce((s, y) => s + (b[y] ?? 0), 0), L: [string, number][] = [['Tiền phòng', v('thue', 'hoantien')], ['Hàng quán, biển', v('san', 'bien')], ['Tiện ích, máy giặt', v('dv', 'maymoc')], ['Sảnh, gửi xe', v('sanh', 'xe')], ['Điện nước thu trừ chi', v('dien', 'chidien')], ['Nhà khác, thu khác', v('coso', 'khac', 'matcoc')], ['Chi chung, thiết bị', v('chung', 'vanhanh', 'dangtin')], ['Thuế doanh thu', v('nop')], ['Tiền phạt', v('phat')], ['Lãi và phí vay', v('lai')], ['Sửa chữa, bảo trì', v('sua', 'baotri')], ['Lương nhân viên', v('luong')], ['Chuyện trong hẻm', v('chuyen')]];
   const net = L.reduce((s, x) => s + x[1], 0); return { rows: L.filter((x) => x[1]), net, build: Object.entries(b).filter(([x]) => KIND[x]?.g === 'cap').reduce((s, x) => s + x[1], 0) };
 }
 export { fmt };

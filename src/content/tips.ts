@@ -50,6 +50,7 @@ export const TIPS: Record<string, [string, string]> = {
   loi: ['Khách nói gì', 'Câu trên đầu khách là chuyện thật của họ. Đỏ là đang bực, xanh là hài lòng, hồng là chuyện tình cảm, xám là mệt. Họ nhớ cả lúc bạn sửa nhanh hay để chờ lâu.'],
   ngap: ['Ngập sảnh', 'Mưa lớn mà chưa có cống thì 25% ngập sảnh. Lúc ngập máy ngừng bán, khách bực. Thuê bơm cho khô liền, hoặc lắp Thoát nước trong Xây dựng để giảm xuống 8%, 3% rồi hết hẳn.'],
   hong: ['Đồ hỏng', 'Chạm hình cờ lê để sửa. Đặt lịch thì rẻ hơn nhưng chờ hai ngày. Tự sửa rẻ nhất mà có khi hỏng thêm. Để quá năm ngày khách bực hơn. Xong rồi thì hết bị trừ điểm.'],
+  chay: ['Phòng cháy', 'Nhà từ 2 tầng mà chưa có bình chữa cháy thì có ngày bị công an phạt, lần sau nặng hơn lần trước. Lắp bình trong Xây dựng, mục Phòng là yên tâm.'],
   trom: ['Mất đồ', 'Chưa chắc là trộm, có khi để quên hay mèo tha. Tìm giúp là khách đỡ buồn. Muốn ít bị hơn thì nâng An ninh trong Xây dựng.'],
   bung: ['Khách bỏ đi trong đêm', 'Tiền cọc đã tự trừ vào khoản còn thiếu. Chọn cách xử lý phòng, muốn cho thuê lại liền thì gọi người dọn.'],
   doiphong: ['Khách xin đổi phòng', 'Chọn phòng rồi báo giá, tối đa ba lượt. Cọc và hợp đồng tự tính. Chưa có phòng hợp thì bấm ghi nhận.'],

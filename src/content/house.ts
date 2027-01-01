@@ -87,7 +87,7 @@ hanhlang|Hành lang lát gạch, có đèn|Lối đi|4500|5|clean+6 safe+6 light
 hanhcay|Hành lang chậu cây|Lối đi|12500|5|green+12 clean+4 safe+4|80|96|.2|hall|x|Mỗi cửa một chậu.||2
 cong1|Cổng có khoá, đèn sân|An ninh|3800|2|safe+13|20|96|.1|cong2|x|Tối về không phải mò ổ khoá.||1
 camera|Camera cổng và khu xe|An ninh|6400|1|safe+8|50|60|.1|cam|x|Có bảng báo đang ghi hình. Chỉ quay cổng và chỗ để xe.|cong1|1
-pccc|Vòi chữa cháy, lối thoát|An ninh|4000|6|safe+17|40|180|0|pccc|x|Mong không bao giờ xài.||2
+pccc|Bình chữa cháy, lối thoát|An ninh|4000|6|safe+17|40|180|0|pccc|x|Mong không bao giờ xài.||2
 baixe1|Sân xi măng, kẻ vạch|Xe|4000|0|park+10|0|36|0|xe|x|Có vạch chia ô, mái bạt che một phần.||1
 baixe2|Nhà xe mái tôn|Xe|12000|0|park+16|0|96|0|xe|x|Cột sắt, nền gạch, đèn tuýp.|baixe1|1
 baixe3|Nhà xe hiện đại|Xe|28000|0|park+18|60|120|.3|xe|x|Che kín mưa, chia khu từng loại xe.|baixe2|1

@@ -9,9 +9,10 @@ function chu(x: Cx, s: string, cx: number, cy: number, w: number, max: number, h
   let z = Math.min(max, h / L.length / 1.12); x.font = `800 ${z}px ${F}`; const q = Math.max(...L.map((l) => x.measureText(l).width)); if (q > w) { z *= w / q; x.font = `800 ${z}px ${F}`; } x.fillStyle = col; x.textAlign = 'center'; L.forEach((l, i) => x.fillText(l, cx, cy + (i - (L.length - 1) / 2) * z * 1.12 + z * .36));
 }
 /** t: thời gian để chạy hiệu ứng LED, on: đang sáng đèn, dem: trời tối */
-export function veBien(x: Cx, id: string | null, X: number, Y: number, lv: number, t: number, on: boolean, dem: boolean, o: { rach?: boolean; mat?: boolean } = {}) {
+export function veBien(x: Cx, id: string | null, X: number, Y: number, lv: number, t: number, on: boolean, dem: boolean, o: { rach?: boolean; mat?: boolean; /** gác trên cổng nhà, hai chân đứng hai bên trụ */ cong?: boolean } = {}) {
   const [w, h] = CO[lv - 1], p = id ? partnerOf(id) : null, nen = p?.col ?? 'q', dam = sangMau(nen) ? C.I : C.W; x.save();
-  if (lv === 1) { R(x, X - 3, Y - 6, 4, 60 - 0, 'n'); R(x, X + w - 1, Y - 2, 4, 56, 'n'); x.translate(X + w / 2, Y + h / 2); x.rotate(-.035); x.translate(-X - w / 2, -Y - h / 2); }
+  if (o.cong && lv < 5) { for (const a of [-45, 40]) { box(x, X + w / 2 + a, Y + h - 2, 5, 16 - Y - h, lv === 1 ? 'n' : 'q'); } if (lv === 1) { x.translate(X + w / 2, Y + h / 2); x.rotate(-.035); x.translate(-X - w / 2, -Y - h / 2); } }
+  else if (lv === 1) { R(x, X - 3, Y - 6, 4, 60 - 0, 'n'); R(x, X + w - 1, Y - 2, 4, 56, 'n'); x.translate(X + w / 2, Y + h / 2); x.rotate(-.035); x.translate(-X - w / 2, -Y - h / 2); }
   else if (lv < 4) for (const a of lv === 2 ? [10, w - 16] : [w / 2 - 4]) R(x, X + a, Y + h, lv === 2 ? 5 : 8, Math.max(8, 60 - Y - h), 'I'); else if (lv === 4) { box(x, X + w / 2 - 8, Y + h, 16, 60 - Y - h, 'q'); } else for (const a of [18, h - 30]) R(x, X - 10, Y + a, 12, 6, 'I');
   box(x, X - (lv > 2 ? 3 : 0), Y - (lv > 2 ? 3 : 0), w + (lv > 2 ? 6 : 0), h + (lv > 2 ? 6 : 0), lv > 3 ? 'I' : lv === 3 ? 'S' : nen); R(x, X + 2, Y + 2, w - 4, h - 4, nen);
   if (lv === 1) { for (const [a, b] of [[2, 2], [w - 5, 2], [2, h - 5], [w - 5, h - 5]]) R(x, X + a, Y + b, 3, 3, 'W'); x.globalAlpha = .16; for (const a of [18, 41, 67]) R(x, X + a, Y + 3, 2, h - 6, 'I'); R(x, X + 20, Y + 3, 1, h - 6, 'W'); x.globalAlpha = 1; } if (lv === 2) { R(x, X + 2, Y + 2, w - 4, 2, 'W'); R(x, X + 2, Y + h - 4, w - 4, 2, 'I'); }

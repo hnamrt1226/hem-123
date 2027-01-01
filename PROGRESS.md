@@ -127,3 +127,5 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - Giá thuê phòng: `market()` là giá hợp lý, chỉ theo phòng và món đã nâng, không theo thị trường hay uy tín. Chủ trọ ra giá trước (điền sẵn giá hợp lý, gõ số nào cũng được). Khách quyết bằng `chiuTra()`: giá hợp lý nhân độ hợp nhu cầu (0,78 tới 1,12), dư ngân sách thì thêm tối đa 15%, không quá khả năng.
 - Tiền cọc: `post()` cộng cả `e` vào `cash`, `esc` chỉ nhớ phần còn phải trả. Trả cọc mà thiếu tiền thì két âm. Bản lưu cũ nhập quỹ cọc vào tiền xài một lần (`cx`).
 - Trang trí sảnh ba bậc (`sanhdep`), đổi tường, sàn, đèn, ghế (`KIEU` trong `src/render/sanhve.ts`), song song với máy ở sảnh.
+- Mọi món nâng cấp đều có hình cố định trong cảnh (`src/render/nangcap.ts`): cổng năm bậc bên trái nhà, mái ba bậc, bình chữa cháy, báo khói, vòi phun, hành lang, sổ thu tiền, ô sân. Biển quảng cáo bậc 1 tới 4 gác trên cổng.
+- Kiểm tra phòng cháy (`src/core/chay.ts`): nhà từ 2 tầng chưa có `pccc`, sau 45 ngày đầu, mỗi tháng 10% cộng 2% mỗi tầng bị công an phạt 1 tr cộng 0,5 tr mỗi tầng, lần sau nặng hơn (tối đa gấp đôi), hai lần cách nhau ít nhất 90 ngày.
