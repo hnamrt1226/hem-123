@@ -144,5 +144,5 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - Tiện ích: mọi món = `tiMon` (tiền mỗi nhà) × `nhaO` (số nhà đang ở), kể cả máy giặt, mái, thang máy, đồ trang trí. Bảng ghi rõ phép nhân (`chuTi`).
 - Người ở sẵn (101, 102): không cọc, không hợp đồng. Chuyện riêng của họ xong thì mời dọn đi được, không đền (`dangChuyen`). Ván cũ đổi một lần khi mở (`boCocCu`, cờ `nguoicu`).
 - Tiền biển và tiền chỗ bán dồn theo ngày vào `cho`, tối cuối tháng vào quỹ một lần (`traDon`), nằm trong tổng kết của đúng tháng đó. Dừng giữa chừng thì nhận đủ tới hôm đó. Tổng kết tháng có dòng Gửi xe riêng.
-- Mời dọn đi: lúc nào cũng dọn vào cuối tháng (`cuoiThang`, `tronThang`), kể cả khi đền hợp đồng (`moiDen`) hay mời vì nợ.
+- Mời dọn đi: lúc nào cũng dọn vào cuối chính tháng đó, kể cả mời sát ngày (`cuoiThang`, `tronThang`), kể cả khi đền hợp đồng (`moiDen`) hay mời vì nợ.
 - Tiện ích: máy giặt theo số người ở và có trần, mái chỉ tầng trên cùng, thang máy từ tầng 3, căn hộ ×1,4 (`tiThang`, `tiCho`).

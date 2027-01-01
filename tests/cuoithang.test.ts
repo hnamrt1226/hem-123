@@ -3,6 +3,7 @@ import { addMonths, dim, firstOf, ym, ymd } from '../src/core/cal';
 import { treo, endSign } from '../src/core/bien';
 import { newGame, runDays } from '../src/core/engine';
 import { endStall, mkVendor } from '../src/core/estate';
+import { moiCuoiThang } from '../src/core/hopdong';
 import { reconcile, today } from '../src/core/money';
 import { monthSum } from '../src/core/rentday';
 import type { Game, StallCon } from '../src/core/types';
@@ -17,3 +18,6 @@ it('dừng giữa tháng: nhận đủ tới hôm đó, không nhận thêm; vá
   const g = newGame({ seed: 3 }), d = today(g), m = ym(d); g.signs = []; const b = treo(g, 'giat', 900_000, 12), f = quay(g, 'fix'), c = quay(g, 'pct'); c.mode = 'fix'; c.pd = d; c.pa = 40_000; runDays(g, 10); expect(f.cho! - c.cho!).toBe(40_000); const x = b.cho!, y = f.cho!; c.cho = 0; const t = g.cash; endSign(g, b, 'x'); endStall(g, f, 'x'); endStall(g, c, 'x'); endStall(g, f, 'x'); expect(g.cash - t).toBe(x + y); expect(thu(g, 'bien', m)).toBe(x); expect(today(g)).toBeLessThan(addMonths(firstOf(d), 1)); expect(reconcile(g)).toEqual(Z);
 });
 it('tổng kết: tiền gửi xe đứng dòng riêng, không lẫn với sảnh', () => { const g = newGame({ seed: 3 }), k = ym(today(g)); g.books[k] = { xe: 500_000, sanh: 200_000 }; expect(monthSum(g, k).rows).toEqual([['Gửi xe', 500_000], ['Sảnh dịch vụ', 200_000]]); });
+it('mời dọn sát ngày, kể cả ngày cuối tháng: vẫn dọn cuối chính tháng này, tiền khớp', () => {
+  for (const con of [5, 1]) { const g = newGame({ seed: 3 }), n = addMonths(firstOf(today(g)), 1); runDays(g, n - con - today(g)); expect(n - today(g)).toBe(con); const c = g.con.find((x) => x.st === 'active')!, h = g.hhs[c.h]; g.arcs = []; c.leave = null; expect(moiCuoiThang(g, h).ok).toBe(true); expect(c.leave!.day).toBe(n); runDays(g, con); expect(c.st).not.toBe('active'); expect(reconcile(g)).toEqual(Z); }
+});

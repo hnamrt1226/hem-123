@@ -21,8 +21,8 @@ export function tinhMoi(g: Game, h: HH): Moi {
   const c = conH(g, h.id)!, d = today(g), ngay = cuoiThang(g), hd = !!c.end && c.end > ngay, boi = hd ? c.dep || c.rent : 0, no = g.inv.reduce((s, v) => s + (v.con === c.id && v.st === 'open' ? owed(v) : 0), 0);
   return { hd, con: c.end ? Math.max(0, c.end - d) : 0, coc: c.dep, boi, no, du: g.cash >= boi, ngay };
 }
-/** Cuối tháng gần nhất còn đủ một tuần để khách thu xếp */
-export const cuoiThang = (g: Game) => { const d = today(g), n = nextFirst(d); return n - d >= 7 ? n : nextFirst(n); };
+/** Mời lúc nào cũng dọn cuối chính tháng này, kể cả mời vào ngày cuối tháng */
+export const cuoiThang = (g: Game) => nextFirst(today(g));
 /** Hết hạn giữa tháng thì khách ở thêm cho trọn tháng rồi mới giao phòng */
 export const tronThang = (day: number) => (ymd(day).d === 1 ? day : nextFirst(day));
 /** Ngày dọn tính là 0 giờ mùng 1, nói với người chơi là ngày cuối của tháng trước */
