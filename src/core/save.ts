@@ -2,9 +2,9 @@ import type { Game, Unit } from './types';
 import { CFG } from './config';
 import { newGame } from './engine';
 import { post, reconcile, today } from './money';
-import { DEC, slotsOf, SYSM, TPL } from '../content/house';
+import { DEC, FACV, slotsOf, SYSM, SYSV, TPL } from '../content/house';
 import { ATTRS, CTX } from '../content/people';
-import { attrs, bust, commonValue, gacTang, marketRaw, tierValue, U } from './home';
+import { attrs, bust, gacTang, marketRaw, tierValue, U } from './home';
 import { song } from './song';
 import { baoHong } from './hong';
 const DB = 'hem123', ST = 'saves';
@@ -24,6 +24,9 @@ export function toV4(x: any): Game { if (x.v >= 4) return x; for (const u of x.b
 /** Bản cũ dạng lượt (v1/v2): 1 lượt = 1 tháng. Giữ tiền, cọc, giá phòng. Hoá đơn đã trả không phát lại vì ván mới bắt đầu sau kỳ đó. */
 export function migrate(x: any): Game { if (x?.v >= 3) return toV4(x); if (!x || !Number.isFinite(x.cash)) throw Error('Không đọc được bản lưu cũ.'); const g = newGame({ seed: Number(x.seed) || 123, name: x.name }); const c = Math.max(0, Math.round(x.cash)); g.cash = g.cash0 = c + g.esc; if (Array.isArray(x.rooms)) x.rooms.slice(0, 2).forEach((r: any, i: number) => { if (Number.isFinite(r?.rent)) g.con[i].rent = r.rent; }); g.flags.migrated = 1; g.flags.oldTurn = Number(x.turn ?? x.month ?? 0); return g; }
 /** Bổ sung cho bản lưu của các đợt trước: biển trên mái đổi sang biển trước nhà, đồ hư cũ thành phiếu sửa */
+/** Mức cộng kiểu cũ của đồ dùng chung vào từng phòng */
+const GIACU: Record<string, number> = { ...SYSV, maicach: 200e3, mai2: 150e3, mai3: 200e3, thangmay1: 250e3, thangmay2: 100e3, thangmay3: 120e3 }; for (const k of ['maygiat', 'maygiat2', 'maygiat3', 'so3', 'sanhdep', 'sanhdep2', 'sanhdep3']) delete GIACU[k];
+function commonValue(g: Game, u: Unit) { let v = 0; for (const k in g.b.sys) if (GIACU[k] && (!['maicach', 'mai2', 'mai3'].includes(k) || u.f === g.b.floors - 1) && (!k.startsWith('thangmay') || u.f >= 2)) v += GIACU[k]; for (const x of g.b.units) if (x.st === 'fac') v += FACV[x.k] ?? 20e3; return v * (u.w > 1 ? 1.4 : 1); }
 /** Giá phòng kiểu cũ còn gộp đồ dùng chung, chỉ dùng để đổi ván cũ */
 function giaCu(g: Game, u: Unit) { const t = TPL[u.k]; if (!t) return 0; const a = attrs(g, u); let own = 0, n = 0; for (const s of slotsOf(u.k)) { const f = u.fin[s.id]; if (f?.t) for (const v of Object.values(s.t[f.t - 1].fx)) own += v!; } for (const k of ATTRS) n += a[k]; const cho = Math.max(-14, Math.min(30, (n - own) / ATTRS.length - 30)), vui = Math.max(-.08, Math.min(.05, song(g, u).reduce((s, x) => s + x.lv, 0) * .01)); return (t.rent + tierValue(u) + commonValue(g, u)) * CTX[g.ctx].price * (1 + cho * .011) * (1 + vui) * (1 + gacTang(u)); }
 /** Ván cũ: tiền phòng đang ký gồm cả đồ dùng chung. Tách phần đó qua mục Tiện ích để không thu hai lần, khách vẫn thấy giá rẻ hay đắt như trước. */

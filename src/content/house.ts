@@ -326,7 +326,7 @@ export const HOBBY: Record<string, { n: string; items: [string, string][]; act: 
 
 /* ---------- NHỮNG MÓN CÒN BÁN: mỗi món phải có lợi ích đo được ---------- */
 /** mức tiện ích nền mỗi phòng có người ở mỗi tháng, không nằm trong tiền phòng */
-export const SYSV: Record<string, number> = { bep1: 50e3, bep2: 60e3, bep3: 80e3, bep4: 100e3, bep5: 130e3, hang1: 40e3, hang2: 50e3, hang3: 70e3, hang4: 90e3, sanphoi: 40e3, sanphoi2: 60e3, sanphoi3: 80e3, router: 40e3, mangtang: 60e3, mangdoi: 60e3, bonnuoc: 40e3, bomtang: 60e3, thoatnuoc: 50e3, cong1: 50e3, camera: 40e3, hanhlang: 60e3, maicach: 200e3, thangmay1: 250e3, thangmay2: 100e3, pccc: 50e3, baixe2: 40e3, mang4: 80e3, nuoc3: 70e3, nuoc4: 120e3, thoat2: 50e3, thoat3: 70e3, cong2: 60e3, baove: 110e3, cong3: 150e3, hall2: 60e3, hall3: 100e3, mai2: 150e3, mai3: 200e3, pccc2: 60e3, pccc3: 90e3, thangmay3: 120e3, baixe4: 60e3 };
+export const SYSV: Record<string, number> = { maygiat: 35e3, maygiat2: 65e3, maygiat3: 115e3, so3: 25e3, sanhdep: 30e3, sanhdep2: 45e3, sanhdep3: 70e3, bep1: 50e3, bep2: 60e3, bep3: 80e3, bep4: 100e3, bep5: 130e3, hang1: 40e3, hang2: 50e3, hang3: 70e3, hang4: 90e3, sanphoi: 40e3, sanphoi2: 60e3, sanphoi3: 80e3, router: 40e3, mangtang: 60e3, mangdoi: 60e3, bonnuoc: 40e3, bomtang: 60e3, thoatnuoc: 50e3, cong1: 50e3, camera: 40e3, hanhlang: 60e3, maicach: 60e3, thangmay1: 130e3, thangmay2: 60e3, pccc: 50e3, baixe2: 40e3, mang4: 80e3, nuoc3: 70e3, nuoc4: 120e3, thoat2: 50e3, thoat3: 70e3, cong2: 60e3, baove: 110e3, cong3: 150e3, hall2: 60e3, hall3: 100e3, mai2: 50e3, mai3: 70e3, pccc2: 60e3, pccc3: 90e3, thangmay3: 70e3, baixe4: 60e3 };
 export const FACV: Record<string, number> = { giat: 60e3, bepchung: 50e3, gym: 70e3, lamchung: 60e3, sinhhoat: 40e3, quanly: 30e3 };
 /** Mỗi món trong Xây dựng là một dãy bậc từ thấp tới cao. nhóm: gia = tiện ích thu theo phòng, thu = thu chung mỗi tháng, dep = đồ của sảnh, sanh = máy ở sảnh thu từng lượt, cho = thêm chỗ và sức chứa */
 export interface Chain { n: string; g: 'gia' | 'thu' | 'cho' | 'sanh' | 'dep'; ids: string[]; ico: string[] }
@@ -365,8 +365,8 @@ export const GAC: { n: string; cost: number; tang: number; m2: number }[] = [
 export const HANGMAX = [6, 10, 18, 25, 36];
 export const SHOWDEC: string[] = [], SHOWROOF = ['dienmt', 'cafe', 'rap', 'hoboi'];
 export const SHOWSYS = CHAINS.flatMap((c) => c.ids).filter((id) => SYSM[id]);
-/** Thu thêm mỗi tháng của các bậc trên. Cách tính: nguoi = theo số người ở, khach = theo khách qua đường, deu = tháng nào cũng vậy */
-export const INC: Record<string, [number, 'nguoi' | 'khach' | 'deu']> = { maygiat: [650e3, 'nguoi'], maygiat2: [1300e3, 'nguoi'], maygiat3: [2300e3, 'nguoi'], dienmt2: [1500e3, 'deu'], dienmt3: [2300e3, 'deu'], cafe2: [3000e3, 'khach'], cafe3: [4800e3, 'khach'], rap2: [850e3, 'khach'], rap3: [1700e3, 'khach'], hoboi2: [2400e3, 'khach'], hoboi3: [3900e3, 'khach'], so3: [450e3, 'deu'] };
+/** Thu thêm mỗi tháng của các bậc trên. Cách tính: khach = theo khách qua đường, deu = tháng nào cũng vậy */
+export const INC: Record<string, [number, 'khach' | 'deu']> = { dienmt2: [1500e3, 'deu'], dienmt3: [2300e3, 'deu'], cafe2: [3000e3, 'khach'], cafe3: [4800e3, 'khach'], rap2: [850e3, 'khach'], rap3: [1700e3, 'khach'], hoboi2: [2400e3, 'khach'], hoboi3: [3900e3, 'khach'] };
 /** Đồ vui không bán nữa: cả xóm tự góp mỗi khi có cột mốc */
 export const GIFTS = ['cotuong', 'xichdu', 'bangtin', 'hoagiay', 'vong', 'xoai', 'denday', 'banda', 'nhameo', 'chuoi', 'guong', 'hangrao', 'beca', 'odu', 'khe', 'neon', 'koi', 'noel', 'mai', 'phunnuoc'];
 for (const id of SHOWSYS) if (SYSM[id]) SYSM[id].run = Math.round(SYSM[id].run * .35); SYSM.baove.run = 1500e3; SYSM.cong3.run = 700e3; /* lương bảo vệ mỗi tháng */ for (const id of SHOWDEC) DEC[id].inc *= 1.7; for (const id of SHOWROOF) ROOF[id].inc *= 1.4;

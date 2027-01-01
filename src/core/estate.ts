@@ -12,7 +12,7 @@ import { ACHAIN, GIAM } from './anninh';
 import { chayPc, phatChay } from './chay';
 import { hetNgap, thayMon } from './hong';
 import { NGAP } from './ngap';
-import { bikeCap, bikesNow, bust, cellUnit, conOf, hasSys, homes, incOf, jobOn, owns, rank, kwCap, kwUse, lift, living, market, marketRaw, tienIch, tienIchPhong, residents, U, uid, vacant, withFin } from './home';
+import { bikeCap, bikesNow, bust, cellUnit, conOf, hasSys, homes, incOf, jobOn, owns, rank, kwCap, kwUse, lift, living, market, marketRaw, nhaO, tiMon, tiNha, residents, U, uid, vacant, withFin } from './home';
 
 /* ---------- PHÒNG ---------- */
 /** Phòng mới: cải tạo và nhà vệ sinh luôn có cấp 1, căn hộ có sẵn phòng khách và bếp cấp 1 */
@@ -65,7 +65,7 @@ export function floorQuote(g: Game, mode: string) {
   return { cost: Math.round(cost / 1e5) * 1e5, days, notes, warn, off, units, add, no: f >= 10 ? 'Đã đủ 10 tầng' : g.jobs.some((j) => j.kind === 'floor') ? 'Đang xây một tầng' : g.b.units.some((u) => u.st === 'build' && u.f === f - 1 && u.h > 1) ? 'Đang có căn thông tầng thi công' : '' };
 }
 /** Tiền thuê thêm mỗi tháng nếu tầng mới kín phòng, gồm cả tiện ích, theo giá phòng cấp cơ bản quanh đây lúc này */
-export function floorGain(g: Game, mode: string) { return floorQuote(g, mode).units.filter((u) => u.k).reduce((s, x) => { const u = mkUnit(g, g.b.floors, x.c, x.k); return s + market(g, u) + tienIch(g, u); }, 0); }
+export function floorGain(g: Game, mode: string) { return floorQuote(g, mode).units.filter((u) => u.k).reduce((s, x) => { const u = mkUnit(g, g.b.floors, x.c, x.k); return s + market(g, u) + tiNha(g); }, 0); }
 export const FLOORMODE = [['coban', 'Đủ phòng trọ', 'Xong là cho thuê được liền.'], ['canho', 'Toàn căn hộ', 'Hai ô một căn, hợp gia đình.'], ['chep', 'Giống tầng dưới', 'Cùng số phòng và căn hộ, cấp cơ bản.'], ['khung', 'Khung trống', 'Rẻ nhất, tính sau.']];
 export function buildFloor(g: Game, mode: string) { const q = floorQuote(g, mode); if (q.no || !enqueue(g, { kind: 'floor', units: [], k: mode, n: `Xây tầng ${g.b.floors + 1}`, v: { units: q.units, add: q.add }, cost: q.cost, days: q.days, crew: 'thuong' })) return false; delete g.flags.giamxay; return true; }
 export function sysBlock(g: Game, id: string) { const s = SYSM[id]; if (hasSys(g, id)) return 'Đã có'; if (g.jobs.some((j) => j.k === id)) return 'Đang làm'; if (s.req && !owns(g, s.req)) return 'Cần làm bậc trước'; if (g.b.floors < s.minFl) return `Cần ${s.minFl} tầng`; return ''; }
@@ -192,21 +192,23 @@ export { weighted };
 /* ---------- NÂNG CẤP CẢ NHÀ ---------- */
 /** g: nhóm lợi ích. gia = tiện ích thu theo phòng, thu = tiền chung mỗi tháng, cho = thêm chỗ hoặc sức chứa */
 export interface Up { g: Chain['g']; sub: string; id: string; kind: 'sys' | 'dec' | 'roof'; n: string; gain: string; month: number; cost: number; days: number; no: string }
-const total = (g: Game) => { bust(); return tienIchPhong(g); };
-/** Tiện ích tăng thêm mỗi tháng nếu có món dùng chung này, tính theo phòng đang có người */
-export function sysGain(g: Game, id: string): number { const a = total(g); g.b.sys[id] = { d: today(g) }; const b = total(g); delete g.b.sys[id]; bust(); return b - a; }
+/** Tiện ích tăng thêm mỗi tháng nếu có món dùng chung này: tiền mỗi nhà × số nhà đang ở */
+export const sysGain = (g: Game, id: string) => tiMon(g, id) * nhaO(g);
+const so2 = (x: number) => (x >= 1e6 ? `${(x / 1e6).toFixed(2).replace(/\.?0+$/, '').replace('.', ',')} tr` : `${Math.round(x / 1e3)}k`);
+/** Ghi rõ phép nhân tiện ích của một món */
+export const chuTi = (g: Game, id: string) => { const k = tiMon(g, id), n = nhaO(g); return k <= 0 ? '' : n ? `+${so2(k * n)} tiện ích/tháng (${so2(k)}\u00a0×\u00a0${n}\u00a0nhà)` : `+${so2(k)} tiện ích/tháng mỗi nhà đang ở`; };
 /** Lợi ích của các bậc không tính thẳng ra tiền */
 const PERK: Record<string, string> = { sanhdep: 'Khách hàng quán chi thêm khoảng 3%', sanhdep2: 'Khách hàng quán chi thêm khoảng 3%', sanhdep3: 'Khách hàng quán chi thêm khoảng 3%', dien2: 'Đủ điện cho khoảng 10 máy lạnh', dienmt: 'Thêm tải 30 kW, bán điện dư', dienmt2: 'Thêm tải 50 kW, bán điện dư', dienmt3: 'Thêm tải 80 kW, cúp điện vẫn sáng', dien3: 'Đủ điện cho cả toà cao tầng', dien4: 'Gấp đôi trạm cũ, cúp điện vẫn sáng', baixe1: 'Chứa 12 xe', baixe2: 'Chứa 20 xe', baixe3: 'Chứa 36 xe', baixe4: 'Chứa 60 xe', sanrong: 'Thêm một chỗ bán hàng, khoảng +1,2 tr/tháng', sanrong2: 'Thêm một chỗ bán hàng, khoảng +1,2 tr/tháng', sanrong3: 'Thêm một chỗ bán hàng, khoảng +1,2 tr/tháng', sotudong: 'Tự thu tiền mùng 1, khỏi gõ từng cửa', so2: 'Khách hay quên sẽ trả sớm hơn', khungbien: 'Tiền biển 450k tới 1,5 tr mỗi tháng', bien3: 'Tiền biển 1 tới 3 tr mỗi tháng', bien4: 'Tiền biển 2,5 tới 7 tr mỗi tháng', bien5: 'Tiền biển 5 tới 15 tr mỗi tháng' };
 /** Thông tin mua một bậc bất kỳ */
 export function upOf(g: Game, c: Chain, id: string): Up {
   const nh = Math.max(1, homes(g).length), np = Math.max(1, residents(g)), back = (k: number, m: number) => `hoàn vốn khoảng ${Math.max(1, Math.ceil(k / m))} tháng`, thu = (m: number, cost: number) => ({ month: m, gain: `+${short(m)} ${S || D ? 'tiện ích' : 'thu thêm'}/tháng`, sub: `Khoảng ${short(Math.round(m / np / 1e3) * 1e3)} mỗi người ở, ${back(cost, m)}` }), r4 = (x: number) => Math.round(x / 1e4) * 1e4;
   const S = SYSM[id], D = DEC[id], F = ROOF[id], base = { g: c.g, id, n: (S ?? D ?? F).n, cost: S ? sysCost(g, id) : (D ?? F).cost, month: 0, gain: PERK[id] ?? '', sub: '' };
-  const TI = (m: number) => `+${short(Math.max(0, m))} tiện ích/tháng${S?.run ? `, đã trừ ${short(S.run)} tiền chạy` : ''}`;
+  const TI = () => `${chuTi(g, id)}${S?.run ? `, tốn ${short(S.run)} tiền chạy` : ''}`;
   if (S) { const no = sysBlock(g, id), x = { ...base, kind: 'sys' as const, days: S.days, no }; if (c.g === 'sanh') { const lv = c.ids.indexOf(id) + 1, [a, b] = dvGia(c.ids[0], lv), m = dvThang(g, c.ids[0], lv) - dvThang(g, c.ids[0], lv - 1); return { ...x, month: m, gain: `Lời ${a / 1e3}–${b / 1e3}k mỗi lượt`, sub: `Khoảng ${Math.max(1, Math.round(dvLuot(g, c.ids[0], lv)))} lượt một ngày, thêm chừng ${short(m)}/tháng` }; } if (INC[id]) { const q = thu(r4(incOf(g, id)), base.cost); return { ...x, ...q, ...(PERK[id] ? { gain: PERK[id], sub: `${q.gain}. ${q.sub}` } : {}) }; }
     if (PERK[id]) return { ...x, sub: id.startsWith('dien') ? `Đang dùng ${Math.round(kwUse(g))}/${Math.round(kwCap(g))} kW` : id.startsWith('baixe') ? `Đã đăng ký ${bikesNow(g)}/${bikeCap(g)} chỗ` : ACHAIN.ids.includes(id) ? '' : id === 'khungbien' || /^bien\d/.test(id) ? 'Hợp đồng đang treo giữ giá cũ tới khi hết hạn' : id === 'sanrong' && !g.stalls.some((q) => q.st === 'active') ? 'Chưa có hàng quán nào thuê sân' : '' };
-    const th = c.ids[0] === 'thoatnuoc' ? c.ids.indexOf(id) : -1; if (th >= 0) { const m = sysGain(g, id) - S.run; return { ...x, month: Math.max(0, m), gain: `Mưa lớn ngập sảnh: ${NGAP[th]}% còn ${NGAP[th + 1]}%`, sub: TI(m) }; }
-    const m = sysGain(g, id) - S.run, an = ACHAIN.ids.indexOf(id); if (/^(hang|bep)\d/.test(id)) { return { ...x, month: Math.max(0, m), gain: 'Cả nhà hài lòng hơn', sub: TI(m) }; } if (id === 'pccc') return { ...x, month: Math.max(0, m), gain: 'Khỏi bị phạt phòng cháy', sub: chayPc(g) ? `Chưa có: mỗi tháng ${chayPc(g)}% bị công an phạt ${short(phatChay(g))}` : '' }; if (an >= 0) return { ...x, month: Math.max(0, m), gain: `Giảm ${GIAM[an + 1]}% nguy cơ mất trộm`, sub: m >= 0 ? TI(m) : `Mỗi tháng tốn thêm ${short(-m)} tiền công, bù lại cả xóm yên tâm` }; return { ...x, month: Math.max(0, m), ...(m >= 1e4 ? { gain: TI(m), sub: `${PER.has(id) ? `Lắp cho cả ${nh} phòng, ` : ''}${back(base.cost, m)}`.replace(/^h/, 'H') } : { gain: id.startsWith('thangmay') ? 'Các phòng từ tầng 3 khỏi leo bộ' : id.startsWith('sanphoi') ? 'Khách khỏi phơi đồ trong phòng' : 'Chưa có lời, nhà còn ít người ở', sub: '' }) }; }
-  if (D) return { ...base, kind: 'dec', days: 0, no: g.b.dec.includes(id) ? 'Đã có' : '', ...thu(r4(D.inc * Math.min(1.6, .35 + np / 22)), D.cost) };
+    const th = c.ids[0] === 'thoatnuoc' ? c.ids.indexOf(id) : -1; if (th >= 0) { const m = sysGain(g, id) - S.run; return { ...x, month: Math.max(0, m), gain: `Mưa lớn ngập sảnh: ${NGAP[th]}% còn ${NGAP[th + 1]}%`, sub: TI() }; }
+    const m = sysGain(g, id) - S.run, an = ACHAIN.ids.indexOf(id); if (/^(hang|bep)\d/.test(id)) { return { ...x, month: Math.max(0, m), gain: 'Cả nhà hài lòng hơn', sub: TI() }; } if (id === 'pccc') return { ...x, month: Math.max(0, m), gain: 'Khỏi bị phạt phòng cháy', sub: chayPc(g) ? `Chưa có: mỗi tháng ${chayPc(g)}% bị công an phạt ${short(phatChay(g))}` : '' }; if (an >= 0) return { ...x, month: Math.max(0, m), gain: `Giảm ${GIAM[an + 1]}% nguy cơ mất trộm`, sub: m >= 0 ? TI() : `Mỗi tháng tốn thêm ${short(-m)} tiền công, bù lại cả xóm yên tâm` }; return { ...x, month: Math.max(0, m), ...(m >= 1e4 ? { gain: TI(), sub: `${PER.has(id) ? `Lắp cho cả ${nh} phòng, ` : ''}${back(base.cost, m)}`.replace(/^h/, 'H') } : { gain: id.startsWith('thangmay') ? 'Các phòng từ tầng 3 khỏi leo bộ' : id.startsWith('sanphoi') ? 'Khách khỏi phơi đồ trong phòng' : 'Chưa có lời, nhà còn ít người ở', sub: '' }) }; }
+  if (D) return { ...base, kind: 'dec', days: 0, no: g.b.dec.includes(id) ? 'Đã có' : '', ...thu(sysGain(g, id), D.cost) };
   const x = { ...base, kind: 'roof' as const, days: 3 + F.w * 3, no: roofBlock(g, id) }; { const q = thu(r4(F.inc * (id === 'dienmt' ? 1 : .5 + CTX[g.ctx].foot * (1 + g.foot / 150) * .5) * (id === 'cafe' && !lift(g) ? .5 : 1)), F.cost); return { ...x, ...q, ...(PERK[id] ? { gain: PERK[id], sub: `${q.gain}. ${q.sub}` } : {}) }; }
 }
 export interface Row { c: Chain; lv: number; next: Up | null }

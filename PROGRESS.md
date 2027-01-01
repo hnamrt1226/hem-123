@@ -141,3 +141,4 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - Bếp chung năm bậc ở sảnh (`bep1` tới `bep5`, `BEPSAT` trong `home.ts`, vẽ ở `BEPX`), người ở xuống nấu vào giờ cơm. Máy giặt chuyển về bảng Sảnh (nhóm `dep`, `mucCua`).
 - Món trong phòng và gác lửng phải nâng lần lượt từng bậc (`slotBlock`, `gacDuoc`). Bảng nâng cấp ghi tiền nâng, tiền phòng tăng cho từng bậc (`buocO`, `buocGac`), bậc sau có ổ khoá. Gác cũ trừ lại 50%.
 - Giá hợp lý (`marketRaw`) chỉ còn loại phòng, món trong phòng, gác lửng. Đồ dùng chung thu riêng ở mục Tiện ích (`tienIchThang`, sổ `dv`), chỉ tính phòng có người, vào quỹ mỗi tối. Ván cũ tách một lần khi mở (`tachTienIch`, cờ `tienich`).
+- Tiện ích: mọi món = `tiMon` (tiền mỗi nhà) × `nhaO` (số nhà đang ở), kể cả máy giặt, mái, thang máy, đồ trang trí. Bảng ghi rõ phép nhân (`chuTi`).
