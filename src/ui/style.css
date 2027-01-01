@@ -133,6 +133,6 @@ small.bad{color:#a3352c}
 @media(max-width:360px){.facts.ba3 dd{font-size:13px}.facts.ba3{gap:0 6px}}
 @media(max-width:899px) and (max-height:640px){.sheet.quyet{height:84dvh}.sheet.quyet .bd .minh{display:none}.sheet.quyet .ft{max-height:54%}}
 .cash.am b{color:#ff9d8c}.thua{padding:24px;display:grid;gap:14px;max-width:360px}
-@media(max-width:479px){.muc6 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.muc6 .seg button{margin:0}}
+@media(max-width:479px),(min-width:900px){.muc6 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.muc6 .seg button{margin:0}}
 .load .btn.main{color:var(--ink)}
 .hut>div{display:grid;grid-template-columns:86px 1fr auto 44px;gap:8px;align-items:center}.hut b{white-space:nowrap;font-size:15px}.hut em{font-style:normal;font-weight:700;text-align:right}.tb{height:12px;border:2px solid var(--ink);background:#fff9eb}.tb i{display:block;height:100%;background:var(--yel)}
