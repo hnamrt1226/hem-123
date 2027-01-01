@@ -41,4 +41,4 @@ export const TIEM: Record<string, Tiem[]> = Object.fromEntries(Object.entries(T)
 /** Nhờ được gì khi quen, ghi rõ trước khi thân */
 export const NHO: Record<Loai, { t: string; d: string }> = {
   an: { t: 'Nhờ nấu bữa cơm chung', d: 'Cả xóm trọ vui hơn 4 điểm trong 30 ngày' }, gt: { t: 'Nhờ giới thiệu khách', d: 'Một khách mới tới hỏi phòng trống' }, sua: { t: 'Thợ quen', d: 'Sửa đồ hư rẻ hơn 10%, thân thì 20%' },
-  giat: { t: 'Nhờ giặt chăn mền', d: 'Phòng nào cũng sạch sẽ hơn trong 30 ngày' }, tin: { t: 'Nhờ khen giùm', d: 'Tiếng lành của nhà trọ tăng 2 điểm' }, cay: { t: 'Xin mấy chậu cây', d: 'Phòng nào cũng nhiều cây xanh hơn trong 30 ngày' } };
+  giat: { t: 'Nhờ giặt chăn mền', d: 'Phòng nào cũng sạch sẽ hơn trong 30 ngày' }, tin: { t: 'Nhờ khen giùm', d: 'Uy tín nhà trọ tăng 2 điểm' }, cay: { t: 'Xin mấy chậu cây', d: 'Phòng nào cũng nhiều cây xanh hơn trong 30 ngày' } };

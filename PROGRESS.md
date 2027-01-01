@@ -101,3 +101,16 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - Bảng trên điện thoại chia mục, món chưa nâng nằm trên. Bong bóng thoại co theo mức phóng. Sửa lỗi thừa tay khi cử động.
 - Chưa chạy lại mô phỏng 10 năm sau khi đổi Máy giặt, Sân phơi và chỗ thuê ở sân.
 - Tốc độ: một ngày trong game là 12 giây ở ×1 và 6 giây ở ×2 (`secondsPerDay` trong `src/core/config.ts`), nhanh gấp đôi trước.
+
+## Sảnh, bãi xe, gác lửng, nhu cầu cá nhân
+
+- Sảnh dịch vụ tầng trệt (`src/core/sanh.ts`, `src/render/sanhve.ts`): máy bán nước, bán mì, gắp thú, ghế massage, trạm sạc. Người ở xuống dùng xong thì tiền mới vào. Máy giặt thu theo tháng như cũ, vẫn thấy người ở xuống giặt.
+- Ngập sảnh (`src/core/ngap.ts`, `ngapGio` trong `src/core/hong.ts`): mưa lớn thì 25% ngập, có cống bậc 1, 2, 3 còn 8%, 3%, 0%. Lúc ngập máy ngừng. Thuê bơm, lắp cống hoặc chờ 3 ngày nước tự rút. Hai trận cách nhau ít nhất 15 ngày.
+- Bãi xe 5 cấp (`src/core/guixe.ts`, `src/render/baixe.ts`): chạm vào bãi để chỉnh phí tháng 0 tới 200k và phí một lượt. Người ở giữ chỗ riêng, khách ngoài chỉ gửi chỗ còn dư.
+- Gộp căn hộ làm 1 tháng, xây tầng làm 2 tháng. Tách hoặc huỷ gộp thì hai phòng về cấp 2 và trả phí tách.
+- Gác lửng cho phòng thường: thêm 1 người ở, giá thêm 15 tới 25%, giường lên gác, có cầu thang và cảnh leo gác. Cặp đôi, ở ghép, nhà 2, 3 người tìm phòng có gác hoặc căn hộ trước.
+- Bảng phòng cao không quá nửa màn hình dọc. Chỉ số Thoát nước đổi thành Nhu cầu cá nhân (`nhuCau` trong `src/core/song.ts`), tính theo từng người ở.
+- Trẻ nhỏ vẽ thu nhỏ từ hình người lớn (`BE` trong `src/render/people.ts`).
+- Nâng món chung xong thì đóng bảng, khung nhìn bay tới món đó (`toi` trong `src/render/scene.ts`).
+- Mọi sự kiện ghi "Kết quả", thêm nhiều kết quả phụ khác nhau (`src/core/ketqua.ts`).
+- Chưa thử trên iPhone thật.

@@ -4,7 +4,7 @@ import { TPL } from '../content/house';
 import { clamp, pick, rnd } from './rng';
 import { addMonths, fmtDay, nextFirst, ym } from './cal';
 import { fmt, issue, nid, post, prorate, receive, short, today } from './money';
-import { bust, conH, conOf, jobOn, market, U, vacant } from './home';
+import { bust, conH, conOf, jobOn, market, U, vacant, capO } from './home';
 import { buildOpt, canTouch, mergeOpt } from './estate';
 import { moveOut } from './life';
 import { makeHH, purge } from './guest';
@@ -12,14 +12,14 @@ import { ask, boi, hoa, meet, note, pairOf, soc, whoIs, yeu } from './soc';
 
 const r5 = (n: number) => Math.round(n / 5e4) * 5e4;
 /** Phòng trống nhận được ngay cho n người, không tính phòng đang giữ cho khách */
-export const roomsFor = (g: Game, n: number, big = false) => vacant(g).filter((u) => u.st === 'home' && TPL[u.k].cap >= n && !jobOn(g, u.id) && canTouch(g, u) && !g.guests.some((q) => q.unit === u.id && q.hold) && (!big || u.k === 'canho')).sort((a, b) => market(g, a) - market(g, b));
+export const roomsFor = (g: Game, n: number, big = false) => vacant(g).filter((u) => u.st === 'home' && capO(u) >= n && !jobOn(g, u.id) && canTouch(g, u) && !g.guests.some((q) => q.unit === u.id && q.hold) && (!big || u.k === 'canho')).sort((a, b) => market(g, a) - market(g, b));
 const clear = (g: Game, u: string) => { g.guests = g.guests.filter((q) => { if (q.unit !== u) return true; purge(g, q.h); return false; }); };
 const left = (g: Game, id: string) => { const u = U(g, id); if (u) { u.vac = today(g); u.next = today(g) + 3; } };
 /** Chuyển cả nhà sang phòng khác. Hợp đồng và cọc theo người, giá mới tính từ đầu tháng sau. */
 export function relocate(g: Game, h: HH, u: Unit, rent?: number) { const c = conH(g, h.id); if (!c || conOf(g, u.id)) return false; const d = today(g), o = c.u; clear(g, u.id); c.u = u.id; c.vao = d; left(g, o); U(g, o)?.hist.push({ d, t: `${h.name} chuyển sang phòng ${u.id}` }); u.hist.push({ d, t: `${h.name} chuyển từ phòng ${o} qua` }); if (rent && rent !== c.rent) c.nextRent = { rent, day: nextFirst(d) }; h.memo.push({ d, t: `Đổi từ phòng ${o} sang ${u.id}` }); g.scene = { id: 'chuyennha', t: g.tick, who: [h.id] }; bust(); return true; }
 /** Phòng trống hợp nhất để đổi cho một nhà, xa người đang mâu thuẫn nếu có */
 export function better(g: Game, h: HH, cheap = false, away?: HH): Unit | undefined { const c = conH(g, h.id); if (!c) return; const f = away && conH(g, away.id) ? U(g, conH(g, away.id)!.u)!.f : -9; return roomsFor(g, h.mem.length).filter((u) => market(g, u) <= (cheap ? c.rent * .97 : Math.max(h.max, c.rent))).sort((a, b) => (away ? Math.abs(b.f - f) - Math.abs(a.f - f) : 0) || Math.abs(market(g, a) - c.rent) - Math.abs(market(g, b) - c.rent))[0]; }
-export function swap(g: Game, a: HH, b: HH) { const x = conH(g, a.id), y = conH(g, b.id); if (!x || !y || a.mem.length > TPL[U(g, y.u)!.k].cap || b.mem.length > TPL[U(g, x.u)!.k].cap) return false; const t = x.u; x.u = y.u; y.u = t; x.vao = y.vao = today(g); for (const h of [a, b]) h.memo.push({ d: today(g), t: `Đổi phòng, giờ ở ${conH(g, h.id)!.u}` }); bust(); return true; }
+export function swap(g: Game, a: HH, b: HH) { const x = conH(g, a.id), y = conH(g, b.id); if (!x || !y || a.mem.length > capO(U(g, y.u)!) || b.mem.length > capO(U(g, x.u)!)) return false; const t = x.u; x.u = y.u; y.u = t; x.vao = y.vao = today(g); for (const h of [a, b]) h.memo.push({ d: today(g), t: `Đổi phòng, giờ ở ${conH(g, h.id)!.u}` }); bust(); return true; }
 /** Nhà đã có sẵn trong xóm nhận một phòng: thu cọc một tháng và tiền từ hôm nay tới cuối tháng */
 export function moveIn(g: Game, h: HH, u: Unit, rent: number, term: Term = 6): RoomCon | null {
   if (u.st !== 'home' || conOf(g, u.id)) return null; const d = today(g); clear(g, u.id); const c: RoomCon = { id: nid(g, 'c'), u: u.id, h: h.id, rent, dep: rent, term, start: d, end: term ? addMonths(d, term) : null, st: 'active', leave: null }; g.con.push(c); h.st = 'in'; post(g, 'coc', 0, `Nhận cọc ${h.name} · phòng ${u.id}`, { e: rent, at: u.id }); h.buf = Math.max(0, h.buf - rent);
@@ -29,7 +29,7 @@ export function moveIn(g: Game, h: HH, u: Unit, rent: number, term: Term = 6): R
 export const joint = (a: HH, b: HH) => ({ ok: r5((a.ok + b.ok) * .8), max: r5((a.max + b.max) * .82) });
 /** Hai hộ về một phòng. b trả phòng, được quyết toán và trả cọc; đồ đạc, xe, thú cưng theo về nhà a. */
 export function join(g: Game, a: HH, b: HH, love = true, o: { u?: Unit; rent?: number } = {}): boolean {
-  const ca = conH(g, a.id), cb = conH(g, b.id), n = a.mem.length + b.mem.length; if (!ca || !cb || a === b) return false; const u = o.u ?? U(g, ca.u)!; if (n > TPL[u.k].cap) return false; const d = today(g), mem = [...b.mem], J = joint(a, b), own = b.own, bikes = b.bikes, buf = b.buf, pet = [b.pet, b.petName] as const, P = meet(g, a.mem[0], b.mem[0]);
+  const ca = conH(g, a.id), cb = conH(g, b.id), n = a.mem.length + b.mem.length; if (!ca || !cb || a === b) return false; const u = o.u ?? U(g, ca.u)!; if (n > capO(u)) return false; const d = today(g), mem = [...b.mem], J = joint(a, b), own = b.own, bikes = b.bikes, buf = b.buf, pet = [b.pet, b.petName] as const, P = meet(g, a.mem[0], b.mem[0]);
   for (const w of g.vows) if (w.h === b.id && w.st === 'open') w.h = a.id; b.own = []; cb.leave = null; ca.leave = null; const st = { ...g.stats }, go = g.ys.go, rep = g.rep; moveOut(g, cb, { early: false, why: 'về chung phòng', refund: true }); g.alumni.pop(); g.stats = st; g.ys.go = go; g.rep = rep; for (const s of g.stalls) if (s.v.h === undefined && s.v.n === b.name) s.v.h = a.id;
   a.mem.push(...mem); b.mem = [mem[0]]; a.bikes += bikes; a.buf += buf * .6; a.inc += Math.round(b.inc * .8); a.ok = Math.max(J.ok, a.ok); a.max = Math.max(J.max, a.max); a.own = [...a.own, ...own.filter((x) => !a.own.includes(x))].slice(0, 5); if (!a.pet && pet[0]) { a.pet = pet[0]; a.petName = pet[1]; a.tags.push('pet'); }
   a.type = love ? 'doi' : n > 2 ? 'baban' : 'hoban'; a.tags = [...a.tags.map((x) => (x === 'solo' ? 'multi' : x)).filter((x) => !x.startsWith('yeu')), 'gop']; a.memo.push({ d, t: `${b.name} dọn về ở chung` }); a.mods.push({ a: love ? 10 : 6, until: d + 300, why: love ? 'có người ăn cơm cùng' : 'ở chung với bạn thân' });
@@ -52,7 +52,7 @@ const nm = (g: Game, id: string) => g.people[id]?.n ?? '';
 const leaveIn = (g: Game, h: HH, n: number, why: string) => { const c = conH(g, h.id); if (c && !c.leave) c.leave = { day: today(g) + n, early: false, why, refund: true }; };
 /** Hai nhà muốn về một. kind: chung = người yêu, ghep = bạn thân */
 function together(g: Game, m: Msg): Ask | null {
-  const love = m.kind === 'chung', A = whoIs(g, m.data.a), B = whoIs(g, m.data.b), P = pairOf(g, m.data.a, m.data.b); if (!A || !B || !P || A.h === B.h || (love && !P.tinh)) return null; const a = A.h, b = B.h, ca = conH(g, a.id)!, cb = conH(g, b.id)!, n = a.mem.length + b.mem.length, J = joint(a, b), d = today(g), up = (r: number) => r5(r * (love ? 1.08 : 1.12)), cap = (u: Unit) => TPL[u.k].cap >= n;
+  const love = m.kind === 'chung', A = whoIs(g, m.data.a), B = whoIs(g, m.data.b), P = pairOf(g, m.data.a, m.data.b); if (!A || !B || !P || A.h === B.h || (love && !P.tinh)) return null; const a = A.h, b = B.h, ca = conH(g, a.id)!, cb = conH(g, b.id)!, n = a.mem.length + b.mem.length, J = joint(a, b), d = today(g), up = (r: number) => r5(r * (love ? 1.08 : 1.12)), cap = (u: Unit) => capO(u) >= n;
   const big = roomsFor(g, n, true).filter((u) => Math.min(market(g, u), J.max) > market(g, u) * .7).pop(), side = A.u.f === B.u.f && A.u.k === 'tro' && B.u.k === 'tro' && (A.u.c + 1 === B.u.c || B.u.c + 1 === A.u.c), mo = side ? mergeOpt(g, A.u, B.u) : null, two = love ? 'Hai người' : 'Hai bạn';
   const stay = (h1: HH, h2: HH, c: RoomCon, u: Unit): Opt => { const r = up(c.rent), o = h2 === b ? cb : ca; return { t: `Về phòng ${u.id}, giá mới ${fmt(r)}`, ok: cap(u), why: 'Phòng không đủ chỗ', run: () => { const x = o.u; join(g, h1, h2, love, { rent: r }); return `${two} khiêng đồ trong một buổi chiều. Phòng ${x} trống, cọc phòng đó đã quyết toán. Từ đầu tháng sau phòng ${u.id} đóng ${fmt(r)}.`; } }; };
   const ch: Opt[] = [stay(a, b, ca, A.u), stay(b, a, cb, B.u)]; if (big) { const q = r5(Math.min(market(g, big), J.ok * 1.03)); ch.push({ t: `Mời lên căn hộ ${big.id}, báo giá ${fmt(q)}`, run: () => { join0(g, a, b, love, big, q); return `${two} đi một vòng căn ${big.id} rồi gật. Phòng ${ca.u === big.id ? A.u.id : ca.u} và ${B.u.id} đều trống lại, giá mới ${fmt(q)} từ đầu tháng sau.`; } }); }

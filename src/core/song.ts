@@ -4,11 +4,11 @@ import type { Attr, Game, HH, Unit } from './types';
 import { kindOf } from './fam';
 import { CHAINS, HOBBY, SLOT, slotsOf, SYSM } from '../content/house';
 import { ATTR, TASTE } from '../content/people';
-import { season, ymd } from './cal';
-import { bikeCap, bikesNow, bust, conH, kwCap, kwUse, lift, living, rank, residents, U, withFin } from './home';
+import { ymd } from './cal';
+import { conOf, BAI, bikeCap, bikesNow, bust, conH, kwCap, kwUse, lift, living, rank, residents, U, withFin } from './home';
 import { today } from './money';
 
-export type DK = 'nong' | 'giat' | 'mang' | 'nuoc' | 'dien' | 'ngap' | 'trom' | 'toi' | 'chay' | 'leo' | 'xe';
+export type DK = 'nong' | 'giat' | 'mang' | 'nuoc' | 'dien' | 'canhan' | 'trom' | 'toi' | 'chay' | 'leo' | 'xe';
 /** lv: -2 rất tệ, -1 hơi tệ, 0 bình thường, 1 tốt, 2 rất tốt. v: số đo, t: nhận xét */
 export interface Song { id: DK; n: string; lv: number; v: string; t: string; fix: string }
 export const DAY: Record<DK, { n: string; ids: string[]; te: string; tot: string }> = {
@@ -16,13 +16,13 @@ export const DAY: Record<DK, { n: string; ids: string[]; te: string; tot: string
   mang: { n: 'Mạng', ids: ['router', 'mangtang', 'mangdoi', 'mang4'], te: 'Mạng chậm, hay lag', tot: 'Mạng nhanh' },
   nuoc: { n: 'Nước', ids: ['bonnuoc', 'bomtang', 'nuoc3', 'nuoc4'], te: 'Nước yếu, hay hết', tot: 'Nước sạch, có nước nóng' },
   dien: { n: 'Điện', ids: ['dien2', 'dien3', 'dien4'], te: 'Hay nhảy cầu dao', tot: 'Cúp điện vẫn sáng' },
-  ngap: { n: 'Thoát nước', ids: ['thoatnuoc', 'thoat2', 'thoat3'], te: 'Mưa lớn là ngập sân', tot: 'Hẻm ngập, sân vẫn khô' },
+  canhan: { n: 'Nhu cầu cá nhân', ids: [], te: 'Phòng thiếu món mình cần', tot: 'Phòng đủ hết món mình cần' },
   trom: { n: 'An ninh', ids: ['cong1', 'camera', 'cong2', 'baove', 'cong3'], te: 'Lo mất trộm', tot: 'Ra vô yên tâm' },
   toi: { n: 'Hành lang', ids: ['hanhlang', 'hall2', 'hall3'], te: 'Hành lang tối', tot: 'Hành lang sáng đẹp' },
   chay: { n: 'Chữa cháy', ids: ['pccc', 'pccc2', 'pccc3'], te: 'Nhà cao mà thiếu chữa cháy', tot: 'Có báo khói từng phòng' },
   giat: { n: 'Giặt phơi', ids: ['maygiat', 'maygiat2', 'maygiat3', 'sanphoi', 'sanphoi2', 'sanphoi3'], te: 'Giặt tay, phơi trong phòng', tot: 'Giặt sấy tiện, đồ thơm' },
   leo: { n: 'Lên xuống', ids: ['thangmay1', 'thangmay2', 'thangmay3'], te: 'Leo thang bộ mệt', tot: 'Thang máy nhanh' },
-  xe: { n: 'Chỗ xe', ids: ['baixe1', 'baixe2', 'baixe3', 'baixe4'], te: 'Thiếu chỗ để xe', tot: '' },
+  xe: { n: 'Chỗ xe', ids: ['baixe1', 'baixe2', 'baixe3', 'baixe4'], te: 'Thiếu chỗ để xe', tot: 'Bãi xe đẹp, dễ dắt' },
 };
 const TROI = [28, 29, 32, 34, 33, 31, 31, 31, 31, 30, 30, 28];
 export const nhietTroi = (g: Game) => TROI[ymd(today(g)).m - 1];
@@ -33,6 +33,15 @@ export function nhiet(g: Game, u: Unit): number {
 }
 /** Mb chia cho mỗi người. Chưa có bộ phát từng tầng thì lên cao sóng yếu dần. */
 export function mbNguoi(g: Game, u: Unit): number { const r = rank(g, DAY.mang.ids); return ([25, 90, 170, 340, 720][r] * (r >= 2 ? 1 : Math.max(.4, 1 - u.f * .18))) / Math.max(4, residents(g)); }
+export interface Nhu { id: string; n: string; /** đáp ứng bao nhiêu phần trăm */ pt: number; /** món cần nâng, hoặc 'gac' */ fix: string }
+/** Từng nhu cầu riêng của người đang ở phòng này. Phòng trống thì tính theo một người bình thường. */
+export function nhuCau(g: Game, u: Unit): Nhu[] {
+  const c = conOf(g, u.id), h = c && g.hhs[c.h], P = h ? h.mem.map((i) => g.people[i]).filter(Boolean) : [], o: Nhu[] = [], tre = P.some((p) => p.age === 'kid'), gia = P.some((p) => p.age === 'old'), T = h?.taste ?? '', mon = (id: string, n: string, slot: string, can: number) => o.push({ id, n, fix: slot, pt: Math.min(100, Math.round(((u.fin[slot]?.b ? 0 : (u.fin[slot]?.t ?? 0)) / can) * 100)) });
+  mon('ngu', 'Ngủ nghỉ', 'bed', tre || gia || P.length > 1 ? 3 : 2); mon('ve', 'Vệ sinh', 'wc', T === 'riengtu' || h?.hobby === 'dep' || T === 'gon' ? 3 : 2); mon('do', 'Chỗ để đồ', 'ward', T === 'nhieudo' || P.length > 1 ? 3 : 2);
+  if (P.some((p) => p.shift === 's' || p.shift === 'f' || /văn phòng|kế toán|lập trình|phiên dịch|thiết kế/.test(p.job)) || h?.hobby === 'game') mon('lam', 'Học, làm việc', 'desk', T === 'nguoilam' || h?.hobby === 'game' ? 4 : 2);
+  if (u.k === 'canho' && (tre || T === 'bepnuc' || h?.hobby === 'bep')) mon('an', 'Ăn uống', 'kit', 3); if (u.k === 'canho') mon('choi', 'Chỗ sinh hoạt', 'living', tre ? 3 : 2); mon('thu', 'Thư giãn', 'decor', T === 'songao' || T === 'vuoncay' ? 3 : 1);
+  if (P.length > 1) o.push({ id: 'rieng', n: 'Riêng tư', pt: u.k === 'canho' || u.gac ? 100 : 40, fix: 'gac' }); return o;
+}
 const MG = ['maygiat', 'maygiat2', 'maygiat3'], SP = ['sanphoi', 'sanphoi2', 'sanphoi3'];
 export function song(g: Game, u: Unit): Song[] {
   const o: Song[] = [], f = u.f, add = (id: DK, lv: number, v: string, t: string) => { const r = rank(g, DAY[id].ids), D = DAY[id]; o.push({ id, n: D.n, lv, v, t, fix: lv < 0 ? D.ids[Math.min(r, D.ids.length - 1)] : '' }); };
@@ -40,18 +49,18 @@ export function song(g: Game, u: Unit): Song[] {
   const m = mbNguoi(g, u); add('mang', m < 1.6 ? -2 : m < 3.4 ? -1 : m >= 9 ? 1 : 0, `${m < 10 ? m.toFixed(1).replace('.', ',') : Math.round(m)} Mb/người`, m < 1.6 ? 'lag, giật' : m < 3.4 ? 'hơi chậm' : m >= 9 ? 'rất nhanh' : 'đủ xài');
   const w = rank(g, DAY.nuoc.ids), yeu = f >= 3 && w < 2, het = residents(g) > 12 && w < 1; add('nuoc', yeu && (het || f >= 5) ? -2 : yeu || het ? -1 : w >= 4 ? 2 : w >= 3 ? 1 : 0, yeu ? 'Vòi chảy yếu' : het ? 'Hay hết nước' : w >= 4 ? 'Có nước nóng' : w >= 3 ? 'Uống từ vòi' : 'Đủ nước', '');
   const k = kwUse(g) / kwCap(g); add('dien', k > 1 ? -2 : k > .93 ? -1 : g.b.sys.dien4 ? 1 : 0, `Tải ${Math.round(k * 100)}%`, k > 1 ? 'nhảy cầu dao' : k > .93 ? 'chập chờn' : g.b.sys.dien4 ? 'có máy phát' : 'ổn');
-  if (f === 0) { const r = rank(g, DAY.ngap.ids), mua = season(today(g)) === 'mua'; add('ngap', mua && !r ? -2 : r >= 3 ? 1 : 0, mua && !r ? 'Sân ngập khi mưa' : r >= 3 ? 'Sân luôn khô' : 'Sân thoát nước ổn', ''); }
+  { const N = nhuCau(g, u), tb = N.reduce((q, x) => q + x.pt, 0) / N.length, it = N.reduce((q, x) => (x.pt < q.pt ? x : q)); add('canhan', tb < 40 ? -1 : tb >= 95 ? 2 : tb >= 80 ? 1 : 0, `${Math.round(tb)}%`, it.pt < 100 ? `thiếu nhất: ${it.n.toLowerCase()}` : 'đủ hết'); o[o.length - 1].fix = tb < 40 ? it.fix : ''; }
   const a = rank(g, DAY.trom.ids), moi = today(g) - (g.flags.trom ?? -999) < 60; add('trom', a < 3 && moi ? -2 : !a ? -1 : a >= 5 ? 2 : a >= 3 ? 1 : 0, a < 3 && moi ? 'Mới có trộm' : !a ? 'Cổng chưa khoá' : a >= 4 ? 'Có bảo vệ' : a >= 2 ? 'Có camera' : 'Cổng có khoá', '');
   if (f > 0) { const r = rank(g, DAY.toi.ids); add('toi', !r ? -1 : r - 1, !r ? 'Hành lang tối' : r > 1 ? 'Hành lang đẹp' : 'Hành lang có đèn', ''); }
   if (g.b.floors >= 3) { const r = rank(g, DAY.chay.ids); add('chay', !r ? -1 : r >= 2 ? 1 : 0, !r ? 'Chưa có vòi chữa cháy' : r >= 2 ? 'Có báo khói' : 'Có vòi chữa cháy', ''); }
   if (f >= 2) { const l = lift(g); add('leo', !l ? (f >= 4 ? -2 : -1) : l > 1 ? 1 : 0, !l ? `Leo bộ ${f} tầng` : l > 1 ? 'Thang máy nhanh' : 'Có thang máy', ''); }
   const mg = rank(g, MG), sp = rank(g, SP); add('giat', !mg && !sp ? -1 : mg + sp >= 6 ? 2 : mg + sp >= 4 ? 1 : 0, !mg && !sp ? 'Giặt tay' : mg > 1 ? 'Có máy giặt sấy' : mg ? 'Có máy giặt' : 'Có chỗ phơi', !mg && !sp ? 'phơi trong phòng' : sp > 1 ? 'phơi khỏi lo mưa' : ''); if (o[o.length - 1].fix) o[o.length - 1].fix = 'sanphoi';
-  const x = bikesNow(g) - bikeCap(g); add('xe', x > 3 ? -2 : x > 0 ? -1 : 0, x > 0 ? `Thiếu ${x} chỗ xe` : 'Đủ chỗ xe', ''); return o;
+  const x = bikesNow(g) - bikeCap(g); const bx = rank(g, BAI); add('xe', x > 3 ? -2 : x > 0 ? -1 : bx >= 3 ? 2 : bx ? 1 : 0, `${bikesNow(g)}/${bikeCap(g)} chỗ xe`, x > 0 ? `thiếu ${x} chỗ` : bx >= 3 ? 'nhà xe đẹp' : bx ? 'có mái che' : 'sân đất, đủ chỗ'); return o;
 }
 /** Mỗi kiểu khách để ý một khác. r: rất để ý, b: gần như không để ý. Ghi mã gu, tính nết, hoặc già, trẻ em, khuya (đi làm về đêm), nhà (ở nhà làm việc, học) */
 const GU: Record<DK, { r: string; b: string }> = {
   nong: { r: 'matlanh giutre old kid', b: 'vuoncay mexe reben' }, mang: { r: 'nguoilam nha choigame', b: 'coxua reben vuoncay old' }, nuoc: { r: 'giatdo bepnuc riengtu', b: 'mexe reben' },
-  dien: { r: 'matlanh nguoilam', b: 'coxua vuoncay reben' }, ngap: { r: 'mexe giutre gon', b: 'vuicheo phieuluu' }, trom: { r: 'mexe giutre nhieudo riengtu', b: 'vuicheo coxua reben' },
+  dien: { r: 'matlanh nguoilam', b: 'coxua vuoncay reben' }, canhan: { r: 'kytinh lochuadao gon', b: '' }, trom: { r: 'mexe giutre nhieudo riengtu', b: 'vuicheo coxua reben' },
   toi: { r: 'khuya giutre lochuadao', b: 'coxua nghesi phieuluu' }, chay: { r: 'giutre lochuadao kytinh', b: 'vuicheo phieuluu reben' }, giat: { r: 'giatdo giutre gon kid', b: 'phieuluu mexe reben' }, leo: { r: 'old kid nhieudo', b: 'phieuluu vuoncay' }, xe: { r: 'mexe', b: '' },
 };
 /** 0 là không để ý, 1 là bình thường, 1.7 là rất để ý */
@@ -62,7 +71,7 @@ export function nang(g: Game, h: HH, id: DK): number {
 /** Người ở một mình gọi theo gu cho dễ hình dung, còn cặp đôi, gia đình thì giữ tên kiểu hộ */
 const MOT: Record<string, string> = { gon: 'Người ưa sạch', songao: 'Dân sống ảo', yentinh: 'Người cần yên tĩnh', nguoilam: 'Dân làm việc tại nhà', bepnuc: 'Người mê nấu ăn', reben: 'Người tiết kiệm', vuicheo: 'Người thích đông vui', vuoncay: 'Người mê cây', nhieudo: 'Người nhiều đồ', matlanh: 'Người sợ nóng', mexe: 'Dân mê xe', giutre: 'Người kỹ chuyện an toàn', giatdo: 'Người mê đồ thơm', riengtu: 'Người kín tiếng', nghesi: 'Dân nghệ sĩ', coxua: 'Người hoài cổ' };
 export const kieu = (h: HH) => (kindOf(h) === 'Một mình' ? MOT[h.taste] ?? 'Một mình' : kindOf(h));
-const SO: Record<DK, string> = { nong: 'nóng', mang: 'mạng chậm', nuoc: 'nước yếu', dien: 'chập điện', ngap: 'ngập nước', trom: 'mất trộm', toi: 'hành lang tối', chay: 'thiếu chữa cháy', giat: 'giặt tay', leo: 'leo thang bộ', xe: 'thiếu chỗ xe' };
+const SO: Record<DK, string> = { nong: 'nóng', mang: 'mạng chậm', nuoc: 'nước yếu', dien: 'chập điện', canhan: 'thiếu đồ dùng', trom: 'mất trộm', toi: 'hành lang tối', chay: 'thiếu chữa cháy', giat: 'giặt tay', leo: 'leo thang bộ', xe: 'thiếu chỗ xe' };
 /** Thích gì, ghét gì. Lấy đúng từ các số đang tính điểm hài lòng. */
 export function gu(g: Game, h: HH): { thich: string[]; ghet: string[] } { const w = Object.entries(TASTE[h.taste].w).filter((x) => x[1]! >= 2).sort((a, b) => b[1]! - a[1]!).slice(0, 2), D = Object.keys(SO) as DK[]; return { thich: [...w.map((x) => ATTR[x[0] as Attr].toLowerCase()), HOBBY[h.hobby].n], ghet: D.filter((k) => nang(g, h, k) > 1).slice(0, 2).map((k) => SO[k]) }; }
 /** Người ở nghĩ gì về một điều kiện */
@@ -74,12 +83,12 @@ export function songSat(g: Game, h: HH): [DK, number][] { const c = conH(g, h.id
 export const songGia = (g: Game, u: Unit) => 1 + Math.max(-.08, Math.min(.05, song(g, u).reduce((s, x) => s + x.lv, 0) * .01));
 /** Nâng một món trong phòng thì điều kiện nào đổi */
 export function doiO(g: Game, u: Unit, fin: Unit['fin']): { a: Song; b: Song }[] { const a = song(g, u), b = withFin(u, fin, () => song(g, u)); return b.flatMap((y) => { const x = a.find((q) => q.id === y.id); return x && x.v !== y.v ? [{ a: x, b: y }] : []; }); }
-export interface Cach { t: string; slot?: string; sys?: string; di?: 'gia' | 'phong' | 'tien' }
+export interface Cach { t: string; slot?: string; sys?: string; di?: 'gia' | 'phong' | 'tien' | 'xe'; gac?: boolean }
 /** Muốn hết một lý do không vui thì làm món nào. Trả về tối đa hai cách, cách hiệu quả nhất trước. */
 export function cachSua(g: Game, u: Unit, k: string): Cach[] {
-  if (k === 'hong') return [{ t: 'Sửa đồ hỏng', di: 'phong' }]; if (k === 'gia') return [{ t: 'Giảm giá', di: 'gia' }]; if (k === 'dien') return [{ t: 'Đổi giá điện nước', di: 'tien' }];
+  if (k === 'hong') return [{ t: 'Sửa đồ hỏng', di: 'phong' }]; if (k === 'gia') return [{ t: 'Giảm giá', di: 'gia' }]; if (k === 'dien') return [{ t: 'Đổi giá điện nước', di: 'tien' }]; if (k === 'phixe') return [{ t: 'Giảm phí gửi xe', di: 'xe' }];
   const slot = (s: string, t: number): Cach => ({ t: `${SLOT[s].n} cấp ${t}`, slot: s }), sys = (id: string): Cach => ({ t: SYSM[id].n, sys: id }), cap = (s: string) => u.fin[s]?.t ?? 0;
-  if (k.startsWith('d_')) { const q = song(g, u).find((x) => x.id === k.slice(2)), f = q?.fix; return !f || g.b.sys[f] ? [] : SLOT[f] ? (cap(f) < 5 ? [slot(f, cap(f) + 1)] : []) : [sys(f)]; }
+  if (k.startsWith('d_')) { const q = song(g, u).find((x) => x.id === k.slice(2)), f = q?.fix; return f === 'gac' ? [{ t: 'Xây gác lửng', gac: true }] : !f || g.b.sys[f] ? [] : SLOT[f] ? (cap(f) < 5 ? [slot(f, cap(f) + 1)] : []) : [sys(f)]; }
   const A = k as Attr, L: [number, Cach][] = [];
   for (const s of slotsOf(u.k)) { const c = cap(s.id), v = (t: number) => (t ? s.t[t - 1].fx[A] ?? 0 : 0); for (let t = c + 1; t <= 5; t++) if (v(t) - v(c) >= 3) { L.push([(v(t) - v(c)) / (t - c), slot(s.id, t)]); break; } }
   for (const C of CHAINS) { const id = C.ids[rank(g, C.ids)], v = id && SYSM[id]?.fx[A]; if (v) L.push([v, sys(id)]); }

@@ -1,14 +1,15 @@
 /** Đồ hỏng: báo, tự hẹn thợ, tự sửa, để lâu thì khách bực dần. Không có thanh độ bền. */
 import type { Game, HH, Hong, Msg, RoomCon, Unit } from './types';
 import { HONG, HONGM, slotHong, XSHONG, type HongDef } from '../content/hong';
-import { SLOT } from '../content/house';
+import { CHAINS, SLOT, SYSM } from '../content/house';
 import { clamp, pick, rnd, weighted } from './rng';
 import { addMonths, fmtDay, season, ym } from './cal';
-import { rainOn } from './weather';
+import { rainHours, rainOn } from './weather';
+import { NGAP, ngapPc, RUT } from './ngap';
 import { fmt, nid, post, today } from './money';
-import { bust, conH, conOf, hasSys, homes, living, U } from './home';
+import { bust, conH, conOf, hasSys, homes, living, rank, U } from './home';
 import { bienLv, bienNow, bienPerk } from './bien';
-import { buySlot, slotBlock, slotCost } from './estate';
+import { buildSys, buySlot, slotBlock, slotCost, sysBlock, sysCost } from './estate';
 import { botSua } from './tiem';
 import { msg } from './life';
 import { noi, xung } from './xung';
@@ -19,7 +20,7 @@ export const tuoiHong = (g: Game, x: Hong) => today(g) - x.d;
 const dau = (g: Game, h: HH) => g.people[h.mem[0]], cap = (u: Unit, k: string) => u.fin[k]?.t ?? 0;
 /** Khu chung hỏng thì chỉ ai thật sự dùng mới phiền */
 export function dungChung(g: Game, h: HH, ai: string): boolean { const c = conH(g, h.id), u = c && U(g, c.u); if (!u) return false; const p = dau(g, h); return ai === 'het' ? true : ai === 'mang' ? ['f', 's'].includes(p.shift) || h.taste === 'nguoilam' || h.hobby === 'game' : ai === 'antoan' ? h.taste === 'giutre' || h.bikes > 0 : ai === 'tren' ? u.f >= 1 : ai === 'cao' ? u.f >= 2 : ai === 'xe' ? h.bikes > 0 : ai === 'giat' ? h.taste === 'giatdo' || h.mem.length > 1 : u.f === 0; }
-const coMon = (g: Game, dk: string) => dk === '*' ? true : dk === 'mua' ? rainOn(g, today(g)) === 2 && !hasSys(g, 'thoatnuoc') : dk === 'giat' ? g.b.units.some((u) => u.st === 'fac' && u.k.startsWith('giat')) : dk.startsWith('fl') ? g.b.floors >= +dk.slice(2) : dk === 'bien1' ? !!bienNow(g) && bienLv(g) < 3 : dk === 'bien4' ? !!bienNow(g) && bienLv(g) >= 4 : dk === 'camera' ? hasSys(g, 'camera') : hasSys(g, dk);
+const coMon = (g: Game, dk: string) => dk === '*' ? true : dk === 'ngap' ? false /* chỉ xảy ra khi mưa lớn, xem ngapGio */ : dk === 'giat' ? g.b.units.some((u) => u.st === 'fac' && u.k.startsWith('giat')) : dk.startsWith('fl') ? g.b.floors >= +dk.slice(2) : dk === 'bien1' ? !!bienNow(g) && bienLv(g) < 3 : dk === 'bien4' ? !!bienNow(g) && bienLv(g) >= 4 : dk === 'camera' ? hasSys(g, 'camera') : hasSys(g, dk);
 const hop = (g: Game, u: Unit, x: HongDef) => x.o === 'p' && (x.min === 0 || (cap(u, x.slot) >= x.min && cap(u, x.slot) <= x.max)) && (x.dk !== 'duoi' || u.f < g.b.floors - 1);
 const he = (g: Game, x: HongDef) => { const s = season(today(g)), m = rainOn(g, today(g)) > 0; return (x.dk === 'mua' ? (m ? 2.4 : .4) : x.dk === 'nang' ? (s === 'nang' ? 1.8 : 1) : 1) * (x.o === 'c' ? .5 : 1); };
 /** Khả năng hỏng của cả phòng trong một tháng */
@@ -44,6 +45,14 @@ export const giaHet = (g: Game, u: string) => hongO(g, u).reduce((s, x) => s + g
 export function suaHet(g: Game, u: string): boolean { const L = hongO(g, u); if (!L.length || g.cash < giaHet(g, u)) return false; for (const x of L) suaNgay(g, x); return true; }
 /** Nâng hoặc thay món nào thì món đó hết hỏng */
 export function thayMon(g: Game, u: string, s: string) { for (const x of hongO(g, u)) if (slotHong(x.k) === s) { const m = g.msgs.find((q) => !q.done && q.kind === 'hong' && q.data.id === x.id); if (m) { m.done = true; m.res = 'Đã thay món mới.'; } g.hong = g.hong!.filter((q) => q !== x); } }
+/** Mỗi giờ: mưa lớn được một tiếng thì rút thăm ngập sảnh, mỗi trận một lần. Lắp thêm cống hoặc để đủ ngày thì nước rút. */
+export function ngapGio(g: Game, h: number) {
+  const d = today(g), x = g.hong?.find((q) => q.k === 'c_ngap'); if (x) { if (d - x.d >= RUT && h >= 7) xong(g, x, 0); return; }
+  const r = rainHours(g, d); if (!r || rainOn(g, d) < 2 || h !== r[0] + 1 || d - g.flags.start < 12 || d - (g.flags.ngapD ?? -999) < 15) return;
+  if (rnd(g.seed, 'ngap', d) * 100 < ngapPc(g) && baoHong(g, CHUNG, undefined, false, 'c_ngap')) g.flags.ngapD = d;
+}
+/** Vừa lắp thêm cống thì nước rút liền */
+export const hetNgap = (g: Game) => { const x = g.hong?.find((q) => q.k === 'c_ngap'); if (x) xong(g, x, 2); };
 export function hongNgay(g: Game) {
   const d = today(g); g.hong = (g.hong ?? []).filter((x) => HONGM[x.k] && (x.u === CHUNG || U(g, x.u))); if (!g.hong.length) delete g.hong; for (const x of [...(g.hong ?? [])]) { if (x.hen !== undefined && x.hen <= d) { xong(g, x, 0); continue; }
     const c = conOf(g, x.u), h = c && g.hhs[c.h], n = tuoiHong(g, x); if (h && n === 11 && x.hen === undefined && !x.bac) { x.bac = 1; msg(g, { kind: 'xingiam', title: `${h.name} xin bớt tiền phòng`, ref: h.id, data: { id: x.id }, until: d + 5 }); } }
@@ -55,7 +64,7 @@ interface Lua { t: string; hint?: string; cost?: number; ok?: boolean; why?: str
 /** Hàng xóm có nghề chịu phụ một tay, trừ chính người đang hỏng đồ nếu là khu chung thì ai cũng được */
 export function thoNha(g: Game, x: Hong): HH | undefined { const t = HONGM[x.k].tho; if (!t) return; const L = living(g).filter((h) => h.sat >= 55 && (t === 'khoá' ? h.cast === 'baykhoa' : t === 'IT' ? /IT|lập trình|kỹ sư phần mềm|máy tính/i.test(dau(g, h).job) : dau(g, h).job.includes(t))); return L.length ? pick(L, g.seed, x.id, 'tn') : undefined; }
 export function hoiHong(g: Game, m: Msg): { h?: HH; say: string; note: string; ch: Lua[] } | null {
-  const x = g.hong?.find((q) => q.id === m.data.id); if (!x) return null; const D = HONGM[x.k], c = conOf(g, x.u), u = U(g, x.u), d = today(g), gia = giaHong(g, x), re = Math.round((gia * .75) / 1e4) * 1e4; const h = c ? g.hhs[c.h] : living(g).find((q) => x.u === CHUNG && dungChung(g, q, D.slot)); const tru = h ? truHong(g, h, x) : 0, n = tuoiHong(g, x), tn = thoNha(g, x), s = slotHong(x.k), t = u && s ? cap(u, s) + 1 : 0, len = u && s && t <= 5 && !slotBlock(g, u, s, t) ? slotCost(u, s, t) : 0, no = 'Chưa đủ tiền';
+  const x = g.hong?.find((q) => q.id === m.data.id); if (!x) return null; const D = HONGM[x.k], c = conOf(g, x.u), u = U(g, x.u), d = today(g), gia = giaHong(g, x); if (x.k === 'c_ngap') return hoiNgap(g, x, gia); const re = Math.round((gia * .75) / 1e4) * 1e4; const h = c ? g.hhs[c.h] : living(g).find((q) => x.u === CHUNG && dungChung(g, q, D.slot)); const tru = h ? truHong(g, h, x) : 0, n = tuoiHong(g, x), tn = thoNha(g, x), s = slotHong(x.k), t = u && s ? cap(u, s) + 1 : 0, len = u && s && t <= 5 && !slotBlock(g, u, s, t) ? slotCost(u, s, t) : 0, no = 'Chưa đủ tiền';
   return { h, say: h ? noi(g, D.say, xung(dau(g, h))) : '', note: `${x.u === CHUNG ? 'Khu chung' : 'Phòng ' + x.u}${n ? `, hỏng đã ${n} ngày` : ''}${x.hen !== undefined ? `, thợ hẹn ngày ${fmtDay(x.hen)}` : ''}. ${tru ? `Đang trừ ${Math.round(tru)} điểm hài lòng${x.u === CHUNG ? ' của người hay dùng' : ''}.` : 'Chưa ai bị phiền.'}`, ch: [
     { t: 'Gọi thợ ngay', cost: gia, ok: g.cash >= gia, why: no, run: () => { suaNgay(g, x); return `Thợ tới trong ngày, sửa xong còn quét luôn chỗ mình đứng.${h ? ` ${h.name} cảm ơn rối rít.` : ''}`; } },
     ...(x.hen === undefined ? [{ t: 'Đặt lịch, hai ngày nữa sửa', cost: re, ok: g.cash >= re, why: no, run: () => { post(g, 'sua', -re, `Hẹn thợ: ${D.n.toLowerCase()}`, { at: x.u === CHUNG ? 'nha' : x.u }); x.hen = d + 2; return `Đã đặt lịch rẻ hơn. Ngày ${fmtDay(x.hen)} thợ tới.`; } }] : []),
@@ -63,6 +72,13 @@ export function hoiHong(g: Game, m: Msg): { h?: HH; say: string; note: string; c
     ...(x.hen === undefined ? [{ t: 'Tự sửa', cost: 5e4, ok: g.cash >= 5e4, why: no, run: () => { post(g, 'sua', -50_000, `Tự sửa: ${D.n.toLowerCase()}`, { at: x.u === CHUNG ? 'nha' : x.u }); if (rnd(g.seed, x.id, 'tu', x.them ?? 0) < .55) { xong(g, x, 1); return 'Loay hoay một hồi mà được thiệt. Dư ra hai con ốc, chắc không sao.'; } x.them = Math.min(.6, (x.them ?? 0) + .2); g.flags.tuhut = d; return `Sửa xong thì hỏng thêm một chỗ. Giờ gọi thợ phải trả khoảng ${fmt(giaHong(g, x))}.`; } }] : []),
     ...(len && u && x.hen === undefined ? [{ t: `Thay luôn ${SLOT[s].n.toLowerCase()} cấp ${t}`, cost: len, ok: g.cash >= len, why: no, run: () => { buySlot(g, u, s, t); thayMon(g, u.id, s); return `${SLOT[s].n} mới, hết hỏng.${h ? ` ${h.name} đi khoe cả tầng.` : ''}`; } }] : []),
     { t: x.hen !== undefined ? 'Chờ thợ tới' : 'Để sau', run: () => (x.hen !== undefined ? 'Thợ sẽ tới đúng hẹn.' : `Để đó đã. Bấm hình cờ lê ngoài toà nhà để mở lại.`) }] };
+}
+function hoiNgap(g: Game, x: Hong, gia: number): { h?: HH; say: string; note: string; ch: Lua[] } {
+  const h = living(g)[0], c = CHAINS.find((q) => q.ids[0] === 'thoatnuoc')!, lv = rank(g, c.ids), id = c.ids[lv], gc = id ? sysCost(g, id) : 0, con = Math.max(1, RUT - tuoiHong(g, x)), no = 'Chưa đủ tiền';
+  return { h, say: h ? noi(g, HONGM[x.k].say, xung(dau(g, h))) : '', note: `Máy ở sảnh ngừng bán, cả nhà trừ ${Math.round(HONGM[x.k].sat)} điểm hài lòng. Nước tự rút sau ${con} ngày.`, ch: [
+    { t: 'Thuê máy bơm', cost: gia, ok: g.cash >= gia, why: no, run: () => { suaNgay(g, x); return 'Bơm chạy một tiếng là sảnh khô, máy bán lại bình thường.'; } },
+    ...(id ? [{ t: `Lắp ${SYSM[id].n.toLowerCase()}, mưa lớn còn ${NGAP[lv + 1]}% ngập`, cost: gc, ok: g.cash >= gc && !sysBlock(g, id), why: g.cash < gc ? no : sysBlock(g, id), run: () => { if (buildSys(g, id)) { return 'Nước rút theo đường cống mới, cả nhà ra coi mà vỗ tay.'; } return 'Chưa lắp được lúc này.'; } }] : []),
+    { t: 'Chờ nước tự rút', run: () => 'Ai cũng xắn ống quần đi qua sảnh. Bấm hình cờ lê để mở lại.' }] };
 }
 export function hoiGiam(g: Game, m: Msg): { say: string; note: string; ch: Lua[] } | null {
   const h = g.hhs[m.ref], c = h && conH(g, h.id), x = g.hong?.find((q) => q.id === m.data.id); if (!h || !c || !x) return null; const D = HONGM[x.k], d = today(g), gia = giaHong(g, x); return { say: noi(g, `${D.n} mà em chờ mười ngày hơn rồi. Hay cho em bớt chút tiền phòng nha?`, xung(dau(g, h))), note: `Đang thuê ${fmt(c.rent)}. Tiền thợ ${fmt(gia)}.`, ch: [

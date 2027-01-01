@@ -15,7 +15,7 @@ export interface Need { t: string; now: string; ok: boolean }
 /** Điều kiện vay. Đủ hết mới vay được. */
 export function needs(g: Game): Need[] {
   const d = today(g) - g.flags.start, n = living(g).length, p = profit(g), r = Math.round(g.rep);
-  return [{ t: `Trông nhà được ${B.days} ngày`, now: `${d} ngày`, ok: d >= B.days }, { t: `Có ít nhất ${B.homes} nhà đang thuê`, now: `${n} nhà`, ok: n >= B.homes }, { t: `Tiếng lành từ ${B.rep}/100`, now: `${r}/100`, ok: r >= B.rep }, { t: `Lời trung bình từ ${B.profit / 1e6} tr/tháng`, now: `${(p / 1e6).toFixed(1).replace('.', ',')} tr`, ok: p >= B.profit }, { t: 'Không còn nợ Dì May', now: g.loan ? 'còn nợ' : 'không nợ', ok: !g.loan }];
+  return [{ t: `Trông nhà được ${B.days} ngày`, now: `${d} ngày`, ok: d >= B.days }, { t: `Có ít nhất ${B.homes} nhà đang thuê`, now: `${n} nhà`, ok: n >= B.homes }, { t: `Uy tín từ ${B.rep}/100`, now: `${r}/100`, ok: r >= B.rep }, { t: `Lời trung bình từ ${B.profit / 1e6} tr/tháng`, now: `${(p / 1e6).toFixed(1).replace('.', ',')} tr`, ok: p >= B.profit }, { t: 'Không còn nợ Dì May', now: g.loan ? 'còn nợ' : 'không nợ', ok: !g.loan }];
 }
 export const canBorrow = (g: Game) => !g.bank && needs(g).every((x) => x.ok);
 export const feeOfLoan = (amt: number) => Math.round((amt * B.fee) / 1e4) * 1e4;
@@ -27,9 +27,9 @@ export function borrow(g: Game, amt: number, n: number): boolean {
 export const monthsLeft = (left: number, per: number) => { let n = 0; for (let x = left; x > 0 && n < 600; n++) x = x + Math.round(x * B.rate) - per; return n; };
 /** Trả thêm lúc nào cũng được, trừ thẳng vào nợ gốc */
 export function payMore(g: Game, a: number): number { const b = g.bank; if (!b || !Number.isFinite(a)) return 0; const x = Math.min(Math.floor(a), b.left, Math.max(0, g.cash)); if (x <= 0) return 0; post(g, 'travay', -x, x === b.left ? 'Trả hết nợ ngân hàng' : 'Trả thêm nợ ngân hàng'); b.left -= x; if (b.left <= 0) { g.bank = null; info(g, 'Hết nợ ngân hàng', 'Tờ giấy nợ được gấp thành máy bay. Nó bay được đúng ba mét, ai cũng vỗ tay.'); } return x; }
-/** Mùng 1: trả khoản cố định. Không đủ tiền thì lãi và phí trễ cộng vào nợ, tiếng lành giảm. */
+/** Mùng 1: trả khoản cố định. Không đủ tiền thì lãi và phí trễ cộng vào nợ, uy tín giảm. */
 export function bankMonth(g: Game) {
   const b = g.bank; if (!b) return; const lai = Math.round(b.left * B.rate), a = Math.min(b.per, b.left + lai);
-  if (g.cash < a) { const phat = Math.round(b.per * B.late); b.left += lai + phat; b.miss++; g.rep = Math.max(0, g.rep - 3); info(g, 'Trễ khoản vay', `Mùng 1 không đủ ${(a / 1e6).toFixed(1).replace('.', ',')} tr để trả ngân hàng. Lãi và phí trễ đã cộng vào nợ, tiếng lành giảm 3. Có tiền thì vào Tài chính trả thêm.`); return; }
+  if (g.cash < a) { const phat = Math.round(b.per * B.late); b.left += lai + phat; b.miss++; g.rep = Math.max(0, g.rep - 3); info(g, 'Trễ khoản vay', `Mùng 1 không đủ ${(a / 1e6).toFixed(1).replace('.', ',')} tr để trả ngân hàng. Lãi và phí trễ đã cộng vào nợ, uy tín giảm 3. Có tiền thì vào Tài chính trả thêm.`); return; }
   if (lai) post(g, 'lai', -lai, 'Lãi vay ngân hàng'); const goc = a - lai; if (goc > 0) post(g, 'travay', -goc, 'Trả gốc vay ngân hàng'); b.left -= goc; if (b.left <= 0) { g.bank = null; info(g, 'Hết nợ ngân hàng', 'Khoản cuối cùng đã trả xong. Từ tháng sau không phải trả ngân hàng nữa.'); }
 }

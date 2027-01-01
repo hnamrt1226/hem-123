@@ -49,7 +49,7 @@ phoi|*|Sân phơi gãy dây|60|2|giat||Dây phơi đứt, đồ em nằm phơi d
 maixe|baixe1|Mái nhà xe bị tốc|350|3|xe||Mái nhà xe bay mất một tấm, yên xe em giờ là cái ao.
 bienrach|bien1|Bảng quảng cáo bị rách|120|1|gan||Tấm bảng ngoài cổng rách, đêm gió đập phạch phạch.
 ledmat|bien4|Bảng LED mất chữ|600|1|gan|điện|Bảng LED mất mấy chữ, đọc lên giờ thành câu khác hẳn.
-ngap|mua|Sân trọ bị ngập|200|4|tret||Sân ngập rồi, dép em đang tự đi chơi.
+ngap|ngap|Sảnh bị ngập|400|5|het||Nước tràn vô sảnh rồi, dép em đang tự đi chơi.
 congn|*|Cống chung bị nghẹt|250|5|tret|nước|Cống sân nghẹt, mùi lên tới bàn cơm.
 rac|*|Chó lục tung thùng rác|50|2|tret||Chó lục rác khắp sân. Giờ ai ăn gì tối qua là cả xóm biết.`;
 export const HONG: HongDef[] = [

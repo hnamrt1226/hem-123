@@ -23,7 +23,7 @@ export function nhoViec(g: Game, id: string): string {
   if (vuongNho(g, id)) return ''; const t = tiemCua(g, id)!, d = today(g); sua(g, id).nho = d;
   if (t.k === 'an') { for (const h of living(g)) h.mods.push({ a: 4, until: d + 30, why: 'bữa cơm cả xóm' }); return `${t.n} bưng nồi lớn qua. Cả xóm trọ ăn no, vui hơn 4 điểm.`; }
   if (t.k === 'gt') { const v = vacant(g), u = v[rint(v.length, g.seed, id, d)], x = newGuest(g, u, 'tiem' + d + id); return `${t.n} chỉ ${g.hhs[x.h].name} qua hỏi phòng ${u.id}.`; }
-  if (t.k === 'tin') { g.rep = clamp(g.rep + 2); return `${t.n} khen nhà trọ với khách. Tiếng lành tăng 2 điểm.`; }
+  if (t.k === 'tin') { g.rep = clamp(g.rep + 2); return `${t.n} khen nhà trọ với khách. Uy tín tăng 2 điểm.`; }
   g.mods.push({ attr: t.k === 'cay' ? 'green' : 'clean', a: 8, until: d + 30 }); bust(); return t.k === 'cay' ? `${t.n} chở mấy chậu cây qua, hành lang xanh hẳn.` : `${t.n} giặt chăn mền cho cả xóm, thơm mấy bữa liền.`;
 }
 /** Tiệm sửa đồ thân nhất trong khu quyết định mức bớt, không cộng dồn */

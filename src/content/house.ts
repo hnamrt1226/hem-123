@@ -88,9 +88,9 @@ hanhcay|Hành lang chậu cây|Lối đi|12500|5|green+12 clean+4 safe+4|80|96|.
 cong1|Cổng có khoá, đèn sân|An ninh|3800|2|safe+13|20|96|.1|cong2|x|Tối về không phải mò ổ khoá.||1
 camera|Camera cổng và khu xe|An ninh|6400|1|safe+8|50|60|.1|cam|x|Có bảng báo đang ghi hình. Chỉ quay cổng và chỗ để xe.|cong1|1
 pccc|Vòi chữa cháy, lối thoát|An ninh|4000|6|safe+17|40|180|0|pccc|x|Mong không bao giờ xài.||2
-baixe1|Kẻ vạch chỗ xe|Xe|900|1|park+9|0|24|0|xe|x|Ai cũng có ô của mình.||1
-baixe2|Mái che và rãnh xe|Xe|8800|5|park+24|0|96|0|xe|x|Thêm năm chỗ, xe khô.|baixe1|1
-baixe3|Bãi xe hai tầng|Xe|24000|10|park+38 safe+6|180|180|.6|xe|x|Thêm tám chỗ.|baixe2|3
+baixe1|Sân xi măng, kẻ vạch|Xe|4000|0|park+10|0|36|0|xe|x|Có vạch chia ô, mái bạt che một phần.||1
+baixe2|Nhà xe mái tôn|Xe|12000|0|park+16|0|96|0|xe|x|Cột sắt, nền gạch, đèn tuýp.|baixe1|1
+baixe3|Nhà xe hiện đại|Xe|28000|0|park+18|60|120|.3|xe|x|Che kín mưa, chia khu từng loại xe.|baixe2|1
 sanrong|Mở rộng sân trước|Sân|28000|8|social+5 green+4|0|240|0|san|x|Thêm một ô cho hàng quán.||1
 sansau|Mở sân sau|Sân|34000|10|green+9 clean+7 cool+4|0|240|0|sansau|x|Phòng cuối dãy có thêm gió.||1
 ngang5|Mở rộng nhà lên 5 ô mỗi tầng|Khung nhà|85000|16||0|999|0|ngang|x|Mua phần đất bên cạnh, thêm một cột.||1
@@ -125,7 +125,7 @@ pccc2|Báo khói từng phòng|An ninh|6500|4|safe+8|60|120|0|pccc|x|Chiên cá 
 pccc3|Vòi phun nước tự động|An ninh|13000|7|safe+9|120|180|0|pccc|x|Mong không bao giờ ướt.|pccc2|2
 thangmay3|Thang kính ngắm phố|Lối đi|100000|14|social+4 light+3|600|144|3|lift|x|Khách đi lên rồi đi xuống chỉ để ngắm.|thangmay2|3
 dien4|Trạm điện có máy phát|Điện nước|78000|10|safe+4|200|240|-100|dien|x|Cả phường cúp, mình vẫn sáng.|dien3|4
-baixe4|Bãi xe tự động, có sạc điện|Xe|42000|12|park+20|300|180|0|xe|x|Bấm nút là xe chạy ra.|baixe3|3
+baixe4|Nhà xe cao cấp hai tầng|Xe|55000|0|park+20|150|180|.5|xe|x|Có dốc lên tầng trên, bảng báo chỗ trống.|baixe3|3
 sanrong2|Sân lát gạch, có bàn ghế|Sân|12000|4|social+4|0|180|0|san|x|Khách ngồi lại lâu hơn.|sanrong|1
 sanrong3|Sân chợ đêm|Sân|26000|6|social+5|0|180|0|san|x|Tối thứ Bảy đông như hội.|sanrong2|1
 so2|Mã QR trước từng phòng|Vận hành|4500|1||0|96|0|so|x|Quét một cái là xong.|sotudong|1
@@ -134,6 +134,21 @@ ngang7|Mở rộng nhà lên 7 ô mỗi tầng|Khung nhà|220000|24||0|999|0|nga
 maygiat|Máy giặt chung|Buôn bán|9500|0|clean+4|0|72|0|quay|x|Bỏ xu vô là quay, khỏi giặt tay.||1
 maygiat2|Dãy máy giặt sấy|Buôn bán|17000|0|clean+4|0|72|0|quay|x|Mưa cả tuần vẫn có đồ khô mặc.|maygiat|1
 maygiat3|Tiệm giặt tự động, quét mã|Buôn bán|32000|0|clean+4|0|72|0|quay|x|Hẹn giờ trên điện thoại, xong nó báo.|maygiat2|1
+dvnuoc|Máy bán nước|Buôn bán|1000|0|social+1|0|72|0|quay|x|Lon nước lạnh ngay dưới nhà.||1
+dvnuoc2|Máy bán nước hai ngăn|Buôn bán|3000|0|social+1|0|72|0|quay|x|Thêm trà, sữa, nước suối.|dvnuoc|1
+dvnuoc3|Tủ nước thông minh|Buôn bán|7000|0|social+1|0|72|0|quay|x|Chạm màn hình, chọn món, khỏi tiền lẻ.|dvnuoc2|1
+dvmi|Máy bán mì|Buôn bán|1500|0|social+1|0|72|0|quay|x|Ly mì nóng lúc nửa đêm.||1
+dvmi2|Máy mì có nước sôi|Buôn bán|4500|0|social+1|0|72|0|quay|x|Chế tại chỗ, thêm trứng.|dvmi|1
+dvmi3|Quầy mì tự động|Buôn bán|10000|0|social+1|0|72|0|quay|x|Tám vị mì, có topping.|dvmi2|1
+dvgap|Máy gắp thú|Buôn bán|2000|0|social+2|0|72|0|quay|x|Gắp hoài không dính, vẫn mê.||1
+dvgap2|Máy gắp thú đèn màu|Buôn bán|6000|0|social+2|0|72|0|quay|x|Gấu to hơn, nhạc vui hơn.|dvgap|1
+dvgap3|Đôi máy gắp thú neon|Buôn bán|14000|0|social+2|0|72|0|quay|x|Cả hẻm kéo tới gắp.|dvgap2|1
+dvghe|Ghế massage|Buôn bán|3000|0|social+2|0|72|0|quay|x|Mười phút, quên luôn cái deadline.||1
+dvghe2|Ghế massage da|Buôn bán|9000|0|social+2|0|72|0|quay|x|Ngả lưng, có bấm chân.|dvghe|1
+dvghe3|Ghế massage không trọng lực|Buôn bán|20000|0|social+2|0|72|0|quay|x|Nằm như bay, ai cũng ngủ quên.|dvghe2|1
+dvsac|Trạm sạc xe điện|Buôn bán|3000|0|park+2|0|72|0|quay|x|Cắm qua đêm, sáng đầy pin.||1
+dvsac2|Trạm sạc hai cổng|Buôn bán|9000|0|park+2|0|72|0|quay|x|Hai xe sạc cùng lúc.|dvsac|1
+dvsac3|Trạm sạc nhanh|Buôn bán|22000|0|park+2|0|72|0|quay|x|Uống ly nước là xe đầy pin.|dvsac2|1
 sanphoi|Dây phơi ngoài sân|Vận hành|2500|0|clean+3|0|72|0|quay|x|Hai cọc một dây, nắng lo phần còn lại.||1
 sanphoi2|Sân phơi có mái che|Vận hành|6000|0|clean+4|0|72|0|quay|x|Mưa bất chợt khỏi chạy lấy đồ.|sanphoi|1
 sanphoi3|Sân phơi mái kính, có bàn ủi|Vận hành|13000|0|clean+4|0|72|0|quay|x|Áo thẳng thớm trước giờ đi làm.|sanphoi2|1
@@ -280,7 +295,7 @@ export { PARTNER };
 
 /* ---------- TẦNG ---------- */
 export const FLOOR: { n: string; tag: string; fx: Fx; d: string }[] = [
-  { n: 'Tầng trệt', tag: 'Ra vào tiện', fx: { park: 6, quiet: -6, safe: -2 }, d: 'Hợp người lớn tuổi, buôn bán. Mở được tiệm.' }, { n: 'Tầng 2', tag: 'Dễ thuê', fx: { social: 3 }, d: 'Đi thang bộ thoải mái, ban công nhìn xuống sân.' },
+  { n: 'Tầng 1', tag: 'Ra vào tiện', fx: { park: 6, quiet: -6, safe: -2 }, d: 'Hợp người lớn tuổi, buôn bán. Mở được tiệm.' }, { n: 'Tầng 2', tag: 'Dễ thuê', fx: { social: 3 }, d: 'Đi thang bộ thoải mái, ban công nhìn xuống sân.' },
   { n: 'Tầng 3', tag: 'Vui nhóm', fx: { social: 6 }, d: 'Phòng chung ở đây được dùng nhiều hơn.' }, { n: 'Tầng 4', tag: 'Ít tiếng xe', fx: { quiet: 7, desk: 3 }, d: 'Hợp người làm tại nhà.' }, { n: 'Tầng 5', tag: 'Gió nhiều', fx: { cool: 5, quiet: 6 }, d: 'Mở khoá thang máy nhanh, hồ bơi mái.' },
   { n: 'Tầng 6', tag: 'Thấy thành phố', fx: { light: 8, quiet: 7 }, d: 'Cửa sổ lớn phát huy hết.' }, { n: 'Tầng 7', tag: 'Cao cấp', fx: { light: 9, quiet: 8, wc: 3 }, d: 'Khách nhiều tiền bắt đầu hỏi thăm.' }, { n: 'Tầng 8', tag: 'Hợp gia đình', fx: { light: 10, quiet: 9 }, d: 'Yên và sáng, hợp căn hộ gia đình.' },
   { n: 'Tầng 9', tag: 'Đêm đẹp', fx: { light: 11, quiet: 10, wc: 3 }, d: 'Đèn thành phố dưới chân.' }, { n: 'Tầng 10', tag: 'Đỉnh hẻm', fx: { light: 14, quiet: 11, wc: 4 }, d: 'Cao nhất hẻm, ai cũng muốn lên coi một lần.' }];
@@ -302,7 +317,7 @@ export const HOBBY: Record<string, { n: string; items: [string, string][]; act: 
 export const SYSV: Record<string, number> = { sanphoi: 40e3, sanphoi2: 60e3, sanphoi3: 80e3, router: 40e3, mangtang: 60e3, mangdoi: 60e3, bonnuoc: 40e3, bomtang: 60e3, thoatnuoc: 50e3, cong1: 50e3, camera: 40e3, hanhlang: 60e3, maicach: 200e3, thangmay1: 250e3, thangmay2: 100e3, pccc: 50e3, baixe2: 40e3, mang4: 80e3, nuoc3: 70e3, nuoc4: 120e3, thoat2: 50e3, thoat3: 70e3, cong2: 60e3, baove: 110e3, cong3: 150e3, hall2: 60e3, hall3: 100e3, mai2: 150e3, mai3: 200e3, pccc2: 60e3, pccc3: 90e3, thangmay3: 120e3, baixe4: 60e3 };
 export const FACV: Record<string, number> = { giat: 60e3, bepchung: 50e3, gym: 70e3, lamchung: 60e3, sinhhoat: 40e3, quanly: 30e3 };
 /** Mỗi món trong Xây dựng là một dãy bậc từ thấp tới cao. nhóm: gia = cộng giá thuê, thu = thu chung mỗi tháng, cho = thêm chỗ và sức chứa */
-export interface Chain { n: string; g: 'gia' | 'thu' | 'cho'; ids: string[]; ico: string[] }
+export interface Chain { n: string; g: 'gia' | 'thu' | 'cho' | 'sanh'; ids: string[]; ico: string[] }
 export const CHAINS: Chain[] = rows(`Mạng wifi|gia|router i_router,mangtang i_mangtang,mangdoi i_mangdoi,mang4 i_mang4
 Nước sinh hoạt|gia|bonnuoc tank1,bomtang tank2,nuoc3 i_nuoc3,nuoc4 i_nuoc4
 Thoát nước|gia|thoatnuoc i_cong,thoat2 i_thoat2,thoat3 i_thoat3
@@ -312,7 +327,12 @@ Mái nhà|gia|maicach i_mai,mai2 i_mai2,mai3 i_mai3
 Chữa cháy|gia|pccc i_pccc,pccc2 i_pccc2,pccc3 i_pccc3
 Sân phơi|gia|sanphoi i_phoi1,sanphoi2 i_phoi2,sanphoi3 i_phoi3
 Thang máy|gia|thangmay1 i_thang,thangmay2 i_thang2,thangmay3 i_thang3
+Máy bán nước|sanh|dvnuoc s_nuoc1,dvnuoc2 s_nuoc2,dvnuoc3 s_nuoc3
+Máy bán mì|sanh|dvmi s_mi1,dvmi2 s_mi2,dvmi3 s_mi3
 Máy giặt|thu|maygiat i_giat1,maygiat2 i_giat2,maygiat3 i_giat3
+Máy gắp thú|sanh|dvgap s_gap1,dvgap2 s_gap2,dvgap3 s_gap3
+Ghế massage|sanh|dvghe s_ghe1,dvghe2 s_ghe2,dvghe3 s_ghe3
+Trạm sạc xe điện|sanh|dvsac s_sac1,dvsac2 s_sac2,dvsac3 s_sac3
 Điện mặt trời|thu|dienmt solar,dienmt2 i_dienmt2,dienmt3 i_dienmt3
 Cà phê sân thượng|thu|cafe i_cafe,cafe2 i_cafe2,cafe3 i_cafe3
 Rạp phim sân thượng|thu|rap i_rap,rap2 i_rap2,rap3 i_rap3

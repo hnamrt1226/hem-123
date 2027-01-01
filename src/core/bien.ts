@@ -5,7 +5,7 @@ import { CHAINS } from '../content/house';
 import { CTX } from '../content/people';
 import { clamp, pick, rint, rnd, weighted } from './rng';
 import { addMonths, dim, nextFirst, season, ym, ymd } from './cal';
-import { issue, nid, post, prorate, receive, today } from './money';
+import { nid, post, today } from './money';
 import { bust, conH, hasSys, homes, living, rank, residents, U } from './home';
 
 export const BIEN = 'bien', BCHAIN = CHAINS.find((c) => c.ids[0] === 'bat')!;
@@ -32,10 +32,10 @@ export function acceptSign(g: Game, o: Offer, t: { price: number; lit: boolean; 
   if (bienNow(g)) return 'no'; const v = o.price * (1.04 + rnd(g.seed, o.id, 'lim') * .16); if (t.price > v) { o.tries++; if (o.tries > 2) g.offers = g.offers.filter((x) => x !== o); return 'no'; }
   g.offers = g.offers.filter((x) => x.kind !== 'sign'); treo(g, o.model, t.price, o.months, t.off); return 'ok';
 }
-/** Treo biển: thu ngay phần tháng này, từ tháng sau tự có hoá đơn mùng 1 */
+/** Treo biển: tiền vào quỹ mỗi ngày, chia đều theo tháng */
 export function treo(g: Game, partner: string, price: number, months: number, off = 23): SignCon {
-  const d = today(g), lv = bienLv(g), c: SignCon = { id: nid(g, 'b'), spot: BIEN, partner, price, start: d, end: addMonths(d, months), off, payer: 'ho', excl: false, lit: lv >= 3, st: 'active', lv }; g.signs.push(c); g.flags.bienmoi = d;
-  const amt = prorate(price, d), i = issue(g, { con: c.id, who: partner, at: 'bien-' + BIEN, ym: ym(d), kind: 'bien', label: `Biển ${partnerName(partner)}`, amt, due: d }); if (i) receive(g, i, amt, 'ký hợp đồng'); bust(); return c;
+  const d = today(g), lv = bienLv(g), c: SignCon = { id: nid(g, 'b'), spot: BIEN, partner, price, start: d, end: addMonths(d, months), off, payer: 'ho', excl: false, lit: lv >= 3, st: 'active', lv, ng: d }; g.signs.push(c); g.flags.bienmoi = d;
+  bust(); return c;
 }
 export function endSign(g: Game, s: SignCon, why: string) { if (s.st !== 'active') return; s.st = 'ended'; const d = today(g), v = g.inv.find((i) => i.con === s.id && i.ym === ym(d) && i.st === 'paid'), a = ymd(d), n = dim(a.y, a.m); if (v && a.d > 1) post(g, 'bien', -Math.round((v.amt * (n - a.d + 1)) / n), `Hoàn tiền biển (${why})`, { at: 'bien-' + s.spot }); for (const i of g.inv) if (i.con === s.id && i.st === 'open') { i.amt = i.paid; i.st = 'paid'; } bust(); }
 

@@ -1,4 +1,5 @@
 import type { Game, Guest, HH, Person, RoomCon, Term, Unit } from './types';
+import { phiThang } from './guixe';
 import { applicants } from '../tenants.mjs';
 import { BOY, CAST, CTX, GIRL, KIDS, GOALS, HABITS, JOB, JOBS, MID, NAMES, PETS, TASTE, TASTES, TRAIT, TRAITS, TYPES } from '../content/people';
 import { FGOAL, FJOB, NATION } from '../content/foreign';
@@ -10,7 +11,7 @@ import { addMonths, firstOf, fmtDay, nextFirst, season, ym } from './cal';
 import { fmt, issue, nid, post, prorate, receive, today } from './money';
 import { slotCost } from './estate';
 import { noi, xung } from './xung';
-import { attrs, bust, withFin, conOf, finish, fit, interest, market, segment, U, vacant } from './home';
+import { bikesNow, bikeCap, baiLv, attrs, bust, withFin, conOf, finish, fit, interest, market, segment, U, vacant, capO, thieuGac } from './home';
 
 export interface Style { id: string; n: string; me: string; l: Record<string, string[]> }
 export const STYLES: Style[] = (() => { const o: Style[] = []; for (const l of NEGO.replace(/\r/g, '').split('\n')) { if (!l) continue; if (l[0] === '#') { const [id, n, me] = l.slice(2).split('|'); o.push({ id, n, me, l: {} }); } else { const i = l.indexOf('|'), s = o[o.length - 1]; (s.l[l.slice(0, i)] ??= []).push(l.slice(i + 1)); } } return o; })();
@@ -38,8 +39,8 @@ const hobbyOf = (job: string, habit: string, pet: string, taste: string, k: stri
 /** Sinh một hộ. Nền tên, ngoại hình, lời hỏi lấy từ src/tenants.mjs rồi mở rộng thành từng cá nhân. */
 export function makeHH(g: Game, key: string, u: Unit | null, castId?: string): { h: HH; hag: number } {
   const K = `${g.seed}|${key}`, cast = castId ? CAST.find((c) => c.id === castId)! : null, ctx = CTX[g.ctx], base = applicants(g.seed & 0xffffff, hash(K) % 1e6, 1)[0];
-  const cap = u ? TPL[u.k].cap : 3, m = u ? market(g, u) : 2_500_000;
-  const type = cast ? TYPES.find((t) => t.id === cast.type)! : weighted(TYPES.filter((t) => t.s <= cap), (t) => t.w * (cap >= 4 ? (t.s < 2 ? .2 : t.s > 2 || t.k === 'Gia đình' || t.k === 'Cặp đôi' ? 2.5 : 1) : 1), K, 'type')!;
+  const cap = u ? capO(u) : 3, m = u ? market(g, u) : 2_500_000;
+  const type = cast ? TYPES.find((t) => t.id === cast.type)! : weighted(TYPES.filter((t) => t.s <= cap), (t) => t.w * (cap >= 4 ? (t.s < 2 ? .2 : t.s > 2 || t.k === 'Gia đình' || t.k === 'Cặp đôi' ? 2.5 : 1) : u?.gac ? (t.s < 2 ? .5 : t.id === 'giadinh' ? 3.4 : 2.2) : t.s > 1 ? .9 : 1), K, 'type')!;
   // khách nước ngoài: khoảng một trong tám hộ; ba khách đầu game và người dọn vô ở chung thì không
   const from = !cast && u && type.id !== 'calam' && !/^(dau|mo[AB])/.test(key) && (key.startsWith('nn') || rnd(K, 'fo') < .13) ? pick(Object.keys(NATION), K, 'nat') : '', NA = NATION[from], isF = (i: number) => !!from && !(i === 1 && type.k === 'Cặp đôi' && rnd(K, 'mix') < .45);
   const uni = 1 + (g.mk.ghep - 100) / 100, sz = season(today(g));
@@ -81,6 +82,8 @@ export const MUSTN: Record<string, string> = { '': 'Không bắt buộc gì', ye
 export const HATEN: Record<string, string> = { on: 'ồn', nong: 'nóng', toi: 'tối', cao: 'leo cao', chat: 'chật' };
 export function newGuest(g: Game, u: Unit, key: string, castId?: string): Guest {
   const { h, hag } = makeHH(g, key, u, castId), K = `${g.seed}|${key}`, T = TASTE[h.taste], old = h.tags.includes('old');
+  // từ hai người trở lên thì tìm phòng có gác hoặc căn hộ trước, vừa túi tiền mới qua
+  if (h.mem.length > 1 && thieuGac(u) && !/^dau/.test(key) && rnd(K, 'gac') < .75) { const v = vacant(g).filter((x) => x.id !== u.id && !thieuGac(x) && capO(x) >= h.mem.length && market(g, x) <= h.max && g.guests.filter((q) => q.unit === x.id).length < 4).sort((x, y) => market(g, x) - market(g, y))[0]; if (v) u = v; }
   const must = h.pet ? 'thu' : old && rnd(K, 'mu') < .7 ? 'gacthap' : g.people[h.mem[0]].shift === 'n' && rnd(K, 'mu') < .6 ? 'yen' : h.taste === 'nguoilam' ? 'mang' : h.taste === 'riengtu' ? 'wc' : h.bikes > 1 || (h.bikes && h.taste === 'mexe') ? 'xe' : rnd(K, 'mu2') < .3 ? pick(MUST.slice(0, h.bikes ? 4 : 3), K, 'mu3') : '';
   // yêu cầu cấp tối thiểu theo kiểu người, giảm bớt theo túi tiền thật
   const nau = nauAn(g, h), need: Record<string, number> = {}, job = g.people[h.mem[0]], cap = u.k === 'canho' ? (h.ok < 6e6 ? 2 : h.ok < 9e6 ? 3 : 5) : h.ok < 2.9e6 ? 2 : h.ok < 4.3e6 ? 3 : 5, want = (o: string) => { for (const x of o.split(' ')) { const [k, n] = [x.slice(0, -1), +x.slice(-1)]; if (!(k === 'kit' && !nau) && Object.keys(need).length < 4 && !need[k] && (u.k === 'canho' || !SLOT[k].apt)) need[k] = Math.max(1, Math.min(cap, n)); } };
@@ -104,14 +107,17 @@ export const missing = (gu: Guest, u: Unit, max = 1e9) => { const f = promised(u
 export const appraise = (g: Game, gu: Guest, u: Unit): Look => (gu.neg.gift.length ? withFin(u, promised(u, gu.neg.gift), () => look(g, gu, u)) : look(g, gu, u));
 function look(g: Game, gu: Guest, u: Unit): Look {
   const h = g.hhs[gu.h], a = attrs(g, u), t = TPL[u.k], f = fit(a, h.taste), likes: string[] = [], dislikes: string[] = []; let fail = '';
-  if (h.mem.length > t.cap) fail = `Nhà em ${h.mem.length} người, phòng này chật quá.`;
+  if (h.mem.length > capO(u)) fail = `Nhà em ${h.mem.length} người, phòng này chật quá.`;
   if (gu.must === 'yen' && a.quiet < 24) fail = 'Ồn vầy ban ngày em ngủ sao nổi.'; if (gu.must === 'mang' && a.net < 28) fail = 'Mạng yếu quá, em mất việc như chơi.'; if (gu.must === 'wc' && a.wc < 26) fail = 'Nhà vệ sinh vầy em ngại lắm.';
-  if (gu.must === 'xe' && a.park < 14) fail = 'Xe em để đâu? Hết chỗ rồi.'; if (gu.must === 'thu' && !g.pol.pet) fail = `Không cho nuôi thú cưng hả? Con ${h.petName} đi đâu bây giờ.`; if (gu.must === 'gacthap' && u.f > 2 && !g.b.sys.thangmay1) fail = 'Đầu gối này leo không tới đâu con.';
+  const cho = bikeCap(g) - bikesNow(g), chat = h.bikes > 0 && cho < h.bikes; if (chat && (gu.must === 'xe' || rnd(g.seed, gu.h, 'hetcho') < .5)) fail = cho > 0 ? `Nhà em ${h.bikes} xe mà bãi còn ${cho} chỗ. Thôi em tìm chỗ khác.` : 'Xe em để đâu? Bãi hết chỗ rồi.'; if (gu.must === 'thu' && !g.pol.pet) fail = `Không cho nuôi thú cưng hả? Con ${h.petName} đi đâu bây giờ.`; if (gu.must === 'gacthap' && u.f > 2 && !g.b.sys.thangmay1) fail = 'Đầu gối này leo không tới đâu con.';
   if ((gu.need.cool ?? 0) >= 3 && (u.fin.cool?.t ?? 0) < 3) fail ||= 'Em cần phòng có máy lạnh, quạt thì chưa đủ mát.';
   let v = h.ok * (.66 + f * .0072 + finish(u) * .006);
   for (const [s, n] of Object.entries(gu.need)) { const c = u.fin[s]?.t ?? 0; if (c >= n) { v *= 1.03; if (c > 2) likes.push(LIKE[s]); } else { v *= 1 - .035 * Math.min(3, n - c); dislikes.push(MISS[s]); } }
-  const bad = { on: a.quiet < 32, nong: a.cool < 32, toi: a.light < 32, cao: u.f > 3 && !g.b.sys.thangmay1, chat: h.mem.length >= t.cap && t.cap > 2 }[gu.hate]; if (bad) { v *= .93; dislikes.push({ on: 'Nghe tiếng xe rõ quá.', nong: 'Trưa chắc nóng lắm.', toi: 'Phòng hơi tối.', cao: 'Leo xong tới nơi quên mình leo chi.', chat: 'Vừa khít, xoay người là đụng.' }[gu.hate]!); }
-  if (f > 62) likes.unshift('Đúng kiểu em thích luôn.'); if (h.mem.length === 1 && t.cap >= 4) { v *= .88; dislikes.push('Rộng quá, em ở lạc mất.'); }
+  const bad = { on: a.quiet < 32, nong: a.cool < 32, toi: a.light < 32, cao: u.f > 3 && !g.b.sys.thangmay1, chat: h.mem.length >= capO(u) && capO(u) > 2 }[gu.hate]; if (bad) { v *= .93; dislikes.push({ on: 'Nghe tiếng xe rõ quá.', nong: 'Trưa chắc nóng lắm.', toi: 'Phòng hơi tối.', cao: 'Leo xong tới nơi quên mình leo chi.', chat: 'Vừa khít, xoay người là đụng.' }[gu.hate]!); }
+  if (h.mem.length > 1 && h.mem.length <= capO(u)) { if (u.gac) { v *= 1.1; likes.push('Có gác, ngủ trên, dưới rộng hẳn.'); } else if (thieuGac(u)) { v *= .95; dislikes.push('Không có gác, hơi chật.'); } }
+  if (f > 62) likes.unshift('Đúng kiểu em thích luôn.'); if (h.mem.length === 1 && capO(u) >= 4) { v *= .88; dislikes.push('Rộng quá, em ở lạc mất.'); }
+  if (chat) { v *= .93; dislikes.unshift('Bãi xe hết chỗ, phải gửi ngoài.'); } else if (h.bikes && baiLv(g) >= 4) likes.push('Nhà xe đẹp, xe khỏi dầm mưa.');
+  if (h.bikes) { const f = phiThang(g); if (!f) { v *= 1.02; likes.push('Gửi xe miễn phí.'); } else { v -= f * h.bikes * .7; if (f > 100e3) dislikes.unshift('Phí gửi xe cao quá.'); } }
   v *= 1 + gu.urg / 1400; const nn = (t: string) => tu(g, gu, t); return { ok: !fail, fail: fail && nn(fail), value: Math.min(h.max, Math.round(v / 50_000) * 50_000), likes: likes.slice(0, 3).map(nn), dislikes: dislikes.slice(0, 3).map(nn), f };
 }
 const me = (g: Game, gu: Guest) => xung(g.people[g.hhs[gu.h].mem[0]]), tu = (g: Game, gu: Guest, t: string) => noi(g, t, me(g, gu));
@@ -130,7 +136,7 @@ export function opening(g: Game, gu: Guest) {
 export function react(g: Game, gu: Guest): string {
   const n = gu.neg, u = U(g, gu.unit)!, h = g.hhs[gu.h], L = appraise(g, gu, u), K = [g.seed, gu.h, n.round] as const, depNeed = n.dep > gu.depMax, set = (m: string, o: { offer?: number; mon?: string; slot?: string; dep2?: 0 | 1 | 2; term2?: Term } = {}) => { n.move = m; n.dep2 = o.dep2; n.term2 = o.term2; n.offer = o.offer ?? n.price; n.slot = o.slot; n.say = say(g, gu, m === 'mem' ? 'ok' : m, { gia: n.offer, mon: o.mon }); n.log.push({ me: false, t: n.say }); n.st = m === 'ok' ? 'chot' : m === 'di' ? 'thoi' : 'ban'; return m; };
   const wish = (m: string) => { const f = promised(u, [...n.gift, m]), v2 = withFin(u, f, () => look(g, gu, u)).value, q = giftOf(m), gain = withFin(u, promised(u, [m]), () => market(g, u)) - market(g, u); void q; return set('do', { slot: m, mon: slotName(m), offer: r50(Math.min(v2 * .99, Math.max(n.price, Math.min(L.value, n.price) + gain * .75))) }); };
-  if (!L.ok) { n.move = (['yen', 'mang', 'wc'].includes(gu.must) || L.fail.includes('máy lạnh')) && h.mem.length <= TPL[u.k].cap ? 'sua' : 'di'; n.say = L.fail; n.log.push({ me: false, t: n.say }); n.st = 'thoi'; return 'di'; }
+  if (!L.ok) { n.move = (['yen', 'mang', 'wc'].includes(gu.must) || L.fail.includes('máy lạnh')) && h.mem.length <= capO(u) ? 'sua' : 'di'; n.say = L.fail; n.log.push({ me: false, t: n.say }); n.st = 'thoi'; return 'di'; }
   let v = L.value; const flake = TRAIT[g.people[h.mem[0]].trait].flake;
   if (n.term === 12 && gu.term === 0) v *= .94; if (n.term === 0 && gu.term === 12) v *= .96; if (n.term === gu.term) v *= 1.015; if (n.dep === 0) v *= 1.03; if (n.dep === 2) v *= .975; if (n.prepay) v *= .985; v = Math.min(h.max, v);
   const last = n.round >= 3, p = n.price, r = rnd(...K, 'r'), y = lo(g, gu), it = (Math.max(0, n.dep - 1)) as 0 | 1 | 2;
@@ -146,7 +152,7 @@ export function react(g: Game, gu: Guest): string {
   const gap = p / v; if (last) return set('di');
   if (gap > 1.32) return n.round === 0 && gu.hag > .5 ? set('giam', { offer: r50(v * .94) }) : set('di');
   if (depNeed && r < .5) return set('coc'); const miss = missing(gu, u, 12e6);
-  if (y === 'coc' && n.dep > 0 && gap < 1.05) return set('coc', { dep2: it }); if (y === 'ngan' && n.term === 12 && gu.term < 12 && gap < 1.06) return set('ngan', { term2: gu.term }); if (y === 'khac' && n.round < 2 && vacant(g).some((x) => x.id !== u.id && TPL[x.k].cap >= h.mem.length)) return set('khac');
+  if (y === 'coc' && n.dep > 0 && gap < 1.05) return set('coc', { dep2: it }); if (y === 'ngan' && n.term === 12 && gu.term < 12 && gap < 1.06) return set('ngan', { term2: gu.term }); if (y === 'khac' && n.round < 2 && vacant(g).some((x) => x.id !== u.id && capO(x) >= h.mem.length)) return set('khac');
   if (miss && gap < 1.15 && r < (y === 'do' ? .9 : .4)) return wish(miss); if ((r < .15 || y === 'dai') && gu.term === 12 && n.term !== 12) return set('dai', { offer: r50(v * .97) }); if ((r < .3 || y === 'truoc') && h.buf > v * 4 && !n.prepay) return set('truoc', { offer: r50(v * .96) });
   if (r > .8 && n.round < 2 && gu.urg < 50 && flake < 1) return set('nghi'); return set('giam', { offer: r50(v * (.93 + r * .05)) });
 }
@@ -170,7 +176,7 @@ export function negotiate(g: Game, gu: Guest, act: NegAct): boolean {
   else if (act.a === 'xem') { if (n.st !== 'moi') return false; gu.hold = false; const xemL = appraise(g, gu, u); if (n.round === 0 && xemL.ok && kenLai(g, gu, xemL)) { n.move = 'di'; n.st = 'thoi'; n.say = tu(g, gu, `${xemL.dislikes[0] ?? 'Phòng được mà chưa đúng kiểu em cần.'} Chắc em đi coi thêm chỗ khác.`); n.log.push({ me: false, t: n.say }); } else if (n.round === 0 && xemL.ok) opening(g, gu); else react(g, gu); if ((n.st as string) === 'thoi' && n.move !== 'sua') drop(g, gu, 'gia'); return false; }
   else if (act.a === 'hen') { if (n.move !== 'sua') return false; me('Để mình sửa xong rồi mời em qua coi lại nha.'); n.st = 'moi'; n.move = ''; gu.hold = true; gu.until = today(g) + 16; return false; }
   else if (act.a === 'tuchoi') { me('Xin lỗi, phòng này mình chưa hợp nhau.'); n.st = 'thoi'; drop(g, gu, 'tuchoi'); return false; }
-  else if (act.a === 'khac') { const x = U(g, act.unit); if (!x || x.st !== 'home' || conOf(g, x.id) || TPL[x.k].cap < g.hhs[gu.h].mem.length) return false; gu.unit = act.unit; n.price = market(g, x); n.round = 0; n.gift = []; n.tpl = ''; n.st = 'moi'; me(`Qua coi thử phòng ${x.id} nha.`); return false; }
+  else if (act.a === 'khac') { const x = U(g, act.unit); if (!x || x.st !== 'home' || conOf(g, x.id) || capO(x) < g.hhs[gu.h].mem.length) return false; gu.unit = act.unit; n.price = market(g, x); n.round = 0; n.gift = []; n.tpl = ''; n.st = 'moi'; me(`Qua coi thử phòng ${x.id} nha.`); return false; }
   else if (act.a === 'gia') { n.price = r50(Math.max(300_000, act.price)); me(`${shortGia(n.price)} nha.`); }
   else if (act.a === 'giu') me('Giá này mình giữ, bù lại phòng sạch, sửa đồ trong ngày.');
   else if (act.a === 'tang') { n.gift.push(act.slot); me(`Mình làm ${slotName(act.slot)} trước khi em dọn vào.`); }
@@ -195,7 +201,7 @@ export function sign(g: Game, gu: Guest): boolean {
   for (let i = 1, x = nextFirst(d); i < n.prepay; i++, x = nextFirst(x)) { const w = issue(g, { con: c.id, who: h.id, at: u.id, ym: ym(x), kind: 'thue', label: `Tiền phòng ${u.id} tháng ${ym(x).slice(5)} (trả trước)`, amt: c.rent, due: x }); if (w) { receive(g, w, w.amt, 'trả trước'); h.buf = Math.max(0, h.buf - w.amt); } }
   for (const s of n.gift) { const { k, t } = giftOf(s); if ((u.fin[k]?.t ?? 0) >= t) continue; post(g, 'xay', -slotCost(u, k, t), `${SLOT[k].n} cấp ${t} cho phòng ${u.id} (đã hứa)`, { at: u.id }); u.fin[k] = { t, w: 0 }; } bust();
   u.hist.push({ d, t: `${h.name} dọn vào` }); if (h.cast) g.castSeen[h.cast] = d; g.stats.signed++; g.ys.come++; h.memo.push({ d, t: `Dọn vào phòng ${u.id}` });
-  g.guests = g.guests.filter((x) => { if (x === gu) return false; if (x.unit === u.id) { const v2 = vacant(g).find((y) => y.id !== u.id && TPL[y.k].cap >= g.hhs[x.h].mem.length); if (v2) { x.unit = v2.id; x.neg.price = market(g, v2); x.neg.st = 'moi'; x.neg.round = 0; x.neg.tpl = ''; return true; } purge(g, x.h); return false; } return true; });
+  g.guests = g.guests.filter((x) => { if (x === gu) return false; if (x.unit === u.id) { const v2 = vacant(g).find((y) => y.id !== u.id && capO(y) >= g.hhs[x.h].mem.length); if (v2) { x.unit = v2.id; x.neg.price = market(g, v2); x.neg.st = 'moi'; x.neg.round = 0; x.neg.tpl = ''; return true; } purge(g, x.h); return false; } return true; });
   g.chat.push({ d, m: 0, who: h.name, look: g.people[h.mem[0]].look, t: `Chào cả nhà, ${h.name} mới dọn vô phòng ${u.id} nha.`, h: h.id }); return true;
 }
 export { fmt, firstOf, interest, segment };

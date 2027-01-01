@@ -8,7 +8,7 @@ export const today = (g: Game) => tickDay(g.tick);
 export const KIND: Record<string, { n: string; g: 'op' | 'cap' | 'pass' | 'dep' | 'fin' }> = {
   vay: { n: 'Tiền vay ngân hàng', g: 'fin' }, travay: { n: 'Trả gốc ngân hàng', g: 'fin' }, lai: { n: 'Lãi và phí vay', g: 'op' },
   nop: { n: 'Thuế doanh thu', g: 'op' },
-  thue: { n: 'Tiền phòng', g: 'op' }, san: { n: 'Tiền sân', g: 'op' }, bien: { n: 'Tiền biển', g: 'op' }, dv: { n: 'Phí tiện ích', g: 'op' }, maymoc: { n: 'Máy giặt, sân thượng', g: 'op' }, coso: { n: 'Cơ sở khác', g: 'op' }, lienkhu: { n: 'Từ các khu trọ khác', g: 'fin' }, khac: { n: 'Thu khác', g: 'op' },
+  thue: { n: 'Tiền phòng', g: 'op' }, san: { n: 'Tiền sân', g: 'op' }, bien: { n: 'Tiền biển', g: 'op' }, dv: { n: 'Phí tiện ích', g: 'op' }, maymoc: { n: 'Sân thượng, điện mặt trời', g: 'op' }, sanh: { n: 'Sảnh dịch vụ', g: 'op' }, xe: { n: 'Gửi xe', g: 'op' }, coso: { n: 'Cơ sở khác', g: 'op' }, lienkhu: { n: 'Từ các khu trọ khác', g: 'fin' }, khac: { n: 'Thu khác', g: 'op' },
   matcoc: { n: 'Cọc khách bỏ', g: 'op' }, chung: { n: 'Chi chung', g: 'op' }, vanhanh: { n: 'Chi chạy thiết bị', g: 'op' }, sua: { n: 'Sửa chữa', g: 'op' }, baotri: { n: 'Bảo trì', g: 'op' },
   dangtin: { n: 'Đăng tin', g: 'op' }, chuyen: { n: 'Chuyện trong hẻm', g: 'op' }, hoantien: { n: 'Hoàn tiền phòng chưa ở', g: 'op' },
   dien: { n: 'Thu hộ điện nước', g: 'pass' }, chidien: { n: 'Chi hộ điện nước', g: 'pass' }, xay: { n: 'Vốn xây, mua sắm', g: 'cap' }, huyxay: { n: 'Hoàn tiền huỷ thi công', g: 'cap' },
@@ -26,6 +26,13 @@ export function post(g: Game, k: string, a: number, note: string, o: { e?: numbe
   const b = (g.books[ym(d)] ??= {}); b[k] = (b[k] ?? 0) + a; if (e) b.esc = (b.esc ?? 0) + e;
   if (KIND[k]?.g === 'op' || KIND[k]?.g === 'cap') { const s = (g.pl[at] ??= {}); const key = KIND[k].g === 'cap' ? 'cap' : ym(d); s[key] = (s[key] ?? 0) + a; }
   if (a > 0 && KIND[k]?.g === 'op') g.ys.in += a; if (a < 0 && KIND[k]?.g === 'op') g.ys.out -= a;
+}
+/** Khoản nhỏ vào nhiều lần: cộng dồn vào một dòng sổ của tháng cho gọn, tiền và sổ tháng vẫn đúng từng đồng */
+/** Tiền nhỏ vừa vào qua khách dùng, màn hình đã hiện cạnh món đồ nên số lớn giữa màn không đếm nữa */
+export const LE = { g: '', a: 0 };
+export function gop(g: Game, k: string, a: number, n: string, at: string) {
+  a = Math.round(a); if (a <= 0) return; if (LE.g === g.id) LE.a += a; const d = today(g), m = ym(d), note = `${n} tháng ${+m.slice(5)}`; let r: Game['led'][number] | undefined; for (let i = g.led.length - 1; i >= 0 && ym(g.led[i].d) === m; i--) { const t = g.led[i]; if (t.k === k && t.at === at && t.ref === 'gop' && t.note === note) { r = t; break; } }
+  if (!r) { post(g, k, a, note, { at, ref: 'gop' }); return; } r.a += a; g.cash += a; const b = (g.books[m] ??= {}); b[k] = (b[k] ?? 0) + a; const s = (g.pl[at] ??= {}); s[m] = (s[m] ?? 0) + a; g.ys.in += a;
 }
 /** Thiếu tiền cho khoản bắt buộc: Dì May ứng, ghi rõ lịch trả. */
 export function advanceLoan(g: Game, need: number) {
@@ -72,4 +79,4 @@ export function reconcile(g: Game) {
 /** Thuế của một mức thu trong tháng */
 export const taxOf = (rev: number) => CFG.tax.reduce((s, [from, k], i) => s + Math.max(0, Math.min(rev, CFG.tax[i + 1]?.[0] ?? Infinity) - from) * k, 0);
 /** Doanh thu tính thuế của một tháng trong sổ */
-export const revOf = (g: Game, k: string) => ['thue', 'hoantien', 'san', 'bien', 'maymoc', 'dv'].reduce((s, x) => s + (g.books[k]?.[x] ?? 0), 0);
+export const revOf = (g: Game, k: string) => ['thue', 'hoantien', 'san', 'bien', 'maymoc', 'dv', 'sanh', 'xe'].reduce((s, x) => s + (g.books[k]?.[x] ?? 0), 0);

@@ -11,18 +11,18 @@ export interface HH {
 export interface Neg { tpl?: string; round: number; price: number; dep: number; term: Term; prepay: number; gift: string[]; move: string; say: string; offer: number; slot?: string; dep2?: 0 | 1 | 2; term2?: Term; log: { me: boolean; t: string }[]; st: 'moi' | 'xem' | 'ban' | 'chot' | 'thoi' }
 export interface Guest { h: string; unit: string; until: number; style: string; hag: number; urg: number; depMax: number; must: string; need: Record<string, number>; hate: string; term: Term; startIn: number; pin?: boolean; hold?: boolean; neg: Neg }
 export interface Fin { t: number; w: number; b?: boolean; /** ngày lắp */ d?: number }
-export interface Unit { id: string; f: number; c: number; w: number; h: number; k: string; st: 'home' | 'fac' | 'shop' | 'frame' | 'build' | 'leak'; fin: Record<string, Fin>; vac: number; next: number; q: number; paid?: boolean; hist: { d: number; t: string }[] }
+export interface Unit { /** đã xây gác lửng */ gac?: boolean; id: string; f: number; c: number; w: number; h: number; k: string; st: 'home' | 'fac' | 'shop' | 'frame' | 'build' | 'leak'; fin: Record<string, Fin>; vac: number; next: number; q: number; paid?: boolean; hist: { d: number; t: string }[] }
 export interface RoomCon { id: string; u: string; h: string; rent: number; dep: number; term: Term; start: number; end: number | null; st: 'active' | 'ended'; leave: null | { day: number; early: boolean; why: string; refund: boolean; /** chủ trọ mời: a dọn ngay, b cuối tháng, c hết hợp đồng */ moi?: 'a' | 'b' | 'c' }; asked?: boolean; /** ngày dọn vào phòng đang ở, có khi đổi phòng giữa chừng */ vao?: number; nextRent?: { rent: number; day: number }; /** hạn đóng dời thêm mấy ngày */ hen?: number; cut?: { pct: number; until: number } }
 export interface Vendor { id: string; n: string; look: number; cap: number; reg: number; hag: number; h?: string }
-export interface StallCon { id: string; spot: string; model: string; v: Vendor; from: number; to: number; days: number; small: boolean; mode: 'fix' | 'pct'; fee: number; pct: number; start: number; end: number; st: 'active' | 'ended'; rev: number; profit: number; lossM: number; blocked: number; boom: { a: number; until: number }[]; hist: { m: string; rev: number; profit: number; fee: number }[] }
-export interface SignCon { id: string; spot: string; partner: string; price: number; start: number; end: number; off: number; payer: 'ho' | 'minh'; excl: boolean; lit: boolean; st: 'active' | 'ended'; /** cấp biển lúc ký */ lv?: number; /** đã dời chỗ, che bớt */ ne?: number; /** nghiêng, rách chữ */ rach?: boolean }
+export interface StallCon { id: string; spot: string; model: string; v: Vendor; from: number; to: number; days: number; small: boolean; mode: 'fix' | 'pct'; fee: number; pct: number; start: number; end: number; st: 'active' | 'ended'; /** trả theo ngày kể từ ngày này */ ng?: number; /** ngày nhận gần nhất và số đã nhận trong ngày đó */ pd?: number; pa?: number; rev: number; profit: number; lossM: number; blocked: number; boom: { a: number; until: number }[]; hist: { m: string; rev: number; profit: number; fee: number }[] }
+export interface SignCon { id: string; spot: string; partner: string; price: number; start: number; end: number; off: number; payer: 'ho' | 'minh'; excl: boolean; lit: boolean; st: 'active' | 'ended'; /** trả theo ngày kể từ ngày này */ ng?: number; /** cấp biển lúc ký */ lv?: number; /** đã dời chỗ, che bớt */ ne?: number; /** nghiêng, rách chữ */ rach?: boolean }
 export interface Offer { id: string; kind: 'stall' | 'sign'; until: number; model: string; v?: Vendor; spot: string; price: number; pct: number; from: number; to: number; months: number; excl?: boolean; lit?: boolean; payer?: 'ho' | 'minh'; off?: number; tet?: boolean; note: string; tries: number; back?: { mode: 'fix' | 'pct'; price: number; pct: number; months: number } }
 export type InvKind = 'thue' | 'dien' | 'san' | 'bien' | 'khac';
 export interface Invoice { key: string; con: string; who: string; at: string; ym: string; kind: InvKind; label: string; amt: number; paid: number; ready: number; due: number; st: 'open' | 'paid' | 'bad'; reminded?: number; defer?: boolean; put?: boolean; pays: { id: string; d: number; a: number }[]; day: number }
 export interface Tx { id: string; d: number; k: string; a: number; e: number; at: string; note: string; ref?: string }
 export interface Job { id: string; kind: 'unit' | 'slot' | 'sys' | 'roof' | 'floor' | 'split' | 'leak' | 'merge'; units: string[]; k: string; n: string; v?: any; cost: number; days: number; left: number; crew: Crew; began: number | null }
 export type Crew = 'thuong' | 'nhanh' | 'kiem';
-export interface Msg { id: string; d: number; kind: string; title: string; ref: string; until: number; data?: any; done: boolean; read: boolean; urgent?: boolean; res?: string; eff?: { t: string; k: 1 | 0 | -1 }[]; big?: boolean }
+export interface Msg { id: string; d: number; kind: string; title: string; ref: string; until: number; data?: any; done: boolean; read: boolean; urgent?: boolean; res?: string; eff?: { t: string; k: 1 | 0 | -1; cu?: boolean }[]; big?: boolean }
 export interface ArcRun { id: string; scene: string; next: number; roles: Record<string, string>; start: number; path: string[]; log?: Step[]; msg?: string }
 /** Một hồi đã qua: s hồi, c lựa chọn, r kết quả */
 export interface Step { s: string; c: string; r: string }
@@ -30,7 +30,7 @@ export interface Alum { h: string; n: string; look: number; job: string; unit: s
 export interface Vow { id: string; h: string; what: string; by: number; st: 'open' | 'kept' | 'broken' }
 export interface Market { dan: number; cap: number; ghep: number; mb: number; dat: number; foot: number; job: number; riv: number }
 export interface Bld { cols: number; floors: number; units: Unit[]; sys: Record<string, { d: number }>; dec: string[]; roof: { id: string; c: number }[] }
-export interface Policy { dep: 0 | 1 | 2; term: Term; pet: boolean; late: 'mem' | 'vua' | 'chat'; maint: boolean; /** thu điện nước giá cao, lời gấp đôi */ dienCao?: boolean }
+export interface Policy { dep: 0 | 1 | 2; term: Term; pet: boolean; late: 'mem' | 'vua' | 'chat'; maint: boolean; /** thu điện nước giá cao, lời gấp đôi */ dienCao?: boolean; /** phí gửi xe một chiếc mỗi tháng */ xe?: number; /** phí một lượt gửi của khách ngoài */ xeLuot?: number }
 /** Một cặp người. Các con số là ẩn, giao diện chỉ hiện tên quan hệ đã lộ. [0] là phía a, [1] là phía b nên có thể lệch nhau. */
 export interface Pair { a: string; b: string; fr: number; k: number; l: [number, number]; t: number; f: number; p: [number, number]; x: [number, number]; s: [number, number]; tinh: '' | 'timhieu' | 'yeu' | 'chung' | 'cuoi'; gh: number; tg: string[]; n: number; d0: number; st: number; seen: boolean; mem: { d: number; t: string }[]; cs?: string; dt?: number; dy?: number; dc?: number; ex?: number; hc?: number; cuoi?: number }
 export interface Soc { p: Record<string, Pair>; ym: string; hap: number; big: number; last: number; now?: { t: number; who: [string, string]; tx: [string, string]; em: string }; q: { id: string; a: string; b: string; d: number }[]; /** cặp đôi chờ căn hộ gộp xong */ wait: { h: string; u: string; rent: number; d: number }[] }
@@ -47,10 +47,12 @@ export interface Game {
   inv: Invoice[]; led: Tx[]; books: Record<string, Record<string, number>>; pl: Record<string, Record<string, number>>;
   jobs: Job[]; guests: Guest[]; offers: Offer[]; batch: number; recent: string[]; castSeen: Record<string, number>; lastCast: number;
   rep: number; foot: number; mk: Market; mk0: Market; town: string[]; truth: Record<string, boolean>; flags: Record<string, number>;
+  /** những chuyện kéo theo gần đây, để khỏi lặp */ kq?: string[];
   mods: { attr: Attr; a: number; until: number }[]; mon: { label: string; a: number; until: number }[];
   msgs: Msg[]; chat: { d: number; m: number; who: string; look: number; t: string; h?: string }[]; news: { d: number; t: string; sure: boolean }[];
   arcs: ArcRun[]; done: Record<string, { end: string; d: number; name: string; log?: Step[] }>; ev: Record<string, number>; evN: Record<string, number>; follow: { id: string; d: number; h?: string }[]; lastStory: number; lastBig: number; vig: Record<string, number>; hhEv: Record<string, number>;
   scene: { id: string; t: number; who: string[] } | null; alumni: Alum[]; vows: Vow[]; loan: { left: number; per: number } | null; bank?: { amt: number; left: number; per: number; miss: number } | null; goals: Record<string, number>;
+  /** sảnh dịch vụ: tiền và lượt hôm nay, tháng này của từng máy */ dv?: Record<string, { d: number; a: number; n: number; m: string; ma: number; mn: number }>;
   yearly: { y: number; in: number; out: number; come: number; go: number; story: string[]; units: number }[]; ys: { come: number; go: number; story: string[]; in: number; out: number };
   stats: { signed: number; left: number; forfeit: number; defer: number };
 }

@@ -27,11 +27,13 @@ Bật máy lạnh cái là nhảy cầu dao.
 Đèn chớp chớp, ai cắm bếp điện nữa vậy?
 @c_dien|xanh
 Cả hẻm cúp điện, nhà mình vẫn sáng.
-@d_ngap|do
-Mưa cái là sân thành hồ, dép trôi mất.
-Nước vô tới thềm rồi, kê đồ lên lẹ.
-@c_ngap|xanh
-Ngoài hẻm ngập tới gối, sân mình khô ran.
+@d_canhan|do
+Cái tủ nhỏ xíu, đồ em treo đầy cửa sổ.
+Ngủ dậy đau lưng, giường gì cứng hơn đời em.
+Trong phòng thiếu đủ thứ, kể ra hết ngày.
+@c_canhan|xanh
+Cần gì cũng có sẵn trong phòng, em lười ra đường hẳn.
+Phòng này đủ món hết, mẹ em lên coi còn khen.
 @d_trom|do
 Cổng không khoá, đêm nghe tiếng động là hết hồn.
 Dép để ngoài cửa còn sợ mất, nói gì xe.
@@ -63,6 +65,13 @@ Dắt xe ra phải dời bốn chiếc khác.
 @diencao|do
 Tiền điện tháng này tính sao cao dữ vậy?
 Có dùng gì đâu mà hoá đơn điện dài thòng.
+@phixe|do
+Gửi xe một tháng mà bằng mấy chục ổ bánh mì.
+Phí gửi xe vầy chắc em đi bộ cho rồi.
+Xe em nằm trong bãi còn đắt hơn em nằm trong phòng.
+@xefree|xanh
+Ở đây gửi xe khỏi tốn đồng nào, đã ghê.
+Xe có chỗ, khỏi đóng phí. Em khoe cả công ty rồi.
 @lv1|thuong
 Ở tạm vài tháng thôi.
 Ủa sao cái quạt nó đứng nhìn mình?

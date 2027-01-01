@@ -9,12 +9,14 @@ import { clamp, pick, rnd } from './rng';
 import { collectReady, nid, owed, post, receive, today } from './money';
 import { bust, conH, homes, living, residents, U, vacant } from './home';
 import { appraise, makeHH, newGuest } from './guest';
-import { dailyStalls, freshFin, mkUnit, workDay } from './estate';
-import { arrivals, auto, bizOffers, endings, info, monthStart, moods, msg, openH, payments } from './life';
+import { dailyStalls, freshFin, mkUnit, tienQuay, workDay } from './estate';
+import { dvTick } from './sanh';
+import { leTick } from './guixe';
+import { arrivals, auto, bizOffers, endings, info, thuNgay, tienMai, monthStart, moods, msg, openH, payments } from './life';
 import { waitDay } from './don';
 import { doiNgay } from './doiphong';
 import { bungNgay, tromNgay } from './anninh';
-import { hongNgay } from './hong';
+import { hongNgay, ngapGio } from './hong';
 import { chup } from './album';
 import { chayNgam, doiKhu, muaKhu } from './khu';
 import { socialDay } from './soc';
@@ -27,7 +29,7 @@ export function newGame(o: { seed: number; ctx?: string; name?: string; opening?
   const seed = o.seed >>> 0, ctx = o.ctx ?? pick(Object.keys(CTX), seed, 'ctx'), tick = startTick(), d = tickDay(tick), mk = {} as Market;
   for (const k of ['dan', 'cap', 'ghep', 'mb', 'dat', 'foot', 'job', 'riv'] as const) mk[k] = Math.round(100 + (rnd(seed, 'mk0', k) - .5) * 24);
   if (ctx === 'truong') mk.ghep += 12; if (ctx === 'cho') { mk.mb += 10; mk.foot += 6; } if (ctx === 'xuong') mk.dan += 8; if (ctx === 'dancu') mk.cap += 8;
-  const g: Game = { ...(o.me ? { me: o.me } : {}), v: CFG.saveVersion, id: `${seed}-${ctx}-${(rnd(seed, 'id') * 1e9) | 0}`, name: o.name ?? 'Hẻm 123', seed, ctx, tick, nid: 1, bn: o.bn ?? 'Hẻm 123', cash: CFG.cash, esc: 4_400_000, cash0: CFG.cash, esc0: 4_400_000, b: { cols: 4, floors: 1, units: [], sys: {}, dec: [], roof: [] }, pol: { dep: 1, term: 6, pet: true, late: 'vua', maint: false }, people: {}, hhs: {}, con: [], stalls: [], signs: [], ext: [], inv: [], led: [], books: {}, pl: {}, jobs: [], guests: [], offers: [], batch: 0, recent: [], castSeen: {}, lastCast: d - 30, rep: 50, foot: 0, mk, mk0: { ...mk }, town: rnd(seed, 'cay') < .5 ? ['trees'] : [], truth: {}, flags: { start: d }, mods: [], mon: [], msgs: [], chat: [], news: [], arcs: [], done: {}, ev: {}, evN: {}, follow: [], lastStory: d - 3, lastBig: d - 400, vig: {}, hhEv: {}, scene: null, alumni: [], vows: [], loan: null, goals: {}, yearly: [], ys: { come: 0, go: 0, story: [], in: 0, out: 0 }, stats: { signed: 0, left: 0, forfeit: 0, defer: 0 } };
+  const g: Game = { ...(o.me ? { me: o.me } : {}), v: CFG.saveVersion, id: `${seed}-${ctx}-${(rnd(seed, 'id') * 1e9) | 0}`, name: o.name ?? 'Hẻm 123', seed, ctx, tick, nid: 1, bn: o.bn ?? 'Hẻm 123', cash: CFG.cash, esc: 4_400_000, cash0: CFG.cash, esc0: 4_400_000, b: { cols: 4, floors: 1, units: [], sys: {}, dec: [], roof: [] }, pol: { dep: 1, term: 6, pet: true, late: 'vua', maint: false }, people: {}, hhs: {}, con: [], stalls: [], signs: [], ext: [], inv: [], led: [], books: {}, pl: {}, jobs: [], guests: [], offers: [], batch: 0, recent: [], castSeen: {}, lastCast: d - 30, rep: 50, foot: 0, mk, mk0: { ...mk }, town: rnd(seed, 'cay') < .5 ? ['trees'] : [], truth: {}, flags: { start: d, ngayThu: d }, mods: [], mon: [], msgs: [], chat: [], news: [], arcs: [], done: {}, ev: {}, evN: {}, follow: [], lastStory: d - 3, lastBig: d - 400, vig: {}, hhEv: {}, scene: null, alumni: [], vows: [], loan: null, goals: {}, yearly: [], ys: { come: 0, go: 0, story: [], in: 0, out: 0 }, stats: { signed: 0, left: 0, forfeit: 0, defer: 0 } };
   for (const a of ARCS) for (const [k, p] of Object.entries(a.truth)) g.truth[`${a.id}.${k}`] = rnd(seed, 'truth', a.id, k) < p; // sự thật chốt từ đầu ván
   for (let c = 0; c < 4; c++) g.b.units.push(mkUnit(g, 0, c, 'tro')); const [u1, u2, u3, u4] = g.b.units; u4.st = 'leak'; u1.fin.desk = { t: 1, w: 30 }; u1.fin.cool = { t: 1, w: 30 }; u2.fin.ward = { t: 1, w: 20 }; u2.fin.cool = { t: 1, w: 20 }; u2.fin.decor = { t: 1, w: 0 }; u3.fin.cool = { t: 1, w: 10 }; u3.fin.desk = { t: 1, w: 10 };
   const live = (u: Unit, rent: number, k: string, since: number, term: 6 | 12, who: string) => { let h!: HH; for (let i = 0; i < 40; i++) { h = makeHH(g, k + i, u, who).h; if (who) { h.ok = Math.max(h.ok, Math.round(rent * 1.05)); h.max = Math.max(h.max, Math.round(rent * 1.2)); g.castSeen[who] = d; break; } if (h.mem.length <= 2 && !h.pet && h.max >= rent * 1.05 && h.taste !== (k === 'moB' ? g.hhs[g.con[0].h].taste : '') && TRAIT[g.people[h.mem[0]].trait].flake < 1.1) break; for (const p of h.mem) delete g.people[p]; delete g.hhs[h.id]; } h.st = 'in'; h.since = d - since; h.sat = 62; h.buf = Math.max(h.buf, h.inc); h.memo.push({ d: d - since, t: `Dọn vào phòng ${u.id} hồi Dì May còn coi nhà` }); g.con.push({ id: nid(g, 'c'), u: u.id, h: h.id, rent, dep: rent, term, start: d - since, end: addMonths(d - since, term), st: 'active', leave: null }); };
@@ -47,13 +49,13 @@ function yearEnd(g: Game) { const d = today(g), y = ymd(d).y - 1; g.yearly.push(
 function festive(g: Game) { const d = today(g), a = ymd(d), t = tetDay(a.y).day; if (d === t) { for (const h of living(g)) h.mods.push({ a: 5, until: d + 25, why: 'không khí Tết' }); g.scene = { id: 'phaohoa', t: g.tick, who: living(g).slice(0, 6).map((h) => h.id) }; g.chat.push({ d, m: 5, who: 'Dì May', look: 87, t: 'Mùng một. Cả nhà ăn Tết vui, nhớ khoá bếp trước khi về quê nghe.' }); } if (a.m === 12 && a.d === 24) g.scene = { id: 'chuphinh', t: g.tick, who: living(g).slice(0, 5).map((h) => h.id) }; }
 /** Một nhịp 10 phút. Mọi việc xảy ra theo giờ cố định nên ×1 và ×2 cho kết quả như nhau. */
 export function tick(g: Game): void {
-  g.tick++; if (g.lo?.length) chayNgam(g, tick); const m = tickMin(g.tick), d = today(g); if (m % 60) return; const h = m / 60;
+  g.tick++; dvTick(g); leTick(g); if (g.lo?.length) chayNgam(g, tick); const m = tickMin(g.tick), d = today(g); if (m % 60) return; const h = m / 60;
   if (h === 0) { bust(); endings(g); const a = ymd(d); if (a.d === 1) monthStart(g); if (a.d === 1 && a.m === 1) yearEnd(g); festive(g); }
-  if (h === 4) { bungNgay(g); tromNgay(g); } if (h === 7) hongNgay(g);
+  if (h === 4) { bungNgay(g); tromNgay(g); } if (h === 7) hongNgay(g); ngapGio(g, h);
   if (h === 8) { arrivals(g); if (!g.flags.tiem && d >= g.flags.start + 4) { g.flags.tiem = d; info(g, 'Mấy tiệm trong hẻm', 'Dì May dặn: kéo qua hai bên nhà, chạm vào tiệm để làm quen. Thân với người ta thì có ngày nhờ được việc.'); } } if (h === 9) { payments(g); chase(g); }
-  if (h === 10) for (const j of workDay(g)) { info(g, `Xong: ${j.n}`, 'Đội thợ dọn đồ, để lại mùi sơn mới.'); g.flags.xong = d; if (j.kind === 'floor') for (const u of vacant(g)) u.next = Math.min(u.next, d + 1); }
+  if (h === 10) for (const j of workDay(g)) { info(g, `Xong: ${j.n}`, 'Đội thợ dọn đồ, để lại mùi sơn mới.'); g.flags.xong = d; }
   if (h === 11) { waitDay(g); bizOffers(g); } if (h === 12) director(g); if (h === 18) { socialDay(g); doiNgay(g, (x) => msg(g, { ...x, until: d + 12 })); } if (h === 20) { moods(g); xetDanh(g); if (!g.khu && g.b.floors >= 10 && !g.flags.mokhu) { g.flags.mokhu = d; info(g, 'Mười tầng rồi, tính chuyện xa hơn', 'Dì May nghe có mấy miếng đất rao bán. Bấm nút bản đồ ở góc phải để coi. Mua hay không tuỳ con, nhà này vẫn chạy bình thường.'); } if (!g.khu) for (const x of GOALSET) if (!g.goals[x.id] && x.ok(g)) { g.goals[x.id] = d; const gift = GIFTS.find((k) => !g.b.dec.includes(k)); if (gift) { g.b.dec.push(gift); bust(); } info(g, x.n, `${x.d}${gift ? ` Cả xóm góp tặng: ${DEC[gift].n.toLowerCase()}.` : ''}`); } }
-  if (h === 21) chup(g); if (h === 22) dailyStalls(g, rainOn(g, d)); if (h === 23) expire(g); if (h > 5 && h < 24) ambient(g, h);
+  if (h === 21) chup(g); tienQuay(g, h, rainOn(g, d)); tienMai(g, h); if (h === 22) { dailyStalls(g, rainOn(g, d)); thuNgay(g); } if (h === 23) expire(g); if (h > 5 && h < 24) ambient(g, h);
 }
 /** Mua thêm một khu trọ, trả về lý do nếu chưa được */
 export const muaThem = (g: Game, id: string) => muaKhu(g, id, newGame);

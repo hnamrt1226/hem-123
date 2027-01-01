@@ -11,7 +11,7 @@ export const DANH: Danh[] = [
   { n: 'Chung cư mini', ten: 'Chung cư mini', tang: 6, ho: 16, vui: 60, loi: 'Hồi má con thuê phòng 104, đâu ai dám nghĩ chỗ này thành chung cư.' },
   { n: 'Chung cư mini cao cấp', ten: 'Chung cư mini', tang: 9, ho: 25, vui: 65, loi: 'Cả quận biết tiếng. Dì May đứng dưới đường ngước lên, không nói gì, chỉ cười.' },
 ];
-export const LEN = 3; // tiếng lành cộng mỗi bậc
+export const LEN = 3; // uy tín cộng mỗi bậc
 export const danhNow = (g: Game) => DANH[g.flags.danh ?? 0];
 const vui = (g: Game) => { const L = living(g); return L.length ? Math.round(L.reduce((s, h) => s + h.sat, 0) / L.length) : 0; };
 /** Còn thiếu gì để lên bậc i */
