@@ -43,7 +43,7 @@ export const TIPS: Record<string, [string, string]> = {
   cottruyen: ['Cốt truyện', 'Đây là nơi xem lại mọi chuyện: đang ở chương mấy, bạn đã chọn gì, bao giờ có hồi mới. Truyện mở đầu cũng xem lại được ở đây. Xong một chương thì có quà: xây tầng rẻ hơn, thêm đội thợ hoặc thêm khách.'],
   tiem: ['Tiệm trong hẻm', 'Hỏi thăm không tốn tiền, mua ủng hộ thì mau thân hơn. Quen mặt rồi là nhờ được việc ghi bên dưới.'],
   khutro: ['Các khu trọ', 'Mỗi nơi có khách, hàng quán và chuyện riêng. Tiền chung một ví. Khu không mở có người trông coi lo giùm.'],
-  moi: ['Mời khách dọn đi', 'Còn hợp đồng mà mời đi ngay thì trả cọc, đền thêm một khoản bằng cọc. Báo trước tới cuối tháng hoặc chờ hết hợp đồng thì nhẹ tiền hơn.'],
+  moi: ['Mời khách dọn đi', 'Còn hợp đồng mà mời đi ngay thì trả cọc, đền thêm một khoản bằng cọc. Báo trước tới cuối tháng hoặc chờ hết hợp đồng thì nhẹ tiền hơn. Người ở sẵn từ thời Dì May không cọc, không hợp đồng: xong chuyện riêng của họ là mời đi được, khỏi đền.'],
   gia: ['Chỉnh giá thuê', 'Giảm thì khách vui liền, chọn được giảm bao lâu. Tăng thì phải được khách gật đầu và chỉ tính từ kỳ sau, tiền đã đóng không đổi.'],
   chuyen2: ['Đề nghị đổi phòng', 'Chọn phòng rồi báo giá. Cho dọn miễn phí hoặc bớt tiền hai tháng đầu thì khách dễ chịu hơn.'],
   nangcap: ['Nâng cấp phòng', 'Số đỏ là tiền nâng, số xanh là tiền phòng tăng mỗi tháng. Phải nâng từng bậc, bậc có ổ khoá thì làm bậc trước đã. Mua là có ngay. Khách ở sẵn thì vui hơn, còn giá thuê giữ tới lúc gia hạn.'],

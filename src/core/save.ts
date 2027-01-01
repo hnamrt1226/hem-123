@@ -6,6 +6,7 @@ import { DEC, FACV, slotsOf, SYSM, SYSV, TPL } from '../content/house';
 import { ATTRS, CTX } from '../content/people';
 import { attrs, bust, gacTang, marketRaw, tierValue, U } from './home';
 import { song } from './song';
+import { addMonths } from './cal';
 import { baoHong } from './hong';
 const DB = 'hem123', ST = 'saves';
 export interface Slot { n: number; name: string; day: number; cash: number; units: number; at: number; bad?: boolean }
@@ -24,6 +25,11 @@ export function toV4(x: any): Game { if (x.v >= 4) return x; for (const u of x.b
 /** Bản cũ dạng lượt (v1/v2): 1 lượt = 1 tháng. Giữ tiền, cọc, giá phòng. Hoá đơn đã trả không phát lại vì ván mới bắt đầu sau kỳ đó. */
 export function migrate(x: any): Game { if (x?.v >= 3) return toV4(x); if (!x || !Number.isFinite(x.cash)) throw Error('Không đọc được bản lưu cũ.'); const g = newGame({ seed: Number(x.seed) || 123, name: x.name }); const c = Math.max(0, Math.round(x.cash)); g.cash = g.cash0 = c + g.esc; if (Array.isArray(x.rooms)) x.rooms.slice(0, 2).forEach((r: any, i: number) => { if (Number.isFinite(r?.rent)) g.con[i].rent = r.rent; }); g.flags.migrated = 1; g.flags.oldTurn = Number(x.turn ?? x.month ?? 0); return g; }
 /** Bổ sung cho bản lưu của các đợt trước: biển trên mái đổi sang biển trước nhà, đồ hư cũ thành phiếu sửa */
+/** Ván cũ: người ở sẵn từ thời Dì May thành không cọc, không hợp đồng. Tiền cọc đã nằm trong quỹ thì để lại, chỉ xoá phần phải trả. Ai đã được mình gia hạn thì giữ hợp đồng đó. */
+function boCocCu(g: Game) {
+  if (g.flags.nguoicu !== undefined) return; g.flags.nguoicu = today(g);
+  for (const c of g.con) if (c.st === 'active' && c.start < g.flags.start && !c.leave) { g.esc -= c.dep; g.esc0 -= c.dep; c.dep = 0; if (c.end && c.term && c.end <= addMonths(c.start, c.term)) { c.end = null; c.term = 0; c.asked = false; for (const m of g.msgs) if (!m.done && m.kind === 'renew' && m.ref === c.h) m.done = true; } }
+}
 /** Mức cộng kiểu cũ của đồ dùng chung vào từng phòng */
 const GIACU: Record<string, number> = { ...SYSV, maicach: 200e3, mai2: 150e3, mai3: 200e3, thangmay1: 250e3, thangmay2: 100e3, thangmay3: 120e3 }; for (const k of ['maygiat', 'maygiat2', 'maygiat3', 'so3', 'sanhdep', 'sanhdep2', 'sanhdep3']) delete GIACU[k];
 function commonValue(g: Game, u: Unit) { let v = 0; for (const k in g.b.sys) if (GIACU[k] && (!['maicach', 'mai2', 'mai3'].includes(k) || u.f === g.b.floors - 1) && (!k.startsWith('thangmay') || u.f >= 2)) v += GIACU[k]; for (const x of g.b.units) if (x.st === 'fac') v += FACV[x.k] ?? 20e3; return v * (u.w > 1 ? 1.4 : 1); }
@@ -55,7 +61,7 @@ export function chuan(x: any): Game {
   for (const j of x.jobs) if (j.k === 'bienlon') Object.assign(j, { kind: 'sys', k: 'bien3' }); else if (bac[j.k]) j.k = bac[j.k];
   x.offers = x.offers.filter((o: any) => o.kind !== 'sign' || o.spot === 'bien'); for (const id in S) if (!SYSM[id]) delete S[id];
   for (const u of B.units) for (const s in u.fin) if (u.fin[s]?.b) { delete u.fin[s].b; if (u.st === 'home') baoHong(x, u.id, s, true); }
-  tachTienIch(x as Game); for (const y of x.lo ?? []) chuan(y); return x as Game;
+  boCocCu(x as Game); tachTienIch(x as Game); for (const y of x.lo ?? []) chuan(y); return x as Game;
 }
 export async function save(n: number, g: Game): Promise<'ok' | 'full' | 'err'> { const s = JSON.stringify(g), at = Date.now(); const put = (bak: boolean) => tx('readwrite', (st) => { if (bak) { const r = st.get('s' + n); r.onsuccess = () => { if (r.result && at - r.result.at > 0) st.put(r.result, 'b' + n); }; } st.put({ at, s, name: (g.lo?.find((x) => !x.khu) ?? g).name, tick: g.tick, cash: g.cash, units: g.b.units.length }, 's' + n); }); try { await put(true); return 'ok'; } catch (e: any) { if (e?.name === 'QuotaExceededError') { try { await tx('readwrite', (st) => void st.delete('b' + n)); await put(false); return 'ok'; } catch { return 'full'; } } return 'err'; } }
 export async function load(n: number): Promise<{ g: Game; from: 'main' | 'backup' } | null> { for (const k of ['s', 'b'] as const) { const r: any = await tx('readonly', (st) => st.get(k + n)); if (!r) continue; try { let x = JSON.parse(r.s); if (x.v < CFG.saveVersion) { await tx('readwrite', (st) => st.put(r, `old${n}`)); x = migrate(x); } if (!validate(x)) return { g: chuan(x), from: k === 's' ? 'main' : 'backup' }; } catch { /* thử bản dự phòng */ } } return null; }

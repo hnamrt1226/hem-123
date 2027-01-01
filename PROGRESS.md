@@ -142,3 +142,4 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - Món trong phòng và gác lửng phải nâng lần lượt từng bậc (`slotBlock`, `gacDuoc`). Bảng nâng cấp ghi tiền nâng, tiền phòng tăng cho từng bậc (`buocO`, `buocGac`), bậc sau có ổ khoá. Gác cũ trừ lại 50%.
 - Giá hợp lý (`marketRaw`) chỉ còn loại phòng, món trong phòng, gác lửng. Đồ dùng chung thu riêng ở mục Tiện ích (`tienIchThang`, sổ `dv`), chỉ tính phòng có người, vào quỹ mỗi tối. Ván cũ tách một lần khi mở (`tachTienIch`, cờ `tienich`).
 - Tiện ích: mọi món = `tiMon` (tiền mỗi nhà) × `nhaO` (số nhà đang ở), kể cả máy giặt, mái, thang máy, đồ trang trí. Bảng ghi rõ phép nhân (`chuTi`).
+- Người ở sẵn (101, 102): không cọc, không hợp đồng. Chuyện riêng của họ xong thì mời dọn đi được, không đền (`dangChuyen`). Ván cũ đổi một lần khi mở (`boCocCu`, cờ `nguoicu`).
