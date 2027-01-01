@@ -1,4 +1,5 @@
 /** Người thuê tự xin đổi phòng. Người chơi chọn phòng, báo giá, hứa sửa phòng cũ, ghi nhận hoặc từ chối. Sổ sách tự làm hết. */
+import { nuoi } from './thu';
 import type { Game, HH, Msg, Person, Unit } from './types';
 import { SLOT, TPL } from '../content/house';
 import { TRAIT } from '../content/people';
@@ -63,7 +64,7 @@ export function doiThat(g: Game, h: HH, u: Unit, gia: number, why: string): stri
   if (T.coc > 0) { post(g, 'coc', 0, `Thêm cọc ${h.name} · phòng ${u.id}`, { e: T.coc, at: u.id }); h.buf -= T.coc; c.dep += T.coc; } else if (T.coc < 0) { post(g, 'tracoc', 0, `Trả bớt cọc ${h.name}`, { e: T.coc, at: u.id }); h.buf -= T.coc; c.dep += T.coc; }
   post(g, 'baotri', -DON, `Dọn, sơn dặm phòng ${cu}`, { at: cu }); h.mods.push({ a: 11, until: d + 240, why: 'được đổi phòng hợp ý' }); h.low = 0; g.cho = (g.cho ?? []).filter((x) => x.h !== h.id); let them = '';
   if (why === 'be') { const p0 = g.people[h.mem[0]], id = nid(g, 'p'), nu = rnd(g.seed, id) < .5, p: Person = { id, n: pick(nu ? ['Bông', 'Na', 'Thỏ', 'Mít', 'Sóc'] : ['Tí', 'Bin', 'Cà Rốt', 'Gấu', 'Cốm'], g.seed, id, 't'), look: rint(112, g.seed, id, 'l'), job: 'học trò nhỏ', shift: 's', trait: p0.trait, habit: 'đi chân không ngoài hành lang', goal: 'tìm phòng lâu dài', off: 0, age: 'kid' }; g.people[id] = p; h.mem.push(id); h.tags = [...h.tags.filter((t) => t !== 'solo'), 'multi', 'kid'].filter((t, i, a) => a.indexOf(t) === i); h.memo.push({ d, t: `Đón bé ${p.n} về ở chung` }); them = ` Bé ${p.n} dọn vô cùng ba mẹ.`; }
-  if (why === 'thu') { h.pet = 'mèo mướp'; h.petName = pick(['Mướp', 'Đậu', 'Bún', 'Mít'], g.seed, h.id, 'pet'); if (!h.tags.includes('pet')) h.tags.push('pet'); them = ` Có thêm con mèo tên ${h.petName}.`; }
+  if (why === 'thu') { nuoi(g, h, 'mèo'); them = ` Có thêm con ${h.pet} tên ${h.petName}.`; }
   g.flags.doiN = (g.flags.doiN ?? 0) + 1; bust(); const ct = [T.bu ? (T.bu > 0 ? `khách bù ${fmt(T.bu)} cho ${T.ngay} ngày còn lại` : `trả lại khách ${fmt(-T.bu)} tiền phòng dư`) : 'tiền phòng tháng này không đổi', T.coc ? (T.coc > 0 ? `thu thêm cọc ${fmt(T.coc)}` : `trả bớt cọc ${fmt(-T.coc)}`) : 'cọc giữ nguyên', `dọn phòng cũ ${fmt(DON)}`].join(', ');
   return `${h.name} dọn từ phòng ${cu} sang phòng ${u.id}, giá ${fmt(gia)} một tháng. Đã tính xong: ${ct}.${them} Phòng ${cu} trống lại.`;
 }

@@ -39,13 +39,13 @@ nuoctren|wc|1-5|Nước tầng trên nhỏ xuống|400|8|duoi|nước|Nước t�
 const CH = `wifi|router|Wi-Fi mất mạng|150|5|mang|IT|Mạng rớt rồi. Em đang họp mà giờ chỉ còn em với cái màn hình.
 router|router|Router quá tải|250|4|mang|IT|Mạng chạy kiểu đi bộ, mà đi bộ còn tới trước.
 camhu|camera|Camera cổng mất tín hiệu|300|2|antoan|điện|Camera cổng chỉ còn chiếu tuyết rơi, mà mình ở Sài Gòn.
-denhl|fl2|Đèn hành lang cháy|100|3|tren|điện|Hành lang tối thui, tối qua em chào nhầm cây chổi.
-bom|fl3|Máy bơm nước hỏng|450|6|cao|điện|Tầng em không có nước, em đang đánh răng bằng nước suối.
+denhl|hanhlang|Đèn hành lang cháy|100|3|tren|điện|Hành lang tối thui, tối qua em chào nhầm cây chổi.
+bom|bomtang|Máy bơm nước hỏng|450|6|cao|điện|Tầng em không có nước, em đang đánh răng bằng nước suối.
 bonro|bonnuoc|Bồn nước rò rỉ|300|3|het|nước|Bồn nước trên mái rỉ xuống, cây dưới sân thì vui.
 cong|*|Cổng trọ bị kẹt|150|3|xe|khoá|Cổng kẹt, sáng nay cả xóm đẩy chung một cánh.
 thangmay|thangmay1|Thang máy ngừng chạy|800|7|cao|điện|Thang máy nghỉ. Em lên phòng xong là hết muốn xuống.
-maygiat|giat|Máy giặt chung nuốt tiền|200|3|giat|máy|Máy giặt nuốt tiền em mà không giặt. Ít nhất cũng cảm ơn chứ.
-phoi|*|Sân phơi gãy dây|60|2|giat||Dây phơi đứt, đồ em nằm phơi dưới đất.
+maygiat|maygiat|Máy giặt chung nuốt tiền|200|3|giat|máy|Máy giặt nuốt tiền em mà không giặt. Ít nhất cũng cảm ơn chứ.
+phoi|sanphoi|Sân phơi gãy dây|60|2|giat||Dây phơi đứt, đồ em nằm phơi dưới đất.
 maixe|baixe1|Mái nhà xe bị tốc|350|3|xe||Mái nhà xe bay mất một tấm, yên xe em giờ là cái ao.
 bienrach|bien1|Bảng quảng cáo bị rách|120|1|gan||Tấm bảng ngoài cổng rách, đêm gió đập phạch phạch.
 ledmat|bien4|Bảng LED mất chữ|600|1|gan|điện|Bảng LED mất mấy chữ, đọc lên giờ thành câu khác hẳn.

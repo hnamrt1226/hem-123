@@ -34,6 +34,13 @@ Trong phòng thiếu đủ thứ, kể ra hết ngày.
 @c_canhan|xanh
 Cần gì cũng có sẵn trong phòng, em lười ra đường hẳn.
 Phòng này đủ món hết, mẹ em lên coi còn khen.
+@d_on|do
+Nghe rõ nhà bên đang xem phim gì luôn.
+Đêm nằm đếm xe chạy, tới chiếc thứ mấy chục mới ngủ.
+Vách mỏng quá, em hắt hơi là phòng bên chúc sức khoẻ.
+@c_on|xanh
+Tường dày, ngoài kia ồn cỡ nào em cũng ngủ ngon.
+Đóng cửa lại là êm ru, học bài vô hẳn.
 @d_trom|do
 Cổng không khoá, đêm nghe tiếng động là hết hồn.
 Dép để ngoài cửa còn sợ mất, nói gì xe.

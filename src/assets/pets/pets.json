@@ -1,0 +1,35 @@
+{
+  "names": [
+    "ginger",
+    "calico",
+    "tuxedo",
+    "vang",
+    "milo",
+    "bong",
+    "rabbit",
+    "hamster",
+    "duck"
+  ],
+  "frame": 32,
+  "anchor": [
+    16,
+    30
+  ],
+  "columns": 4,
+  "rows": [
+    "idle",
+    "walk",
+    "run",
+    "eat",
+    "sleep",
+    "happy"
+  ],
+  "frameMs": [
+    300,
+    150,
+    90,
+    200,
+    450,
+    140
+  ]
+}

@@ -112,7 +112,6 @@ có khách hàng quen|raise|4|Khách quay lại đủ nuôi em rồi.`;
 export const GOALS = G.split('\n').map((l) => { const [n, k, sp, say] = l.split('|'); return { n, k: k as 'stay' | 'leave' | 'raise' | 'shop' | 'join' | 'split' | 'shift', sp: +sp, say }; });
 export const GOAL = Object.fromEntries(GOALS.map((g) => [g.n, g]));
 
-export const PETS = ['mèo vàng', 'mèo mun', 'chó cỏ', 'chó lùn', 'cặp vẹt', 'thỏ', 'rùa nước'];
 export const NAMES = 'An|Ân|Ánh|Bách|Bảo|Bích|Bình|Cẩm|Châu|Chi|Cúc|Cường|Danh|Diễm|Diệp|Duy|Dương|Đan|Đạt|Đông|Đức|Giang|Giao|Hà|Hải|Hạ|Hân|Hậu|Hiền|Hiếu|Hoa|Hoài|Hoàng|Hồng|Huệ|Huy|Hương|Khải|Khang|Khánh|Khoa|Khuê|Kiên|Kiều|Kim|Lam|Lan|Lành|Lâm|Lê|Liên|Linh|Loan|Lộc|Long|Lụa|Lực|Ly|Mai|Mẫn|Mận|Minh|My|Nam|Nga|Ngân|Nghĩa|Ngọc|Nguyên|Nguyệt|Nhàn|Nhật|Nhi|Như|Nhung|Oanh|Phát|Phong|Phú|Phúc|Phương|Quân|Quang|Quế|Quốc|Quyên|Quỳnh|Sang|Sen|Sinh|Sơn|Sương|Tài|Tâm|Tân|Thái|Thanh|Thảo|Thắm|Thi|Thịnh|Thoa|Thu|Thư|Thuận|Thuỷ|Tiên|Tiến|Tín|Toàn|Trà|Trâm|Trang|Trí|Trinh|Trúc|Trung|Tú|Tuấn|Tuyền|Tuyết|Uyên|Vân|Vi|Việt|Vinh|Vũ|Vy|Xuân|Yên|Yến'.split('|');
 export const MID = 'Gia|Minh|Bảo|Hữu|Thu|Kim|Ngọc|Thanh|Hoài|Nhật|Khánh|Tường|Mỹ|Quốc|Phương|Đình|Hồng|Trúc'.split('|');
 

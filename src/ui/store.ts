@@ -8,7 +8,7 @@ import type { Scene } from '../render/scene';
 export type Sheet = { t: string; id?: string; s?: string; x?: any };
 /** Biên nhận sau khi ký. k: 1 tiền vào, -1 tiền ra, 0 chỉ để biết */
 export type Bill = { t: string; rows: [string, string, (1 | 0 | -1)?][]; net: string; up: boolean; n: number };
-export const S = { g: null as Game | null, slot: 1, run: 0, scene: null as Scene | null, stack: [] as Sheet[], tab: 'nha', pop: '', popN: 0, bill: null as Bill | null, note: '', seen: new Set<string>(), lost: false, err: '', opt: { gfx: 2, motion: !matchMedia('(prefers-reduced-motion: reduce)').matches, stop: true, boDan: false, tips: true, tat: false, nhac: .5, tieng: .7 } };
+export const S = { g: null as Game | null, slot: 1, run: 0, scene: null as Scene | null, stack: [] as Sheet[], tab: 'nha', pop: '', popN: 0, bill: null as Bill | null, note: '', seen: new Set<string>(), lost: false, err: '', opt: { gfx: 2, motion: !matchMedia('(prefers-reduced-motion: reduce)').matches, stop: true, tips: true, tat: false, nhac: .5, tieng: .7 } };
 try { Object.assign(S.opt, JSON.parse(localStorage.getItem('hem123.opt') ?? '{}')); } catch { /* bỏ qua */ }
 let v = 0; const L = new Set<() => void>(); export const bump = () => { v++; for (const f of L) f(); };
 export const useV = () => useSyncExternalStore((f) => { L.add(f); return () => L.delete(f); }, () => v);

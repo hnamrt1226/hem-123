@@ -331,7 +331,7 @@ A: Hồi dọn vô em khai nuôi một. Sáng nay… thêm năm con nữa ạ.
 ^hanh A:be:e5 +cho@40,60 *tim
 A: Bé này ngoan lắm, không sủa… bậy đâu ạ.
 _: Con chó nhìn bạn, sủa một tiếng nhỏ, đúng ngữ pháp.
-*Đồng ý||pet.A;sat.A+10;mod.quiet-2x120|Phòng {A} có thêm thành viên. Shipper bắt đầu tháo giày trước khi vào.
+*Đồng ý||pet.A.cho;sat.A+10;mod.quiet-2x120|Phòng {A} có thêm thành viên. Shipper bắt đầu tháo giày trước khi vào.
 *Thử một tháng||sat.A+5;next.f_chothux30|{A} bắt đầu khoá huấn luyện cấp tốc trong phòng.
 *Từ chối||sat.A-6|{A} gửi bé về nhà mẹ. Cuối tuần nào cũng về thăm.
 # v163|Mèo cào nát sofa||A:pet

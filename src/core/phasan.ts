@@ -10,7 +10,7 @@ import { perOf } from './bank';
 export const LANTOIDA = 3, THANGAM = 2, VONLAI = 5e6;
 /** Ngày sẽ phá sản nếu két cứ âm */
 export const hanAm = (g: Game) => (g.flags.amD === undefined ? null : addMonths(g.flags.amD, THANGAM));
-const MAY = CHAINS.filter((c) => c.g === 'sanh').flatMap((c) => c.ids), MAI = ['cafe', 'rap', 'hoboi', 'dienmt'];
+const MAY = CHAINS.filter((c) => c.g === 'sanh' || c.ids[0] === 'dvsac').flatMap((c) => c.ids), MAI = ['cafe', 'rap', 'hoboi', 'dienmt'];
 const mayCo = (g: Game) => MAY.filter((k) => g.b.sys[k]);
 export const giaMay = (g: Game) => Math.round((mayCo(g).reduce((s, k) => s + SYSM[k].cost, 0) * .5) / 1e5) * 1e5;
 const boMay = (g: Game) => { const n = mayCo(g).length; for (const k of mayCo(g)) delete g.b.sys[k]; bust(); return n; };

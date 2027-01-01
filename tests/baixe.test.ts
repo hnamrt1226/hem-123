@@ -19,7 +19,7 @@ it('xe khách lẻ không bao giờ lấn vào chỗ đã đăng ký', () => {
 });
 it('tiền lượt vào đúng một lần lúc xe vừa tới, tiền tháng chia đều từng ngày', () => {
   const g = mo(); len(g, 3); g.pol.xeLuot = 5000; const c = g.cash; let n = 0; for (let i = 0; i < 288; i++) { g.tick++; n += xeLe(g).filter((v) => v.den === g.tick).length; leTick(g); } expect(n).toBeGreaterThan(0); expect(g.cash - c).toBe(n * 5000); expect(dvSo(g, 'bai').ma).toBe(n * 5000);
-  living(g)[0].bikes = 2; bust(); g.pol.xe = 9e4; const a = g.cash; for (let i = 0; i < 30; i++) guiNgay(g, 30); expect(g.cash - a).toBe(bikesNow(g) * 9e4); g.pol.xe = 0; const b = g.cash; guiNgay(g, 30); expect(g.cash).toBe(b); expect(Object.values(reconcile(g)).every((v) => !v)).toBe(true);
+  living(g)[0].bikes = 2; bust(); g.pol.xe = 9e4; const a = g.cash; for (let i = 0; i < 30; i++) guiNgay(g, 30); expect(g.cash - a + dvSo(g, 'bv').ma).toBe(bikesNow(g) * 9e4); g.pol.xe = 0; const b = g.cash; guiNgay(g, 30); expect(g.cash).toBe(b); expect(Object.values(reconcile(g)).every((v) => !v)).toBe(true);
 });
 it('miễn phí thì vui và đông khách, đắt thì than', () => { const g = mo(), h = living(g)[0]; h.bikes = 1; g.pol.xe = 0; expect(phiSat(g, h)).toBeGreaterThan(0); const a = phiCau(g); g.pol.xe = 2e5; expect(phiSat(g, h)).toBeLessThan(-5); expect(phiCau(g)).toBeLessThan(a); h.bikes = 0; expect(phiSat(g, h)).toBe(0); });
 it('người ở có lúc mua, có lúc bán, bãi đầy thì xin mở rộng', () => {

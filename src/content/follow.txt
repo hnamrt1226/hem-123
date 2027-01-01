@@ -28,7 +28,7 @@ B: Nghe nói ở lâu được giảm 5%? Em ở cũng… khá lâu.
 A: Em lỡ khoe hơi to ạ.
 *Giảm 3% cho {B} luôn||gia.B-3;sat.B+7|{B} hứa giữ bí mật. Cả xóm đã nghe lời hứa đó.
 *Nói rõ chỉ dành cho người ở hai năm||sat.B-3;rep+1|Có luật rõ ràng, ai cũng bắt đầu đếm ngày.
-# f_ghepmoi|Người ghép phòng tới xem||A:rong
+# f_ghepmoi|Người ghép phòng tới xem||A:rong,free
 ^hanh A:noi khach:be +vali@46,60 *hoi
 A: Có người trả lời tờ giấy rồi! Bạn này hiền, chỉ mang theo sáu chậu cây.
 *Đồng ý cho ở ghép||them.A.ghep;sat.A+8|Tiền phòng chia đôi, cây chia nắng.
@@ -36,7 +36,7 @@ A: Có người trả lời tờ giấy rồi! Bạn này hiền, chỉ mang the
 # f_chothu|Hết tháng thử||A:nopet
 ^hanh A:be:e5 +cho@40,60 *tim
 A: Hết một tháng rồi ạ. Bé biết ngồi, biết bắt tay, biết giả bộ ngủ khi có khách.
-*Cho nuôi luôn||pet.A;sat.A+9|Con chó ký tên bằng dấu chân.
+*Cho nuôi luôn||pet.A.cho;sat.A+9|Con chó ký tên bằng dấu chân.
 *Vẫn không được||sat.A-9;rep-1|{A} ôm bé về quê. Hành lang yên hẳn, hơi yên quá.
 # f_canho|{A} hỏi chuyện căn hộ||A:any
 ^hanh A:noi:e5 *tim

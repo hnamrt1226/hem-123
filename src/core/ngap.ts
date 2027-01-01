@@ -4,8 +4,8 @@ import { rank } from './home';
 import { CHAINS } from '../content/house';
 
 const IDS = CHAINS.find((c) => c.ids[0] === 'thoatnuoc')!.ids;
-/** Phần trăm bị ngập mỗi trận mưa lớn theo bậc thoát nước: chưa có, bậc 1, 2, 3 */
-export const NGAP = [25, 8, 3, 0];
+/** Phần trăm bị ngập mỗi trận mưa lớn theo bậc thoát nước: chưa có, bậc 1 tới 5 */
+export const NGAP = [60, 30, 12, 4, 1, 0];
 /** Không bơm thì mấy ngày nước tự rút */
 export const RUT = 3;
 export const ngapPc = (g: Game) => NGAP[rank(g, IDS)];

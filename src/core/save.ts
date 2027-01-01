@@ -1,3 +1,4 @@
+import { thuCu } from './thu';
 import type { Game, Unit } from './types';
 import { CFG } from './config';
 import { newGame } from './engine';
@@ -56,6 +57,7 @@ export function chuan(x: any): Game {
   // chuyện phòng ẩm đã bỏ
   for (const k in x.hhs ?? {}) x.hhs[k].why = (x.hhs[k].why ?? []).filter((w: string) => w !== 'dry' && w !== '+dry' && !w.endsWith('d_ngap')); for (const q of x.guests ?? []) { if (q.must === 'kho') q.must = ''; if (q.hate === 'am') q.hate = 'nong'; } for (const m of x.msgs ?? []) if (m.kind === 'gen' && m.data?.attr === 'dry') m.done = true;
   /* gác cũ chỉ có một loại: xếp bậc theo giường để giá phòng không tụt */ for (const u of x.b.units) if ((u.gac as any) === true) { const t = u.fin?.bed?.t ?? 1; u.gac = t >= 5 ? 3 : t >= 2 ? 2 : 1; } /* lời hứa mở phòng tiện ích không còn làm được */ x.vows = (x.vows ?? []).filter((w: any) => w.st !== 'open' || !String(w.what).startsWith('fac:'));
+  for (const k in x.hhs ?? {}) thuCu(x.hhs[k]);
   delete x.news; if (x.pol) x.pol.pet = true; const B = x.b, d = Math.floor(x.tick / 144), S = B.sys, bac: Record<string, string> = { bienlon2: 'bien4', bienlon3: 'bien5' };
   if (B.roof?.some((r: any) => r.id === 'bienlon')) { S.khungbien ??= { d }; S.bien3 ??= { d }; B.roof = B.roof.filter((r: any) => r.id !== 'bienlon'); } for (const k in bac) if (S[k]) { S.bien3 ??= { d }; S.bien4 ??= { d }; S[bac[k]] ??= S[k]; delete S[k]; }
   for (const j of x.jobs) if (j.k === 'bienlon') Object.assign(j, { kind: 'sys', k: 'bien3' }); else if (bac[j.k]) j.k = bac[j.k];

@@ -6,6 +6,7 @@ import { conOf } from '../core/home';
 import { doRieng, kieu } from '../core/baytri';
 import { getKit } from './people';
 import * as D from './noithat';
+import * as V from './dovat';
 import { box, mk, put, R, round, spr, woods, type Cv, type Cx } from './px';
 export const RW = 192, RH = 112, PITCH = 120;
 export interface Spot { k: string; x: number; w: number }
@@ -53,13 +54,13 @@ export function drawUnit(g: Game | null, u: Unit, k = 0): Cv {
   if (dc >= 4) { put(x, 'warmst', p.bed - 1, 12); D.ivy(x, ed - 11, 17, dc === 5 ? 34 : 24, hs); if (apt) put(x, 'warmst', p.kit! - 20, 16); }
   if (dc >= 3) D.rug(x, p.ward + 10, 109, 56, K.tham);
   // làm mát (cánh quạt và cánh đảo gió vẽ động ở cảnh)
-  const cl = t('cool'); if (cl === 1) kdraw(x, 'room/cool/v0', p.cool, 24); else if (cl === 2) { R(x, p.cool - 1, 3, 2, 8, 'I'); round(x, p.cool - 5, 9, 10, 6, 'n'); } else if (cl > 2) kdraw(x, 'room/cool/v' + (cl - 1 === 2 ? 1 : cl === 4 ? 3 : 4), p.cool, 19); if (cl === 3) { R(x, p.cool - 14, 9, 7, 1, 'A'); R(x, p.cool + 4, 14, 9, 1, 'A'); }
+  const cl = t('cool'); V.mat(x, p.cool, cl, !g);
   const h = g && conOf(g, u.id) ? g.hhs[conOf(g, u.id)!.h] : null, rieng = h ? doRieng(g!, u) : null, doi = !!h && rieng!.buoc > 0 && h.mem.filter((m) => g!.people[m]?.age !== 'kid').length > 1;
   const w = t('ward'), bd = t('bed'), dk = t('desk'), dx = p.desk; if (w) D.wardrobe(x, p.ward, base - 15, w, hs >> 3); const gac = !!u.gac && !apt, nen = gac ? GACY - 1 : base - 11; if (gac) gacLung(x, u.gac!, base); if (bd) D.bed(x, p.bed, nen, bd, BLK[K.chan], GOI[K.goi], doi); if (gac) lanCan(x, u.gac!, base);
-  if (dk >= 3) D.deskShelf(x, dx + (dk === 5 ? 3 : 5), base - 50, dk, hs >> 4); if (dk) D.desk(x, dx, base - 11, dk, hs >> 5); if (dk && dk < 3) D.stool(x, dx + 15, base - 5, GHE[K.ban]);
+  if (dk) V.ban(x, dx, base - 11, dk, hs >> 5); if (dk && dk < 3) V.ghe(x, dx + 22, base - 4, dk, GHE[K.ban]);
   // máy tính là của người thuê, theo nghề và sở thích
   if (h && dk && rieng!.buoc) { const job = g!.people[h.mem[0]]; if (h.hobby === 'game' || h.own.includes('pc')) put(x, 'npcpc', dx + 6, base - 32); else if (/lập trình|văn phòng|kế toán|biên tập|thực tập|nghiên cứu|sinh viên|phiên dịch|online/.test(job.job)) put(x, 'npclap', dx + 8, base - 32); }
-  if (dk >= 3) D.shade(x, dx + 14, base - 4, 18); if (dk >= 3) kdraw(x, 'room/seat/' + ['', '', '', 'v1', 'v3', 'v4'][dk], dx + 22, base - 4);
+  if (dk >= 3) V.ghe(x, dx + 22, base - 4, dk, GHE[K.ban]);
   if (apt) { wallAt(x, p.wall!); const lv = Math.max(1, t('living')), kt = Math.max(1, t('kit')), L = p.liv!, K = p.kit!; if (kt > 1) { const c = ['', '', '#e9e4dc', '#b9d8cf', '#fff1dc', '#4b5568'][kt], w0 = p.wc - 4 - K - 6; R(x, K + 6, 48, w0, 26, c); for (let j = 48; j < 74; j += 5) for (let i = 0; i < w0; i += 9) { const o = ((j - 48) / 5) & 1 ? 4 : 0; if (i + o < w0) { R(x, K + 6 + i + o, j, 1, 5, D.sh(c, -.2)); R(x, K + 7 + i + o, j + 1, Math.min(4, w0 - i - o - 1), 1, D.sh(c, .5)); } R(x, K + 6 + i, j, Math.min(9, w0 - i), 1, D.sh(c, -.2)); } } if (lv >= 4) D.rug(x, L + 38, 109, 78, hs >> 5); D.shade(x, L, base - 5, 70); D.shade(x, K + 4, base - 14, 70);
     if (lv === 3) { put(x, 'tvsh', L + 48, base - 16); put(x, 'tvw', L + 49, base - 30); } if (lv === 4) { put(x, 'tvsh', L + 50, base - 16); put(x, 'tvx', L + 44, base - 31); put(x, 'flampx', L - 2, base - 12); } if (lv === 5) { put(x, 'tvsh', L + 52, base - 16); put(x, 'tvx', L + 46, base - 31); put(x, 'speaker', L + 28, base - 24); put(x, 'flampx', L - 2, base - 12); }
     if (lv === 1) { put(x, 'table', L + 20, base - 6); put(x, 'chairp', L + 4, base - 5); put(x, 'chairp', L + 62, base - 5); } if (lv === 2) { put(x, 'sofas', L + 6, base - 9); put(x, 'teat', L + 48, base - 4); } if (lv === 3) { put(x, 'sofa2', L, base - 7); put(x, 'teat', L + 58, base - 2); } if (lv === 4) { put(x, 'sofac', L, base - 5); put(x, 'teat2', L + 66, base - 1); } if (lv === 5) { put(x, 'sofax', L, base - 5); put(x, 'teat2', L + 70, base - 1); }

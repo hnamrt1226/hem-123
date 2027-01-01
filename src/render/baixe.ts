@@ -1,6 +1,7 @@
 /** Bãi xe cạnh toà nhà: năm bậc, mỗi chiếc xe là xe thật của người đang ở, đi làm thì xe cũng đi. */
 import type { Game } from '../core/types';
 import { baiLv, bikeCap } from '../core/home';
+import { dvLv } from '../core/sanh';
 import { xeLe } from '../core/guixe';
 import { hash } from '../core/rng';
 import { AX, AY, lookOf, person, type Look } from './people';
@@ -10,9 +11,22 @@ const KICH = [[138, 2, 36, 6], [190, 2, 28, 12], [230, 3, 29, 21], [366, 3, 28, 
 /** Bãi bắt đầu cách mép nhà bao xa, chừa lối đi và chốt bảo vệ */
 export const BAIX = 84;
 export const baiW = (g: Game) => KICH[baiLv(g) - 1][0];
-/** Nhà hàng xóm bên phải lùi ra bao nhiêu cho vừa bãi */
-export const baiLui = (g: Game) => BAIX + baiW(g) + 22 - 196;
+/** Trạm sạc đứng sát mép phải bãi xe, bậc cao thì nền rộng ra: 1, 3 rồi 5 chỗ. sacX: giữa trạm cách mép nhà bao xa, SACY: chân trạm */
+export const SACCHO = [1, 3, 5], sacW = (g: Game) => [72, 158, 250][Math.max(1, dvLv(g, 'dvsac')) - 1], sacX = (g: Game) => BAIX + baiW(g) + 10 + sacW(g) / 2, SACY = 26;
+/** Nhà hàng xóm bên phải lùi ra bao nhiêu cho vừa bãi và trạm sạc */
+export const baiLui = (g: Game) => BAIX + baiW(g) + (dvLv(g, 'dvsac') ? sacW(g) + 14 : 0) + 22 - 196;
 const LOAI = ['so', 'ga', 'dien', 'dap'], TEN = ['XE SỐ', 'TAY GA', 'XE ĐIỆN', 'XE ĐẠP'], MAU = ['R', 'B', 'G', 'Y', 'P', 'W', 'm', 'v'];
+/** Người giữ xe từng cấp: đồ càng lúc càng xịn. Cấp năm có hai người */
+const GIU: [string, string, string, Partial<Look>][] = [['bv1', 'Ông Tám', 'old', { hair: 'h7c3', top: 't6c1', hat: 'm0', extra: '', detail: '' }], ['bv2', 'Bác Năm', 'mid', { top: 't1c5', bottom: 'b0c6', hat: 'm1', extra: '', detail: '' }], ['bv3', 'Anh Hải', 'mid', { top: 't7c3', bottom: 'b0c6', hat: 'm1', extra: '', detail: '' }], ['bv4', 'Anh Dũng', 'mid', { top: 't7c6', bottom: 'b0c6', hat: 'm1', extra: 'a7', detail: 'd1' }], ['bv5', 'Anh Long', 'mid', { top: 't1c6', bottom: 'b0c6', hat: '', extra: 'a6', detail: 'd1' }]];
+export const lookBv = (lv: number, i = 0): Look => { const [id, name, age, o] = GIU[lv - 1]; return { ...lookOf(id + (i || ''), 41 + i, { name, age }), ...o, hand: '', tall: lv > 3 ? 2 : 1 }; };
+/** Chỗ giữ xe nằm giữa nhà và bãi: ghế nhựa, ô che, rồi chốt có rào chắn. X là mép trái bãi */
+function veBv(x: Cx, lv: number, X: number, W: number, t: number, dark: number) {
+  const f = Math.floor(t * 1.6) % 2, P = (i: number, pose: string, a: number, b: number, d = 1, buoc = -1) => { x.save(); x.translate(Math.round(a), 0); if (d < 0) x.scale(-1, 1); x.drawImage(person(lookBv(lv, i), pose, f, buoc), -AX, Math.round(b) - AY); x.restore(); };
+  if (lv === 1) { put(x, 'chairp', X - 44, 56); P(0, 'ngoi', X - 36, 52); R(x, X - 22, 50, 7, 6, 'I'); R(x, X - 21, 51, 5, 4, 'W'); return; }
+  if (lv === 2) { R(x, X - 45, -2, 2, 58, 'I'); R(x, X - 70, -8, 52, 3, 'I'); for (let i = 0; i < 6; i++) { const h = [6, 9, 11, 11, 9, 6][i]; R(x, X - 70 + i * 9, -8 - h, 8, h, i % 2 ? 'W' : 'R'); } put(x, 'table', X - 66, 58); P(0, 'noi', X - 18, 58); return; }
+  const c = ({ 3: 'B', 4: 'D', 5: 'K' } as Record<number, string>)[lv], a = X - 80; box(x, a, -14, 46, 72, c); R(x, a + 4, -2, 38, 26, 'I'); R(x, a + 5, -1, 36, 24, dark > .3 ? '#ffe9a8' : 'c'); R(x, a + 22, -1, 2, 24, 'I'); box(x, a - 3, -20, 52, 8, lv === 3 ? 'W' : lv === 4 ? 'Y' : '#e6e9ee'); R(x, a + 1, 30, 44, 2, lv === 3 ? 'W' : 'Y'); if (lv > 3) { R(x, a + 8, 36, 30, 14, 'I'); R(x, a + 9, 37, 28, 12, lv === 4 ? '#3c5f74' : '#2b3040'); R(x, a + 20, -27, 6, 7, 'I'); R(x, a + 21, -26, 4, 5, f ? 'R' : 'P'); } if (lv === 5) R(x, a - 2, -13, 50, 2, '#bff3ff');
+  if (lv > 3) put(x, 'chan', X + W - 40, 66); P(0, f && t % 9 < 3 ? 'dt' : 'dung', X - 20, 60); if (lv === 5) { const k = (t / 34) % 1, q = k < .5 ? k * 2 : 2 - k * 2, di = t % 11 > 2.5; P(1, 'dung', X + 10 + q * (W - 90), 70, k < .5 ? 1 : -1, di ? Math.floor(t * 6) % 4 : -1); }
+}
 interface Xe { k: string; loai: number; mau: string; pid: string }
 interface Ng { id: string; mode: string; L: Look }
 /** Xe trong nhà, mỗi người giữ một tới hai chiếc */
@@ -46,7 +60,7 @@ function duong(i: number, a: number, b: number, W: number, tren: boolean, lv: nu
 export class BaiXe {
   private st = new Map<string, { o: boolean; at: number }>(); private gid = ''; private le = new Map<string, { s: number; o: boolean; at: number; q: Xe }>(); mat = 0; khach = 0;
   ve(x: Cx, g: Game, X: number, ag: Ng[], t: number, dark: number, vis: (a: number, b: number, w: number, h: number) => boolean, txt: (s: string, a: number, b: number, px: number, c: string, max?: number) => void) {
-    if (this.gid !== g.id) { this.gid = g.id; this.st.clear(); this.le.clear(); } const lv = baiLv(g), [W, hang, buoc, moi] = KICH[lv - 1], cap = bikeCap(g), L = dsXe(g), A = new Map(ag.map((a) => [a.id, a])), co = vis(X - 20, -190, W + 300, 300);
+    if (this.gid !== g.id) { this.gid = g.id; this.st.clear(); this.le.clear(); } const lv = baiLv(g), [W, hang, buoc, moi] = KICH[lv - 1], cap = bikeCap(g), L = dsXe(g), A = new Map(ag.map((a) => [a.id, a])), co = vis(X - 90, -190, W + 370, 300);
     for (const q of L) { const o = A.get(q.pid)?.mode !== 'ngoai', s = this.st.get(q.k); if (!s) this.st.set(q.k, { o, at: -99 }); else if (s.o !== o) { s.o = o; s.at = t; } } if (this.st.size > L.length + 40) { const K = new Set(L.map((q) => q.k)); for (const k of this.st.keys()) if (!K.has(k)) this.st.delete(k); }
     // khách lẻ: chỉ đậu ở phần chưa ai đăng ký, lấp từ cuối bãi lên
     const V = new Map(xeLe(g).filter((v) => v.den <= g.tick && g.tick < v.di).map((v) => [v.k, v])); for (const [k, v] of V) if (!this.le.has(k)) { const q = hash('le', k); this.le.set(k, { s: v.s, o: true, at: g.tick - v.den < 3 ? t : -99, q: { k, pid: k, loai: q % 10 < 5 ? 0 : q % 10 < 8 ? 1 : 3, mau: MAU[q % MAU.length] } }); }
@@ -60,7 +74,7 @@ export class BaiXe {
     D.sort((p, q) => p.b - q.b); const ve = (e: (typeof D)[number]) => { const k = 'x_' + LOAI[e.q.loai], w = spr(k)?.width ?? 36; x.globalAlpha = Math.max(0, e.al); x.save(); x.translate(Math.round(X + e.a + (e.d < 0 ? w : 0)), 0); if (e.d < 0) x.scale(-1, 1); if (e.lai) { const p = A.get(e.q.pid)?.L ?? (this.le.has(e.q.k) ? lookOf(e.q.k, hash(e.q.k) % 90, { fit: 'out' }) : null); if (p) x.drawImage(person(p, 'ngugat', 0, -1), 13 - AX, Math.round(e.b) - 7 - AY); } put(x, k, 0, Math.round(e.b), e.q.mau); x.restore(); x.globalAlpha = 1; };
     for (const e of D) if (!e.lai) ve(e); x.drawImage(H.b, X - 10, -190); for (const e of D) if (e.lai) ve(e);
     if (lv > 3) for (const [i, a] of dau.entries()) if (a !== undefined) { const b = lv === 5 ? -25 : -37; box(x, X + a, b, 38, 10, 'D'); txt(TEN[i], X + a + 19, b + 7.5, 6.5, '#ffe7a6', 34); }
-    const s = `${L.length}/${cap}`; if (lv === 1) { box(x, X + W - 58, -24, 54, 21, '#c08a58'); txt('BÃI XE', X + W - 31, -15, 7.5, '#4a2f2a', 48); txt(s, X + W - 31, -6, 8.5, '#4a2f2a'); } else if (lv === 5) { const a = X + 150, b = TREN - 92; box(x, a - 62, b, 124, 30, '#1e2a30'); txt('NHÀ XE', a - 30, b + 13, 9, '#bff3ff'); txt(s, a - 30, b + 24, 9, '#fff5d9'); txt('CÒN TRỐNG', a + 30, b + 11, 6.5, '#8ff0b4'); txt(String(Math.max(0, cap - L.length - this.khach)), a + 30, b + 25, 14, cap > L.length ? '#8ff0b4' : '#ff8f7a'); } else { const a = X + W / 2, b = lv === 2 ? -64 : -82; if (lv === 2) { R(x, X + W - 24, -40, 3, 62, '#7b6a66'); box(x, X + W - 54, -56, 62, 20, '#3d7594'); txt(`BÃI XE ${s}`, X + W - 23, -43, 9, '#fff5d9', 56); } else { box(x, a - 46, b, 92, 19, lv === 3 ? '#2f7462' : '#384663'); txt(`NHÀ XE ${s}`, a, b + 13.5, 10.5, '#fff5d9', 84); } }
-    if (lv === 5) for (const a of [-16, W + 2]) put(x, 'bigplant', X + a, 60); if (dark > .3 && lv > 2) { x.globalCompositeOperation = 'lighter'; x.globalAlpha = .1; for (const b of lv === 5 ? [-30, TREN - 44] : [-40]) for (let i = 0; i < 3; i++) R(x, X + 6 - i * 3, b + 2, (lv === 5 ? W - 96 : W) - 12 + i * 6, 40 + i * 9, lv === 5 ? '#9fe8ff' : '#ffe9a8'); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; }
+    veBv(x, lv, X, W, t, dark); const s = `${L.length}/${cap}`; if (lv === 1) { box(x, X + W - 58, -24, 54, 21, '#c08a58'); txt('BÃI XE', X + W - 31, -15, 7.5, '#4a2f2a', 48); txt(s, X + W - 31, -6, 8.5, '#4a2f2a'); } else if (lv === 5) { const a = X + 150, b = TREN - 92; box(x, a - 62, b, 124, 30, '#1e2a30'); txt('NHÀ XE', a - 30, b + 13, 9, '#bff3ff'); txt(s, a - 30, b + 24, 9, '#fff5d9'); txt('CÒN TRỐNG', a + 30, b + 11, 6.5, '#8ff0b4'); txt(String(Math.max(0, cap - L.length - this.khach)), a + 30, b + 25, 14, cap > L.length ? '#8ff0b4' : '#ff8f7a'); } else { const a = X + W / 2, b = lv === 2 ? -64 : -82; if (lv === 2) { R(x, X + W - 24, -40, 3, 62, '#7b6a66'); box(x, X + W - 54, -56, 62, 20, '#3d7594'); txt(`BÃI XE ${s}`, X + W - 23, -43, 9, '#fff5d9', 56); } else { box(x, a - 46, b, 92, 19, lv === 3 ? '#2f7462' : '#384663'); txt(`NHÀ XE ${s}`, a, b + 13.5, 10.5, '#fff5d9', 84); } }
+    if (lv === 5) put(x, 'bigplant', X + W + 2, 60); if (dark > .3 && lv > 2) { x.globalCompositeOperation = 'lighter'; x.globalAlpha = .1; for (const b of lv === 5 ? [-30, TREN - 44] : [-40]) for (let i = 0; i < 3; i++) R(x, X + 6 - i * 3, b + 2, (lv === 5 ? W - 96 : W) - 12 + i * 6, 40 + i * 9, lv === 5 ? '#9fe8ff' : '#ffe9a8'); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; }
   }
 }

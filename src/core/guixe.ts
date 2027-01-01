@@ -2,11 +2,11 @@
  * Chỗ đã đăng ký luôn được giữ, kể cả khi xe đang đi ngoài đường. Khách lẻ chỉ dùng phần còn lại. */
 import { CTX } from '../content/people';
 import type { Game, HH } from './types';
-import { tickMin } from './cal';
+import { tickMin, ymd } from './cal';
 import { baiLv, bikeCap, bikesNow } from './home';
 import { gop, today } from './money';
 import { clamp, rnd } from './rng';
-import { bay, ghi } from './sanh';
+import { bay, dvSo, ghi } from './sanh';
 export const XEMAX = 200e3, LUOTMAX = 20e3;
 export const phiThang = (g: Game) => g.pol.xe ?? 0, phiLuot = (g: Game) => g.pol.xeLuot ?? 5e3;
 /** Số chỗ người ở đã đăng ký, không phải số xe đang đậu */
@@ -21,7 +21,16 @@ export function xeLe(g: Game, tick = g.tick): XeLe[] {
 /** Mỗi nhịp: khách lẻ vừa dắt xe vào thì trả tiền */
 export function leTick(g: Game) { const a = phiLuot(g); if (a > 0) for (const x of xeLe(g)) if (x.den === g.tick) { gop(g, 'xe', a, 'Gửi xe', 'nha'); ghi(g, 'bai', a); bay(g, 'bai', a); } }
 /** Tiền gửi tháng vào quỹ mỗi tối một phần, n là số ngày của tháng */
-export function guiNgay(g: Game, n: number) { const a = Math.round((dangKy(g) * phiThang(g)) / n); if (a > 0) { gop(g, 'xe', a, 'Gửi xe', 'nha'); ghi(g, 'bai', a); bay(g, 'bai', a); } }
+export function guiNgay(g: Game, n: number) { const a = Math.round((dangKy(g) * phiThang(g)) / n); if (a > 0) { gop(g, 'xe', a, 'Gửi xe', 'nha'); ghi(g, 'bai', a); bay(g, 'bai', a); } traBv(g, n); }
+/** Người trông bãi xe theo cấp bãi, cấp cao thì chuyên nghiệp hơn. w: lương tháng, vui: người có xe yên tâm thêm mấy điểm */
+export const BV = [
+  { n: 'Ông Tám hàng xóm', w: 150e3, vui: 0, d: 'trông giúp, lấy tiền trà' }, { n: 'Bác Năm giữ xe', w: 500e3, vui: 1, d: 'ghi vé giấy' }, { n: 'Anh Hải bảo vệ', w: 1.2e6, vui: 1, d: 'có chốt, mặc đồng phục' },
+  { n: 'Anh Dũng bảo vệ chuyên nghiệp', w: 2.2e6, vui: 2, d: 'có rào chắn, trực cả đêm' }, { n: 'Đội an ninh hai người', w: 3.5e6, vui: 3, d: 'một người trực, một người đi tuần' },
+];
+export const bvNow = (g: Game) => BV[baiLv(g) - 1];
+/** Lương bảo vệ trả dần mỗi tối, cộng cả tháng không bao giờ quá nửa tiền gửi xe thu được trong tháng */
+export const BVTRAN = .5;
+function traBv(g: Game, n: number) { const d = ymd(today(g)).d, thu = dvSo(g, 'bai').ma, da = dvSo(g, 'bv').ma, a = Math.floor(Math.min((bvNow(g).w * d) / n, thu * BVTRAN) - da); if (a > 0) { gop(g, 'luong', -a, 'Lương giữ xe', 'nha'); ghi(g, 'bv', a); } }
 /** Phí gửi xe làm người có xe vui hay bực */
 export const phiSat = (g: Game, h: HH) => { const f = phiThang(g); return !h.bikes ? 0 : f <= 0 ? 2 : f <= 80e3 ? 0 : -Math.min(9, Math.round((f - 80e3) / 14e3) + 1); };
 /** Gửi rẻ thì nhiều người hỏi phòng hơn */

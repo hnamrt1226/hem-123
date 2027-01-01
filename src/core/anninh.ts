@@ -1,7 +1,9 @@
 /** An ninh năm cấp, mất trộm và khách bỏ trốn. Xác suất tính theo ngày trong game, một nhà lâu lâu mới gặp một lần. */
 import type { Game, HH, Msg, RoomCon } from './types';
 import { CHAINS } from '../content/house';
-import { TROM, NGUYEN, type Trom } from '../content/trom';
+import { GIAM, TROM, TROMGOC, tromPc, type Trom } from '../content/trom';
+import { ym, ymd } from './cal';
+export { GIAM };
 import { TRAIT } from '../content/people';
 import { clamp, pick, rnd, weighted } from './rng';
 import { rainOn } from './weather';
@@ -12,38 +14,40 @@ import { buildSys, sysBlock, sysCost } from './estate';
 import { baoHong } from './hong';
 import { noi, xung } from './xung';
 
-export const ACHAIN = CHAINS.find((c) => c.ids[0] === 'cong1')!, GIAM = [0, 25, 45, 65, 85, 98];
+export const ACHAIN = CHAINS.find((c) => c.ids[0] === 'cong1')!;
 export const anNinh = (g: Game) => rank(g, ACHAIN.ids);
 export const nguyCo = (g: Game) => 1 - GIAM[anNinh(g)] / 100;
-/** Mức nguy cơ mỗi tháng cho cả khu, trước khi tính an ninh. Không nhân theo số phòng, chỉ xê dịch nhẹ theo cỡ nhà. */
-export const NEN = { nho: .02, gia: .004, xe: .0008 };
-export const heSo = (g: Game) => clamp(.85 + residents(g) / 80 + (g.mk.foot - 100) / 400 + (g.b.floors - 1) * .02, .8, 1.5);
-export const NGHI = 60;
+/** Khi bị trộm thì mất loại nào: đồ nhỏ, đồ đáng tiền, hay xe máy */
+export const LOAITROM = { nho: .6, gia: .28, xe: .12 };
+/** Tháng đầu mới dọn về thì chưa bị để ý */
+export const YENDAU = 30;
 const dau = (g: Game, h: HH) => g.people[h.mem[0]], co = (h: HH, x: string) => h.own.includes(x);
 /** Nhà nào thật sự có món đó thì mới mất được */
 export const hopTrom = (g: Game, h: HH, k: string) => { const c = conH(g, h.id), p = dau(g, h), u = c && U(g, c.u); if (!u || !p) return false; switch (k) { case 'xedap': return !h.bikes && ['s', 'd'].includes(p.shift); case 'xemay': case 'non': return h.bikes > 0; case 'laptop': return co(h, 'pc') || ['f', 's'].includes(p.shift); case 'maychoi': return h.hobby === 'game'; case 'cay': return h.hobby === 'cay' || (u.fin.decor?.t ?? 0) >= 3; case 'dungcu': return /thợ|sửa|điện|máy/.test(p.job); case 'hang': return h.hobby === 'ban' || /bán|shop/.test(p.job); case 'quay': case 'gas': return g.stalls.some((s) => s.st === 'active' && s.spot.startsWith('san')); default: return true; } };
-export function chonTrom(g: Game, nhom: 'nho' | 'gia' | 'xe'): { k: Trom; h: HH } | null { const d = today(g), L = TROM.filter((t) => t.nhom === nhom && !(t.id === 'phoi' && rainOn(g, d))).flatMap((k) => living(g).filter((h) => !conH(g, h.id)?.leave && d - (g.flags['xui' + h.id] ?? -999) > 150 && hopTrom(g, h, k.id)).map((h) => ({ k, h }))); return L.length ? pick(L, g.seed, 'trom', d, nhom) : null; }
+export function chonTrom(g: Game, nhom: Trom['nhom'], xui = 60): { k: Trom; h: HH } | null { const d = today(g), L = TROM.filter((t) => t.nhom === nhom && !(t.id === 'phoi' && rainOn(g, d))).flatMap((k) => living(g).filter((h) => !conH(g, h.id)?.leave && d - (g.flags['xui' + h.id] ?? -999) > xui && hopTrom(g, h, k.id)).map((h) => ({ k, h }))); return L.length ? pick(L, g.seed, 'trom', d, nhom) : null; }
+/** Mỗi tháng rút thăm một lần, trộm tới vào một ngày trong tháng. An ninh tính theo bậc đang có đúng ngày đó, nên nâng giữa tháng vẫn kịp. */
 export function tromNgay(g: Game) {
-  const d = today(g); if (d - g.flags.start < 30 || !living(g).length || d - (g.flags.trom ?? -999) < NGHI) return; for (const n of ['xe', 'gia', 'nho'] as const) { const p = (NEN[n] * heSo(g)) / 30, r = rnd(g.seed, 'tr', n, d); if (r >= p) continue;
-    if (r >= p * nguyCo(g)) { if (d - (g.flags.chan ?? -999) > 120) { g.flags.chan = g.flags.trom = d; const a = anNinh(g); info(g, 'Có người lạ lảng vảng', a >= 4 ? 'Bảo vệ thấy một người lạ đứng nhìn dãy xe, tới hỏi thì họ đi luôn. Không mất gì.' : a >= 2 ? 'Camera quay được một người lạ dòm vô cổng rồi bỏ đi khi thấy bảng báo ghi hình. Không mất gì.' : 'Đêm qua có người lay cổng. Cổng khoá nên họ đi. Không mất gì.'); } return; }
-    const x = chonTrom(g, n); if (x) xayRa(g, x.k, x.h); return; }
+  const d = today(g), a = ymd(d), m = ym(d); if (d - g.flags.start < YENDAU || !living(g).length || a.d !== 2 + Math.floor(rnd(g.seed, 'trn', m) * 26)) return;
+  const r = rnd(g.seed, 'tr', m) * 100; if (r >= TROMGOC) return;
+  if (r >= TROMGOC * nguyCo(g)) { if (d - (g.flags.chan ?? -999) > 120) { g.flags.chan = d; const a = anNinh(g); info(g, 'Trộm tới mà về tay không', a >= 4 ? 'Bảo vệ thấy một người lạ đứng nhìn dãy xe, tới hỏi thì họ đi luôn. Không mất gì.' : a >= 2 ? 'Camera quay được một người lạ dòm vô cổng rồi bỏ đi khi thấy bảng báo ghi hình. Không mất gì.' : 'Đêm qua có người lay cổng. Cổng khoá nên họ đi. Không mất gì.'); } return; }
+  const n = weighted(['nho', 'gia', 'xe'] as const, (k) => LOAITROM[k], g.seed, 'trl', m)!; for (const xui of [60, -1]) for (const k of [n, 'gia', 'nho'] as const) { const x = chonTrom(g, k, xui); if (x) { xayRa(g, x.k, x.h); return; } }
 }
 export function xayRa(g: Game, k: Trom, h: HH): Msg {
-  const d = today(g), gan = d - (g.flags.trom ?? -999) < 200; g.flags.trom = d; g.flags['xui' + h.id] = d; h.mods.push({ a: -k.sat, until: d + 70, why: `mất ${k.n}` }); h.memo.push({ d, t: `Bị mất ${k.n}` }); if (k.nhom === 'xe') g.rep = clamp(g.rep - 3); else if (gan) g.rep = clamp(g.rep - 2);
-  const that = k.nhom === 'xe' ? 'trom' : weighted(k.ly, (x) => (x === 'trom' ? (k.nhom === 'nho' ? 1.2 : 2.4) : 1), g.seed, h.id, d, 'ly')!; return msg(g, { kind: 'trom', title: `${h.name} mất ${k.n}`, ref: h.id, data: { k: k.id, that, d }, until: d + 7, urgent: k.nhom !== 'nho' });
+  const d = today(g); g.flags.trom = d; g.flags['xui' + h.id] = d; h.mods.push({ a: -k.sat, until: d + 70, why: `mất ${k.n}` }); h.memo.push({ d, t: `Bị mất ${k.n}` }); if (k.nhom === 'xe') { g.rep = clamp(g.rep - 2); if (k.id === 'xemay') { h.bikes = Math.max(0, h.bikes - 1); bust(); } }
+  return msg(g, { kind: 'trom', title: `${h.name} mất ${k.n}`, ref: h.id, data: { k: k.id, that: 'trom', d }, until: d + 7, urgent: true });
 }
 interface Lua { t: string; cost?: number; ok?: boolean; why?: string; run: () => string }
+/** Khách mất đồ thì đòi chủ trọ đền. Đền đủ, đền một nửa, tìm giúp, hoặc từ chối. Để quá hạn không trả lời thì coi như từ chối */
 export function hoiTrom(g: Game, m: Msg): { say: string; note: string; ch: Lua[] } | null {
-  const h = g.hhs[m.ref], c = h && conH(g, h.id), k = TROM.find((x) => x.id === m.data.k); if (!h || !c || !k) return null; const d = today(g), that = m.data.that as string, lanh = that !== 'trom', me = xung(dau(g, h)), roll = (x: string) => rnd(g.seed, m.id, x), bo = () => { h.mods = h.mods.filter((x) => x.why !== `mất ${k.n}`); }, vui = (a: number, why: string) => { h.mods.push({ a, until: d + 120, why }); };
-  const ra = () => { bo(); vui(3, 'được giúp tìm lại đồ'); h.memo.push({ d, t: 'Được giúp tìm lại đồ' }); return `${NGUYEN[that].replace('{do}', k.n)} ${h.name} nhận lại ${k.n}, cười xoà.`; }, hut = (t: string) => { vui(2, 'được quan tâm lúc mất đồ'); return t; };
-  const ho = Math.max(5e4, Math.round((k.gia * .3) / 5e4) * 5e4), next = ACHAIN.ids[anNinh(g)], gia = next ? sysCost(g, next) : 0;
-  return { say: noi(g, k.say, me), note: k.nhom === 'xe' ? 'Chỗ để xe trống một ô. Đây là chuyện lớn, cả xóm đang nhìn mình.' : 'Chưa chắc là trộm. Có khi ai đó cầm nhầm hoặc để quên.', ch: [
-    ...(hasSys(g, 'camera') ? [{ t: 'Xem lại camera', run: () => (roll('cam') < .72 ? (lanh ? ra() : roll('lay') < .35 ? (bo(), vui(4, 'được giúp tìm lại đồ'), `Camera thấy rõ mặt. Công an phường mời lên, ${k.n} được trả lại.`) : hut('Camera thấy một người đội nón kín mặt. Đã gửi hình cho công an phường, chưa tìm được đồ.')) : hut('Góc đó camera không thấy. Tua ba lần vẫn chỉ có con mèo.')) }] : []),
-    { t: 'Hỏi cư dân trong nhà', run: () => (lanh && ['nham', 'nguoinha', 'shipper'].includes(that) ? ra() : lanh && roll('hoi') < .4 ? ra() : hut('Hỏi đủ các phòng, không ai thấy gì. Có một phòng hỏi ngược lại chuyện gì vui vậy.')) },
-    { t: 'Đi một vòng khu chung', run: () => (lanh && ['quen', 'meo', 'gio'].includes(that) ? ra() : lanh && roll('tim') < .35 ? ra() : hut('Tìm từ sân tới mái, được một chiếc vớ và hai cái kẹp phơi đồ.')) },
-    ...(k.nhom !== 'nho' ? [{ t: 'Báo công an phường', run: () => { if (!lanh && roll('ca') < (hasSys(g, 'camera') ? .45 : .2)) { bo(); vui(5, 'được giúp tìm lại đồ'); return `Hai tuần sau công an gọi lên nhận lại ${k.n}. ${h.name} mừng muốn khóc.`; } return lanh ? ra() : hut('Đã làm đơn, có biên nhận. Chưa có tin gì thêm.'); } }] : []),
-    { t: `Hỗ trợ một phần`, cost: ho, ok: g.cash >= ho, why: 'Chưa đủ tiền', run: () => { post(g, 'chuyen', -ho, `Hỗ trợ ${h.name} mất ${k.n}`, { at: c.u }); h.buf += ho; bo(); h.mods.push({ a: -Math.round(k.sat * .3), until: d + 40, why: `mất ${k.n}` }); vui(6, 'được hỗ trợ lúc mất đồ'); h.memo.push({ d, t: 'Được hỗ trợ lúc mất đồ' }); return `${h.name} cảm ơn. Không đủ mua lại nhưng đỡ tủi.`; } },
-    ...(next && !sysBlock(g, next) ? [{ t: 'Nâng an ninh một bậc', cost: gia, ok: g.cash >= gia, why: 'Chưa đủ tiền', run: () => { buildSys(g, next); for (const x of living(g)) x.mods.push({ a: 2, until: d + 90, why: 'chủ trọ lo an ninh' }); vui(3, 'được quan tâm lúc mất đồ'); return `Đã gọi thợ. ${h.name} kể cho cả xóm nghe, ai cũng yên tâm hơn.`; } }] : []),
+  const h = g.hhs[m.ref], c = h && conH(g, h.id), k = TROM.find((x) => x.id === m.data.k); if (!h || !c || !k) return null; const d = today(g), me = xung(dau(g, h)), ten = `mất ${k.n}`, bo = () => { h.mods = h.mods.filter((x) => x.why !== ten); }, vui = (a: number, why: string) => { h.mods.push({ a, until: d + 120, why }); }, xe = k.id === 'xemay', gia = k.gia;
+  const next = ACHAIN.ids[anNinh(g)], phi = next ? sysCost(g, next) : 0, den = (tien: number, du: boolean) => { post(g, 'chuyen', -tien, `Đền ${h.name} ${ten}`, { at: c.u }); h.buf += tien; bo(); if (xe) { h.bikes++; bust(); } if (!du) h.mods.push({ a: -Math.round(k.sat * .35), until: d + 50, why: ten }); vui(du ? 6 : 3, 'được đền đồ bị mất'); h.memo.push({ d, t: du ? 'Được đền đủ đồ bị mất' : 'Được đền một nửa đồ bị mất' }); return du ? `${h.name} nhận tiền, nói nhà này ở được, có chuyện là chủ lo liền.` : `${h.name} cầm một nửa, gật đầu. Chưa vui hẳn nhưng hết giận.`; };
+  const lo = () => { for (const x of living(g)) if (x.id !== h.id) { x.mods = x.mods.filter((q) => q.why !== 'lo mất đồ không ai đền'); x.mods.push({ a: -2, until: d + 60, why: 'lo mất đồ không ai đền' }); } };
+  return { say: `${noi(g, k.say, me)} ${noi(g, `Nhà trọ giữ cửa không kỹ, đền em ${short(gia)} được không?`, me)}`, note: `An ninh đang ở bậc ${anNinh(g)}, mỗi tháng ${tromPc(anNinh(g))}% bị trộm.`, ch: [
+    { t: 'Đền đủ', cost: gia, ok: g.cash >= gia, why: 'Chưa đủ tiền', run: () => den(gia, true) },
+    { t: 'Đền một nửa', cost: gia / 2, ok: g.cash >= gia / 2, why: 'Chưa đủ tiền', run: () => den(gia / 2, false) },
+    { t: hasSys(g, 'camera') ? 'Đưa hình camera cho công an' : 'Báo công an phường', run: () => { if (rnd(g.seed, m.id, 'ca') < (hasSys(g, 'camera') ? .45 : .15)) { bo(); if (xe) { h.bikes++; bust(); } vui(4, 'được giúp tìm lại đồ'); h.memo.push({ d, t: 'Được giúp tìm lại đồ' }); return `Hai tuần sau công an gọi lên nhận lại ${k.n}. ${h.name} mừng muốn khóc.`; } vui(-2, 'mất đồ chưa được đền'); return `Đã làm đơn, có biên nhận, chưa tìm ra. ${h.name} vẫn buồn vì chưa được đền.`; } },
+    ...(next && !sysBlock(g, next) ? [{ t: 'Nâng an ninh một bậc', cost: phi, ok: g.cash >= phi, why: 'Chưa đủ tiền', run: () => { buildSys(g, next); for (const x of living(g)) x.mods.push({ a: 2, until: d + 90, why: 'chủ trọ lo an ninh' }); return `Đã gọi thợ. ${h.name} còn tiếc đồ, nhưng cả xóm yên tâm hơn.`; } }] : []),
+    { t: 'Từ chối đền', run: () => { vui(-6, 'bị từ chối đền đồ mất'); h.memo.push({ d, t: 'Mất đồ mà chủ trọ không đền' }); g.rep = clamp(g.rep - 1); lo(); return `${h.name} quay vô phòng, đóng cửa mạnh tay. Mấy phòng khác nghe chuyện cũng bắt đầu lo.`; } },
   ] };
 }
 

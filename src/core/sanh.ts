@@ -18,7 +18,7 @@ export const DV: DV[] = [
   { id: 'dvmi', n: 'Máy bán mì', a: .14, v: 1, lo: 5, hi: 10, cap: [6, 10, 17], h: gio('210001343112421112344443'), act: 'muanuoc', x: 202 },
   { id: 'dvgap', n: 'Máy gắp thú', a: .08, v: 1.2, lo: 5, hi: 15, cap: [5, 9, 15], h: gio('000000001122233445666530'), act: 'gapthu', x: 494 },
   { id: 'dvghe', n: 'Ghế massage', a: .07, v: .5, lo: 10, hi: 20, cap: [4, 7, 12], h: gio('000000111111222234566541'), act: 'massage', x: 560 },
-  { id: 'dvsac', n: 'Trạm sạc xe điện', a: .16, v: .4, lo: 10, hi: 25, cap: [4, 8, 14], h: gio('332211122222222334555554'), act: 'dattxe', x: 754 },
+  { id: 'dvsac', n: 'Trạm sạc xe điện', a: .16, v: .4, lo: 10, hi: 25, cap: [4, 8, 14], h: gio('332211122222222334555554'), act: 'dattxe', x: 0 } /* đứng cạnh bãi xe, chỗ vẽ ở sacX */,
 ];
 export const DVM: Record<string, DV> = Object.fromEntries(DV.map((d) => [d.id, d]));
 export const chainOf = (id: string): Chain => CHAINS.find((c) => c.ids[0] === id)!;
@@ -51,9 +51,9 @@ function dang(g: Game) {
 /** Ghi một lượt dùng vào số hôm nay và tháng này */
 export function ghi(g: Game, id: string, a: number) { const d = tickDay(g.tick), m = ym(d), s = ((g.dv ??= {})[id] ??= { d, a: 0, n: 0, m, ma: 0, mn: 0 }); if (s.d !== d) { s.d = d; s.a = s.n = 0; } if (s.m !== m) { s.m = m; s.ma = s.mn = 0; } s.a += a; s.n++; s.ma += a; s.mn++; }
 export function dvTick(g: Game) {
-  for (const x of dang(g)) { if (!dvTrung(g, x.id, g.tick, x.p)) continue; const a = dvTien(g, x.id, x.lv, g.tick); ghi(g, x.id, a); gop(g, 'sanh', a, 'Sảnh dịch vụ', 'nha'); bay(g, x.id, a); }
+  for (const x of dang(g)) { if (!dvTrung(g, x.id, g.tick, x.p)) continue; const a = dvTien(g, x.id, x.lv, g.tick); ghi(g, x.id, a); if (x.id === 'dvsac') gop(g, 'xe', a, 'Sạc xe', 'nha'); else gop(g, 'sanh', a, 'Sảnh dịch vụ', 'nha'); bay(g, x.id, a); }
 }
 /** Hôm nay và tháng này của một máy */
 export function dvSo(g: Game, id: string) { const s = g.dv?.[id], d = tickDay(g.tick); return { a: s?.d === d ? s.a : 0, n: s?.d === d ? s.n : 0, ma: s?.m === ym(d) ? s.ma : 0, mn: s?.m === ym(d) ? s.mn : 0 }; }
-export const dvTong = (g: Game) => DV.reduce((s, d) => { const x = dvSo(g, d.id); return { a: s.a + x.a, n: s.n + x.n, ma: s.ma + x.ma }; }, { a: 0, n: 0, ma: 0 });
+export const dvTong = (g: Game) => DV.filter((d) => d.id !== 'dvsac').reduce((s, d) => { const x = dvSo(g, d.id); return { a: s.a + x.a, n: s.n + x.n, ma: s.ma + x.ma }; }, { a: 0, n: 0, ma: 0 });
 export const isDv = (id: string) => DV.some((d) => chainOf(d.id).ids.includes(id));

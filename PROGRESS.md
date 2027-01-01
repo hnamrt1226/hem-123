@@ -87,7 +87,6 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - Lịch trong game bắt đầu 1/1 năm 1. Bên trong vẫn tính bằng năm 2026 để có Tết đúng ngày, chỉ đổi cách hiện (`namThu`, `fmtDay` trong `src/core/cal.ts`). Bản lưu cũ hiện theo năm 1 và giữ nguyên ngày tháng.
 - Góc phải chỉ còn tốc độ, bánh răng và nút loa nhỏ. Nút lên xuống tầng hiện từ 4 tầng. Ngắm nhà nằm trong Cài đặt.
 - Hợp đồng hàng quán chỉ còn tiền cố định hoặc phần trăm doanh thu. Bản lưu cũ có "sàn cộng %" tự đổi thành tiền cố định, bằng mức trung bình họ đã trả (`chuan` trong `src/core/save.ts`).
-- Cài đặt có thêm "Tự bỏ qua cảnh dẫn khách xem phòng", mặc định tắt.
 - Danh hiệu sáu bậc từ Dãy trọ nhỏ tới Chung cư mini cao cấp (`src/core/danh.ts`), xét mỗi tối 20 giờ, lên bậc có popup, cộng 3 tiếng lành mỗi bậc và cho đổi bảng hiệu. Điều kiện xem ở đầu bảng Xây dựng.
 
 ## Điều kiện ở, giá điện nước, máy giặt và sân phơi
@@ -104,7 +103,7 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 
 ## Sảnh, bãi xe, gác lửng, nhu cầu cá nhân
 
-- Sảnh dịch vụ tầng trệt (`src/core/sanh.ts`, `src/render/sanhve.ts`): máy bán nước, bán mì, gắp thú, ghế massage, trạm sạc. Người ở xuống dùng xong thì tiền mới vào. Máy giặt thu theo tháng như cũ, vẫn thấy người ở xuống giặt.
+- Sảnh dịch vụ tầng trệt (`src/core/sanh.ts`, `src/render/sanhve.ts`): máy bán nước, bán mì, gắp thú, ghế massage. Người ở xuống dùng xong thì tiền mới vào. Máy giặt thu theo tháng như cũ, vẫn thấy người ở xuống giặt.
 - Ngập sảnh (`src/core/ngap.ts`, `ngapGio` trong `src/core/hong.ts`): mưa lớn thì 25% ngập, có cống bậc 1, 2, 3 còn 8%, 3%, 0%. Lúc ngập máy ngừng. Thuê bơm, lắp cống hoặc chờ 3 ngày nước tự rút. Hai trận cách nhau ít nhất 15 ngày.
 - Bãi xe 5 cấp (`src/core/guixe.ts`, `src/render/baixe.ts`): chạm vào bãi để chỉnh phí tháng 0 tới 200k và phí một lượt. Người ở giữ chỗ riêng, khách ngoài chỉ gửi chỗ còn dư.
 - Gộp căn hộ làm 1 tháng, xây tầng làm 2 tháng. Tách hoặc huỷ gộp thì hai phòng về cấp 2 và trả phí tách.
@@ -138,11 +137,28 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - Danh sách khách hỏi hiện luôn kiểu khách, số người, phòng muốn hỏi và túi tiền.
 - Bỏ hẳn Đổi công dụng phòng. Khung trống (và phòng tiện ích, mặt bằng của ván cũ) chỉ còn nút Làm phòng trọ ở đây (`lamPhong`). Hai lời hứa mở phòng trong truyện đổi sang món còn mua được.
 - Gác lửng nằm trong bảng Nâng cấp phòng, năm bậc (`GAC` trong `src/content/house.ts`): 9, 14, 20, 28, 38 triệu, giá thuê tăng 15, 23, 31, 40, 50%. Ván cũ có gác thì tự xếp bậc 1 tới 3 theo giường, giá phòng không tụt.
-- Bếp chung năm bậc ở sảnh (`bep1` tới `bep5`, `BEPSAT` trong `home.ts`, vẽ ở `BEPX`), người ở xuống nấu vào giờ cơm. Máy giặt chuyển về bảng Sảnh (nhóm `dep`, `mucCua`).
+- Bếp chung năm bậc ở sảnh (`bep1` tới `bep5`, `BEPSAT` trong `home.ts`, vẽ thành phòng riêng ở góc phải sảnh, `bepX` trong `agents.ts`), người ở xuống nấu vào giờ cơm. Máy giặt chuyển về bảng Sảnh (nhóm `dep`, `mucCua`).
 - Món trong phòng và gác lửng phải nâng lần lượt từng bậc (`slotBlock`, `gacDuoc`). Bảng nâng cấp ghi tiền nâng, tiền phòng tăng cho từng bậc (`buocO`, `buocGac`), bậc sau có ổ khoá. Gác cũ trừ lại 50%.
 - Giá hợp lý (`marketRaw`) chỉ còn loại phòng, món trong phòng, gác lửng. Đồ dùng chung thu riêng ở mục Tiện ích (`tienIchThang`, sổ `dv`), chỉ tính phòng có người, vào quỹ mỗi tối. Ván cũ tách một lần khi mở (`tachTienIch`, cờ `tienich`).
-- Tiện ích: mọi món = `tiMon` (tiền mỗi nhà) × `nhaO` (số nhà đang ở), kể cả máy giặt, mái, thang máy, đồ trang trí. Bảng ghi rõ phép nhân (`chuTi`).
 - Người ở sẵn (101, 102): không cọc, không hợp đồng. Chuyện riêng của họ xong thì mời dọn đi được, không đền (`dangChuyen`). Ván cũ đổi một lần khi mở (`boCocCu`, cờ `nguoicu`).
-- Tiền biển và tiền chỗ bán dồn theo ngày vào `cho`, tối cuối tháng vào quỹ một lần (`traDon`), nằm trong tổng kết của đúng tháng đó. Dừng giữa chừng thì nhận đủ tới hôm đó. Tổng kết tháng có dòng Gửi xe riêng.
+- Tiền biển và tiền chỗ bán dồn theo ngày vào `cho`, tối cuối tháng vào quỹ một lần (`traDon`), nằm trong tổng kết của đúng tháng đó. Dừng giữa chừng thì nhận đủ tới hôm đó. Tổng kết tháng có dòng Gửi xe, sạc xe riêng.
 - Mời dọn đi: lúc nào cũng dọn vào cuối chính tháng đó, kể cả mời sát ngày (`cuoiThang`, `tronThang`), kể cả khi đền hợp đồng (`moiDen`) hay mời vì nợ.
-- Tiện ích: máy giặt theo số người ở và có trần, mái chỉ tầng trên cùng, thang máy từ tầng 3, căn hộ ×1,4 (`tiThang`, `tiCho`).
+- Tiện ích chỉ thu ba thứ (`THUTIEN`): mạng theo nhà, thang máy từ tầng 3, căn hộ ×1,4; máy giặt theo số người ở và có trần (`tiMon`, `tiThang`, `chuTi`). Món còn lại là nhu cầu cơ bản, không thu, lợi cho cư dân ghi trong `ICHLOI`, số nhà vui hơn tính thử bằng đúng `mood` (`doiSong`).
+- Tiếng ồn từng phòng tính bằng dB (`onDB` trong `src/core/song.ts`): tầng thấp, cầu thang, hàng ăn, công trình, nhà bên. Cải tạo phòng chặn 3, 8, 14, 20 dB (`CACHAM`). Từ 50 dB khách than, từ 40 dB trở xuống khách thích.
+- Diện tích cố định: phòng thường 20 m², căn hộ 45 m² (`dienTich`), gác hay nâng cấp không làm rộng ra.
+- Trạm sạc xe điện đứng cạnh bãi xe (`sacX`, `veSac`), nằm mục Khác, tiền vào dòng Gửi xe, sạc xe.
+
+## Trả giá rõ ràng, logic công trình, thú cưng
+- Khách trả giá, từ chối hay đồng ý đều có bảng kết quả kèm lý do (`KetQua` trong `rooms.tsx`, `react` trong `guest.ts`). Không cọc thì khách chịu giá cao hơn, cọc hai tháng thì thấp hơn (`COCGIA`).
+- Bỏ hẳn cảnh dẫn khách đi xem phòng, bấm là vào bàn giá.
+- Máy giặt, sân phơi, bếp chung chỉ đủ cho một số người (`GIATCHUA`, `PHOICHUA`, `BEPCHUA`). Căn hộ có bếp riêng nên ít cần bếp chung. Tầng cao chưa có thang máy thì khách trả thấp hơn.
+- Người đang ngủ, đi làm, tắm không hiện ở chỗ khác (`banRon`). Mưa thì không ai ngồi ngoài trời, máy có sấy đông khách hơn. Đang giận nhau phải làm hoà mới thân lại.
+- Thú cưng: lõi ở `src/core/thu.ts` (loài, tên, chủ), hình động ở `src/render/thu.ts`, hình gốc và `pets.json` ở `src/assets/pets`. Chừng 15% hộ mới có thú. Chỉ để ngắm, không có nhu cầu.
+- Trạm sạc ba bậc rộng ra theo bậc: 1, 3, 5 chỗ (`sacW`).
+- Chạy thử trên máy: mở `http://localhost:5190/?tien=1000000000` thì ván có ít nhất 1 tỷ. Bản thật không có.
+- Mọi dãy ở mục Tiện ích và Thu thêm đủ 5 bậc, bậc cao cần nhiều tầng hơn (cột cuối của `SYS`, `ROOF`). Hình vẽ bằng mã ở `src/render/tang5.ts`, đăng ký qua `VE` trong `px.ts`, hình trong bảng cắt từ đúng hình trong cảnh.
+- Mất trộm: chưa có an ninh thì 75% mỗi tháng (`TROMGOC`, `GIAM`, `tromPc` trong `src/content/trom.ts`), bậc 1 tới 5 còn 56, 41, 26, 11, 1,5%. Mất đồ nhỏ, đồ đáng tiền hoặc xe máy. Khách đòi đền: đền đủ, đền một nửa, báo công an, nâng an ninh, từ chối (khách buồn, phòng khác lo). Quá hạn tính là từ chối. Tháng đầu không bị.
+- Mưa lớn ngập sảnh: 60, 30, 12, 4, 1, 0% theo bậc thoát nước (`NGAP`).
+- Giấy phép phòng cháy và bình chữa cháy mua được từ nhà một tầng. Công an vẫn chỉ kiểm tra nhà từ hai tầng.
+- Người giữ xe đổi theo cấp bãi (`BV` trong `src/core/guixe.ts`), bảng ghi lương từng cấp. Trần ẩn: tổng lương trong tháng không quá nửa tiền gửi xe (`BVTRAN`).
+- Cổng, bàn ghế, làm mát vẽ lại từng bậc (`veCong` trong `nangcap.ts`, `dovat.ts`).

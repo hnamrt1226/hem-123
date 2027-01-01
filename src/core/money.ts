@@ -8,7 +8,7 @@ export const today = (g: Game) => tickDay(g.tick);
 export const KIND: Record<string, { n: string; g: 'op' | 'cap' | 'pass' | 'dep' | 'fin' }> = {
   vay: { n: 'Tiền vay ngân hàng', g: 'fin' }, travay: { n: 'Trả gốc ngân hàng', g: 'fin' }, lai: { n: 'Lãi và phí vay', g: 'op' },
   nop: { n: 'Thuế doanh thu', g: 'op' }, phat: { n: 'Tiền phạt', g: 'op' },
-  thue: { n: 'Tiền phòng', g: 'op' }, san: { n: 'Tiền sân', g: 'op' }, bien: { n: 'Tiền biển', g: 'op' }, dv: { n: 'Tiện ích', g: 'op' }, maymoc: { n: 'Sân thượng, điện mặt trời', g: 'op' }, sanh: { n: 'Sảnh dịch vụ', g: 'op' }, xe: { n: 'Gửi xe', g: 'op' }, coso: { n: 'Cơ sở khác', g: 'op' }, lienkhu: { n: 'Từ các khu trọ khác', g: 'fin' }, khac: { n: 'Thu khác', g: 'op' },
+  thue: { n: 'Tiền phòng', g: 'op' }, san: { n: 'Tiền sân', g: 'op' }, bien: { n: 'Tiền biển', g: 'op' }, dv: { n: 'Tiện ích', g: 'op' }, maymoc: { n: 'Sân thượng, điện mặt trời', g: 'op' }, sanh: { n: 'Sảnh dịch vụ', g: 'op' }, xe: { n: 'Gửi xe, sạc xe', g: 'op' }, coso: { n: 'Cơ sở khác', g: 'op' }, lienkhu: { n: 'Từ các khu trọ khác', g: 'fin' }, khac: { n: 'Thu khác', g: 'op' },
   matcoc: { n: 'Cọc khách bỏ', g: 'op' }, chung: { n: 'Chi chung', g: 'op' }, vanhanh: { n: 'Chi chạy thiết bị', g: 'op' }, sua: { n: 'Sửa chữa', g: 'op' }, baotri: { n: 'Bảo trì', g: 'op' },
   luong: { n: 'Lương nhân viên', g: 'op' }, phasan: { n: 'Xoá nợ khi phá sản', g: 'fin' },
   dangtin: { n: 'Đăng tin', g: 'op' }, chuyen: { n: 'Chuyện trong hẻm', g: 'op' }, hoantien: { n: 'Hoàn tiền phòng chưa ở', g: 'op' },
@@ -33,8 +33,8 @@ export const LE = { g: '', a: 0 };
 /** Trả tiền biển hoặc tiền chỗ đã dồn: tối cuối tháng, hoặc ngay khi dừng hợp đồng. Trả về số vừa vào quỹ. */
 export function traDon(g: Game, s: { cho?: number }, k: 'san' | 'bien', n: string, at: string): number { const a = Math.round(s.cho ?? 0); s.cho = 0; gop(g, k, a, n, at); return a; }
 export function gop(g: Game, k: string, a: number, n: string, at: string) {
-  a = Math.round(a); if (a <= 0) return; if (LE.g === g.id) LE.a += a; const d = today(g), m = ym(d), note = `${n} tháng ${+m.slice(5)}`; let r: Game['led'][number] | undefined; for (let i = g.led.length - 1; i >= 0 && ym(g.led[i].d) === m; i--) { const t = g.led[i]; if (t.k === k && t.at === at && t.ref === 'gop' && t.note === note) { r = t; break; } }
-  if (!r) { post(g, k, a, note, { at, ref: 'gop' }); return; } r.a += a; g.cash += a; const b = (g.books[m] ??= {}); b[k] = (b[k] ?? 0) + a; const s = (g.pl[at] ??= {}); s[m] = (s[m] ?? 0) + a; g.ys.in += a;
+  a = Math.round(a); if (!a) return; if (a > 0 && LE.g === g.id) LE.a += a; const d = today(g), m = ym(d), note = `${n} tháng ${+m.slice(5)}`; let r: Game['led'][number] | undefined; for (let i = g.led.length - 1; i >= 0 && ym(g.led[i].d) === m; i--) { const t = g.led[i]; if (t.k === k && t.at === at && t.ref === 'gop' && t.note === note) { r = t; break; } }
+  if (!r) { post(g, k, a, note, { at, ref: 'gop' }); return; } r.a += a; g.cash += a; const b = (g.books[m] ??= {}); b[k] = (b[k] ?? 0) + a; const s = (g.pl[at] ??= {}); s[m] = (s[m] ?? 0) + a; if (a > 0) g.ys.in += a; else g.ys.out -= a;
 }
 /** Dì May cho mượn khi người chơi nhận lời, ghi rõ lịch trả. */
 export function advanceLoan(g: Game, need: number) {
