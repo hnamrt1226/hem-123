@@ -1,8 +1,10 @@
 /** Hình thật của các món nâng cấp chung: cổng, mái, chữa cháy, hành lang, sổ thu tiền, sân trước. Mua bậc nào là thấy bậc đó ngay trong cảnh. */
+import { hash } from '../core/rng';
+import { HANGMAX } from '../content/house';
 import { box, line, put, R, round, type Cx } from './px';
 type Chu = (s: string, a: number, b: number, px: number, c: string) => void;
-/** Cổng nằm bên trái nhà, lúc nào cũng có. Nền đất của cổng */
-export const CONGX = -152, CONGY = 14;
+/** Cổng nằm bên trái nhà, lúc nào cũng có. Từ cổng tới nhà là sân nhà mình: sân phơi, cống, chốt bảo vệ đều nằm trong này */
+export const CONGX = -242, CONGY = 14;
 const TRU = 62;
 /** lv là bậc an ninh: 0 cổng gỗ cũ không khoá, 1 cổng sắt có khoá, 2 thêm camera, 3 khoá thông minh, 4 có bảo vệ, 5 cổng thẻ */
 export function veCong(x: Cx, lv: number, t: number, dark: number, ten: string, txt: Chu) {
@@ -50,3 +52,19 @@ export function veSan(x: Cx, bw: number, lv: number, dark: number, t: number, ba
 }
 /** Nước sinh hoạt khi mái đã có món khác ở ô đầu: bồn đứng trên giàn sắt cao cho khỏi bị che */
 export function veGian(x: Cx, a: number, b: number, w: number) { for (const q of [a + 2, a + w - 5]) { R(x, q, b - 62, 4, 62, 'I'); R(x, q + 1, b - 62, 2, 62, 'q'); } line(x, a + 4, b - 58, a + w - 5, b - 6, 'q'); line(x, a + w - 5, b - 58, a + 4, b - 6, 'q'); R(x, a - 1, b - 65, w + 2, 5, 'I'); R(x, a, b - 64, w, 3, 's'); }
+
+/** Khu nhận hàng nằm gọn một góc trước sân, không bày hàng ra chỗ khác */
+export const HANGX = 108, HANGY = 54;
+const GIOHANG = [.2, .15, .1, .1, .1, .1, .15, .2, .35, .5, .7, .85, .9, .85, .9, 1, 1, .95, .8, .65, .5, .4, .3, .25], MAUHANG = ['#b98556', '#c99a68', '#a9744a', '#d6b183'];
+/** Bao nhiêu gói đang chờ: theo số người ở, mỗi ngày mỗi khác, sáng ít, chiều đầy, tối vơi. Ngày trùng tháng như 11/11 thì hàng về nhiều */
+export const soHang = (nguoi: number, hat: number, day: number, h: number, lv: number, sale: boolean) => Math.min(HANGMAX[lv], Math.round(HANGMAX[lv] * Math.min(1, .35 + nguoi / 20) * (.35 + (hash('hang', hat, day) % 70) / 100) * (sale ? 1.8 : 1) * GIOHANG[h]));
+const goi = (x: Cx, a: number, b: number, w: number, h: number, i: number) => { box(x, a, b - h, w, h, MAUHANG[i % 4]); R(x, a + (w >> 1) - 1, b - h + 1, 2, h - 2, '#e9d3a8'); if (i % 3 === 0) R(x, a + 2, b - 5, 3, 2, 'W'); };
+export function veHang(x: Cx, lv: number, n: number, t: number) {
+  const X = HANGX, Y = HANGY; R(x, X - 2, Y - 1, [72, 68, 74, 76, 90][lv], 5, 'rgba(50,38,60,.2)');
+  if (!lv) { [[0, 0], [17, 0], [34, 0], [8, 13], [25, 13], [17, 25]].slice(0, n).forEach(([a, c], i) => goi(x, X + 10 + a, Y + 2 - c, 16 - (i % 2), 13 - (i > 4 ? 2 : 0), i)); return; }
+  put(x, 'i_hang' + lv, X, Y + 2);
+  if (lv < 3) { const so = lv === 1 ? 5 : 6, T = lv === 1 ? [Y - 2, Y - 16] : [Y - 3, Y - 20, Y - 37]; for (let i = 0; i < n; i++) { const c = i % so; goi(x, Math.floor(X + 6 + c * (lv === 1 ? 10.5 : 9.6)), T[Math.floor(i / so)], 9, 7 + ((i * 5) % 4), i); } return; }
+  // tủ có khoá: ngăn có hàng thì đèn đỏ, ngăn trống đèn xanh
+  const O: [number, number][] = []; if (lv === 3) for (let j = 0; j < 5; j++) for (let i = 0; i < 5; i++) O.push([4 + i * 13, 10 + j * 11]); else for (const q of [4, 49]) for (let j = 0; j < 6; j++) for (let i = 0; i < 3; i++) O.push([q + i * 11, 10 + j * 10]);
+  const H = lv === 3 ? 68 : 72, w = lv === 3 ? 12 : 11, h = lv === 3 ? 11 : 10; O.forEach(([a, b], i) => { const day = (i * 7) % O.length < n, px = X + a, py = Y + 2 - H + b; if (day) { R(x, px + 1, py + 1, w - 2, h - 2, '#9a8f9c'); box(x, px + 2, py + h - 7, w - 5, 6, MAUHANG[i % 4]); } R(x, px + w - 3, py + 2, 1, 2, day ? 'R' : 'G'); }); if (lv === 4 && Math.sin(t * 3) > 0) R(x, X + 40, Y + 2 - H + 32, 5, 2, '#8fe0b0');
+}

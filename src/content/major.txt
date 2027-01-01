@@ -160,7 +160,7 @@ A: Dạ em ngưng rồi. Chỉ là chị phòng bên vẫn còn cái áo dài m�
 @d|18
 _: Đêm giao hàng, cả tầng ngồi cắt chỉ. Có người cắt nhầm luôn cái nơ.
 A: Giờ em tính mướn người. Phòng ở không đủ chỗ cho cái máy thứ ba.
-*Hứa mở phòng làm việc chung để may|cash>=19|vow.A.fac:lamchungx90;sat.A+6|=xuong
+*Hứa lát gạch, gắn đèn hành lang cho {A} ngồi may|cash>=5|vow.A.sys:hanhlangx90;sat.A+6|=xuong
 *Giúp {A} tìm mặt tiền||flag.maytiem;rep+3|=mattien
 @e|25
 A: Nửa còn lại chỗ khác may, nút rớt tùm lum. Trường gọi lại em.
@@ -247,7 +247,7 @@ A: Tính rồi. Thiếu đúng bằng tiền phòng. Con số này biết chọn
 *Khuyên về quê học gần nhà||leave.A20|=ve
 @c|30
 _: Phòng {A} giờ có sáu đôi dép trước cửa. Nhóm học bắt đầu lúc 19 giờ và tranh luận tới 23 giờ.
-*Hứa mở phòng làm việc chung để học|cash>=17|vow.A.fac:lamchungx90;rep+2|d
+*Hứa kéo mạng tới từng tầng cho nhóm học|cash>=5|vow.A.sys:mangtangx90;rep+2|d
 *Nhắc giữ yên sau 22 giờ||sat.A-2;sat*+2|d
 @d|60
 A: Có mấy đứa khoá dưới hỏi phòng. Em nói ở đây chủ nhà không hỏi điểm, chỉ hỏi ăn cơm chưa.

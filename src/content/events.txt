@@ -199,10 +199,10 @@ B: {A} mượn em cái chảo từ mùa nắng. Giờ mùa mưa rồi.
 _: {A} và {B} giận nhau hai tuần, giờ chung một cái thang bộ và không ai chịu nhường.
 *Nhờ cả hai khiêng giùm cái tủ||rel.A.B+22;scene.lamhoa|Khiêng tủ thì phải nói chuyện. "Bên trái. Trái của ai?" Hết giận.
 *Không can thiệp||rel.A.B-4|Họ tránh nhau rất giỏi, giỏi như người thân.
-# ghep|Rủ nhau thuê chung máy giặt|hh>=4 !fac:giat|A:any
+# ghep|Rủ nhau thuê chung máy giặt|hh>=4 !sys:maygiat|A:any
 A: Tụi em tính mua chung cái máy giặt cũ, để ở góc sân được không?
 *Cho để, góp một phần||cash-900;mod.clean+7x365;sat*+3|Máy kêu như máy bay, nhưng là máy bay của mình.
-*Hứa mở phòng giặt||vow.A.fac:giatx120;sat.A+4|{A} ghi ngày hứa vô tường, bằng viết chì, nhưng tô hai lần.
+*Hứa mua máy giặt chung||vow.A.sys:maygiatx120;sat.A+4|{A} ghi ngày hứa vô tường, bằng viết chì, nhưng tô hai lần.
 # congviecmoi|Tin vui tăng lương||A:sat>=45
 A: Em được tăng lương! Em chưa nói ai, mà chắc cả tầng nghe em la rồi.
 *Chúc mừng||sat.A+3;raise.A;scene.anmung|Tối đó phòng {A} có mùi gà rán.

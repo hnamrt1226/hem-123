@@ -27,7 +27,7 @@ function phaSan(g: Game) {
   if (n >= 2 && g.b.roof.some((r) => MAI.includes(r.id))) { g.b.roof = g.b.roof.filter((r) => !MAI.includes(r.id)); for (const k of MAI) for (const b of ['2', '3']) delete g.b.sys[k + b]; mat.push('đồ trên mái bị gỡ bán'); }
   const tru = 5 + n * 5; g.rep = Math.max(0, g.rep - tru); mat.push(`uy tín −${tru}`); for (const h of living(g)) h.mods.push({ a: -6, until: d + 90, why: 'nhà trọ phá sản' });
   post(g, 'phasan', VONLAI - g.cash, `Xoá nợ sau phá sản lần ${n}`); g.loan = null; if (g.bank) { g.bank.per = perOf(g.bank.left, 36); g.bank.miss = 0; mat.push('nợ ngân hàng giãn ra 36 tháng'); } bust();
-  g.news.push({ d, t: `${g.name} phá sản lần ${n}.`, sure: true }); msg(g, { kind: 'phasan', title: `Phá sản lần ${n}/${LANTOIDA}`, ref: '', data: { n, mat: mat.join(', ') }, until: d + 10, urgent: true });
+  msg(g, { kind: 'phasan', title: `Phá sản lần ${n}/${LANTOIDA}`, ref: '', data: { n, mat: mat.join(', ') }, until: d + 10, urgent: true });
 }
 interface Lua { t: string; cost?: number; ok?: boolean; why?: string; run: () => string }
 type Cau = { n: string; look: number; t: string };

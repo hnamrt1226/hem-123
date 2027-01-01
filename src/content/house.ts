@@ -152,6 +152,10 @@ dvsac3|Trạm sạc nhanh|Buôn bán|22000|0|park+2|0|72|0|quay|x|Uống ly nư�
 sanhdep|Sơn mới, lát gạch sáng|Sảnh|6000|2|social+2 light+1|20|240|0|quay|x|Bước vô là thấy sáng sủa.||1
 sanhdep2|Sảnh gỗ ấm, đèn thả|Sảnh|18000|3|social+3 clean+2|40|240|0|quay|x|Có sofa, có tranh, có chỗ hẹn nhau.|sanhdep|1
 sanhdep3|Sảnh khách sạn|Sảnh|45000|5|social+4 clean+3|80|240|0|quay|x|Khách tới tưởng vô nhầm chỗ.|sanhdep2|1
+hang1|Kệ nhận hàng trước sân|Vận hành|3000|0|store+2|0|72|0|quay|x|Hàng tới có chỗ để, khỏi chất giữa lối đi.||1
+hang2|Kệ nhận hàng có mái che|Vận hành|7000|0|store+2|0|72|0|quay|x|Mưa xuống hàng vẫn khô.|hang1|1
+hang3|Tủ nhận hàng có khoá|Vận hành|15000|0|store+2 safe+1|20|96|0|quay|x|Mỗi nhà một ngăn, tan làm ghé lấy.|hang2|1
+hang4|Trạm nhận hàng tự động|Vận hành|30000|0|store+3 safe+2|50|120|0|quay|x|Quét mã là ngăn tự mở, nửa đêm cũng lấy được.|hang3|1
 sanphoi|Dây phơi ngoài sân|Vận hành|2500|0|clean+3|0|72|0|quay|x|Hai cọc một dây, nắng lo phần còn lại.||1
 sanphoi2|Sân phơi có mái che|Vận hành|6000|0|clean+4|0|72|0|quay|x|Mưa bất chợt khỏi chạy lấy đồ.|sanphoi|1
 sanphoi3|Sân phơi mái kính, có bàn ủi|Vận hành|13000|0|clean+4|0|72|0|quay|x|Áo thẳng thớm trước giờ đi làm.|sanphoi2|1
@@ -317,7 +321,7 @@ export const HOBBY: Record<string, { n: string; items: [string, string][]; act: 
 
 /* ---------- NHỮNG MÓN CÒN BÁN: mỗi món phải có lợi ích đo được ---------- */
 /** cộng vào giá thuê đề xuất mỗi phòng mỗi tháng */
-export const SYSV: Record<string, number> = { sanphoi: 40e3, sanphoi2: 60e3, sanphoi3: 80e3, router: 40e3, mangtang: 60e3, mangdoi: 60e3, bonnuoc: 40e3, bomtang: 60e3, thoatnuoc: 50e3, cong1: 50e3, camera: 40e3, hanhlang: 60e3, maicach: 200e3, thangmay1: 250e3, thangmay2: 100e3, pccc: 50e3, baixe2: 40e3, mang4: 80e3, nuoc3: 70e3, nuoc4: 120e3, thoat2: 50e3, thoat3: 70e3, cong2: 60e3, baove: 110e3, cong3: 150e3, hall2: 60e3, hall3: 100e3, mai2: 150e3, mai3: 200e3, pccc2: 60e3, pccc3: 90e3, thangmay3: 120e3, baixe4: 60e3 };
+export const SYSV: Record<string, number> = { hang1: 40e3, hang2: 50e3, hang3: 70e3, hang4: 90e3, sanphoi: 40e3, sanphoi2: 60e3, sanphoi3: 80e3, router: 40e3, mangtang: 60e3, mangdoi: 60e3, bonnuoc: 40e3, bomtang: 60e3, thoatnuoc: 50e3, cong1: 50e3, camera: 40e3, hanhlang: 60e3, maicach: 200e3, thangmay1: 250e3, thangmay2: 100e3, pccc: 50e3, baixe2: 40e3, mang4: 80e3, nuoc3: 70e3, nuoc4: 120e3, thoat2: 50e3, thoat3: 70e3, cong2: 60e3, baove: 110e3, cong3: 150e3, hall2: 60e3, hall3: 100e3, mai2: 150e3, mai3: 200e3, pccc2: 60e3, pccc3: 90e3, thangmay3: 120e3, baixe4: 60e3 };
 export const FACV: Record<string, number> = { giat: 60e3, bepchung: 50e3, gym: 70e3, lamchung: 60e3, sinhhoat: 40e3, quanly: 30e3 };
 /** Mỗi món trong Xây dựng là một dãy bậc từ thấp tới cao. nhóm: gia = cộng giá thuê, thu = thu chung mỗi tháng, cho = thêm chỗ và sức chứa */
 export interface Chain { n: string; g: 'gia' | 'thu' | 'cho' | 'sanh' | 'dep'; ids: string[]; ico: string[] }
@@ -329,6 +333,7 @@ Hành lang|gia|hanhlang i_hanh,hall2 i_hall2,hall3 i_hall3
 Mái nhà|gia|maicach i_mai,mai2 i_mai2,mai3 i_mai3
 Chữa cháy|gia|pccc i_pccc,pccc2 i_pccc2,pccc3 i_pccc3
 Sân phơi|gia|sanphoi i_phoi1,sanphoi2 i_phoi2,sanphoi3 i_phoi3
+Khu nhận hàng|gia|hang1 i_hang1,hang2 i_hang2,hang3 i_hang3,hang4 i_hang4
 Thang máy|gia|thangmay1 i_thang,thangmay2 i_thang2,thangmay3 i_thang3
 Trang trí sảnh|dep|sanhdep i_sanh1,sanhdep2 i_sanh2,sanhdep3 i_sanh3
 Máy bán nước|sanh|dvnuoc s_nuoc1,dvnuoc2 s_nuoc2,dvnuoc3 s_nuoc3
@@ -345,6 +350,11 @@ Bãi xe|cho|baixe1 i_xe1,baixe2 i_xe2,baixe3 i_xe3,baixe4 i_xe4
 Sân trước|cho|sanrong i_san,sanrong2 i_san2,sanrong3 i_san3
 Thu tiền phòng|cho|sotudong i_so,so2 i_so2,so3 i_so3
 Biển quảng cáo|cho|bat i_bat,khungbien i_bien,bien3 i_hopden,bien4 i_bien2,bien5 i_bien3`).map(([n, g, t]) => { const L = t.split(',').map((x) => x.split(' ')); return { n, g: g as Chain['g'], ids: L.map((x) => x[0]), ico: L.map((x) => x[1]) }; });
+/** Gác lửng năm bậc, chỉ cho phòng thường. Đắt hơn hẳn các món khác trong phòng. tang: giá thuê tăng mấy phần, m2: diện tích phòng khi có gác */
+export const GAC: { n: string; cost: number; tang: number; m2: number }[] = [
+  { n: 'Gác gỗ thô', cost: 9e6, tang: .15, m2: 28 }, { n: 'Gác gỗ sáng, lan can kín', cost: 14e6, tang: .23, m2: 29 }, { n: 'Gác gỗ ấm, đèn dây', cost: 20e6, tang: .31, m2: 30 }, { n: 'Gác kính, đèn LED', cost: 28e6, tang: .4, m2: 32 }, { n: 'Gác thép đen, góc đọc sách', cost: 38e6, tang: .5, m2: 34 }];
+/** Khu nhận hàng vẽ được mấy gói: chưa có kệ, rồi bậc 1 tới 4. Chỉ để vẽ, không giới hạn gì trong game */
+export const HANGMAX = [6, 10, 18, 25, 36];
 export const SHOWDEC: string[] = [], SHOWROOF = ['dienmt', 'cafe', 'rap', 'hoboi'];
 export const SHOWSYS = CHAINS.flatMap((c) => c.ids).filter((id) => SYSM[id]);
 /** Thu thêm mỗi tháng của các bậc trên. Cách tính: nguoi = theo số người ở, khach = theo khách qua đường, deu = tháng nào cũng vậy */

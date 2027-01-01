@@ -20,6 +20,6 @@ export const canGi = (g: Game, i: number): { t: string; ok: boolean; co: string 
   { t: `${D.ho} hộ đang ở`, ok: n >= D.ho, co: `${n}/${D.ho}` },
   ...(D.vui ? [{ t: `Hài lòng chung từ ${D.vui}`, ok: v >= D.vui, co: `${v}/${D.vui}` }] : [])]; };
 /** Xét mỗi tối. Đạt nhiều bậc một lúc thì lên thẳng bậc cao nhất, popup một lần. */
-export function xetDanh(g: Game): boolean { const cu = g.flags.danh ?? 0; let i = cu; while (i + 1 < DANH.length && canGi(g, i + 1).every((x) => x.ok)) i++; if (i === cu) return false; g.flags.danh = i; g.flags.danhmoi = 1; g.rep = Math.min(100, g.rep + LEN * (i - cu)); g.news.push({ d: Math.floor(g.tick / 144), t: `${g.name} lên danh hiệu ${DANH[i].n}`, sure: true }); return true; }
+export function xetDanh(g: Game): boolean { const cu = g.flags.danh ?? 0; let i = cu; while (i + 1 < DANH.length && canGi(g, i + 1).every((x) => x.ok)) i++; if (i === cu) return false; g.flags.danh = i; g.flags.danhmoi = 1; g.rep = Math.min(100, g.rep + LEN * (i - cu)); return true; }
 /** Tên bảng hiệu theo danh hiệu mới, giữ phần tên riêng. Rỗng nếu không cần đổi. */
 export function tenMoi(g: Game): string { const goc = g.name.replace(/^(nhà trọ|dãy trọ|khu trọ|phòng trọ|xóm trọ|trọ|toà nhà|tòa nhà|chung cư mini|chung cư)\s+/i, '').trim(), t = `${danhNow(g).ten} ${goc}`; return goc && t !== g.name && t.length <= MAXH ? t : ''; }

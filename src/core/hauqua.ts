@@ -4,7 +4,7 @@ import { ATTR } from '../content/people';
 import { SHOP, SLOT } from '../content/house';
 import { fmt, short, today } from './money';
 import { fmtDay } from './cal';
-import { conH, living } from './home';
+import { conH, living, mood } from './home';
 import { links, soc } from './soc';
 /** cu: việc cụ thể, không chỉ là vui hay buồn */
 export interface Eff { t: string; k: 1 | 0 | -1; cu?: boolean }
@@ -15,7 +15,7 @@ export function snap(g: Game) {
 export function diff(g: Game, s: ReturnType<typeof snap>): Eff[] {
   const o: Eff[] = [], d = today(g), add = (t: string, k: Eff['k'] = 0, cu = true) => o.push(cu ? { t, k, cu } : { t, k }), n = (id: string) => g.hhs[id]?.name ?? ''; const c = g.cash - s.cash, e = g.esc - s.esc; if (c) add(`Tiền ${c > 0 ? '+' : '−'}${fmt(Math.abs(c))}`, c > 0 ? 1 : -1); if (e) add(`Cọc phải trả sau này ${e > 0 ? '+' : '−'}${fmt(Math.abs(e))}`);
   for (const m of g.mon.slice(s.mon)) add(`${m.a > 0 ? '+' : '−'}${short(Math.abs(m.a))} mỗi tháng tới ${fmtDay(m.until - 1)}`, m.a > 0 ? 1 : -1);
-  const L = living(g), M: [string, number][] = []; for (const h of L) { const b = s.hh[h.id]; if (!b) { add(`${h.name} vào ở phòng ${conH(g, h.id)!.u}`, 1); continue; } const a = h.mods.slice(b.mods).reduce((x, m) => x + m.a, 0); if (a) M.push([h.id, a]); }
+  const L = living(g), M: [string, number][] = []; for (const h of L) { const b = s.hh[h.id]; if (!b) { add(`${h.name} vào ở phòng ${conH(g, h.id)!.u}`, 1); continue; } if (h.mods.length <= b.mods) continue; /* tính hai lần, có và không có chuyện vừa xảy ra, để ra đúng số khách thật sự đổi */ const q = h.mods, cn = conH(g, h.id)!, sau = mood(g, h, cn).s; h.mods = q.slice(0, b.mods); const a = sau - mood(g, h, cn).s; h.mods = q; if (a) M.push([h.id, a]); }
   const up = M.filter((x) => x[1] > 0).length, dn = M.length - up, so = (a: number) => `${a > 0 ? '+' : '−'}${Math.abs(Math.round(a))}`, tb = M.length ? Math.round(M.reduce((q, x) => q + x[1], 0) / M.length) : 0; if (L.length > 3 && Math.max(up, dn) > L.length * .7 && tb) add(`Cả xóm hài lòng ${so(tb)}`, tb > 0 ? 1 : -1, false); else for (const [id, a] of M.slice(0, 4)) if (Math.round(a)) add(`${n(id)} hài lòng ${so(a)}${a < 0 && g.hhs[id].sat < 46 ? ', dễ dọn đi' : ''}`, a > 0 ? 1 : -1, false);
   { const r = g.rep - s.rep, p = Math.round(Math.abs(r) * 5) / 10; if (Math.abs(r) > .2) add(`Uy tín ${r > 0 ? '+' : '−'}${Math.abs(r) < 1 ? Math.abs(r).toFixed(1).replace('.', ',') : Math.round(Math.abs(r))}${p >= .5 ? `, khách hỏi phòng ${r > 0 ? '+' : '−'}${String(p).replace('.', ',')}%` : ''}`, r > 0 ? 1 : -1, false); } if (g.foot > s.foot) add('Người ghé hẻm nhiều hơn', 1); if (g.foot < s.foot) add('Người ghé hẻm ít đi', -1);
   for (const m of g.mods.slice(s.mods)) add(`Cả nhà: ${ATTR[m.attr].toLowerCase()} ${m.a > 0 ? 'tốt hơn' : 'kém đi'} ${m.until - d} ngày`, m.a > 0 ? 1 : -1);

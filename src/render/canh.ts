@@ -1,6 +1,6 @@
 /** Thế giới quanh toà nhà: nền xa, dãy nhà hàng xóm, dây điện, đồ ngoài sân. Tất cả vẽ sẵn một lần rồi dán lại. Vị trí lấy từ hạt nên tải lại vẫn y chỗ cũ. */
 import { hash, rnd } from '../core/rng';
-import { TIEM, type Loai, type Tiem } from '../content/tiem';
+import { TIEM, type Tiem } from '../content/tiem';
 import { box, line, mk, put, R, round, spr, woods, type Cv, type Cx } from './px';
 /** Kiểu khu phố: hẻm cũ, đất vườn, dãy trọ cũ, mặt tiền, gần đại học, gần khu công nghiệp */
 export type Khu = 'hem' | 'dat' | 'tro' | 'matien' | 'daihoc' | 'khucn';
@@ -24,21 +24,36 @@ export const may = (i: number, mua: boolean): Cv => cat(`may${i % 4}${mua}`, () 
 
 /* ---------- NHÀ HÀNG XÓM ---------- */
 const TUONG = ['#e3b591', '#9fc2b4', '#d3a5a0', '#e6cf9d', '#b9b3cc', '#a9c4d6', '#dcc3a6'], CUA = ['#4f8f83', '#b4584f', '#4d7ea0', '#8a6a93', '#a8744f'];
-/** Bên trong tiệm khi mở cửa, mỗi loại một kiểu. a b là góc trên trái, w h là lòng tiệm */
-function long(x: Cx, k: Loai, a: number, b: number, w: number, h: number) {
-  box(x, a, b, w, h, '#6a4a4e'); R(x, a + 1, b + 1, w - 2, h * .55, '#e9c795'); R(x, a + 1, b + h * .55, w - 2, 1, 'I'); const y = b + h;
-  if (k === 'an') { box(x, a + 4, y - 19, 34, 18, 's'); R(x, a + 5, y - 18, 32, 3, 'W'); round(x, a + 9, y - 28, 14, 9, 'q'); R(x, a + 13, y - 34, 2, 5, '#fff5d9'); R(x, a + 18, y - 37, 2, 6, '#fff5d9'); box(x, a + 26, y - 25, 9, 6, 'O'); for (let i = 0; i < 4; i++) box(x, a + 5 + i * 9, b + 5, 7, 6, 'YWRW'[i]); }
-  else if (k === 'gt') { for (let j = 0; j < 2; j++) { for (let i = 0; i * 8 < w - 12; i++) box(x, a + 4 + i * 8, b + 4 + j * 13, 7, 9, 'RYGBPcO'[(i + j * 3) % 7]); R(x, a + 2, b + 13 + j * 13, w - 4, 2, 'n'); } box(x, a + 4, y - 15, 32, 14, 'n'); for (let i = 0; i < 3; i++) round(x, a + 7 + i * 9, y - 21, 7, 7, 'GRY'[i]); }
-  else if (k === 'sua') { R(x, a + 4, b + 5, w - 8, 14, '#8a9aa2'); for (let i = 0; i < 5; i++) { R(x, a + 8 + i * 9, b + 7, 2, 9, 'I'); R(x, a + 6 + i * 9, b + 7, 6, 2, 'IRYBI'[i]); } round(x, a + 5, y - 20, 18, 18, 'I'); round(x, a + 9, y - 16, 10, 10, 's'); box(x, a + 27, y - 11, 13, 10, 'R'); R(x, a + 30, y - 14, 7, 3, 'I'); }
-  else if (k === 'giat') { for (let i = 0; i < 2; i++) { box(x, a + 4 + i * 19, y - 24, 17, 23, 'W'); round(x, a + 7 + i * 19, y - 17, 11, 11, 'c'); R(x, a + 7 + i * 19, y - 22, 4, 2, 'R'); } R(x, a + 3, b + 4, w - 6, 1, 'I'); for (let i = 0; i * 10 < w - 14; i++) box(x, a + 5 + i * 10, b + 5, 8, 11, 'BWPYG'[i % 5]); }
-  else if (k === 'tin') { box(x, a + 5, b + 4, 22, 18, 'c'); R(x, a + 8, b + 6, 2, 12, 'W'); box(x, a + 33, b + 5, 12, 15, 'W'); R(x, a + 35, b + 8, 8, 1, 'R'); R(x, a + 35, b + 11, 6, 1, 'I'); box(x, a + 7, y - 13, 18, 5, 'R'); box(x, a + 7, y - 25, 4, 13, 'R'); R(x, a + 15, y - 8, 3, 7, 'I'); }
-  else { for (let i = 0; i < 4; i++) { box(x, a + 4 + i * 11, y - 10, 9, 9, 'n'); round(x, a + 2 + i * 11, y - 22 + (i % 2) * 3, 13, 13, i % 2 ? 'g' : 'G'); if (i % 2) R(x, a + 7 + i * 11, y - 17, 3, 3, 'P'); } for (let i = 0; i < 4; i++) round(x, a + 6 + i * 11, b + 3, 9, 8, 'g'); }
-}
+/** Hình riêng của từng nghề, dò theo chữ trên bảng hiệu: [chữ, hình chính, màu tường, đồ treo, đồ đặt dưới nền]. Mỗi món ghi tên@cách trái,cao khỏi nền */
+const NGHE: [RegExp, string, string, string, string][] = [
+  [/HỚT TÓC/, 'toc', '#cfe3e6', '', ''], [/SỬA XE/, 'bike', '#c9b9a8', 'cole@6,34 cole@20,34', 'tires@2 bike@30'], [/SỬA ĐIỆN/, 'bulb', '#e6d6ad', '', 'tv1@4 barrel@34'], [/LAPTOP/, 'laptop', '#c8d8e6', 'bangcon@6,38', 'table@4 laptop@6,23 laptop@27,23'], [/ĐIỆN THOẠI/, 'phones', '#c8d8e6', 'phone@6,36 phone@18,36 phone@30,36', 'phones@4'], [/SỬA MÁY/, 'bomxe', '#c9b9a8', 'cole@6,34 cole@22,34', 'bomxe@2 washer@26'], [/VẬT TƯ/, 'ong', '#cdbfae', '', 'boxes@26'],
+  [/GIẶT HẤP/, 'aotreo', '#dbe6ea', 'aotreo@32,14 aotreo@50,14', 'washer@2'], [/GIẶT/, 'washer', '#cfe3e6', '', 'washer@2 dryer@29'], [/MAY VÁ/, 'sewing', '#ecd3c0', 'aotreo@40,22', 'sewing@2 cuonvai@42'], [/BẢO HỘ/, 'aoblouse', '#d9d2b4', 'muho@4,28 muho@22,28 muho@40,28', 'aoblouse@4 aoblouse@22 aoblouse@40'],
+  [/CÀ PHÊ VÕNG/, 'vong', '#cfdcb8', '', 'vong@0'], [/CÀ PHÊ/, 'coffee', '#d9b48c', '', 'coffee@2 chairp@30 chairp@46'], [/TRÀ SỮA/, 'cups', '#f0cdd6', '', 'table@4 cups@5,23'], [/NƯỚC MÍA/, 'cane', '#d5e3b0', '', 'cane@2 chairp@42'],
+  [/CƠM/, 'plates', '#eccf9c', '', 'table@4 plates@3,23'], [/PHỞ|BÚN/, 'pot', '#eccf9c', '', 'table@0 pot@1,23 chairp@44'], [/TRÁI CÂY/, 'fruit', '#e6d6ad', '', 'fruit@2 fruit@2,19'],
+  [/THUỐC/, 'thuoc', '#e9f2ec', '', ''], [/THỜI TRANG/, 'aotreo', '#ecd0dc', 'aotreo@2,14 aoblouse@22,14 aotreo@40,14', ''], [/PHOTO/, 'printer', '#d6dce4', 'posterm@4,26', 'table@4 printer@11,23'], [/SÁCH/, 'sach', '#ead9b8', '', 'sach'], [/CÂY/, 'flowerb', '#cfdcb8', '', 'bigplant@0 flower@28'], [/./, 'boxes', '#e9c795', '', 'taphoa'],
+];
+const ngheCua = (b: string) => NGHE.find((n) => n[0].test(b))!;
+/** Cột đèn xoay trước tiệm hớt tóc */
+const cotToc = (x: Cx, a: number, b: number) => { R(x, a, b - 3, 10, 3, 'I'); box(x, a + 1, b - 30, 8, 27, 'W'); for (let k = 0; k < 5; k++) for (let i = 0; i < 6; i++) { const y = b - 28 + k * 5 + (i >> 1); if (y < b - 5) R(x, a + 2 + i, y, 1, 2, k % 2 ? 'B' : 'R'); } round(x, a, b - 36, 10, 7, 'q'); };
+/** Hình lớn vẽ giữa bảng trên cửa cuốn, đóng cửa vẫn biết tiệm gì. a b là tâm và chân hình */
+function hinhChinh(x: Cx, k: string, a: number, b: number) {
+  if (k === 'sach') for (let j = 0; j < 2; j++) { for (let i = 0; i < 6; i++) box(x, a - 18 + i * 6, b - 13 - j * 15, 6, 12 - ((i + j) % 2) * 2, 'RBYGPO'[(i + j * 2) % 6]); R(x, a - 20, b - 1 - j * 15, 40, 2, 'n'); } else if (k === 'toc') { box(x, a - 14, b - 20, 20, 9, 's'); for (let i = 0; i < 6; i++) R(x, a - 12 + i * 3, b - 12, 1, 6, 'I'); cotToc(x, a + 8, b + 4); } else if (k === 'thuoc') { R(x, a - 4, b - 24, 9, 23, 'I'); R(x, a - 11, b - 17, 23, 9, 'I'); R(x, a - 3, b - 23, 7, 21, 'G'); R(x, a - 10, b - 16, 21, 7, 'G'); } else if (k === 'bulb') { round(x, a - 8, b - 26, 17, 17, 'Y'); box(x, a - 4, b - 10, 9, 8, 's'); R(x, a - 2, b - 7, 5, 1, 'I'); } else if (k === 'ong') for (let i = 0; i < 3; i++) { box(x, a - 20 + i * 4, b - 8 - i * 8, 34, 6, 'sBq'[i]); box(x, a + 12 + i * 4, b - 9 - i * 8, 5, 8, 'q'); }
+  else { const c = spr(k); if (c) put(x, k, Math.round(a - c.width / 2), b); } }
+/** Bên trong tiệm khi mở cửa. a b là góc trên trái, w h là lòng tiệm. Chừa bên phải cho chủ tiệm đứng */
+function long(x: Cx, bang: string, a: number, b: number, w: number, h: number) {
+  const [, k, tuong, treo, dat] = ngheCua(bang), y = b + h - 1; box(x, a, b, w, h, tuong); R(x, a + 1, y - 9, w - 2, 9, '#a9826a'); R(x, a + 1, y - 10, w - 2, 1, 'I'); x.save(); x.beginPath(); x.rect(a + 1, b + 1, w - 2, h - 2); x.clip();
+  if (k === 'toc') { for (const q of [5, 33]) { box(x, a + q, y - 41, 20, 22, 'n'); R(x, a + q + 2, y - 39, 16, 18, '#9fd6de'); line(x, a + q + 5, y - 26, a + q + 12, y - 35, 'W'); box(x, a + q + 2, y - 20, 16, 11, 'R'); R(x, a + q + 4, y - 18, 12, 2, 'P'); box(x, a + q, y - 11, 20, 5, 'R'); R(x, a + q + 8, y - 6, 4, 4, 's'); R(x, a + q + 4, y - 3, 12, 3, 'I'); } }
+  else if (k === 'thuoc') { for (let j = 0; j < 2; j++) { for (let i = 0; i * 7 < w - 14; i++) box(x, a + 4 + i * 7, y - 40 + j * 11, 6, 8, 'WGcWRW'[(i + j * 2) % 6]); R(x, a + 2, y - 32 + j * 11, w - 4, 2, 'q'); } box(x, a + 3, y - 17, 42, 17, 'W'); R(x, a + 21, y - 14, 4, 11, 'G'); R(x, a + 17, y - 10, 12, 4, 'G'); }
+  else if (k === 'bulb') for (let i = 0; i < 4; i++) { R(x, a + 9 + i * 13, b, 1, 13 + (i % 2) * 4, 'I'); round(x, a + 5 + i * 13, b + 12 + (i % 2) * 4, 9, 9, i % 2 ? 'W' : 'Y'); } else if (k === 'ong') for (let i = 0; i < 7; i++) box(x, a + 4 + i * 4, y - 40 + (i % 3) * 4, 4, 40 - (i % 3) * 4, 'sBqO'[i % 4]);
+  if (dat === 'taphoa' || dat === 'sach') { const sach = dat === 'sach'; for (let j = 0; j < (sach ? 3 : 2); j++) { const r = sach ? 4 : 8; for (let i = 0; i * r < w - 12; i++) { const c = sach ? 8 + (i * 7 + j) % 3 : 9; box(x, a + 4 + i * r, y - 31 + j * 13 - c, r - (sach ? 0 : 1), c, 'RYGBPcO'[(i + j * 3) % 7]); } R(x, a + 2, y - 31 + j * 13, w - 4, 2, 'n'); } if (!sach) { box(x, a + 4, y - 14, 36, 14, 'n'); for (let i = 0; i < 4; i++) round(x, a + 6 + i * 8, y - 20, 8, 8, 'GRYO'[i]); } }
+  else for (const m of `${treo} ${dat}`.split(' ')) if (m) { const [q, v] = m.split('@'), [p, c = 0] = v.split(',').map(Number); put(x, q, a + 2 + p, y - c); }
+  x.restore(); }
 /** Mặt tiền tầng trệt: tiệm mở có mái hiên và hàng bên trong, tiệm đóng kéo cửa cuốn, nhà ở thì cửa gỗ và cửa sổ */
 function matTien(x: Cx, a: number, b: number, w: number, h: number, t: Tiem | null, mo: boolean, s: number) {
   if (!t) { box(x, a + 6, b - 46, 24, 46, CUA[s % 5]); R(x, a + 10, b - 41, 16, 14, 'c'); R(x, a + 25, b - 22, 2, 4, 'Y'); if (w > 66) { box(x, a + 40, b - 42, w - 50, 24, 'c'); for (let k = a + 44; k < a + w - 12; k += 6) R(x, k, b - 41, 1, 22, 'q'); if (s % 2) { box(x, a + 42, b - 14, w - 54, 8, 'n'); for (let k = 0; k * 9 < w - 58; k++) round(x, a + 42 + k * 9, b - 20, 9, 8, k % 3 ? 'g' : 'P'); } } return; }
-  if (mo) { long(x, t.k, a, b - h, w, h); for (let k = 0; k * 8 < w + 4; k++) { const q = Math.min(8, w + 4 - k * 8); R(x, a - 2 + k * 8, b - h - 1, q, 8, k % 2 ? '#fff5d9' : CUA[s % 5]); } R(x, a - 2, b - h + 7, w + 4, 1, 'I'); }
-  else { box(x, a, b - h, w, h, '#a9b7bd'); for (let k = 0; k * 5 < h - 5; k++) { R(x, a + 1, b - h + 4 + k * 5, w - 2, 1, '#7f8f98'); R(x, a + 1, b - h + 5 + k * 5, w - 2, 1, '#c5d0d3'); } R(x, a + w / 2 - 4, b - 6, 8, 2, 'I'); }
+  const K = ngheCua(t.b)[1]; if (mo) { long(x, t.b, a, b - h, w, h); for (let k = 0; k * 8 < w + 4; k++) { const q = Math.min(8, w + 4 - k * 8); R(x, a - 2 + k * 8, b - h - 1, q, 8, k % 2 ? '#fff5d9' : CUA[s % 5]); } R(x, a - 2, b - h + 7, w + 4, 1, 'I'); }
+  else { box(x, a, b - h, w, h, '#a9b7bd'); for (let k = 0; k * 5 < h - 5; k++) { R(x, a + 1, b - h + 4 + k * 5, w - 2, 1, '#7f8f98'); R(x, a + 1, b - h + 5 + k * 5, w - 2, 1, '#c5d0d3'); } R(x, a + w / 2 - 4, b - 4, 8, 2, 'I'); const q = K === 'vong' ? 72 : 52, m = Math.min(w - 8, q), L = Math.round(a + (w - m) / 2); box(x, L, b - h + 4, m, h - 10, '#fff5d9'); x.save(); x.beginPath(); x.rect(L + 1, b - h + 5, m - 2, h - 12); x.clip(); hinhChinh(x, K, Math.round(a + w / 2), b - 9 - Math.max(0, Math.round((h - 14 - (spr(K)?.height ?? 28)) / 2))); x.restore(); }
+  if (K === 'toc') cotToc(x, a - 4, b);
   box(x, a - 3, b - h - 16, w + 6, 16, CUA[(s + 2) % 5]); chu(x, t.b, a + w / 2, b - h - 4.5, 9.5, '#fff5d9', w); }
 /** Nhà cấp bốn mái tôn. i là số riêng của từng căn nên không căn nào giống căn nào */
 const capBon = (khu: Khu, i: number, T: Tiem | null, mo: boolean): Cv => cat(`c4${khu}${i}${T?.id}${mo}`, () => { const s = (k: string, m: number) => hash('c4', khu, i, k) % m, w = 112 + s('w', 3) * 14, [c, x] = mk(w, 104), t = TUONG[(i * 3) % 7], mai = ['#9aa8b0', '#b0705c', '#7f9aa3'][i % 3];
@@ -61,7 +76,7 @@ export interface NhaPho { c: Cv; m?: Cv; x: number; t?: Tiem }
 /** Dãy nhà hai bên. Mỗi tiệm chỉ có một chỗ trong cả khu, còn lại là nhà ở. bo = những khoảng ngang đang có công trình của cốt truyện nên để trống */
 export function dayPho(khu: Khu, bw: number, hat: number, bo: [number, number][]): { L: NhaPho[]; C: [string, number][] } {
   const o: NhaPho[] = [], C: [string, number][] = [], hang = TIEM[khu].map((t, i) => [hash('cho', khu, hat, i), t] as const).sort((a, b) => a[0] - b[0]).map((x) => x[1]), K = khu === 'khucn' ? ['chuoi'] : khu === 'matien' ? ['khe'] : ['xoai', 'khe', 'chuoi', 'hoagiay'];
-  const dat = [-1, 1].map((ben) => ({ ben, a: ben < 0 ? -168 : bw + 196, i: 0 }));
+  const dat = [-1, 1].map((ben) => ({ ben, a: ben < 0 ? -292 : bw + 196, i: 0 }));
   for (let v = 0; v < 14; v++) for (const D of dat) { const { ben, a } = D; if (Math.abs(a) >= 1500 + (ben > 0 ? bw : 0)) continue; const i = D.i++, n = i * 2 + (ben > 0 ? 1 : 0), q = hash('pho', khu, hat, ben, i) % 100, rong = i % 3 === 2, dacBiet = khu === 'khucn' && i % 3 === 2 ? nhaXuong(n >> 1) : khu === 'daihoc' && ben > 0 && i === 1 ? giangDuong() : (khu === 'dat' ? i % 3 === 1 : khu === 'hem' && i % 5 === 4) ? tuongRao(n) : null;
     const thap = khu === 'dat' || (khu === 'tro' ? q < 65 : khu !== 'matien' && q < 30), ve = (t: Tiem | null, mo: boolean) => (thap ? capBon(khu, n, t, mo) : nhaOng(khu, n, t, mo)), W = (dacBiet ?? ve(null, false)).width, l = ben < 0 ? a - W : a, bi = bo.some(([p, r]) => l < r && l + W > p);
     if (!bi) { const t = dacBiet || i % 4 === 3 ? undefined : hang.shift(); o.push(dacBiet ? { c: dacBiet, x: l } : { c: ve(t ?? null, false), x: l, ...(t ? { t, m: ve(t, true) } : {}) }); }
@@ -76,7 +91,7 @@ export function dayDien(x: Cx, bw: number, vx: number, vX: number) {
 /* ---------- SÂN ---------- */
 /** Đồ lặt vặt đứng hẳn ngoài sân, không che chân tường và người trong phòng. ban = khoảng đang có quầy hay đồ trang trí. Mỗi mùa trong tháng đổi vài món. */
 export function doSan(hat: number, tuan: number, bw: number, ban: [number, number][]): { k: string; x: number; y: number }[] {
-  const K = ['chaukieng', 'ghenhua1', 'xo', 'chaukieng', 'barrel', 'broom', 'ghenhua1', 'thungdo'], o: { k: string; x: number; y: number }[] = []; for (let a = 74, i = 0; a < bw - 40; a += 52, i++) { const c = hash('san', hat, i) % 3 ? hash('san', hat, i, 'k') : hash('san', hat, i, tuan); if (c % 5 < 2) continue; const k = K[c % K.length], w = spr(k)?.width ?? 20, x = a + (c % 18); if (ban.some(([p, q]) => x < q && x + w > p)) continue; o.push({ k, x, y: (spr(k)?.height ?? 24) + 2 + (c % 3) }); } return o;
+  const K = ['chaukieng', 'chaukieng', 'ghenhua1'], o: { k: string; x: number; y: number }[] = []; for (let a = 206, i = 0; a < bw - 40; a += 96, i++) { const c = hash('san', hat, i) % 3 ? hash('san', hat, i, 'k') : hash('san', hat, i, tuan); if (c % 5 < 2) continue; const k = K[c % K.length], w = spr(k)?.width ?? 20, x = a + (c % 18); if (ban.some(([p, q]) => x < q && x + w > p)) continue; o.push({ k, x, y: (spr(k)?.height ?? 24) + 2 + (c % 3) }); } return o;
 }
 /** Đàn chim bay ngang, chỉ ban ngày */
 export function chim(x: Cx, t: number, W: number, y0: number) { const D = 46, i = Math.floor(t / D), k = (t % D) / D; if (hash('chim', i) % 3 === 0) return; const n = 3 + (hash('chim', i, 'n') % 4), d = hash('chim', i, 'd') % 2 ? 1 : -1, X = d > 0 ? -60 + k * (W + 160) : W + 60 - k * (W + 160), Y = y0 + 26 + (hash('chim', i, 'y') % 70); x.fillStyle = '#4b5568'; for (let j = 0; j < n; j++) { const a = Math.round(X - d * Math.abs(j - n / 2) * 13), b = Math.round(Y + j * 7), u = Math.floor(t * 6 + j) % 2 ? -2 : 1; x.fillRect(a, b, 3, 2); x.fillRect(a - 4, b + u, 4, 2); x.fillRect(a + 3, b + u, 4, 2); } }

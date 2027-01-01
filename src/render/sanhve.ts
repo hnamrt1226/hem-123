@@ -64,16 +64,16 @@ export function veSanh(x: Cx, g: Game, bw: number, t: number, dung: Set<string>,
 export interface Luot { k: string; T: number; U: number; N: number; P: [number, number][]; L: Look; pid: string; act: string; ngoi: boolean; sac: boolean }
 const LEAD = 96, RA = 9;
 const dai = (P: [number, number][]) => P.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - P[i][0], p[1] - P[i][1]), 0);
-/** mỗi món đứng dùng bao nhiêu nhịp, đủ lâu để nhìn thấy */
-const LAU: Record<string, number> = { dvghe: 60, maygiat: 54, dvgap: 46, dvmi: 28, dvnuoc: 28, dvsac: 40 };
+/** Mỗi món đứng dùng bao nhiêu nhịp ở tốc độ thường, đủ lâu để nhìn thấy. Chạy nhanh thì đứng ngắn lại để thấy người ra vào liên tục */
+const LAU: Record<string, number> = { dvghe: 44, maygiat: 36, dvgap: 34, dvmi: 22, dvnuoc: 20, dvsac: 32 }, NGAN = (toc: number) => (toc >= 4 ? .35 : toc >= 2 ? .55 : 1);
 const MAYGIAT = CHAINS.find((q) => q.ids[0] === 'maygiat')!.ids, GIOGIAT = '000000233322211122445542'.split('').map(Number);
 /** Lượt giặt mỗi nhịp: tiền máy giặt tính theo tháng nên lượt này chỉ để thấy người ở xuống giặt */
 const giatP = (g: Game, h: number) => { const n = rank(g, MAYGIAT); return n && !dangNgap(g) ? (Math.min([0, 7, 11, 16][n], 2 + residents(g) * .3) * GIOGIAT[Math.floor(h)]) / (GIOGIAT.reduce((a, b) => a + b, 0) * 6) : 0; };
 /** Xem trước ai sắp tới dùng món nào. Dùng đúng phép tính của lõi nên khách tới nơi, dùng xong là tiền vào. */
 export class KhachDung {
-  L: Luot[] = []; private sig = ''; private den = -1; private gio = new Map<string, number>();
-  cap(g: Game, bw: number, stallX: (s: string) => number, nha: { id: string; u: string; L: Look; ok: boolean }[]) {
-    const mo = DV.map((d) => dvLv(g, d.id)).join('') + g.stalls.filter((s) => s.st === 'active').map((s) => s.id + s.ng).join() + g.b.roof.map((r) => r.id).join() + g.b.floors + rank(g, MAYGIAT) + dangNgap(g), s = g.id + mo + residents(g) + '|' + '|' + g.foot, now = g.tick;
+  L: Luot[] = []; private sig = ''; private den = -1; private gio = new Map<string, number>(); private ngan = 1;
+  cap(g: Game, bw: number, stallX: (s: string) => number, nha: { id: string; u: string; L: Look; ok: boolean }[], toc = 1) {
+    if (toc) this.ngan = NGAN(toc); const mo = DV.map((d) => dvLv(g, d.id)).join('') + g.stalls.filter((s) => s.st === 'active').map((s) => s.id + s.ng).join() + g.b.roof.map((r) => r.id).join() + g.b.floors + rank(g, MAYGIAT) + dangNgap(g), s = g.id + mo + residents(g) + '|' + this.ngan + '|' + g.foot, now = g.tick;
     if (s !== this.sig || this.den < now || this.den > now + LEAD) { this.sig = s; this.gio.clear(); this.L = this.L.filter((v) => v.T <= now && v.T > now - RA || v.T - v.U - v.N <= now && v.T > now && this.con(g, v.k)); this.den = now; }
     while (this.den < now + LEAD) { this.den++; this.nhip(g, this.den, bw, stallX, nha); } this.L = this.L.filter((v) => v.T + RA > now);
   }
@@ -86,7 +86,7 @@ export class KhachDung {
   }
   private them(g: Game, k: string, T: number, bw: number, X: number, Y: number, act: string, nha: { id: string; L: Look; ok: boolean }[], tu: 'cong' | 'phai' | 'duong' | 'thang', ngoi: boolean, y0 = -9, lan = 0) {
     if (this.L.some((v) => v.k === k && v.T === T && (!lan || v.P[v.P.length - 1][0] === X))) return; const r = rnd(g.seed, 'ai', k, T, lan), ban = new Set(this.L.map((v) => v.pid)), C = nha.filter((a) => a.ok && !ban.has(a.id)), a = (k === 'maygiat' || r < .8) && C.length ? C[hash('ai', k, T, lan) % C.length] : null, so = hash('kh', k, T, lan) % 900;
-    if (k === 'maygiat' && !a) return; const nghi = LAU[k] ?? 20, truoc = Math.min(k === 'dvmi' || k === 'dvnuoc' ? 1 : 3, this.L.filter((v) => v.k === k && v.T > T - nghi && v.T < T).length), x = X + (ngoi ? (truoc ? 34 * truoc : 0) : (tu === 'duong' ? 0 : 16) + truoc * (k === 'maygiat' ? 24 : 17));
+    if (k === 'maygiat' && !a) return; const nghi = Math.round((LAU[k] ?? 18) * this.ngan), truoc = Math.min(k === 'dvmi' || k === 'dvnuoc' ? 1 : 3, this.L.filter((v) => v.k === k && v.T > T - nghi && v.T < T).length), x = X + (ngoi ? (truoc ? 34 * truoc : 0) : (tu === 'duong' ? 0 : 16) + truoc * (k === 'maygiat' ? 24 : 17));
     const ben = tu === 'phai' || (tu === 'duong' && (X > bw || so % 2)) ? 1 : 0, P: [number, number][] = a || tu === 'thang' ? [[28, y0], ...(tu === 'duong' ? [[74, -3], [96, 40]] as [number, number][] : []), [x, Y]] : tu === 'duong' ? [[ben ? bw + 190 : -170, 74], [x + (ben ? 20 : -20), 66], [x, Y]] : ben ? [[bw + 120, 46], [bw - 14, 40], [bw - 34, -2], [x, Y]] : [[-170, 50], [58, 46], [100, -2], [x, Y]];
     // đi quá xa thì hiện ra ở giữa đường, để ai cũng tới kịp
     let bo = dai(P) - 230; while (bo > 1 && P.length > 2 && Math.hypot(P[1][0] - P[0][0], P[1][1] - P[0][1]) <= bo) { bo -= Math.hypot(P[1][0] - P[0][0], P[1][1] - P[0][1]); P.shift(); }

@@ -5,7 +5,7 @@ import { hongSat } from './hong';
 import { songGia, songSat } from './song';
 import type { Attr, Attrs, Game, HH, RoomCon, Unit } from './types';
 import { ATTRS, CTX, HABIT, TASTE } from '../content/people';
-import { DEC, FAC, FINISH, FLOOR, ROOF, SHOP, SIGNSPOT, SLOT, slotsOf, SYSM, theoRong, TPL, FACV, INC, SYSV } from '../content/house';
+import { GAC, DEC, FAC, FINISH, FLOOR, ROOF, SHOP, SIGNSPOT, SLOT, slotsOf, SYSM, theoRong, TPL, FACV, INC, SYSV } from '../content/house';
 import { clamp } from './rng';
 import { today } from './money';
 import { addMonths, firstOf } from './cal';
@@ -99,9 +99,9 @@ export function fit(a: Attrs, taste: string) { const w = TASTE[taste].w; let s =
 export function finish(u: Unit) { const L = slotsOf(u.k); let s = 0; for (const x of L) { const t = u.fin[x.id]; if (t && !t.b) s += t.t * (1 - t.w / 400); } return Math.min(11, Math.round((s / (L.length * 5)) * 11)); }
 export const finName = (u: Unit) => FINISH[finish(u)];
 export const tierValue = (u: Unit) => slotsOf(u.k).reduce((s, x) => { const f = u.fin[x.id]; return s + (f?.t ? x.t[f.t - 1].v * theoRong(x.id, u.w) * (f.b ? .3 : 1 - f.w / 500) : 0); }, 0);
-/** Gác lửng: thêm chỗ ngủ trên cao, ở thêm được một người, giá thuê tăng 15 tới 25% tuỳ giường */
-export const gacTang = (u: Unit) => .15 + .025 * (Math.max(1, u.fin.bed?.t ?? 1) - 1);
-export const capO = (u: Unit) => (TPL[u.k]?.cap ?? 0) + (u.gac ? 1 : 0), dienTich = (u: Unit) => (u.k === 'canho' ? 42 : u.gac ? 28 : 20);
+/** Gác lửng: thêm chỗ ngủ trên cao, ở thêm được một người, giá thuê tăng 15 tới 50% tuỳ bậc */
+export const gacTang = (u: Unit) => (u.gac ? GAC[u.gac - 1].tang : 0);
+export const capO = (u: Unit) => (TPL[u.k]?.cap ?? 0) + (u.gac ? 1 : 0), dienTich = (u: Unit) => (u.k === 'canho' ? 42 : u.gac ? GAC[u.gac - 1].m2 : 20);
 /** Phòng thường chưa có gác, hai người trở lên thấy chật */
 export const thieuGac = (u: Unit) => u.k === 'tro' && !u.gac;
 export const segment = (u: Unit): 'dan' | 'cap' | 'ghep' => (tierValue(u) > (u.k === 'canho' ? 5.5e6 : 2.6e6) ? 'cap' : u.k === 'canho' ? 'ghep' : 'dan');
@@ -113,7 +113,7 @@ export const market = (g: Game, u: Unit) => Math.round(marketRaw(g, u) / 50_000)
 export function marketRaw(g: Game, u: Unit): number {
   const t = TPL[u.k]; if (!t) return 0; const a = attrs(g, u); let own = 0, n = 0; for (const s of slotsOf(u.k)) { const f = u.fin[s.id]; if (f?.t) for (const x in s.t[f.t - 1].fx) own += s.t[f.t - 1].fx[x as Attr]!; } for (const k of ATTRS) n += a[k];
   const place = clamp((n - own) / ATTRS.length - 30, -14, 30); // phần cộng thêm nhờ vị trí và tiện ích chung
-  return (t.rent + tierValue(u) + commonValue(g, u)) * CTX[g.ctx].price * (1 + place * .011) * songGia(g, u) * (u.gac ? 1 + gacTang(u) : 1);
+  return (t.rent + tierValue(u) + commonValue(g, u)) * CTX[g.ctx].price * (1 + place * .011) * songGia(g, u) * (1 + gacTang(u));
 }
 /** Tính thử với hạng mục khác mà không đụng vào phòng thật */
 export function withFin<T>(u: Unit, fin: Unit['fin'], fn: () => T): T { const old = u.fin; u.fin = fin; bust(); try { return fn(); } finally { u.fin = old; bust(); } }
@@ -122,22 +122,31 @@ export function interest(g: Game, u: Unit, price = market(g, u)) { const m = mar
 export const interestName = (x: number) => (x > 1.5 ? 'Rất cao' : x > 1.05 ? 'Cao' : x > .65 ? 'Trung bình' : x > .35 ? 'Thấp' : 'Rất thấp');
 /** Ghìm từng lý do: lệch ít thì tính gần đủ, lệch nhiều thì chậm dần, không lý do nào một mình cộng hay trừ quá 12 điểm */
 const ghim = (x: number) => (x < 0 ? -12 * (1 - Math.exp(x / 12)) : 12 * (1 - Math.exp(-x / 12)));
+/** Lời khen cộng tối đa chừng này, lời chê trừ tối đa chừng này, tính từ mức thường 60 */
+const THUOC = 40;
+const HANG = ['hang1', 'hang2', 'hang3', 'hang4'];
+/** Khu nhận hàng từng bậc cộng mấy điểm hài lòng. Sức chứa chỉ để vẽ, không giới hạn gì. */
+export const HANGSAT = [0, 1, 2, 3.5, 5];
 /** Độ hài lòng đích và ba lý do nổi bật */
 export function mood(g: Game, h: HH, c: RoomCon) {
   const u = U(g, c.u)!, a = attrs(g, u), d = today(g), rent = rentNow(g, c), m = market(g, u); const why: [number, string][] = [], parts: [string, number][] = [];
   let s = 60.2 - Math.min(7, (d - h.since) / 110); const w = TASTE[h.taste].w; let wn = 0; for (const k in w) wn += w[k as Attr]!; parts.push(['quen', -Math.min(7, (d - h.since) / 110)]);
   for (const k in w) { const v = a[k as Attr]; const q = ghim((.82 * w[k as Attr]! * (v - 60)) / wn); s += q; parts.push([(v < 60 ? '' : '+') + k, q]); if (v < 34) why.push([(v - 40) * w[k as Attr]!, k]); else if (v > 64) why.push([(v - 60) * w[k as Attr]! * .6, '+' + k]); }
-  const pr = clamp(((m - rent) / m) * 60, -15, 14); s += pr; parts.push([pr < 0 ? 'gia' : '+gia', pr]); if (pr < -8) why.push([pr * 4, 'gia']); if (pr > 8) why.push([pr * 3, '+gia']);
+  const pr = clamp(((m - rent) / m) * 60, -14, 10); s += pr; parts.push([pr < 0 ? 'gia' : '+gia', pr]); if (pr < -8) why.push([pr * 4, 'gia']); if (pr > 8) why.push([pr * 3, '+gia']);
   for (const x of h.mods) if (x.until > d) { const n = (x.a > 0 ? '+' : '') + '~' + x.why, o = parts.find((q) => q[0] === n); if (o) o[1] += x.a; else parts.push([n, x.a]); if (Math.abs(x.a) >= 5) why.push([x.a * 5, (x.a > 0 ? '+' : '') + '~' + x.why]); }
-  for (const p of parts) if (p[0].includes('~')) { p[1] = clamp(p[1], -14, 18); s += p[1]; }
+  // chuyện trong hẻm: mỗi chuyện tối đa 12, cộng hết lại khen hay chê cũng không quá 14
+  { const L = parts.filter((p) => p[0].includes('~')); for (const p of L) p[1] = clamp(p[1], -12, 12); for (const dau of [1, -1]) { const N = L.filter((p) => p[1] * dau > 0), t = N.reduce((q, p) => q + p[1] * dau, 0); if (t > 14) for (const p of N) p[1] *= 14 / t; } for (const p of L) s += p[1]; }
   const bi = bienSat(g, h), ho = hongSat(g, h); if (bi) { s += bi; parts.push([bi < 0 ? 'bien' : '+bien', bi]); if (Math.abs(bi) > 3) why.push([bi * 5, bi < 0 ? 'bien' : '+bien']); } if (ho) { s += ho; parts.push(['hong', ho]); why.push([ho * 6, 'hong']); }
   for (const [k, v] of songSat(g, h)) { s += v; parts.push([(v < 0 ? 'd_' : '+d_') + k, v]); if (Math.abs(v) >= 2) why.push([v * 6, (v < 0 ? 'd_' : '+d_') + k]); }
   if (g.pol.dienCao || d - (g.flags.dienD ?? -99) < 30) { s -= 5; parts.push(['dien', -5]); why.push([-24, 'dien']); }
   if (coNv(g, 'don')) { s += 5; parts.push(['+~nhà sạch, có người lau dọn', 5]); }
   const px = phiSat(g, h); if (px) { s += px; parts.push([px > 0 ? '+~gửi xe miễn phí' : 'phixe', px]); if (px < -2) why.push([px * 5, 'phixe']); }
+  const nh = HANGSAT[rank(g, HANG)] * (h.taste === 'nhieudo' || h.mem.length > 2 ? 1.5 : 1); if (nh) { s += nh; parts.push(['+~chỗ nhận hàng tiện', nh]); }
   const fr = Object.values(h.rel).reduce((q, v) => q + (v > 40 ? 2 : v < -20 ? -2 : 0), 0); s += clamp(fr, -8, 9); parts.push([fr < 0 ? 'ghet' : '+than', clamp(fr, -8, 9)]);
-  if (h.mem.length > 1 && u.gac) { s += 4; parts.push(['+~có gác rộng rãi', 4]); } if (h.mem.length > capO(u)) { s -= 9; parts.push(['chat', -9]); why.push([-60, 'chat']); } if (h.pet && !g.pol.pet) { s -= 7; parts.push(['thu', -7]); why.push([-50, 'thu']); }
-  return { s: clamp(s), parts, why: why.sort((x, y) => Math.abs(y[0]) - Math.abs(x[0])).slice(0, 3).map((x) => x[1]) };
+  { const q = !u.gac ? 0 : h.mem.length > 1 ? 3 + u.gac : u.gac - 1; if (q) { s += q; parts.push(['+~có gác rộng rãi', q]); } } if (h.mem.length > capO(u)) { s -= 9; parts.push(['chat', -9]); why.push([-60, 'chat']); } if (h.pet && !g.pol.pet) { s -= 7; parts.push(['thu', -7]); why.push([-50, 'thu']); }
+  // khen và chê ghìm chung một thước: càng nhiều lý do cùng phía thì mỗi lý do càng nhẹ, nên điểm không dồn về 0 hay 100
+  for (const dau of [1, -1]) { const N = parts.filter((p) => p[1] * dau > 0), t = N.reduce((q, p) => q + p[1] * dau, 0); if (t > 0) { const k = (THUOC * (1 - Math.exp(-t / THUOC))) / t; for (const p of N) p[1] *= k; } }
+  s = 60 + parts.reduce((q, p) => q + p[1], 0); return { s: clamp(s), parts, why: why.sort((x, y) => Math.abs(y[0]) - Math.abs(x[0])).slice(0, 3).map((x) => x[1]) };
 }
 /** Tháng này điểm hài lòng thay đổi ra sao: đầu tháng, bây giờ, dự kiến cuối tháng, và từng lý do. Mức thường là 60, cộng trừ các lý do ra mức khách đang tiến tới. */
 export function satMonth(g: Game, h: HH, c: RoomCon) {

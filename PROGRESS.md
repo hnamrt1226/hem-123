@@ -129,3 +129,12 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - Trang trí sảnh ba bậc (`sanhdep`), đổi tường, sàn, đèn, ghế (`KIEU` trong `src/render/sanhve.ts`), song song với máy ở sảnh.
 - Mọi món nâng cấp đều có hình cố định trong cảnh (`src/render/nangcap.ts`): cổng năm bậc bên trái nhà, mái ba bậc, bình chữa cháy, báo khói, vòi phun, hành lang, sổ thu tiền, ô sân. Biển quảng cáo bậc 1 tới 4 gác trên cổng.
 - Kiểm tra phòng cháy (`src/core/chay.ts`): nhà từ 2 tầng chưa có `pccc`, sau 45 ngày đầu, mỗi tháng 10% cộng 2% mỗi tầng bị công an phạt 1 tr cộng 0,5 tr mỗi tầng, lần sau nặng hơn (tối đa gấp đôi), hai lần cách nhau ít nhất 90 ngày.
+- Nhà hàng xóm: mỗi nghề một hình bên trong và một bảng trên cửa cuốn (`NGHE` trong `src/render/canh.ts`, dò theo chữ trên bảng hiệu). Cổng dời ra x = -242 nên sân phơi, cống, chốt bảo vệ đều nằm trong sân nhà mình.
+- Khách hỏi thuê (`src/core/hoithue.ts`): đếm số người hỏi theo tháng (`flags.hoi<tháng>`), ước chừng mỗi tháng, đăng quảng cáo khoảng 10% tiền một phòng thì có thêm 1 tới 2 khách trong vài ngày, mỗi lần cách 7 ngày. Khách đợi tới hết tháng (`hanKhach`, tới trong 3 ngày cuối thì đợi hết tháng sau), hết phòng trống thì đi.
+- Bỏ hẳn Tin quanh đây (`g.news`). Nhóm hẻm có câu vu vơ mỗi ngày (`src/core/nhom.ts`, `src/content/nhom.ts`), tin mới nằm trên.
+- Khu nhận hàng bốn bậc (`hang1` tới `hang4`, chứa 10, 18, 25, 36 gói, chưa có kệ thì 6; số này chỉ để vẽ, bậc càng cao cả nhà càng hài lòng, `HANGSAT`), hàng gom về một góc sân, nhiều ít theo giờ, theo ngày, ngày trùng tháng thì đầy hơn. Bỏ đồ lặt vặt rải ngoài sân.
+- Chạy ×2, ×3 thì khách dùng tiện ích đứng ngắn lại (`NGAN` trong `src/render/sanhve.ts`).
+- Điểm hài lòng (`mood` trong `src/core/home.ts`): mức thường 60, khen và chê ghìm chung một thước 40 điểm (`THUOC`), giá rẻ cộng tối đa 10, chuyện trong hẻm cộng hoặc trừ tối đa 14. Đo 5 ván: nhà trống trơn giữa khoảng 47, nâng đủ khoảng 79. Uy tín đích tính lại là (trung bình - 15) x 1,2.
+- Danh sách khách hỏi hiện luôn kiểu khách, số người, phòng muốn hỏi và túi tiền.
+- Bỏ hẳn Đổi công dụng phòng. Khung trống (và phòng tiện ích, mặt bằng của ván cũ) chỉ còn nút Làm phòng trọ ở đây (`lamPhong`). Hai lời hứa mở phòng trong truyện đổi sang món còn mua được.
+- Gác lửng nằm trong bảng Nâng cấp phòng, năm bậc (`GAC` trong `src/content/house.ts`): 9, 14, 20, 28, 38 triệu, giá thuê tăng 15, 23, 31, 40, 50%. Ván cũ có gác thì tự xếp bậc 1 tới 3 theo giường, giá phòng không tụt.

@@ -66,7 +66,7 @@ Hai người giờ lên cùng lúc. Lý do vẫn là tưới cây, dù trời đ
 =ban|Hai cái ghế, một khoảng trống|rel.A.B+10
 Họ là bạn, kiểu bạn biết người kia uống mấy muỗng đường. Vậy cũng là nhiều.
 
-# maygiat|Trận chiến máy giặt|kt|fac:giat hh>=5|A:any;B:any
+# maygiat|Trận chiến máy giặt|kt|sys:maygiat hh>=5|A:any;B:any
 @a|0
 A: Sáng thứ Bảy nào {B} cũng để đồ trong máy từ tối thứ Sáu. Đó là giữ chỗ, đâu phải giặt.
 B: Đồ em ngâm. Ngâm mười một tiếng là bí quyết.

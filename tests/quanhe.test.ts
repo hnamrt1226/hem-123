@@ -27,7 +27,7 @@ it('ba năm: quan hệ đúng luật, lưu rồi mở lại không đổi, dọn
 }, 60000);
 
 it('điểm hài lòng tháng này: các lý do cộng lại đúng bằng mức khách tiến tới', () => {
-  const g = play(42, 'xay', 1).g; for (const h of living(g)) { const c = conH(g, h.id)!, M = mood(g, h, c), sum = 60.2 + M.parts.reduce((s, x) => s + x[1], 0); if (M.s > 0 && M.s < 100) expect(Math.abs(sum - M.s)).toBeLessThan(.01); const m = satMonth(g, h, c); expect(m.d).toBe(m.end - m.from); expect(m.up.every((x) => x[1] > 0) && m.down.every((x) => x[1] < 0)).toBe(true); }
+  const g = play(42, 'xay', 1).g; for (const h of living(g)) { const c = conH(g, h.id)!, M = mood(g, h, c), sum = 60 + M.parts.reduce((s, x) => s + x[1], 0); if (M.s > 0 && M.s < 100) expect(Math.abs(sum - M.s)).toBeLessThan(.01); const m = satMonth(g, h, c); expect(m.d).toBe(m.end - m.from); expect(m.up.every((x) => x[1] > 0) && m.down.every((x) => x[1] < 0)).toBe(true); }
 }, 60000);
 it('bản lưu cũ chưa có quan hệ vẫn mở được, đôi đang yêu không bị mất', () => {
   const g = play(7, 'hien', 1).g, L = living(g).filter((h) => g.people[h.mem[0]].age !== 'kid'); for (const h of L) { h.rel = {}; h.s0 = undefined; } g.soc = undefined; const [a, b] = L; a.rel[b.id] = b.rel[a.id] = 80; a.tags.push('yeu:' + b.id); b.tags.push('yeu:' + a.id);
