@@ -8,7 +8,7 @@ export const today = (g: Game) => tickDay(g.tick);
 export const KIND: Record<string, { n: string; g: 'op' | 'cap' | 'pass' | 'dep' | 'fin' }> = {
   vay: { n: 'Tiền vay ngân hàng', g: 'fin' }, travay: { n: 'Trả gốc ngân hàng', g: 'fin' }, lai: { n: 'Lãi và phí vay', g: 'op' },
   nop: { n: 'Thuế doanh thu', g: 'op' }, phat: { n: 'Tiền phạt', g: 'op' },
-  thue: { n: 'Tiền phòng', g: 'op' }, san: { n: 'Tiền sân', g: 'op' }, bien: { n: 'Tiền biển', g: 'op' }, dv: { n: 'Phí tiện ích', g: 'op' }, maymoc: { n: 'Sân thượng, điện mặt trời', g: 'op' }, sanh: { n: 'Sảnh dịch vụ', g: 'op' }, xe: { n: 'Gửi xe', g: 'op' }, coso: { n: 'Cơ sở khác', g: 'op' }, lienkhu: { n: 'Từ các khu trọ khác', g: 'fin' }, khac: { n: 'Thu khác', g: 'op' },
+  thue: { n: 'Tiền phòng', g: 'op' }, san: { n: 'Tiền sân', g: 'op' }, bien: { n: 'Tiền biển', g: 'op' }, dv: { n: 'Tiện ích', g: 'op' }, maymoc: { n: 'Sân thượng, điện mặt trời', g: 'op' }, sanh: { n: 'Sảnh dịch vụ', g: 'op' }, xe: { n: 'Gửi xe', g: 'op' }, coso: { n: 'Cơ sở khác', g: 'op' }, lienkhu: { n: 'Từ các khu trọ khác', g: 'fin' }, khac: { n: 'Thu khác', g: 'op' },
   matcoc: { n: 'Cọc khách bỏ', g: 'op' }, chung: { n: 'Chi chung', g: 'op' }, vanhanh: { n: 'Chi chạy thiết bị', g: 'op' }, sua: { n: 'Sửa chữa', g: 'op' }, baotri: { n: 'Bảo trì', g: 'op' },
   luong: { n: 'Lương nhân viên', g: 'op' }, phasan: { n: 'Xoá nợ khi phá sản', g: 'fin' },
   dangtin: { n: 'Đăng tin', g: 'op' }, chuyen: { n: 'Chuyện trong hẻm', g: 'op' }, hoantien: { n: 'Hoàn tiền phòng chưa ở', g: 'op' },

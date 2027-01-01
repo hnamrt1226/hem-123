@@ -10,7 +10,7 @@ import { CFG } from './config';
 import { bay } from './sanh';
 import { fmt, gop, invKey, issue, nid, owed, post, readyList, receive, today, collectReady, revOf, taxOf } from './money';
 import { guiNgay, hetBac, muaBan } from './guixe';
-import { attrs, bikeCap, bikesNow, bust, conH, conOf, finish, hasSys, homes, incOf, interest, living, lift, market, mood, rentNow, residents, U, vacant, capO } from './home';
+import { attrs, bikeCap, bikesNow, bust, conH, conOf, finish, hasSys, homes, incOf, tienIchThang, interest, living, lift, market, mood, rentNow, residents, U, vacant, capO } from './home';
 import { makeHH, newGuest, purge } from './guest';
 import { join } from './don';
 import { viecLam } from './doiphong';
@@ -54,13 +54,13 @@ export const GIOMAI: Record<string, number[]> = { cafe: [8, 15, 19], rap: [19, 2
 /** Tiền một tháng của một món trên sân thượng, gồm các bậc đã nâng */
 function mai(g: Game, id: string) { const ftf = CTX[g.ctx].foot * (1 + g.foot / 150); return ROOF[id].inc * (id === 'dienmt' ? 1 : (.5 + ftf * .5) * (id === 'cafe' && !lift(g) ? .5 : 1)) + incOf(g, id + '2') + incOf(g, id + '3'); }
 /** Khách lên sân thượng dùng thì quán mới có tiền */
-export function tienMai(g: Game, h: number) { for (const r of g.b.roof) if (GIOMAI[r.id]?.includes(h)) { const a = ymd(today(g)), x = Math.round(mai(g, r.id) / dim(a.y, a.m) / 3); gop(g, 'maymoc', x, 'Máy giặt, đồ chung', 'nha'); bay(g, r.id, x); } }
-/** 22 giờ mỗi ngày: điện mặt trời, phí tiện ích và tiền biển vào quỹ một phần tháng. Ván cũ vốn thu theo tháng thì lần đầu nhận bù các ngày đã qua. */
+export function tienMai(g: Game, h: number) { for (const r of g.b.roof) if (GIOMAI[r.id]?.includes(h)) { const a = ymd(today(g)), x = Math.round(mai(g, r.id) / dim(a.y, a.m) / 3); gop(g, 'maymoc', x, 'Sân thượng', 'nha'); bay(g, r.id, x); } }
+/** 22 giờ mỗi ngày: sân thượng, tiện ích và tiền biển vào quỹ một phần tháng. Ván cũ vốn thu theo tháng thì lần đầu nhận bù các ngày đã qua. */
 export function thuNgay(g: Game) {
-  const d = today(g), a = ymd(d), n = dim(a.y, a.m), popk = Math.min(1.6, .35 + residents(g) / 22), bu = g.flags.ngayThu === undefined ? a.d - 1 : 0; g.flags.ngayThu ??= d;
-  let dv = 0, may = ['so3', 'maygiat', 'maygiat2', 'maygiat3'].reduce((s, k) => s + (hasSys(g, k) ? incOf(g, k) : 0), 0), quan = 0; for (const u of g.b.units) if (u.st === 'fac' && u.paid) { const f = FAC[u.k]; dv += Math.round((living(g).filter((h) => f.like.includes(h.taste)).length * .8 + living(g).length * .22) * f.fee); }
-  for (const x of g.b.dec) may += DEC[x].inc > 0 ? DEC[x].inc * popk : DEC[x].inc; for (const r of g.b.roof) if (GIOMAI[r.id]) quan += mai(g, r.id); else may += mai(g, r.id);
-  const t = Math.round((may * (1 + bu) + quan * bu) / n); gop(g, 'dv', (dv * (1 + bu)) / n, 'Phí tiện ích', 'nha'); gop(g, 'maymoc', t, 'Máy giặt, đồ chung', 'nha'); if (t > 0 && g.b.roof.some((r) => r.id === 'dienmt')) bay(g, 'dienmt', t);
+  const d = today(g), a = ymd(d), n = dim(a.y, a.m), bu = g.flags.ngayThu === undefined ? a.d - 1 : 0; g.flags.ngayThu ??= d;
+  let dv = tienIchThang(g), may = 0, quan = 0; for (const u of g.b.units) if (u.st === 'fac' && u.paid) { const f = FAC[u.k]; dv += Math.round((living(g).filter((h) => f.like.includes(h.taste)).length * .8 + living(g).length * .22) * f.fee); }
+  for (const r of g.b.roof) if (GIOMAI[r.id]) quan += mai(g, r.id); else may += mai(g, r.id);
+  const t = Math.round((may * (1 + bu) + quan * bu) / n); gop(g, 'dv', (dv * (1 + bu)) / n, 'Tiện ích', 'nha'); gop(g, 'maymoc', t, 'Sân thượng', 'nha'); if (t > 0 && g.b.roof.some((r) => r.id === 'dienmt')) bay(g, 'dienmt', t);
   guiNgay(g, n);
   for (const s of g.signs) if (s.st === 'active' && s.ng !== undefined && d >= s.ng) { const x = Math.floor(s.price / n) + (a.d === 1 ? s.price % n : 0); gop(g, 'bien', x, `Biển ${partnerName(s.partner)}`, 'bien-' + s.spot); bay(g, s.id, x); }
 }

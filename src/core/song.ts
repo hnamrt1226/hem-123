@@ -79,8 +79,6 @@ export const nghi = (g: Game, h: HH, s: Song) => { const n = nang(g, h, s.id); r
 const DIEM: Record<string, number> = { '-2': -5, '-1': -2.2, 0: 0, 1: 1.3, 2: 2.2 };
 /** Điểm hài lòng do điều kiện ở, đã ghìm để không chuyện nào kéo sập một mình */
 export function songSat(g: Game, h: HH): [DK, number][] { const c = conH(g, h.id), u = c && U(g, c.u); if (!u) return []; const L = song(g, u).map((s) => [s.id, DIEM[s.lv] * nang(g, h, s.id)] as [DK, number]).filter((x) => x[1]), am = L.reduce((s, x) => s + Math.min(0, x[1]), 0), du = L.reduce((s, x) => s + Math.max(0, x[1]), 0); return L.map(([k, v]) => [k, v < 0 ? v * Math.min(1, 15 / -am) : v * Math.min(1, 7 / du)]); }
-/** Phòng ở sướng hay khổ thì giá quanh đó cũng nhích theo */
-export const songGia = (g: Game, u: Unit) => 1 + Math.max(-.08, Math.min(.05, song(g, u).reduce((s, x) => s + x.lv, 0) * .01));
 /** Nâng một món trong phòng thì điều kiện nào đổi */
 export function doiO(g: Game, u: Unit, fin: Unit['fin']): { a: Song; b: Song }[] { const a = song(g, u), b = withFin(u, fin, () => song(g, u)); return b.flatMap((y) => { const x = a.find((q) => q.id === y.id); return x && x.v !== y.v ? [{ a: x, b: y }] : []; }); }
 export interface Cach { t: string; slot?: string; sys?: string; di?: 'gia' | 'phong' | 'tien' | 'xe'; gac?: boolean }

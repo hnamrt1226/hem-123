@@ -325,10 +325,10 @@ export const HOBBY: Record<string, { n: string; items: [string, string][]; act: 
 };
 
 /* ---------- NHỮNG MÓN CÒN BÁN: mỗi món phải có lợi ích đo được ---------- */
-/** cộng vào giá thuê đề xuất mỗi phòng mỗi tháng */
+/** mức tiện ích nền mỗi phòng có người ở mỗi tháng, không nằm trong tiền phòng */
 export const SYSV: Record<string, number> = { bep1: 50e3, bep2: 60e3, bep3: 80e3, bep4: 100e3, bep5: 130e3, hang1: 40e3, hang2: 50e3, hang3: 70e3, hang4: 90e3, sanphoi: 40e3, sanphoi2: 60e3, sanphoi3: 80e3, router: 40e3, mangtang: 60e3, mangdoi: 60e3, bonnuoc: 40e3, bomtang: 60e3, thoatnuoc: 50e3, cong1: 50e3, camera: 40e3, hanhlang: 60e3, maicach: 200e3, thangmay1: 250e3, thangmay2: 100e3, pccc: 50e3, baixe2: 40e3, mang4: 80e3, nuoc3: 70e3, nuoc4: 120e3, thoat2: 50e3, thoat3: 70e3, cong2: 60e3, baove: 110e3, cong3: 150e3, hall2: 60e3, hall3: 100e3, mai2: 150e3, mai3: 200e3, pccc2: 60e3, pccc3: 90e3, thangmay3: 120e3, baixe4: 60e3 };
 export const FACV: Record<string, number> = { giat: 60e3, bepchung: 50e3, gym: 70e3, lamchung: 60e3, sinhhoat: 40e3, quanly: 30e3 };
-/** Mỗi món trong Xây dựng là một dãy bậc từ thấp tới cao. nhóm: gia = cộng giá thuê, thu = thu chung mỗi tháng, dep = đồ của sảnh, sanh = máy ở sảnh thu từng lượt, cho = thêm chỗ và sức chứa */
+/** Mỗi món trong Xây dựng là một dãy bậc từ thấp tới cao. nhóm: gia = tiện ích thu theo phòng, thu = thu chung mỗi tháng, dep = đồ của sảnh, sanh = máy ở sảnh thu từng lượt, cho = thêm chỗ và sức chứa */
 export interface Chain { n: string; g: 'gia' | 'thu' | 'cho' | 'sanh' | 'dep'; ids: string[]; ico: string[] }
 export const CHAINS: Chain[] = rows(`Mạng wifi|gia|router i_router,mangtang i_mangtang,mangdoi i_mangdoi,mang4 i_mang4
 Nước sinh hoạt|gia|bonnuoc tank1,bomtang tank2,nuoc3 i_nuoc3,nuoc4 i_nuoc4
