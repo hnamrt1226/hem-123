@@ -1,3 +1,5 @@
+import { buocO, buySlot, buyUp, slotBlock, upOf } from '../src/core/estate';
+import { CHAINS, mucCua } from '../src/content/house';
 import { expect, it } from 'vitest';
 import { newGame, runDays } from '../src/core/engine';
 import { dangQc, doanHoi, giaQc, soHoi, vuongQc } from '../src/core/hoithue';
@@ -32,4 +34,11 @@ it('khách đợi tới hết tháng, qua tháng mới hoặc hết phòng trố
 it('khu nhận hàng bậc càng cao cả nhà càng hài lòng; khen chê cân nhau', () => {
   const g = newGame({ seed: 5 }), h = living(g)[0], c = conH(g, h.id)!, d = today(g), o = [mood(g, h, c).s]; for (let i = 1; i < 5; i++) { g.b.sys['hang' + i] = { d }; bust(); o.push(mood(g, h, c).s); } for (let i = 1; i < 5; i++) expect(o[i]).toBeGreaterThan(o[i - 1]); expect(HANGSAT.length).toBe(5);
   const diem = (a: number) => { h.mods = ['a', 'b', 'c', 'd', 'e'].map((why) => ({ why, a, until: d + 9 })); const M = mood(g, h, c); expect(M.s).toBeCloseTo(60 + M.parts.reduce((q, x) => q + x[1], 0), 5); return M.s; }, giua = diem(0), khen = diem(20) - giua, che = giua - diem(-20); expect(khen).toBeGreaterThan(4); expect(che).toBeGreaterThan(4); expect(khen).toBeLessThan(15); expect(che).toBeLessThan(15);
+});
+it('nâng món trong phòng phải lần lượt từng bậc; bếp chung năm bậc ở sảnh làm khách vui và phòng được giá', () => {
+  const g = newGame({ seed: 5 }), h = living(g)[0], c = conH(g, h.id)!, u = g.b.units.find((x) => x.id === c.u)!, t = u.fin.desk?.t ?? 0; g.cash += 5e8; g.cash0 += 5e8;
+  expect(buySlot(g, u, 'desk', t + 2)).toBe(false); expect(slotBlock(g, u, 'desk', t + 2)).toContain('trước'); const b = buocO(g, u, 'desk', t + 1), b2 = buocO(g, u, 'desk', t + 2), tien = g.cash; expect(buySlot(g, u, 'desk', t + 1)).toBe(true); expect(tien - g.cash).toBe(b.gia); expect(b.loi).toBeGreaterThan(0); expect(buocO(g, u, 'desk', t + 2)).toEqual(b2);
+  const C = CHAINS.find((x) => x.ids[0] === 'bep1')!; expect(C.ids.length).toBe(5); expect(mucCua('bep3')).toBe('sanh'); expect(mucCua('maygiat2')).toBe('sanh'); expect(buyUp(g, upOf(g, C, 'bep2'))).toBe(false);
+  for (const id of C.ids) { const x = upOf(g, C, id), vui = mood(g, h, c).s; expect(x.month, id).toBeGreaterThan(0); expect(x.gain).toContain('hài lòng'); expect(buyUp(g, x)).toBe(true); expect(mood(g, h, c).s, id).toBeGreaterThan(vui); }
+  expect(reconcile(g)).toEqual({ cash: 0, esc: 0 });
 });

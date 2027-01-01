@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { cachSua, doiO, gu, kieu, nang, nghi, nhuCau, song, type Cach } from '../core/song';
 import { famName, kindLine, natOf } from '../core/fam';
 import type { Crew, Game, Guest, HH, Unit } from '../core/types';
-import { CHAINS, GAC, SLOT, SYSM, TPL, FAC, HOBBY, slotsOf } from '../content/house';
+import { mucCua, GAC, SLOT, SYSM, TPL, FAC, HOBBY, slotsOf } from '../content/house';
 import { SHIFT } from '../content/people';
 import { capO, dienTich, conOf, finName, homes, interest, interestName, jobOn, market, posTags, rentNow, U, vacant } from '../core/home';
-import { buildOpt, buySlot, fixLeak, LEAK, mergedFin, mergeOpt, mergeWith, mkUnit, slotBlock, slotCost, slotGain, splitOpt, lamPhong, upFin, PHITACH, huyGop, giaGac, gacDuoc, gacLoi, xayGac, fin2, CONG, type Opt } from '../core/estate';
+import { buildOpt, buySlot, fixLeak, LEAK, mergedFin, mergeOpt, mergeWith, mkUnit, slotBlock, slotCost, splitOpt, lamPhong, upFin, PHITACH, huyGop, buocGac, buocO, gacDuoc, xayGac, fin2, CONG, type Opt } from '../core/estate';
 import { giaHet, giaHong, hongO, moHong, suaHet } from '../core/hong';
 import { HONGM } from '../content/hong';
 import { fmt, short, today } from '../core/money';
@@ -22,7 +22,7 @@ export const termN = (t: number) => (t ? `${t} tháng` : 'Không hợp đồng')
 /** Kiểu người, thích gì, ghét gì */
 export function Gu({ h }: { h: HH }) { const q = gu(S.g!, h); return <div className="gu"><b>{kieu(h)}</b><p><em className="good">Thích</em> {q.thich.join(', ')}</p>{q.ghet.length > 0 && <p><em className="bad">Ghét</em> {q.ghet.join(', ')}</p>}</div>; }
 /** Mở đúng chỗ để sửa một điều khách chê */
-export const diSua = (c: Cach, u: string, h?: string) => (c.gac ? open({ t: 'gac', id: u }) : c.slot ? open({ t: 'slot', id: u, s: c.slot }) : c.sys ? open({ t: 'build', s: CHAINS.find((x) => x.ids.includes(c.sys!))?.g ?? 'gia', id: c.sys }) : c.di === 'gia' && h ? open({ t: 'gia', id: h }) : c.di === 'tien' ? open({ t: 'money' }) : c.di === 'xe' ? open({ t: 'bai' }) : open({ t: 'room', id: u }));
+export const diSua = (c: Cach, u: string, h?: string) => (c.gac ? open({ t: 'gac', id: u }) : c.slot ? open({ t: 'slot', id: u, s: c.slot }) : c.sys ? open({ t: 'build', s: mucCua(c.sys), id: c.sys }) : c.di === 'gia' && h ? open({ t: 'gia', id: h }) : c.di === 'tien' ? open({ t: 'money' }) : c.di === 'xe' ? open({ t: 'bai' }) : open({ t: 'room', id: u }));
 const cuon = (e: HTMLElement | null) => e?.scrollIntoView({ block: 'nearest' });
 /** Điều kiện ở của phòng, kèm người đang ở thấy sao và món cần làm */
 export function DieuKien({ u, h, tags = [] }: { u: Unit; h?: HH; tags?: { id: string; n: string; good?: boolean }[] }) {
@@ -52,25 +52,30 @@ const GuestRow = ({ x, gon }: { x: Guest; gon?: boolean }) => { const g = S.g!, 
 /** lưới 7 hoặc 9 hạng mục */
 export function UpSheet({ id }: { id: string }) {
   const g = S.g!, u = U(g, id); if (!u) return null; const L = slotsOf(u.k);
-  return <Sheet nho title={`Nâng cấp ${u.id}`} sub="Số xanh: giá thuê thêm mỗi tháng"><div className={L.length > 8 ? 'o5' : 'o4'}>{L.map((s) => { const t = u.fin[s.id]?.t ?? 0, n = t < 5 ? slotGain(g, u, s.id, t + 1) : 0; return <button key={s.id} onClick={() => open({ t: 'slot', id, s: s.id })} aria-label={`${s.n}, cấp ${t}`}><SlotIco u={u} s={s.id} t={Math.max(t, s.min)} /><i>{t}</i><span>{TEN[s.id] ?? s.n}</span><b className="good">{t === 5 ? 'Tối đa' : n > 0 ? `+${short(n)}` : ''}</b></button>; })}{u.k === 'tro' && (() => { const t = u.gac ?? 0, n = t < GAC.length ? gacLoi(g, u, t + 1) : 0; return <button onClick={() => open({ t: 'gac', id })} aria-label={`Gác lửng, cấp ${t}`}><SlotIco u={u} s="gac" t={t || 1} /><i>{t}</i><span>Gác lửng</span><b className="good">{t === GAC.length ? 'Tối đa' : n > 0 ? `+${short(n)}` : ''}</b></button>; })()}</div></Sheet>;
+  return <Sheet nho title={`Nâng cấp ${u.id}`} sub={<><b className="bad">Tiền nâng</b>, <b className="good">tiền phòng tăng</b></>}><div className={L.length > 8 ? 'o5' : 'o4'}>{L.map((s) => { const t = u.fin[s.id]?.t ?? 0, n = t < 5 ? buocO(g, u, s.id, t + 1) : null; return <button key={s.id} onClick={() => open({ t: 'slot', id, s: s.id })} aria-label={`${s.n}, cấp ${t}`}><SlotIco u={u} s={s.id} t={Math.max(t, s.min)} /><i>{t}</i><span>{TEN[s.id] ?? s.n}</span><Tien b={n} /></button>; })}{u.k === 'tro' && (() => { const t = u.gac ?? 0, n = t < GAC.length ? buocGac(g, u, t + 1) : null; return <button onClick={() => open({ t: 'gac', id })} aria-label={`Gác lửng, cấp ${t}`}><SlotIco u={u} s="gac" t={t || 1} /><i>{t}</i><span>Gác lửng</span><Tien b={n} /></button>; })()}</div></Sheet>;
 }
+/** Tiền nâng ở trên, tiền phòng tăng mỗi tháng ở dưới */
+const Tien = ({ b }: { b: { gia: number; loi: number } | null }) => (b ? <><b className="bad">{short(b.gia)}</b><b className="good">+{short(b.loi)}</b></> : <b className="good">Tối đa</b>);
+/** Năm bậc của một món: đã làm, bậc kế mua được, các bậc sau còn khoá */
+const Bac = ({ u, s, cur, t, set, ten, gia }: { u: Unit; s: string; cur: number; t: number; set: (k: number) => void; ten: string[]; gia: (k: number) => { gia: number; loi: number } }) => <div className="o5 cap" role="group" aria-label="Các bậc">{ten.map((n, i) => { const k = i + 1, khoa = k > cur + 1; return <button key={k} className={khoa ? 'khoa' : ''} aria-pressed={t === k} aria-label={`Cấp ${k}: ${n}${khoa ? ', còn khoá' : ''}`} onClick={() => set(k)}><SlotIco u={u} s={s} t={k} /><i className={k <= cur ? 'had' : ''}>{k <= cur ? '✓' : khoa ? <I k="khoa" s={13} /> : k}</i>{k <= cur ? <b>Đã có</b> : <Tien b={gia(k)} />}</button>; })}</div>;
+const Loi = ({ b }: { b: { gia: number; loi: number } }) => <dl className="facts ba3"><div><dt>Tiền nâng</dt><dd className="bad">{fmt(b.gia)}</dd></div><div><dt>Phòng tăng</dt><dd className="good">+{short(b.loi)}/tháng</dd></div><div><dt>Hoàn vốn</dt><dd>{b.loi ? `${Math.ceil(b.gia / b.loi)} tháng` : 'Không rõ'}</dd></div></dl>;
 const TEN: Record<string, string> = { reno: 'Cải tạo', bed: 'Giường', desk: 'Bàn ghế', ward: 'Tủ đồ', cool: 'Làm mát', decor: 'Trang trí', wc: 'Vệ sinh', living: 'Khách', kit: 'Bếp' };
 export function SlotSheet({ id, s }: { id: string; s: string }) {
-  const g = S.g!, u = U(g, id)!, x = SLOT[s], cur = u.fin[s]?.t ?? 0, [t, setT] = useState(Math.min(5, cur + 1)), T = x.t[t - 1], no = cur >= 5 ? 'Đã ở cấp cao nhất' : t <= cur ? 'Đang dùng' : slotBlock(g, u, s, t), cost = t > cur ? slotCost(u, s, t) : 0, gain = t > cur ? Math.max(0, slotGain(g, u, s, t)) : 0, h = ((c) => c && g.hhs[c.h])(conOf(g, id)), doi = t > cur ? doiO(g, u, upFin(u, s, t)) : [];
+  const g = S.g!, u = U(g, id)!, x = SLOT[s], cur = u.fin[s]?.t ?? 0, [t, setT] = useState(Math.min(5, cur + 1)), T = x.t[t - 1], no = cur >= 5 ? 'Đã ở cấp cao nhất' : t <= cur ? 'Đã có' : t > cur + 1 ? `Còn khoá, nâng cấp ${cur + 1} trước` : slotBlock(g, u, s, t), b = t > cur ? buocO(g, u, s, t) : null, h = ((c) => c && g.hhs[c.h])(conOf(g, id)), doi = t > cur ? doiO(g, u, upFin(u, s, t)) : [];
   useEffect(() => { if (!S.scene) return; S.scene.sel = id; S.scene.preview = t > cur ? { u: id, fin: upFin(u, s, t) } : null; S.scene.room(id); return () => { if (S.scene) S.scene.preview = null; }; }, [t, s, cur]);
-  const buy = () => { if (buySlot(g, u, s, t)) { pop(`−${short(cost)}`); void persist(); back(); } };
-  return <Sheet nho title={x.n} sub={`Phòng ${id}, đang cấp ${cur}`} foot={<button className="btn main full" disabled={!!no || g.cash < cost} onClick={buy}>{no || (g.cash < cost ? `Thiếu ${short(cost - g.cash)}` : `Nâng cấp ${t}, ${fmt(cost)}`)}</button>}>
-    <div className="o5 cap" role="group" aria-label="Cấp muốn nâng">{x.t.map((q, k) => <button key={k} aria-pressed={t === k + 1} aria-label={`Cấp ${k + 1}: ${q.n}`} onClick={() => setT(k + 1)}><SlotIco u={u} s={s} t={k + 1} /><i className={k < cur ? 'had' : ''}>{k < cur ? '✓' : k + 1}</i></button>)}</div>
-    <p className="sm hq"><b>{T.n}.</b> {doi.map(({ a, b }) => <b key={a.id} className={b.lv >= a.lv ? 'good' : 'bad'}>{a.id === 'canhan' ? 'Nhu cầu ' : ''}{a.v} → {b.v}{h ? `, khách ${nghi(g, h, b)}` : ''}. </b>)}{gain > 0 ? <>Giá thuê <b className="good">+{short(gain)}/tháng</b>, lấy lại vốn {Math.ceil(cost / gain)} tháng.</> : `${T.d}.`}</p>
+  const buy = () => { if (b && buySlot(g, u, s, t)) { pop(`−${short(b.gia)}`); void persist(); back(); } };
+  return <Sheet nho title={`${x.n} ${id}`} sub={`Cấp ${t}: ${T.n}`} foot={<button className="btn main full" disabled={!!no || g.cash < b!.gia} onClick={buy}>{no || (g.cash < b!.gia ? `Thiếu ${short(b!.gia - g.cash)}` : `Nâng cấp ${t}, ${fmt(b!.gia)}`)}</button>}>
+    <Bac u={u} s={s} cur={cur} t={t} set={setT} ten={x.t.map((q) => q.n)} gia={(k) => buocO(g, u, s, k)} />
+    {b && <Loi b={b} />}<p className="sm hq">{doi.length ? doi.map(({ a, b }) => <b key={a.id} className={b.lv >= a.lv ? 'good' : 'bad'}>{a.id === 'canhan' ? 'Nhu cầu ' : ''}{a.v} → {b.v}{h ? `, khách ${nghi(g, h, b)}` : ''}. </b>) : `${T.d}.`}</p>
   </Sheet>;
 }
 /** Gác lửng năm bậc, cùng kiểu với các món khác trong phòng */
 export function GacSheet({ id }: { id: string }) {
-  const g = S.g!, u = U(g, id)!, cur = u?.gac ?? 0, [t, setT] = useState(Math.min(GAC.length, cur + 1)), x = GAC[t - 1], no = cur >= GAC.length ? 'Đã ở cấp cao nhất' : t <= cur ? 'Đang dùng' : !gacDuoc(g, u, t) ? 'Chưa làm được lúc này' : '', cost = t > cur ? giaGac(u, t) : 0, gain = no ? 0 : gacLoi(g, u, t);
+  const g = S.g!, u = U(g, id)!, cur = u?.gac ?? 0, [t, setT] = useState(Math.min(GAC.length, cur + 1)), x = GAC[t - 1], no = cur >= GAC.length ? 'Đã ở cấp cao nhất' : t <= cur ? 'Đã có' : t > cur + 1 ? `Còn khoá, làm cấp ${cur + 1} trước` : !gacDuoc(g, u, t) ? 'Chưa làm được lúc này' : '', b = t > cur ? buocGac(g, u, t) : null;
   useEffect(() => { if (!S.scene) return; S.scene.sel = id; S.scene.preview = t > cur ? { u: id, fin: u.fin, gac: t } : null; S.scene.room(id); return () => { if (S.scene) S.scene.preview = null; }; }, [t, cur]);
-  return <Sheet nho title="Gác lửng" sub={`Phòng ${id}, ${cur ? `đang cấp ${cur}` : 'chưa có gác'}`} foot={<button className="btn main full" disabled={!!no || g.cash < cost} onClick={() => { if (xayGac(g, u, t)) { pop(`−${short(cost)}`); void persist(); back(); } }}>{no || (g.cash < cost ? `Thiếu ${short(cost - g.cash)}` : `${cur ? 'Nâng' : 'Xây'} cấp ${t}, ${fmt(cost)}`)}</button>}>
-    <div className="o5 cap" role="group" aria-label="Cấp gác muốn làm">{GAC.map((q, k) => <button key={k} aria-pressed={t === k + 1} aria-label={`Cấp ${k + 1}: ${q.n}`} onClick={() => setT(k + 1)}><SlotIco u={u} s="gac" t={k + 1} /><i className={k < cur ? 'had' : ''}>{k < cur ? '✓' : k + 1}</i></button>)}</div>
-    <p className="sm hq"><b>{x.n}.</b> {!cur && <b className="good">Ở tối đa 2 → 3 người. </b>}{gain > 0 ? <>Giá thuê <b className="good">+{short(gain)}/tháng</b>, lấy lại vốn {Math.ceil(cost / gain)} tháng.</> : `Rộng ${x.m2} m².`}{gain > 0 && conOf(g, id) ? ' Giá đang ký giữ tới lúc gia hạn.' : ''}</p>
+  return <Sheet nho title={`Gác lửng ${id}`} sub={`Cấp ${t}: ${x.n}`} foot={<button className="btn main full" disabled={!!no || g.cash < b!.gia} onClick={() => { if (b && xayGac(g, u, t)) { pop(`−${short(b.gia)}`); void persist(); back(); } }}>{no || (g.cash < b!.gia ? `Thiếu ${short(b!.gia - g.cash)}` : `${cur ? 'Nâng' : 'Xây'} cấp ${t}, ${fmt(b!.gia)}`)}</button>}>
+    <Bac u={u} s="gac" cur={cur} t={t} set={setT} ten={GAC.map((q) => q.n)} gia={(k) => buocGac(g, u, k)} />
+    {b && <Loi b={b} />}<p className="sm hq">{!cur && <b className="good">Ở tối đa 2 → 3 người. </b>}Rộng {x.m2} m².{b && conOf(g, id) ? ' Giá đang ký giữ tới lúc gia hạn.' : ''}</p>
   </Sheet>;
 }
 /** gộp, tách, xây lại: xem trước rồi mới trả tiền */

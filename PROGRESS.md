@@ -138,3 +138,5 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - Danh sách khách hỏi hiện luôn kiểu khách, số người, phòng muốn hỏi và túi tiền.
 - Bỏ hẳn Đổi công dụng phòng. Khung trống (và phòng tiện ích, mặt bằng của ván cũ) chỉ còn nút Làm phòng trọ ở đây (`lamPhong`). Hai lời hứa mở phòng trong truyện đổi sang món còn mua được.
 - Gác lửng nằm trong bảng Nâng cấp phòng, năm bậc (`GAC` trong `src/content/house.ts`): 9, 14, 20, 28, 38 triệu, giá thuê tăng 15, 23, 31, 40, 50%. Ván cũ có gác thì tự xếp bậc 1 tới 3 theo giường, giá phòng không tụt.
+- Bếp chung năm bậc ở sảnh (`bep1` tới `bep5`, `BEPSAT` trong `home.ts`, vẽ ở `BEPX`), người ở xuống nấu vào giờ cơm. Máy giặt chuyển về bảng Sảnh (nhóm `dep`, `mucCua`).
+- Món trong phòng và gác lửng phải nâng lần lượt từng bậc (`slotBlock`, `gacDuoc`). Bảng nâng cấp ghi tiền nâng, tiền phòng tăng cho từng bậc (`buocO`, `buocGac`), bậc sau có ổ khoá. Gác cũ trừ lại 50%.

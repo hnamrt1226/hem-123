@@ -49,7 +49,7 @@ export function phongHop(g: Game, h: HH, why: string): Hop[] {
 }
 /** Món nên hứa làm ở phòng đang ở, để khách khỏi cần dời */
 export function monHua(g: Game, h: HH, why: string): { s: string; t: number; n: string; cost: number } | null {
-  const c = conH(g, h.id), u = c && U(g, c.u); if (!u) return null; const L = why === 'lanh' ? ['cool'] : why === 'viec' ? ['desk', 'bed', 'ward'] : why === 'luong' ? ['bed', 'desk', 'ward', 'decor'] : why === 'yeu' ? ['decor', 'bed'] : why === 'thu' ? ['decor'] : []; const o = L.map((s) => ({ s, t: s === 'cool' ? Math.max(3, (u.fin.cool?.t ?? 0) + 1) : (u.fin[s]?.t ?? 0) + 1 })).filter((x) => !slotBlock(g, u, x.s, x.t)).sort((a, b) => a.t - b.t)[0]; return o ? { ...o, n: `${SLOT[o.s].n.toLowerCase()} cấp ${o.t}`, cost: slotCost(u, o.s, o.t) } : null;
+  const c = conH(g, h.id), u = c && U(g, c.u); if (!u) return null; const L = why === 'lanh' ? ['cool'] : why === 'viec' ? ['desk', 'bed', 'ward'] : why === 'luong' ? ['bed', 'desk', 'ward', 'decor'] : why === 'yeu' ? ['decor', 'bed'] : why === 'thu' ? ['decor'] : []; const o = L.map((s) => ({ s, t: (u.fin[s]?.t ?? 0) + 1 })).filter((x) => !slotBlock(g, u, x.s, x.t)).sort((a, b) => a.t - b.t)[0]; return o ? { ...o, n: `${SLOT[o.s].n.toLowerCase()} cấp ${o.t}`, cost: slotCost(u, o.s, o.t) } : null;
 }
 /** Phí dọn và sơn dặm phòng cũ, chủ trọ trả */
 export const DON = 2e5;

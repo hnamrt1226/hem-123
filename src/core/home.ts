@@ -127,6 +127,8 @@ const THUOC = 40;
 const HANG = ['hang1', 'hang2', 'hang3', 'hang4'];
 /** Khu nhận hàng từng bậc cộng mấy điểm hài lòng. Sức chứa chỉ để vẽ, không giới hạn gì. */
 export const HANGSAT = [0, 1, 2, 3.5, 5];
+/** Bếp chung ở sảnh, từng bậc cộng mấy điểm hài lòng. Người mê nấu ăn thích gấp rưỡi */
+export const BEP = ['bep1', 'bep2', 'bep3', 'bep4', 'bep5'], BEPSAT = [0, .8, 1.6, 2.4, 3.3, 4.2];
 /** Độ hài lòng đích và ba lý do nổi bật */
 export function mood(g: Game, h: HH, c: RoomCon) {
   const u = U(g, c.u)!, a = attrs(g, u), d = today(g), rent = rentNow(g, c), m = market(g, u); const why: [number, string][] = [], parts: [string, number][] = [];
@@ -142,6 +144,7 @@ export function mood(g: Game, h: HH, c: RoomCon) {
   if (coNv(g, 'don')) { s += 5; parts.push(['+~nhà sạch, có người lau dọn', 5]); }
   const px = phiSat(g, h); if (px) { s += px; parts.push([px > 0 ? '+~gửi xe miễn phí' : 'phixe', px]); if (px < -2) why.push([px * 5, 'phixe']); }
   const nh = HANGSAT[rank(g, HANG)] * (h.taste === 'nhieudo' || h.mem.length > 2 ? 1.5 : 1); if (nh) { s += nh; parts.push(['+~chỗ nhận hàng tiện', nh]); }
+  const nb = BEPSAT[rank(g, BEP)] * (h.taste === 'bepnuc' || h.hobby === 'bep' ? 1.5 : 1); if (nb) { s += nb; parts.push(['+~có bếp chung', nb]); }
   const fr = Object.values(h.rel).reduce((q, v) => q + (v > 40 ? 2 : v < -20 ? -2 : 0), 0); s += clamp(fr, -8, 9); parts.push([fr < 0 ? 'ghet' : '+than', clamp(fr, -8, 9)]);
   { const q = !u.gac ? 0 : h.mem.length > 1 ? 3 + u.gac : u.gac - 1; if (q) { s += q; parts.push(['+~có gác rộng rãi', q]); } } if (h.mem.length > capO(u)) { s -= 9; parts.push(['chat', -9]); why.push([-60, 'chat']); } if (h.pet && !g.pol.pet) { s -= 7; parts.push(['thu', -7]); why.push([-50, 'thu']); }
   // khen và chê ghìm chung một thước: càng nhiều lý do cùng phía thì mỗi lý do càng nhẹ, nên điểm không dồn về 0 hay 100

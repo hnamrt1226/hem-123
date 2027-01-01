@@ -5,7 +5,7 @@ import { gioBan } from '../core/estate';
 import { GIOMAI } from '../core/life';
 import { CHAINS, ROOF, SHOP } from '../content/house';
 import { tickDay, tickMin } from '../core/cal';
-import { rank, residents } from '../core/home';
+import { BEP, rank, residents } from '../core/home';
 import { dangNgap } from '../core/ngap';
 import { NVM, type NvId } from '../core/nv';
 import { hash, rnd } from '../core/rng';
@@ -16,6 +16,8 @@ import { RW } from './room';
 export const LH = 112;
 /** Máy giặt chung đứng trong sảnh, thu chung như trước chứ không tính lượt */
 export const GIATX = 248;
+/** Bếp chung đứng giữa ghế massage và trạm sạc */
+export const BEPX = 612;
 let nen: { k: string; c: Cv } | null = null;
 /** Nền sảnh không đổi nên vẽ một lần rồi dán lại */
 /** Bốn kiểu sảnh: tường, trần, viền, ốp chân tường, gạch. Bậc cao thêm đèn thả, đèn chùm, tranh */
@@ -45,7 +47,8 @@ export const mayH = (g: Game, id: string) => chieuCao(id, Math.max(1, dvLv(g, id
 export const oMay = (g: Game) => DV.map((d) => { const lv = dvLv(g, d.id), w = Math.max(44, lv ? spr(chainOf(d.id).ico[lv - 1])?.width ?? 44 : 44); return { id: d.id, lv, x: d.x - w / 2, w, y: BASE - 74, h: 80 }; });
 export function veSanh(x: Cx, g: Game, bw: number, t: number, dung: Set<string>, xay: boolean, dark: number, txt: (s: string, a: number, b: number, px: number, c: string) => void) {
   const W = bw - SHAFT - 4; const ld = dep(g); x.drawImage(nenSanh(W, ld), SHAFT, -LH); R(x, SHAFT - 3, -LH, 3, LH, 'I'); if (dark > .3) { x.globalAlpha = .16; for (const a of [46, 196, 356, 486, 626]) for (let i = 0; i < 4; i++) R(x, SHAFT + a - 4 - i * 9, -LH + 8 + i * 13, 54 + i * 18, 13, '#fff3c0'); x.globalAlpha = 1; }
-  if (ld < 2) for (const [a, k] of GHE) put(x, k, a, BASE + 3); else { put(x, ld === 3 ? 'sofa3' : 'sofa2', 391, BASE + 3); put(x, 'bigplant', 452, BASE + 3); put(x, 'bigplant', 326, BASE + 3); } if (!g.b.dec.length || bw > 700) put(x, 'plants', 630, BASE + 2);
+  if (ld < 2) for (const [a, k] of GHE) put(x, k, a, BASE + 3); else { put(x, ld === 3 ? 'sofa3' : 'sofa2', 391, BASE + 3); put(x, 'bigplant', 452, BASE + 3); put(x, 'bigplant', 326, BASE + 3); } const bep = rank(g, BEP); if (!bep && (!g.b.dec.length || bw > 700)) put(x, 'plants', 630, BASE + 2);
+  if (bep) { const k = 'i_bep' + bep, v = spr(k); R(x, BEPX + 2, BASE - 1, (v?.width ?? 60) - 4, 3, 'rgba(50,38,60,.28)'); put(x, k, BEPX, BASE); if (dung.has('bep')) for (let i = 0; i < 4; i++) { const q = (t * .7 + i / 4) % 1; x.globalAlpha = .8 * (1 - q); round(x, BEPX + 9 + (i % 2) * 15 + Math.sin(t * 2 + i) * 2, BASE - 38 - q * 20, 4, 4, 'W'); } x.globalAlpha = 1; }
   { const c = CHAINS.find((q) => q.ids[0] === 'maygiat')!, n = rank(g, c.ids), v = n ? spr(c.ico[n - 1]) : null; if (v) { const q = dung.has('maygiat'), lac = q && Math.floor(t * 12) % 2 ? 1 : 0; put(x, c.ico[n - 1], GIATX + lac, BASE); if (q) for (let i = 0; i < 4; i++) { const k = (t * .7 + i / 4) % 1; x.globalAlpha = .9 * (1 - k); round(x, GIATX + 6 + i * 9 + Math.sin(t * 2 + i) * 3, BASE - v.height - 2 - k * 18, 5, 5, 'W'); R(x, GIATX + 8 + i * 9 + Math.sin(t * 2 + i) * 3, BASE - v.height - 1 - k * 18, 2, 2, 'c'); } x.globalAlpha = 1; } }
   for (const o of oMay(g)) {
     const cx = o.x + o.w / 2; if (!o.lv) { if (xay) { const k = Math.sin(t * 4) > 0 ? 1 : 0; x.globalAlpha = .75; round(x, cx - 17, BASE - 44 - k, 34, 34, 'W'); x.globalAlpha = 1; R(x, cx - 2, BASE - 37 - k, 4, 20, 'G'); R(x, cx - 10, BASE - 29 - k, 20, 4, 'G'); } for (const a of [-20, 12]) R(x, cx + a, BASE + 1, 8, 1, '#8b6a52'); continue; }
@@ -65,28 +68,34 @@ export interface Luot { k: string; T: number; U: number; N: number; P: [number, 
 const LEAD = 96, RA = 9;
 const dai = (P: [number, number][]) => P.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - P[i][0], p[1] - P[i][1]), 0);
 /** Mỗi món đứng dùng bao nhiêu nhịp ở tốc độ thường, đủ lâu để nhìn thấy. Chạy nhanh thì đứng ngắn lại để thấy người ra vào liên tục */
-const LAU: Record<string, number> = { dvghe: 44, maygiat: 36, dvgap: 34, dvmi: 22, dvnuoc: 20, dvsac: 32 }, NGAN = (toc: number) => (toc >= 4 ? .35 : toc >= 2 ? .55 : 1);
+const LAU: Record<string, number> = { dvghe: 44, maygiat: 36, bep: 30, dvgap: 34, dvmi: 22, dvnuoc: 20, dvsac: 32 }, NGAN = (toc: number) => (toc >= 4 ? .35 : toc >= 2 ? .55 : 1);
 const MAYGIAT = CHAINS.find((q) => q.ids[0] === 'maygiat')!.ids, GIOGIAT = '000000233322211122445542'.split('').map(Number);
 /** Lượt giặt mỗi nhịp: tiền máy giặt tính theo tháng nên lượt này chỉ để thấy người ở xuống giặt */
 const giatP = (g: Game, h: number) => { const n = rank(g, MAYGIAT); return n && !dangNgap(g) ? (Math.min([0, 7, 11, 16][n], 2 + residents(g) * .3) * GIOGIAT[Math.floor(h)]) / (GIOGIAT.reduce((a, b) => a + b, 0) * 6) : 0; };
+const GIOBEP = '000001342112431112455321'.split('').map(Number);
+/** Người ở xuống nấu ăn, đông vào giờ cơm */
+const bepP = (g: Game, h: number) => { const n = rank(g, BEP); return n && !dangNgap(g) ? (Math.min([0, 7, 10, 14, 18, 24][n], 2 + residents(g) * .4) * GIOBEP[Math.floor(h)]) / (GIOBEP.reduce((a, b) => a + b, 0) * 6) : 0; };
+/** Việc chỉ người ở mới xuống làm */
+const CHUNG = (k: string) => k === 'maygiat' || k === 'bep';
 /** Xem trước ai sắp tới dùng món nào. Dùng đúng phép tính của lõi nên khách tới nơi, dùng xong là tiền vào. */
 export class KhachDung {
   L: Luot[] = []; private sig = ''; private den = -1; private gio = new Map<string, number>(); private ngan = 1;
   cap(g: Game, bw: number, stallX: (s: string) => number, nha: { id: string; u: string; L: Look; ok: boolean }[], toc = 1) {
-    if (toc) this.ngan = NGAN(toc); const mo = DV.map((d) => dvLv(g, d.id)).join('') + g.stalls.filter((s) => s.st === 'active').map((s) => s.id + s.ng).join() + g.b.roof.map((r) => r.id).join() + g.b.floors + rank(g, MAYGIAT) + dangNgap(g), s = g.id + mo + residents(g) + '|' + this.ngan + '|' + g.foot, now = g.tick;
+    if (toc) this.ngan = NGAN(toc); const mo = DV.map((d) => dvLv(g, d.id)).join('') + g.stalls.filter((s) => s.st === 'active').map((s) => s.id + s.ng).join() + g.b.roof.map((r) => r.id).join() + g.b.floors + rank(g, MAYGIAT) + 'b' + rank(g, BEP) + dangNgap(g), s = g.id + mo + residents(g) + '|' + this.ngan + '|' + g.foot, now = g.tick;
     if (s !== this.sig || this.den < now || this.den > now + LEAD) { this.sig = s; this.gio.clear(); this.L = this.L.filter((v) => v.T <= now && v.T > now - RA || v.T - v.U - v.N <= now && v.T > now && this.con(g, v.k)); this.den = now; }
     while (this.den < now + LEAD) { this.den++; this.nhip(g, this.den, bw, stallX, nha); } this.L = this.L.filter((v) => v.T + RA > now);
   }
-  private con(g: Game, k: string) { return dangNgap(g) && (k === 'maygiat' || DV.some((d) => d.id === k)) ? false : k === 'maygiat' ? rank(g, MAYGIAT) > 0 : DV.some((d) => d.id === k) ? dvLv(g, k) > 0 : !!ROOF[k] || g.stalls.some((s) => s.id === k && s.st === 'active'); }
+  private con(g: Game, k: string) { return dangNgap(g) && (CHUNG(k) || DV.some((d) => d.id === k)) ? false : k === 'maygiat' ? rank(g, MAYGIAT) > 0 : k === 'bep' ? rank(g, BEP) > 0 : DV.some((d) => d.id === k) ? dvLv(g, k) > 0 : !!ROOF[k] || g.stalls.some((s) => s.id === k && s.st === 'active'); }
   private nhip(g: Game, T: number, bw: number, stallX: (s: string) => number, nha: { id: string; L: Look; ok: boolean }[]) {
     const gi = Math.floor(T / 6), h = tickMin(T) / 60; for (const d of DV) { const lv = dvLv(g, d.id); if (!lv) continue; const k = d.id + gi; let p = this.gio.get(k); if (p === undefined) { p = dvRate(g, d.id, lv, T); if (this.gio.size > 300) this.gio.clear(); this.gio.set(k, p); } if (dvTrung(g, d.id, T, p)) this.them(g, d.id, T, bw, d.x, -2, d.act, nha, d.id === 'dvsac' ? 'phai' : 'cong', d.id === 'dvghe'); }
     if (rnd(g.seed, 'giat', T) < giatP(g, h)) this.them(g, 'maygiat', T, bw, GIATX + 40, -2, 'giat', nha, 'thang', false, -9);
+    if (rnd(g.seed, 'bep', T) < bepP(g, h)) this.them(g, 'bep', T, bw, BEPX + 4, -2, 'xaonau', nha, 'thang', false, -9);
     if (h % 1) return; const ngay = tickDay(T); for (const s of g.stalls) { if (s.st !== 'active' || ngay < (s.ng ?? 1e9) || !gioBan(s).includes(h)) continue; const A = SHOP[s.model].food ? 'an' : 'soi'; if (s.spot.startsWith('san')) this.them(g, s.id, T, bw, stallX(s.spot) + 34, 62, A, nha, 'duong', false); else { const u = g.b.units.find((q) => q.id === s.spot); if (u) this.them(g, s.id, T, bw, unitX(u) + 62, floorY(u.f) - 6, A, nha, 'thang', false, floorY(u.f) - 6); } }
     for (const r of g.b.roof) if (GIOMAI[r.id]?.includes(h)) { const y = floorY(g.b.floors) - 3; for (let i = 0; i < 2; i++) this.them(g, r.id, T, bw, SHAFT + r.c * RW + 46 + i * 60, y, ROOF[r.id].act, nha, 'thang', false, y, i); }
   }
   private them(g: Game, k: string, T: number, bw: number, X: number, Y: number, act: string, nha: { id: string; L: Look; ok: boolean }[], tu: 'cong' | 'phai' | 'duong' | 'thang', ngoi: boolean, y0 = -9, lan = 0) {
-    if (this.L.some((v) => v.k === k && v.T === T && (!lan || v.P[v.P.length - 1][0] === X))) return; const r = rnd(g.seed, 'ai', k, T, lan), ban = new Set(this.L.map((v) => v.pid)), C = nha.filter((a) => a.ok && !ban.has(a.id)), a = (k === 'maygiat' || r < .8) && C.length ? C[hash('ai', k, T, lan) % C.length] : null, so = hash('kh', k, T, lan) % 900;
-    if (k === 'maygiat' && !a) return; const nghi = Math.round((LAU[k] ?? 18) * this.ngan), truoc = Math.min(k === 'dvmi' || k === 'dvnuoc' ? 1 : 3, this.L.filter((v) => v.k === k && v.T > T - nghi && v.T < T).length), x = X + (ngoi ? (truoc ? 34 * truoc : 0) : (tu === 'duong' ? 0 : 16) + truoc * (k === 'maygiat' ? 24 : 17));
+    if (this.L.some((v) => v.k === k && v.T === T && (!lan || v.P[v.P.length - 1][0] === X))) return; const r = rnd(g.seed, 'ai', k, T, lan), ban = new Set(this.L.map((v) => v.pid)), C = nha.filter((a) => a.ok && !ban.has(a.id)), a = (CHUNG(k) || r < .8) && C.length ? C[hash('ai', k, T, lan) % C.length] : null, so = hash('kh', k, T, lan) % 900;
+    if (CHUNG(k) && !a) return; const nghi = Math.round((LAU[k] ?? 18) * this.ngan), truoc = Math.min(k === 'dvmi' || k === 'dvnuoc' ? 1 : 3, this.L.filter((v) => v.k === k && v.T > T - nghi && v.T < T).length), x = X + (ngoi ? (truoc ? 34 * truoc : 0) : (tu === 'duong' ? 0 : 16) + truoc * (CHUNG(k) ? 24 : 17));
     const ben = tu === 'phai' || (tu === 'duong' && (X > bw || so % 2)) ? 1 : 0, P: [number, number][] = a || tu === 'thang' ? [[28, y0], ...(tu === 'duong' ? [[74, -3], [96, 40]] as [number, number][] : []), [x, Y]] : tu === 'duong' ? [[ben ? bw + 190 : -170, 74], [x + (ben ? 20 : -20), 66], [x, Y]] : ben ? [[bw + 120, 46], [bw - 14, 40], [bw - 34, -2], [x, Y]] : [[-170, 50], [58, 46], [100, -2], [x, Y]];
     // đi quá xa thì hiện ra ở giữa đường, để ai cũng tới kịp
     let bo = dai(P) - 230; while (bo > 1 && P.length > 2 && Math.hypot(P[1][0] - P[0][0], P[1][1] - P[0][1]) <= bo) { bo -= Math.hypot(P[1][0] - P[0][0], P[1][1] - P[0][1]); P.shift(); }
@@ -110,6 +119,6 @@ export class KhachDung {
 /** Người làm thuê có mặt ở sảnh giờ hành chính: quản lý ghi sổ, thợ sửa, người lau sàn */
 export function veNv(x: Cx, g: Game, t: number, h: number, vis: (a: number, b: number, w: number, h: number) => boolean) {
   if (!g.nv || h < 7 || h >= 19) return; const f = Math.floor(t * 2) % 2, W = SHAFT + g.b.cols * RW - 90, D = (id: NvId, X: number, pose: string, d = 1, walk = -1) => { if (!vis(X - 40, -70, 80, 80)) return; const n = NVM[id]; x.save(); x.translate(Math.round(X), 0); if (d < 0) x.scale(-1, 1); x.drawImage(person(lookOf('nv' + id, n.look, { name: n.ten, job: n.job, fit: 'work' }), pose, f, walk), -AX, -3 - AY); x.restore(); };
-  if (g.nv.quanly) D('quanly', 112, 'ban'); if (g.nv.tho) D('tho', 608, 'sua');
+  if (g.nv.quanly) D('quanly', 112, 'ban'); if (g.nv.tho) D('tho', 584, 'sua');
   if (g.nv.don) { const k = (t / 26) % 1, q = k < .5 ? k * 2 : 2 - k * 2, nghi = Math.floor(t / 2.6) % 3; D('don', 130 + q * (W - 130), nghi ? 'quet' : 'dung', k < .5 ? 1 : -1, nghi ? -1 : Math.floor(t * 6) % 4); }
 }
