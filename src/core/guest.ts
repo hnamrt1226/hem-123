@@ -11,7 +11,6 @@ import { addMonths, firstOf, fmtDay, nextFirst, season, ym } from './cal';
 import { fmt, issue, nid, post, prorate, receive, today } from './money';
 import { slotCost } from './estate';
 import { noi, xung } from './xung';
-import { heChi } from './suchut';
 import { bikesNow, bikeCap, baiLv, attrs, bust, withFin, conOf, finish, fit, interest, market, segment, U, vacant, capO, thieuGac } from './home';
 
 export interface Style { id: string; n: string; me: string; l: Record<string, string[]> }
@@ -65,7 +64,7 @@ export function makeHH(g: Game, key: string, u: Unit | null, castId?: string): {
     if (i === 0 && !cast) lead = sex(p.n); g.people[p.id] = p; mem.push(p.id);
   }
   // ngân sách theo hộ: thu nhập × tỉ lệ dành cho nhà, có ngoại lệ hợp lý
-  const odd = rnd(K, 'odd'); let ok = cast ? Math.max(cast.budget, 0) : m * heChi(g) * (.8 + rnd(K, 'bud') * .46) * (.97 + (g.mk.job - 100) / 500);
+  const odd = rnd(K, 'odd'); let ok = cast ? Math.max(cast.budget, 0) : m * (.8 + rnd(K, 'bud') * .46) * (.97 + (g.mk.job - 100) / 500);
   if (cast && u && ok < m * .82) ok = m * (.86 + rnd(K, 'bud') * .12); if (!cast && odd < .05) ok *= .78; if (!cast && odd > .95) ok *= 1.35; if (from) ok *= 1.12; if (!cast) ok *= clamp(1 + ((F0?.k ?? job0.k) - 1) * .22, .92, 1.12);
   ok = Math.round(ok / 50_000) * 50_000; const share = .24 + rnd(K, 'share') * .18, inc = Math.round(ok / share / 100_000) * 100_000, max = Math.round(Math.min(ok * (1.08 + rnd(K, 'mx') * .22), inc * .5) / 50_000) * 50_000;
   const lo = Math.round((ok * (.8 + rnd(K, 'lo') * .08)) / 100_000) * 100_000, hi = Math.round((ok * (.95 + rnd(K, 'hi') * .07)) / 100_000) * 100_000;
@@ -106,6 +105,9 @@ const promised = (u: Unit, gift: string[]) => { const f = { ...u.fin }; for (con
 export const missing = (gu: Guest, u: Unit, max = 1e9) => { const f = promised(u, gu.neg.gift); for (const [k, t] of Object.entries(gu.need)) if ((f[k]?.t ?? 0) < t && (u.k === 'canho' || !SLOT[k].apt) && slotCost(u, k, t) <= max) return `${k}:${t}`; return ''; };
 /** Khách tự đánh giá phòng: ra giá trị cảm nhận bằng tiền, không vượt khả năng thật */
 export const appraise = (g: Game, gu: Guest, u: Unit): Look => (gu.neg.gift.length ? withFin(u, promised(u, gu.neg.gift), () => look(g, gu, u)) : look(g, gu, u));
+/** Mức cao nhất khách chịu trả: giá hợp lý, nhân với phòng hợp nhu cầu tới đâu, dư ngân sách thì thêm tối đa 15%, không bao giờ quá khả năng */
+const HOPY = .94;
+function chiuTra(g: Game, h: HH, u: Unit, v: number) { const m = market(g, u), hop = clamp(v / h.ok / HOPY, .78, 1.12), du = clamp((h.ok / Math.max(1, m) - 1) * .5, 0, .15); return Math.min(h.max, Math.round((m * hop * (1 + du)) / 50_000) * 50_000); }
 function look(g: Game, gu: Guest, u: Unit): Look {
   const h = g.hhs[gu.h], a = attrs(g, u), t = TPL[u.k], f = fit(a, h.taste), likes: string[] = [], dislikes: string[] = []; let fail = '';
   if (h.mem.length > capO(u)) fail = `Nhà em ${h.mem.length} người, phòng này chật quá.`;
@@ -119,18 +121,17 @@ function look(g: Game, gu: Guest, u: Unit): Look {
   if (f > 62) likes.unshift('Đúng kiểu em thích luôn.'); if (h.mem.length === 1 && capO(u) >= 4) { v *= .88; dislikes.push('Rộng quá, em ở lạc mất.'); }
   if (chat) { v *= .93; dislikes.unshift('Bãi xe hết chỗ, phải gửi ngoài.'); } else if (h.bikes && baiLv(g) >= 4) likes.push('Nhà xe đẹp, xe khỏi dầm mưa.');
   if (h.bikes) { const f = phiThang(g); if (!f) { v *= 1.02; likes.push('Gửi xe miễn phí.'); } else { v -= f * h.bikes * .7; if (f > 100e3) dislikes.unshift('Phí gửi xe cao quá.'); } }
-  v *= 1 + gu.urg / 1400; const nn = (t: string) => tu(g, gu, t); return { ok: !fail, fail: fail && nn(fail), value: Math.min(h.max, Math.round(v / 50_000) * 50_000), likes: likes.slice(0, 3).map(nn), dislikes: dislikes.slice(0, 3).map(nn), f };
+  v *= 1 + gu.urg / 1400; const nn = (t: string) => tu(g, gu, t); return { ok: !fail, fail: fail && nn(fail), value: chiuTra(g, h, u, v), likes: likes.slice(0, 3).map(nn), dislikes: dislikes.slice(0, 3).map(nn), f };
 }
 const me = (g: Game, gu: Guest) => xung(g.people[g.hhs[gu.h].mem[0]]), tu = (g: Game, gu: Guest, t: string) => noi(g, t, me(g, gu));
 const say = (g: Game, gu: Guest, k: string, o: { gia?: number; mon?: string } = {}) => { const rieng = STYLE[gu.style].l[k], L = rieng ?? CHUNG[k] ?? STYLE[gu.style].l.nghi, x = L.filter((s) => !g.recent.includes(s)), t = pick(x.length ? x : L, g.seed, gu.h, gu.neg.round, k); g.recent.push(t); if (g.recent.length > 70) g.recent.shift(); const fr = rieng || !CHUNG[k] ? STYLE[gu.style].me : 'em'; return noi(g, t, fr === 'em' || fr === me(g, gu) ? me(g, gu) : fr === 'tụi em' ? 'em' : fr, fr === 'tụi em' ? 'em' : fr).replace('{gia}', shortGia(o.gia ?? gu.neg.offer)).replace('{mon}', o.mon ?? 'chút đồ'); };
 export const shortGia = (n: number) => { const tr = Math.floor(n / 1e6), r = Math.round((n % 1e6) / 1e3); return tr ? (r ? (r % 100 ? `${tr} triệu ${r} ngàn` : `${tr} triệu ${r / 100}`) : `${tr} triệu`) : `${r} ngàn`; };
-const OPEN = ['Phòng này trả {gia} một tháng được không ạ?', 'Ở được đó. {gia} là vừa túi tiền, mình chốt nha?', 'Tính tới tính lui thì trả được {gia} thôi ạ.', 'Coi xong thấy ưng rồi. {gia} được không?', '{gia} một tháng thì dọn vô liền trong tuần.', 'Chỗ kia họ đưa giá rồi, mà thích ở đây hơn. {gia} nha?', 'Nói thiệt là đang để dành tiền, {gia} có được không ạ?', 'Phòng vầy chắc {gia} là hợp lý ha?', 'Nếu {gia} thì khỏi coi thêm chỗ nào nữa.', 'Hỏi thẳng luôn nha: {gia}, chịu không?', 'Hồi nãy đi đường có tính rồi, {gia} là trả đều được.', '{gia} đi, tháng nào cũng đóng đúng ngày.'];
+const OPEN = ['Phòng này cho thuê bao nhiêu một tháng ạ?', 'Coi xong thấy ưng rồi. Giá sao ạ?', 'Ở được đó. Mình lấy bao nhiêu một tháng?', 'Cho hỏi giá phòng này với ạ.', 'Nếu giá hợp thì dọn vô liền trong tuần.', 'Hỏi thẳng luôn nha: bao nhiêu một tháng?', 'Phòng được đó, còn giá thì sao ạ?', 'Giá cả thế nào để về tính thử ạ?', 'Khỏi coi thêm chỗ nào nữa nếu giá vừa túi tiền.', 'Tiền phòng tháng bao nhiêu để còn liệu ạ?'];
 /** Coi xong thấy không hợp thì đi luôn. Phòng càng lệch gu, khu càng ế thì càng dễ gặp. Người trong truyện và khách mấy ngày đầu thì không. */
 const kenLai = (g: Game, gu: Guest, L: Look) => !g.hhs[gu.h].cast && today(g) - g.flags.start > 12 && rnd(g.seed, gu.h, gu.unit, 'ken') < clamp((58 - L.f) * .012, .04, .4) + (g.mk.dan < 92 ? .08 : 0);
-/** Khách coi phòng xong tự đưa giá trước, thường thấp hơn mức chịu trả thật để còn chỗ thương lượng */
+/** Khách coi phòng xong thì hỏi giá. Mình ra giá trước, điền sẵn giá hợp lý */
 export function opening(g: Game, gu: Guest) {
-  const n = gu.neg, L = appraise(g, gu, U(g, gu.unit)!), r = rnd(g.seed, gu.h, gu.unit, 'mo'), v = Math.min(g.hhs[gu.h].max, L.value * (n.term === 12 && gu.term === 0 ? .94 : n.term === 0 && gu.term === 12 ? .96 : n.term === gu.term ? 1.015 : 1) * (n.dep === 0 ? 1.03 : n.dep === 2 ? .975 : 1));
-  n.offer = r50(Math.min(v, n.price) * (1 - .02 - gu.hag * .07 - r * .03)); n.move = 'mo'; n.slot = undefined; n.st = 'ban'; const T = OPEN.filter((x) => !g.recent.includes(x)), t = pick(T.length ? T : OPEN, g.seed, gu.h, gu.unit, 'mo2'); if (!n.tpl) { n.tpl = t; g.recent.push(t); if (g.recent.length > 70) g.recent.shift(); }
+  const n = gu.neg; n.offer = n.price = market(g, U(g, gu.unit)!); n.move = 'mo'; n.slot = undefined; n.st = 'ban'; const T = OPEN.filter((x) => !g.recent.includes(x)), t = pick(T.length ? T : OPEN, g.seed, gu.h, gu.unit, 'mo2'); if (!n.tpl) { n.tpl = t; g.recent.push(t); if (g.recent.length > 70) g.recent.shift(); }
   const x = tu(g, gu, n.tpl).replace('{gia}', shortGia(n.offer)); n.say = x[0].toUpperCase() + x.slice(1); n.log.push({ me: false, t: n.say });
 }
 /** Phản ứng của khách với điều kiện hiện tại. Kết quả chỉ phụ thuộc seed, khách, vòng và điều kiện. */
@@ -150,10 +151,10 @@ export function react(g: Game, gu: Guest): string {
     const acNeed = (gu.need.cool ?? 0) >= 3 && (promised(u, n.gift).cool?.t ?? 0) < 3; if (acNeed) { if (n.round >= 2) return set('di'); return wish(missingAc(gu)); } // cần máy lạnh thì quạt không thay được
     return set('ok');
   }
-  const gap = p / v; if (last) return set('di');
+  const gap = p / v, vua = r50(v * .98); if (last) return set('di'); // giá quá sức thì xin gì cũng kèm mức vừa túi tiền
   if (gap > 1.32) return n.round === 0 && gu.hag > .5 ? set('giam', { offer: r50(v * .94) }) : set('di');
-  if (depNeed && r < .5) return set('coc'); const miss = missing(gu, u, 12e6);
-  if (y === 'coc' && n.dep > 0 && gap < 1.05) return set('coc', { dep2: it }); if (y === 'ngan' && n.term === 12 && gu.term < 12 && gap < 1.06) return set('ngan', { term2: gu.term }); if (y === 'khac' && n.round < 2 && vacant(g).some((x) => x.id !== u.id && capO(x) >= h.mem.length)) return set('khac');
+  if (depNeed && r < .5) return set('coc', { offer: vua }); const miss = missing(gu, u, 12e6);
+  if (y === 'coc' && n.dep > 0 && gap < 1.05) return set('coc', { dep2: it, offer: vua }); if (y === 'ngan' && n.term === 12 && gu.term < 12 && gap < 1.06) return set('ngan', { term2: gu.term, offer: vua }); if (y === 'khac' && n.round < 2 && vacant(g).some((x) => x.id !== u.id && capO(x) >= h.mem.length)) return set('khac', { offer: vua });
   if (miss && gap < 1.15 && r < (y === 'do' ? .9 : .4)) return wish(miss); if ((r < .15 || y === 'dai') && gu.term === 12 && n.term !== 12) return set('dai', { offer: r50(v * .97) }); if ((r < .3 || y === 'truoc') && h.buf > v * 4 && !n.prepay) return set('truoc', { offer: r50(v * .96) });
   if (r > .8 && n.round < 2 && gu.urg < 50 && flake < 1) return set('nghi'); return set('giam', { offer: r50(v * (.93 + r * .05)) });
 }
@@ -182,9 +183,10 @@ export function negotiate(g: Game, gu: Guest, act: NegAct): boolean {
   else if (act.a === 'giu') me('Giá này mình giữ, bù lại phòng sạch, sửa đồ trong ngày.');
   else if (act.a === 'tang') { n.gift.push(act.slot); me(`Mình làm ${slotName(act.slot)} trước khi em dọn vào.`); }
   else if (act.a === 'dai') { n.term = 12; n.price = r50(n.price * .95); me(`Ký 12 tháng thì ${shortGia(n.price)}.`); }
+  else if (act.a === 'dongy' && n.move === 'mo') { /* mình ra giá, khách chịu thì ký luôn */ n.price = n.offer; me(`${shortGia(n.price)} một tháng.`); n.round = Math.min(3, n.round + 1); react(g, gu); if ((n.st as string) === 'chot') return sign(g, gu); if ((n.st as string) === 'thoi') drop(g, gu, 'gia'); return false; }
   else if (act.a === 'dongy') {
     if (act.a === 'dongy' && n.move !== 'nghi') { const q = signPlan(g, gu); if (q.net < 0 && g.cash + q.net < 0) return false; }
-    if (n.move === 'mo' || n.move === 'giam' || n.move === 'dai' || n.move === 'truoc') n.price = n.offer; if (n.move === 'dai') n.term = 12; if (n.move === 'truoc') n.prepay = 3; if (n.move === 'coc') n.dep = n.dep2 ?? gu.depMax; if (n.move === 'ngan' && n.term2 !== undefined) n.term = n.term2; if (n.move === 'do' && n.slot) { n.gift.push(n.slot); n.price = n.offer; } me('Được, chốt vậy đi.'); if (n.move !== 'nghi' && n.move !== 'coc' && n.dep > gu.depMax) { n.move = 'coc'; n.offer = n.price; n.say = say(g, gu, 'coc'); n.log.push({ me: false, t: n.say }); return false; }
+    if (n.move !== 'nghi') n.price = n.offer; if (n.move === 'dai') n.term = 12; if (n.move === 'truoc') n.prepay = 3; if (n.move === 'coc') n.dep = n.dep2 ?? gu.depMax; if (n.move === 'ngan' && n.term2 !== undefined) n.term = n.term2; if (n.move === 'do' && n.slot) { n.gift.push(n.slot); n.price = n.offer; } me('Được, chốt vậy đi.'); if (n.move !== 'nghi' && n.move !== 'coc' && n.dep > gu.depMax) { n.move = 'coc'; n.offer = n.price; n.say = say(g, gu, 'coc'); n.log.push({ me: false, t: n.say }); return false; }
     if (n.move === 'nghi') { gu.until = Math.max(gu.until, today(g) + 2); gu.hold = true; n.st = 'moi'; n.move = ''; n.round = Math.min(3, n.round + 1); return false; }
     return sign(g, gu);
   }

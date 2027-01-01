@@ -14,11 +14,11 @@ export const NGAYLUONG = 5;
 export const luongDau = (g: Game, id: NvId) => { const a = ymd(today(g)), n = dim(a.y, a.m); return Math.round((luong(g, id) * (n - a.d + 1)) / n / 1e4) * 1e4; };
 export function thueNv(g: Game, id: NvId): boolean { const c = luongDau(g, id), d = today(g); if (!nvMo(g) || coNv(g, id) || g.cash < c) return false; post(g, 'luong', -c, `Lương ${NVM[id].n.toLowerCase()}, tới hết tháng`, { at: 'nha' }); (g.nv ??= {})[id] = { d, m: ym(d), n: 0, a: 0 }; bust(); return true; }
 export function nghiNv(g: Game, id: NvId) { if (g.nv) delete g.nv[id]; bust(); }
-/** Quản lý chốt khách: dưới 92% giá quanh đây thì đòi lên một lần, dưới 85% thì từ chối */
+/** Quản lý ra giá hợp lý. Khách xin giảm không quá 15% thì chịu, sâu hơn thì giữ giá một lần rồi thôi */
 function choThue(g: Game, gu: Guest): boolean {
-  const u = U(g, gu.unit), n = gu.neg; if (!u || conOf(g, u.id) || n.st !== 'moi' || n.round > 0 || n.log.length || gu.hold) return false; const m = market(g, u); let doi = 0;
+  const u = U(g, gu.unit), n = gu.neg; if (!u || conOf(g, u.id) || n.st !== 'moi' || n.round > 0 || n.log.length || gu.hold) return false; const m = market(g, u); let giu = 0;
   negotiate(g, gu, { a: 'xem' }); for (let i = 0; i < 5 && g.guests.includes(gu) && ['ban', 'chot'].includes(n.st); i++) {
-    if (n.move === 'do' && doi < 2) { doi++; negotiate(g, gu, { a: 'giu' }); } else if (n.offer < m * .92 && doi < 1) { doi++; negotiate(g, gu, { a: 'gia', price: m }); } else if (n.offer < m * .85) { negotiate(g, gu, { a: 'tuchoi' }); } else negotiate(g, gu, { a: 'dongy' }); }
+    if (n.move !== 'mo' && (n.move === 'do' || n.offer < m * .85)) { if (giu++) negotiate(g, gu, { a: 'tuchoi' }); else negotiate(g, gu, { a: 'giu' }); } else negotiate(g, gu, { a: 'dongy' }); }
   return conOf(g, u.id)?.h === gu.h;
 }
 export function nvGio(g: Game, h: number) {

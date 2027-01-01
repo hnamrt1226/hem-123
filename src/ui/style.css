@@ -107,6 +107,7 @@ small.bad{color:#a3352c}
 @media(max-height:640px){.cams{grid-auto-flow:column;grid-template-rows:repeat(5,auto);direction:rtl}}
 .viec{display:grid;grid-template-columns:1fr 1fr;gap:8px}.viec .btn{padding:8px;font-size:15px}.viec .moi{grid-column:1/-1;background:#f3c4b8;color:#7c2620}.nut4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.nut4 .btn{padding:8px 2px}.nhap{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);background:#fff;padding:0 12px}.nhap input{flex:1;min-width:0;border:0;background:none;font:700 24px/1.2 inherit;font-family:inherit;color:inherit;min-height:48px;text-align:right}.nhap input:focus{outline:0}.nhap:focus-within{box-shadow:0 0 0 3px #ffc15d}
 .row.on{background:#ffe3a3;box-shadow:-10px 0 0 #ffe3a3,10px 0 0 #ffe3a3}.deal .nut4,.deal .nhap{width:100%}.nhap,.nut4{box-sizing:border-box}
+.step .nhap{padding:0 4px;flex:1;min-width:0;width:auto!important}.step .nhap input{min-width:0;width:100%;text-align:center;font-weight:700;font-size:20px}.step .nhap span{display:none}
 @media(max-width:350px){.tiers{gap:4px;zoom:.88}}
 .coach.cham{text-align:left;cursor:pointer;padding-top:10px}.coach.cham p{margin-top:0}.coach.cham small{font-size:13px;color:var(--cream);white-space:nowrap}.coach.cham .ct{flex-wrap:wrap;gap:0 8px}
 /* loa nhỏ: hình 30px, vùng chạm vẫn 44px */.top .gear{box-shadow:none;height:48px;width:48px}.cams{justify-items:end}.cams .loa{width:44px;height:44px;min-height:44px;background:none;border:0;position:relative}.cams .loa:before{content:'';position:absolute;inset:4px 0 8px 12px;background:var(--cream);border:2px solid var(--ink)}.cams .loa>*{position:relative;left:6px;top:-2px;width:16px;height:16px}@media(max-width:350px){.top{gap:4px}.cash{padding:5px 6px}.cash small{font-size:12px}.top .spd button{width:38px}.top .gear{width:40px}}.thang{display:flex;align-items:center;justify-content:space-between;gap:12px}.thang select{font:inherit;font-weight:700;min-height:44px;padding:0 10px;background:var(--cream);color:var(--ink);border:2px solid var(--ink);border-radius:0}
@@ -134,4 +135,4 @@ small.bad{color:#a3352c}
 .cash.am b{color:#ff9d8c}.thua{padding:24px;display:grid;gap:14px;max-width:360px}
 @media(max-width:479px){.muc6 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.muc6 .seg button{margin:0}}
 .load .btn.main{color:var(--ink)}
-.phi.sm i,.phi.sm em{font-style:normal}.duoi .card.gon{align-content:start}
+.hut>div{display:grid;grid-template-columns:86px 1fr auto 44px;gap:8px;align-items:center}.hut b{white-space:nowrap;font-size:15px}.hut em{font-style:normal;font-weight:700;text-align:right}.tb{height:12px;border:2px solid var(--ink);background:#fff9eb}.tb i{display:block;height:100%;background:var(--yel)}

@@ -107,13 +107,13 @@ export const thieuGac = (u: Unit) => u.k === 'tro' && !u.gac;
 export const segment = (u: Unit): 'dan' | 'cap' | 'ghep' => (tierValue(u) > (u.k === 'canho' ? 5.5e6 : 2.6e6) ? 'cap' : u.k === 'canho' ? 'ghep' : 'dan');
 /** Phần giá nhờ đồ dùng chung, cộng thẳng vào từng phòng */
 export function commonValue(g: Game, u: Unit): number { let v = 0; for (const k in g.b.sys) if (SYSV[k] && (!['maicach', 'mai2', 'mai3'].includes(k) || u.f === g.b.floors - 1) && (!k.startsWith('thangmay') || u.f >= 2)) v += SYSV[k]; for (const x of g.b.units) if (x.st === 'fac') v += FACV[x.k] ?? 20e3; return v * (u.w > 1 ? 1.4 : 1); }
-/** Giá quanh đây = giá nền loại phòng + giá trị từng hạng mục, nhân theo khu vực, thị trường và vị trí thật */
+/** Giá hợp lý, làm tròn 50 ngàn */
 export const market = (g: Game, u: Unit) => Math.round(marketRaw(g, u) / 50_000) * 50_000;
-/** Chưa làm tròn, để so trước và sau khi nâng cấp */
+/** Giá hợp lý: chỉ theo phòng (loại, từng món nâng cấp, tiện ích chung, vị trí), không lên xuống theo thị trường. Hàm này chưa làm tròn. */
 export function marketRaw(g: Game, u: Unit): number {
   const t = TPL[u.k]; if (!t) return 0; const a = attrs(g, u); let own = 0, n = 0; for (const s of slotsOf(u.k)) { const f = u.fin[s.id]; if (f?.t) for (const x in s.t[f.t - 1].fx) own += s.t[f.t - 1].fx[x as Attr]!; } for (const k of ATTRS) n += a[k];
-  const place = clamp((n - own) / ATTRS.length - 30, -14, 30), m = g.mk[segment(u)] / 100; // phần cộng thêm nhờ vị trí và tiện ích chung
-  return (t.rent + tierValue(u) + commonValue(g, u)) * CTX[g.ctx].price * (1 + place * .011) * (1 + (m - 1) * .7) * (1 + (g.mk.dat / 100 - 1) * .12) * (.94 + g.rep / 800) * songGia(g, u) * (u.gac ? 1 + gacTang(u) : 1);
+  const place = clamp((n - own) / ATTRS.length - 30, -14, 30); // phần cộng thêm nhờ vị trí và tiện ích chung
+  return (t.rent + tierValue(u) + commonValue(g, u)) * CTX[g.ctx].price * (1 + place * .011) * songGia(g, u) * (u.gac ? 1 + gacTang(u) : 1);
 }
 /** Tính thử với hạng mục khác mà không đụng vào phòng thật */
 export function withFin<T>(u: Unit, fin: Unit['fin'], fn: () => T): T { const old = u.fin; u.fin = fin; bust(); try { return fn(); } finally { u.fin = old; bust(); } }

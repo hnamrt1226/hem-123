@@ -3,7 +3,7 @@ import type { Game } from './types';
 export type NvId = 'quanly' | 'tho' | 'don';
 export interface NV { id: NvId; n: string; ten: string; look: number; job: string; goc: number; phong: number; viec: string[] }
 export const NVS: NV[] = [
-  { id: 'quanly', n: 'Quản lý', ten: 'Chị Thảo', look: 33, job: 'nhân viên văn phòng', goc: 2.5e6, phong: 120e3, viec: ['Tự cho thuê phòng trống đúng giá quanh đây', 'Tự thu tiền mùng 1, tiền khách hẹn tới là vào sổ'] },
+  { id: 'quanly', n: 'Quản lý', ten: 'Chị Thảo', look: 33, job: 'nhân viên văn phòng', goc: 2.5e6, phong: 120e3, viec: ['Tự cho thuê phòng trống đúng giá hợp lý', 'Tự thu tiền mùng 1, tiền khách hẹn tới là vào sổ'] },
   { id: 'tho', n: 'Thợ sửa', ten: 'Anh Lực', look: 45, job: 'thợ điện', goc: 1e6, phong: 60e3, viec: ['Đồ hỏng sửa trong ngày, khỏi trả tiền thợ', 'Đồ ít hỏng hơn 50%, cũ chậm hơn một nửa'] },
   { id: 'don', n: 'Người lau dọn', ten: 'Cô Mận', look: 86, job: 'lao công', goc: 1.2e6, phong: 60e3, viec: ['Mỗi nhà hài lòng +5'] },
 ];

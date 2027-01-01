@@ -1,4 +1,5 @@
 import type { Fin, Game, Job, Offer, SignCon, StallCon, Unit, Vendor } from './types';
+import { heChi, heDong } from './suchut';
 import { DEC, FAC, PITCH, ROOF, SHOP, SHOPS, SLOT, slotsOf, SYSM, theoRong, TPL, FACV, CHAINS, INC, type Chain } from '../content/house';
 import { CTX, NAMES } from '../content/people';
 import { SEASON } from '../content/biz';
@@ -124,13 +125,15 @@ export function stallOffer(g: Game, k: string, model?: string, name?: { n: strin
   for (const s of spots) for (const m of SHOPS) { if (model && m.id !== model) continue; if ((m.t === 'xe') !== s.startsWith('san') || (!model && SEASON[m.id] && !SEASON[m.id].includes(ymd(today(g)).m))) continue; if (!spotFree(g, s, m) || (!model && same(m.id))) continue; if (g.offers.some((o) => o.spot === s && o.model === m.id)) continue; can.push({ s, m: m.id }); }
   if (!can.length) { if (model && SHOP[model].t === 'tiem') { const alt = SHOP[model].food ? 'traicay' : 'cafe'; return stallOffer(g, k + 'x', alt, name, h); } return null; }
   const c = model ? pick(can, g.seed, k, 'c') : fresh(g, can, (x) => x.m, (x) => (SEASON[x.m] ? 3 : 1) * (g.khu && HANG[g.khu]?.includes(x.m) ? 6 : 1), k, 'c'), m = SHOP[c.m], v = mkVendor(g, k, h); if (name) { v.n = name.n; v.look = name.look; v.reg = .9; }
-  g.flags['hoi_' + c.m] = today(g); const price = Math.round((m.rent * (.86 + rnd(g.seed, k, 'p') * .26) * (g.mk.mb / 100) * (.7 + CTX[g.ctx].foot * .3)) / 5e4) * 5e4;
+  g.flags['hoi_' + c.m] = today(g); const price = Math.round((m.rent * (.86 + rnd(g.seed, k, 'p') * .26) * (g.mk.mb / 100) * (.7 + CTX[g.ctx].foot * .3) * heDong(g) * heChi(g)) / 5e4) * 5e4;
   const o: Offer = { id: nid(g, 'o'), kind: 'stall', until: today(g) + 6, model: m.id, v, spot: c.s, price, pct: 1, from: m.from, to: m.to, months: SEASON[m.id] ? 1 : pick([3, 6, 12], g.seed, k, 'mo'), note: '', tries: 0 }; o.pct = pctHint(g, o); g.offers.push(o); return o;
 }
+/** Mỗi khách mua khoảng bao nhiêu tiền */
+export const billOf = (g: Game, model: string) => SHOP[model].bill * heChi(g);
 /** Phần trăm doanh thu tương đương giá họ đưa ra */
 export const pctHint = (g: Game, o: Offer, small = false) => clamp(Math.round((o.price * 100) / Math.max(1, forecast(g, { ...o, small }))), 1, 30);
 /** Dự báo khách dùng chung cho mọi phương án thuê để so sánh công bằng */
-export function forecast(g: Game, o: { model: string; spot: string; small?: boolean }) { const m = SHOP[o.model], sp = PITCH.find((p) => p.id === o.spot); return Math.round(m.cust * (sp?.k ?? 1.05) * CTX[g.ctx].foot * (1 + g.foot / 130) * (g.mk.foot / 100) * (o.small ? .86 : 1) * m.bill * 30); }
+export function forecast(g: Game, o: { model: string; spot: string; small?: boolean }) { const m = SHOP[o.model], sp = PITCH.find((p) => p.id === o.spot); return Math.round(m.cust * (sp?.k ?? 1.05) * CTX[g.ctx].foot * (1 + g.foot / 130) * heDong(g) * (g.mk.foot / 100) * (o.small ? .86 : 1) * billOf(g, o.model) * 30); }
 export const feeOf = (mode: string, fee: number, pct: number, rev: number) => Math.round(mode === 'pct' ? (rev * pct) / 100 : fee);
 export const STALLMAX = 3;
 export const monthsOf = (o: Offer) => (o.months === 1 ? [1] : [3, 6, 12]);
@@ -155,12 +158,12 @@ export function acceptStall(g: Game, o: Offer, mode: 'fix' | 'pct', price: numbe
 /** Khách mua của một quầy trong ngày */
 function khachMua(g: Game, s: StallCon, d: number, rain: number) {
   const m = SHOP[s.model], K = [g.seed, s.id, d] as const, comp = g.stalls.filter((x) => x !== s && x.st === 'active' && (x.model === s.model || (SHOP[x.model].good === m.good && m.food))).length;
-  let cust = m.cust * (PITCH.find((p) => p.id === s.spot)?.k ?? 1.05) * CTX[g.ctx].foot * (1 + g.foot / 130) * (g.mk.foot / 100) * (.78 + rnd(...K, 'c') * .44) * (.92 + s.v.reg * .16) * (s.small ? .86 : 1) * (1 - comp * .16) * (m.t === 'xe' && rain ? .62 : rain ? .9 : 1) * (m.food && hasSys(g, 'bonrua') ? 1.1 : 1) * (hasSys(g, 'odien') ? 1.03 : 1); if (season(d) === 'tet' && !m.food) cust *= m.id === 'hoa' ? 2.4 : .6;
+  let cust = m.cust * (PITCH.find((p) => p.id === s.spot)?.k ?? 1.05) * CTX[g.ctx].foot * (1 + g.foot / 130) * heDong(g) * (g.mk.foot / 100) * (.78 + rnd(...K, 'c') * .44) * (.92 + s.v.reg * .16) * (s.small ? .86 : 1) * (1 - comp * .16) * (m.t === 'xe' && rain ? .62 : rain ? .9 : 1) * (m.food && hasSys(g, 'bonrua') ? 1.1 : 1) * (hasSys(g, 'odien') ? 1.03 : 1); if (season(d) === 'tet' && !m.food) cust *= m.id === 'hoa' ? 2.4 : .6;
   for (const b of s.boom) if (b.until > d) cust *= 1 + b.a / 100; return Math.round(cust);
 }
 const banHomNay = (s: StallCon, d: number) => !!(s.days & (1 << (d % 7)));
 /** Tiền chỗ của một ngày: giá cố định chia đều số ngày trong tháng, theo phần trăm thì tính trên doanh thu ngày đó */
-function tienNgay(g: Game, s: StallCon, d: number, rain: number) { const a = ymd(d); return s.mode === 'pct' ? (banHomNay(s, d) ? Math.round((khachMua(g, s, d, rain) * SHOP[s.model].bill * s.pct) / 100) : 0) : Math.floor(s.fee / dim(a.y, a.m)) + (a.d === 1 ? s.fee % dim(a.y, a.m) : 0); }
+function tienNgay(g: Game, s: StallCon, d: number, rain: number) { const a = ymd(d); return s.mode === 'pct' ? (banHomNay(s, d) ? Math.round((khachMua(g, s, d, rain) * billOf(g, s.model) * s.pct) / 100) : 0) : Math.floor(s.fee / dim(a.y, a.m)) + (a.d === 1 ? s.fee % dim(a.y, a.m) : 0); }
 /** Ba lượt khách ghé mỗi ngày, rải đều trong giờ bán. Tiền chỗ ngày đó vào quỹ theo đúng ba lượt này. */
 export function gioBan(s: { from: number; to: number }) { const H: number[] = []; for (let h = 1; h < 24; h++) if (s.from < s.to ? h > s.from && h < s.to : h > s.from || h < s.to) H.push(h); return H.length < 3 ? H : [.15, .5, .85].map((k) => H[Math.floor(H.length * k)]); }
 /** Khách mua xong thì tiền vào. Mỗi ngày đúng một suất, mở lại bản lưu không nhận thêm. */
@@ -169,7 +172,7 @@ export function tienQuay(g: Game, h: number, rain: number) {
     const a = Math.round((tienNgay(g, s, d, rain) * k) / H.length) - (s.pa ?? 0); if (a <= 0) continue; s.pa = (s.pa ?? 0) + a; gop(g, 'san', a, SHOP[s.model].n, s.spot); bay(g, s.id, a); }
 }
 export function dailyStalls(g: Game, rain: number) {
-  const d = today(g); for (const s of g.stalls) { if (s.st !== 'active' || !banHomNay(s, d)) continue; const m = SHOP[s.model], gm = m.cust * m.bill * (1 - m.cogs), rev = khachMua(g, s, d, rain) * m.bill; s.rev += rev; s.profit += rev * (1 - m.cogs) - gm * .6; }
+  const d = today(g); for (const s of g.stalls) { if (s.st !== 'active' || !banHomNay(s, d)) continue; const m = SHOP[s.model], gm = m.cust * m.bill * (1 - m.cogs), rev = Math.round(khachMua(g, s, d, rain) * billOf(g, s.model)); s.rev += rev; s.profit += rev * (1 - m.cogs) - gm * .6; }
 }
 export function endStall(g: Game, s: StallCon, why: string) { if (s.st !== 'active') return; s.st = 'ended'; const d = today(g), v = g.inv.find((i) => i.con === s.id && i.ym === ym(d) && i.kind === 'san' && i.st === 'paid'); if (v && s.mode !== 'pct') { const a = ymd(d), n = dim(a.y, a.m), b = Math.round((v.amt * (n - a.d + 1)) / n); if (a.d > 1 && b > 0) post(g, 'san', -b, `Hoàn tiền sân ${SHOP[s.model].n} (${why})`, { at: s.spot }); } bust(); }
 /** Đầu tháng: chốt sổ lời lỗ của từng quầy. Hợp đồng ký trước khi đổi sang trả theo ngày thì từ tháng này cũng trả theo ngày. */
@@ -192,7 +195,7 @@ const total = (g: Game) => { bust(); return homes(g).reduce((s, u) => s + market
 export function sysGain(g: Game, id: string): number { const a = total(g); g.b.sys[id] = { d: today(g) }; const b = total(g); delete g.b.sys[id]; bust(); return b - a; }
 export function facGain(g: Game, id: string): number { const n = living(g).length; return Math.round((homes(g).length * (FACV[id] ?? 0) + FAC[id].fee * n * .4 - FAC[id].run) / 1e4) * 1e4; }
 /** Lợi ích của các bậc không tính thẳng ra tiền */
-const PERK: Record<string, string> = { sanhdep: 'Khách mới chịu trả cao hơn 1%', sanhdep2: 'Khách mới chịu trả cao hơn 1%', sanhdep3: 'Khách mới chịu trả cao hơn 1%', dien2: 'Đủ điện cho khoảng 10 máy lạnh', dienmt: 'Thêm tải 30 kW, bán điện dư', dienmt2: 'Thêm tải 50 kW, bán điện dư', dienmt3: 'Thêm tải 80 kW, cúp điện vẫn sáng', dien3: 'Đủ điện cho cả toà cao tầng', dien4: 'Gấp đôi trạm cũ, cúp điện vẫn sáng', baixe1: 'Chứa 12 xe', baixe2: 'Chứa 20 xe', baixe3: 'Chứa 36 xe', baixe4: 'Chứa 60 xe', sanrong: 'Thêm một chỗ bán hàng, khoảng +1,2 tr/tháng', sanrong2: 'Thêm một chỗ bán hàng, khoảng +1,2 tr/tháng', sanrong3: 'Thêm một chỗ bán hàng, khoảng +1,2 tr/tháng', sotudong: 'Tự thu tiền mùng 1, khỏi gõ từng cửa', so2: 'Khách hay quên sẽ trả sớm hơn', khungbien: 'Tiền biển 450k tới 1,5 tr mỗi tháng', bien3: 'Tiền biển 1 tới 3 tr mỗi tháng', bien4: 'Tiền biển 2,5 tới 7 tr mỗi tháng', bien5: 'Tiền biển 5 tới 15 tr mỗi tháng' };
+const PERK: Record<string, string> = { sanhdep: 'Khách hàng quán chi thêm khoảng 3%', sanhdep2: 'Khách hàng quán chi thêm khoảng 3%', sanhdep3: 'Khách hàng quán chi thêm khoảng 3%', dien2: 'Đủ điện cho khoảng 10 máy lạnh', dienmt: 'Thêm tải 30 kW, bán điện dư', dienmt2: 'Thêm tải 50 kW, bán điện dư', dienmt3: 'Thêm tải 80 kW, cúp điện vẫn sáng', dien3: 'Đủ điện cho cả toà cao tầng', dien4: 'Gấp đôi trạm cũ, cúp điện vẫn sáng', baixe1: 'Chứa 12 xe', baixe2: 'Chứa 20 xe', baixe3: 'Chứa 36 xe', baixe4: 'Chứa 60 xe', sanrong: 'Thêm một chỗ bán hàng, khoảng +1,2 tr/tháng', sanrong2: 'Thêm một chỗ bán hàng, khoảng +1,2 tr/tháng', sanrong3: 'Thêm một chỗ bán hàng, khoảng +1,2 tr/tháng', sotudong: 'Tự thu tiền mùng 1, khỏi gõ từng cửa', so2: 'Khách hay quên sẽ trả sớm hơn', khungbien: 'Tiền biển 450k tới 1,5 tr mỗi tháng', bien3: 'Tiền biển 1 tới 3 tr mỗi tháng', bien4: 'Tiền biển 2,5 tới 7 tr mỗi tháng', bien5: 'Tiền biển 5 tới 15 tr mỗi tháng' };
 /** Thông tin mua một bậc bất kỳ */
 export function upOf(g: Game, c: Chain, id: string): Up {
   const nh = Math.max(1, homes(g).length), np = Math.max(1, residents(g)), back = (k: number, m: number) => `hoàn vốn khoảng ${Math.max(1, Math.ceil(k / m))} tháng`, thu = (m: number, cost: number) => ({ month: m, gain: `+${short(m)} thu chung/tháng`, sub: `Khoảng ${short(Math.round(m / np / 1e3) * 1e3)} mỗi người ở, ${back(cost, m)}` }), r4 = (x: number) => Math.round(x / 1e4) * 1e4;

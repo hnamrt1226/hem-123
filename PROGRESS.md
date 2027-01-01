@@ -123,5 +123,6 @@ Chưa kiểm: điện thoại thật; cân bằng giá các khu trọ mới khi 
 - Cảnh và người chạy theo tốc độ game: dừng thì đứng yên (`clock.toc`). Bong bóng lời nói vẫn theo giờ thật để kịp đọc.
 - Tua tới mùng 1 (`src/core/tua.ts`): hỏi lại trước khi chạy, việc gấp mới thì dừng, chuyện chưa trả lời được giữ lại.
 - Cho thuê chỗ bán hàng theo % hiện khoảng tiền thấp nhất tới cao nhất; bỏ ô bày gọn.
-- Hai chỉ số khách tìm phòng (`src/core/suchut.ts`), xem ở Người thuê, Khách hỏi. Đông khách nhân vào số người tới hỏi (0,85 tới 1,35), Chịu chi nhân vào ngân sách khách mới (0,955 tới 1,105). Ba mươi điểm là mức thường.
+- Hai chỉ số của khách mua ở hàng quán (`src/core/suchut.ts`), hiện trong bảng cho thuê chỗ bán và bảng quầy. Đông khách nhân vào số khách mỗi ngày (0,85 tới 1,35), Chịu chi nhân vào tiền mỗi khách mua (0,9 tới 1,23). Giá người bán đưa ra cũng theo hai số này.
+- Giá thuê phòng: `market()` là giá hợp lý, chỉ theo phòng và món đã nâng, không theo thị trường hay uy tín. Chủ trọ ra giá trước (điền sẵn giá hợp lý, gõ số nào cũng được). Khách quyết bằng `chiuTra()`: giá hợp lý nhân độ hợp nhu cầu (0,78 tới 1,12), dư ngân sách thì thêm tối đa 15%, không quá khả năng.
 - Trang trí sảnh ba bậc (`sanhdep`), đổi tường, sàn, đèn, ghế (`KIEU` trong `src/render/sanhve.ts`), song song với máy ở sảnh.
